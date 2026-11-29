@@ -1,0 +1,297 @@
+import os, sys, json, time, math, importlib, tempfile, subprocess
+import mock_20261120 as M
+
+S, srv, BASE = M.start()
+os.environ["WHALEBOT_TG_BASE"] = BASE + "/tg"
+os.environ["WHALEBOT_DEX_BASE"] = BASE + "/dex"
+tmp = tempfile.mkdtemp()
+os.environ["WHALEBOT_REPORTS"] = os.path.join(tmp, "reports")
+W = importlib.import_module("whalebot_20261120")
+
+WSOL, USDC = W.WSOL, W.USDC
+WHALE = "WHALE1111111111111111111111111111111111111"
+TR = [f"TRADER{i:02d}11111111111111111111111111111111"[:43] for i in range(12)]
+A = "AAAAmint11111111111111111111111111111111pump"
+B = "BBBBmint11111111111111111111111111111111pump"
+Cm = "CCCCmint11111111111111111111111111111111pump"
+D = "DDDDmint11111111111111111111111111111111pump"
+E = "EEEEmint11111111111111111111111111111111pump"
+DEV = "DEVWALLET111111111111111111111111111111111"
+ok = 0
+
+
+def check(cond, msg):
+    global ok
+    if not cond:
+        raise AssertionError(msg)
+    ok += 1
+
+
+# ---------------- Part A: parsing ----------------
+ch = M.Chain()
+s1 = ch.swap(1000, WHALE, A, "buy", 10000, 1e-5)          # pays 0.1 SOL
+d = W.wallet_deltas(ch.by_sig[s1], WHALE)
+t = W.classify(d)
+check(t[0]["kind"] == "buy" and abs(t[0]["sol"] - (0.1 + 5000 / 1e9)) < 1e-9 and abs(t[0]["tokens"] - 10000) < 1e-9, f"buy parse {t}")
+s2 = ch.swap(1100, WHALE, A, "sell", 4000, 2e-5)
+t = W.classify(W.wallet_deltas(ch.by_sig[s2], WHALE))
+check(t[0]["kind"] == "sell" and abs(t[0]["pre"] - 10000) < 1e-9 and abs(t[0]["post"] - 6000) < 1e-9, f"sell parse {t}")
+# buy paid with WSOL token account (native only pays fee)
+ch.tok[(WHALE, WSOL)] = 2 * 10 ** 9; ch.dec[WSOL] = 9
+s3 = ch.add(1200, WHALE, {}, {(WHALE, WSOL): -10 ** 9, (WHALE, B): 5_000_000})
+t = W.classify(W.wallet_deltas(ch.by_sig[s3], WHALE))
+check(t[0]["kind"] == "buy" and abs(t[0]["sol"] - 1.000005) < 1e-9, f"wsol buy {t}")
+s4 = ch.transfer_tokens(1300, DEV, WHALE, D, 500)
+t = W.classify(W.wallet_deltas(ch.by_sig[s4], WHALE))
+check(t[0]["kind"] == "recv", f"recv {t}")
+t = W.classify(W.wallet_deltas(ch.by_sig[s4], DEV))
+check(t[0]["kind"] == "send", f"send {t}")
+s5 = ch.add(1400, WHALE, {}, {(WHALE, A): -1000, (WHALE, E): 777})
+check(W.classify(W.wallet_deltas(ch.by_sig[s5], WHALE))[0]["kind"] == "skip", "token-token skip")
+ch.tok[(WHALE, USDC)] = 500 * 10 ** 6
+s6 = ch.add(1500, WHALE, {}, {(WHALE, USDC): -100 * 10 ** 6, (WHALE, E): 1000})
+check(W.classify(W.wallet_deltas(ch.by_sig[s6], WHALE))[0]["kind"] == "skip", "usdc skip")
+s7 = ch.add(1600, WHALE, {WHALE: -10 ** 9}, {(WHALE, A): 5}, err={"InstructionError": [0, "x"]})
+check(W.wallet_deltas(ch.by_sig[s7], WHALE) is None, "failed tx ignored")
+print("Part A parsing ok")
+
+# ---------------- Part B: audit on a synthetic market ----------------
+C = S.chain
+C.sol[WHALE] = 1000 * M.LAMPORTS
+T0 = int(time.time()) - 10 * 86400
+
+
+def path_A(dt):  # price in SOL per token, dt seconds after launch
+    return 1e-5 * (1 + 0.004 * dt) if dt <= 300 else 1e-5 * (1 + 0.004 * 300) * (1 - 0.002 * (dt - 300))
+
+
+Q = []   # (time, order, action) — executed in time order so slots increase with time, like a real chain
+
+
+def market(mint, L, dur, path, step=3, start=0):
+    for i, dt in enumerate(range(start, dur, step)):
+        Q.append((L + dt, 0, ("mkt", mint, i, path(dt))))
+
+
+def whale(tm, mint, side, tokens, price):
+    Q.append((tm, 1, ("swap", WHALE, mint, side, tokens, price)))
+
+
+# Token A: normal winning trade
+L = T0
+market(A, L, 600, path_A)
+whale(L + 100, A, "buy", 100000, path_A(100))
+whale(L + 250, A, "sell", 100000, path_A(250))
+# Token B: launch snipe + quick flip
+LB = T0 + 3600
+whale(LB + 2, B, "buy", 50000, 1e-5)
+market(B, LB, 120, lambda dt: 1e-5 * (1 + 0.01 * dt), start=3)
+whale(LB + 20, B, "sell", 50000, 1.15e-5)
+# Token C: bought, never sold, now dead
+LC = T0 + 7200
+market(Cm, LC, 200, lambda dt: 2e-5 * (1 - 0.004 * dt))
+whale(LC + 50, Cm, "buy", 20000, 2e-5 * 0.8)
+# Token D: received free from dev wallet, then sold
+LD = T0 + 9000
+C.tok[(DEV, D)] = 10 ** 12
+Q.append((LD, 1, ("xfer", DEV, WHALE, D, 100000)))
+market(D, LD, 200, lambda dt: 3e-5)
+whale(LD + 100, D, "sell", 100000, 3e-5)
+# Token E: losing trade
+LE = T0 + 12000
+market(E, LE, 300, lambda dt: 4e-5 * (1 - 0.001 * dt))
+whale(LE + 30, E, "buy", 25000, 4e-5 * 0.97)
+whale(LE + 130, E, "sell", 25000, 4e-5 * 0.87)
+
+counters = {}
+for tm, order, act in sorted(Q, key=lambda q: (q[0], q[1])):
+    if act[0] == "mkt":
+        _, mint, i, price = act
+        k = counters.get(mint, 0); counters[mint] = k + 1
+        side = "buy" if k % 2 == 0 else "sell"
+        trader = TR[k % len(TR)]
+        if side == "sell" and C.tok.get((trader, mint), 0) <= 0:
+            side = "buy"
+        C.swap(tm, trader, mint, side, 1000, price)
+    elif act[0] == "swap":
+        C.swap(tm, *act[1:])
+    else:
+        C.transfer_tokens(tm, *act[1:])
+
+now_ms = lambda t: t * 1000
+S.dex[WSOL] = [M.pair(WSOL, "SOL", 1.0, quote=USDC)]
+S.dex[A] = [M.pair(A, "AAA", 1.5e-5, created_ms=now_ms(L))]
+S.dex[B] = [M.pair(B, "BBB", 1.0e-5, created_ms=now_ms(LB))]
+S.dex[Cm] = []                                    # dead token: no pairs
+S.dex[D] = [M.pair(D, "DDD", 3e-5, created_ms=now_ms(LD - 86400))]
+S.dex[E] = [M.pair(E, "EEE", 3e-5, created_ms=now_ms(LE - 86400))]
+
+
+def expected_copy_A(delay, size=0.5, fee=0.01, prio=0.0005):
+    # first other-trader buy at >= 100+delay; first other-trader sell at >= 250+delay
+    mk = sorted(dt for dt in range(0, 600, 3))
+    buys, sells, k = [], [], 0
+    hold = {}
+    for dt in mk:
+        side = "buy" if k % 2 == 0 else "sell"
+        trader = TR[k % len(TR)]
+        if side == "sell" and hold.get(trader, 0) <= 0:
+            side = "buy"
+        hold[trader] = hold.get(trader, 0) + (1 if side == "buy" else -1)
+        (buys if side == "buy" else sells).append((dt, path_A(dt) + 5000 / 1e9 / 1000 * (1 if side == "buy" else -1)))
+        k += 1
+    e = next(p for dt, p in buys if dt >= 100 + delay)
+    x = next(p for dt, p in sells if dt >= 250 + delay)
+    tokens = (size * (1 - fee) - prio) / e
+    return tokens * x * (1 - fee) - prio - size
+
+
+for mode in ("history-api", "fallback"):
+    S.gtfa = (mode == "history-api")
+    rpc = W.RPC(BASE + "/rpc", min_gap=0)
+    W._dex_cache.clear()
+    r = W.audit(rpc, WHALE, days=30, delays=(5, 30, 60), size=0.5, log=lambda *a: None)
+    rows = {x["mint"]: x for x in r["rows"]}
+    check(rows[A]["type"] == "normal" and rows[A]["closed"] and rows[A]["pnl"] > 0, f"{mode} A {rows[A]['type']} {rows[A]['pnl']}")
+    check(rows[B]["snipe"] and rows[B]["hold_s"] == 18, f"{mode} B snipe/flip")
+    check(rows[Cm]["type"] == "normal" and not rows[Cm]["closed"] and rows[Cm]["dead"] and rows[Cm]["pnl"] < 0, f"{mode} C unsold dead")
+    check(rows[D]["type"] == "free" and r["free_count"] == 1 and abs(r["free_sol"] - 3.0) < 0.01, f"{mode} D free {rows[D]['type']} {r['free_sol']}")
+    check(rows[E]["closed"] and rows[E]["pnl"] < 0, f"{mode} E loss")
+    check(r["normal"] == 4 and r["closed"] == 3 and r["tracker_wins"] == 2 and r["honest_wins"] == 2,
+          f"{mode} counts n={r['normal']} closed={r['closed']} tw={r['tracker_wins']} hw={r['honest_wins']}")
+    check(r["snipes"] == 1 and r["flips"] == 1 and r["unsold_losers"] == 1, f"{mode} flags")
+    for dly in (5, 30, 60):
+        got, exp = rows[A][f"copy_{dly}s"], expected_copy_A(dly)
+        check(got is not None and abs(got - exp) < 1e-6, f"{mode} copy A @{dly}s got {got} exp {exp}")
+    check(rows[Cm]["copy_30s"] is not None and rows[Cm]["copy_30s"] < -0.49, f"{mode} copy on dead token ≈ -size")
+    txt = W.report_text(r, html_mode=False)
+    check("Honest win rate" in txt and "launch snipes" in txt and "never bought" in txt, "report text")
+    path = W.save_report_csv(r)
+    check(os.path.exists(path) and "_20" in os.path.basename(path), "csv saved with date")
+    print(f"Part B audit ok ({mode}): tracker {r['tracker_wins']}/{r['closed']}, honest {r['honest_wins']}/{r['normal']}, "
+          f"copy A @5/30/60 = {rows[A]['copy_5s']:+.4f}/{rows[A]['copy_30s']:+.4f}/{rows[A]['copy_60s']:+.4f} SOL, "
+          f"rpc calls {r['rpc_calls']}, verdict {r['verdict'][0]}")
+print(W.report_text(r, html_mode=False))
+
+# ---------------- Part C: Telegram bot end to end ----------------
+S.gtfa = True
+W._dex_cache.clear()
+state_path = os.path.join(tmp, "state.json")
+rpc = W.RPC(BASE + "/rpc", min_gap=0)
+tg = W.TG("TESTTOKEN", "777")
+bot = W.Bot(rpc, tg, state_path=state_path, log=lambda *a: None)
+bot.cfg["poll_seconds"] = 0
+
+
+def sent(method="sendMessage"):
+    return [p for m, p in S.tg_sent if m == method]
+
+
+def upd(text, chat=777, uid=[100]):
+    uid[0] += 1
+    S.tg_queue.append({"update_id": uid[0], "message": {"message_id": uid[0], "chat": {"id": chat}, "text": text}})
+
+
+upd("/add " + WHALE + " Big Fish")
+bot.step()
+check(any("Watching <b>Big Fish</b>" in p["text"] for p in sent()), "add wallet reply")
+bot.next_poll = 0; bot.step()
+check(bot.state["wallets"][0]["last_sig"] is not None, "baseline set (no backfill)")
+n0 = len(sent())
+# new whale buy of token F at price 5e-5
+F = "FFFFmint11111111111111111111111111111111pump"
+S.dex[F] = [M.pair(F, "FISH", 5.5e-5, created_ms=int(time.time() * 1000) - 3600_000)]
+C.swap(time.time(), WHALE, F, "buy", 40000, 5e-5)            # 2 SOL
+bot.next_poll = 0; bot.step()
+msgs = sent()[n0:]
+check(len(msgs) == 1 and "Big Fish</b> bought <b>$FISH</b> · 2.00 SOL" in msgs[0]["text"], f"buy alert {msgs}")
+check("Paper-copied 0.5 SOL" in msgs[0]["text"] and "+10.0% vs whale's price" in msgs[0]["text"], "auto paper + slippage gap")
+kb = msgs[0]["reply_markup"]["inline_keyboard"]
+check(kb[0][0]["callback_data"].startswith("U|") and kb[2][1]["url"].endswith(F), "buttons")
+check(kb[2][0]["url"] == "https://phantom.app/ul/v1/swap/?buy=solana%3A101%2Faddress%3A" + F + "&sell=", f"phantom link {kb[2][0]['url']}")
+check("🔮" in msgs[0]["text"] and "hour" in msgs[0]["text"], "astro tag line")
+pos = bot.state["open"][0]
+pos_tokens = pos["tokens"]
+check(abs(pos_tokens - (0.5 * 0.99 - 0.0005) / 5.5e-5) < 1e-6, "paper tokens")
+# whale sells half; price now 8e-5
+S.dex[F] = [M.pair(F, "FISH", 8e-5, created_ms=int(time.time() * 1000) - 3600_000)]
+W._dex_cache.clear()
+C.swap(time.time(), WHALE, F, "sell", 20000, 8e-5)
+bot.next_poll = 0; bot.step()
+check("sold 50% of $FISH" in sent()[-1]["text"], f"half sell {sent()[-1]['text']}")
+check(abs(bot.state["open"][0]["tokens"] - pos_tokens / 2) < 1e-6, "half closed")
+# whale sells rest at 6e-5
+S.dex[F] = [M.pair(F, "FISH", 6e-5, created_ms=int(time.time() * 1000) - 3600_000)]
+W._dex_cache.clear()
+C.swap(time.time(), WHALE, F, "sell", 20000, 6e-5)
+bot.next_poll = 0; bot.step()
+last = sent()[-1]["text"]
+tok = (0.5 * 0.99 - 0.0005) / 5.5e-5
+exp_pnl = (tok / 2 * 8e-5 * 0.99 - 0.0005) + (tok / 2 * 6e-5 * 0.99 - 0.0005) - 0.5
+check(not bot.state["open"] and abs(bot.state["closed"][0]["pnl"] - exp_pnl) < 1e-9, f"closed pnl {bot.state['closed'][0]['pnl']} vs {exp_pnl}")
+check("Paper copy closed" in last and "whale made +40%" in last, f"close msg {last}")
+# commands
+for cmd in ("/pnl", "/open", "/astro", "/wallets", "/help", "/size 0.25", "/auto off"):
+    upd(cmd)
+upd("/pnl", chat=999)          # stranger: must be ignored
+n1 = len(sent())
+bot.step()
+replies = [p for p in sent()[n1:]]
+check(len(replies) == 7 and all(str(p["chat_id"]) == "777" for p in replies), f"commands answered only to owner ({len(replies)})")
+check("1/1 wins" in replies[0]["text"] and "whale avg +40%" in replies[0]["text"], f"pnl text {replies[0]['text']}")
+check("Moon phase" in replies[2]["text"], "astro text")
+check(bot.cfg["paper_size_sol"] == 0.25 and not bot.cfg["auto_paper"], "settings")
+# manual mode: buy alert has Paper copy button; press it
+G = "GGGGmint11111111111111111111111111111111pump"
+S.dex[G] = [M.pair(G, "GOO", 1e-4, liq=3000, created_ms=int(time.time() * 1000) - 120_000)]
+C.swap(time.time(), WHALE, G, "buy", 10000, 1e-4)
+bot.next_poll = 0; bot.step()
+alert = sent()[-1]
+check("low liquidity" in alert["text"] and "brand-new token" in alert["text"], "risk flags")
+cb = alert["reply_markup"]["inline_keyboard"][0][0]["callback_data"]
+check(cb.startswith("P|") and len(cb.encode()) <= 64, "paper button")
+S.tg_queue.append({"update_id": 999, "callback_query": {"id": "cb1", "data": cb,
+                                                       "message": {"message_id": 5, "chat": {"id": 777}}}})
+bot.step()
+check(len(bot.state["open"]) == 1 and bot.state["open"][0]["size"] == 0.25, "manual paper copy")
+check(any(m == "answerCallbackQuery" for m, _ in S.tg_sent) and any(m == "editMessageReplyMarkup" for m, _ in S.tg_sent), "callback acked")
+# state survives restart
+bot2 = W.Bot(rpc, tg, state_path=state_path, log=lambda *a: None)
+check(len(bot2.state["open"]) == 1 and bot2.cfg["paper_size_sol"] == 0.25, "state persisted")
+# hyperactive wallet guard
+for i in range(20):
+    C.swap(time.time(), WHALE, G, "buy", 10, 1e-4)
+n2 = len(sent())
+bot.cfg["auto_paper"] = True
+bot.next_poll = 0; bot.step()
+check(any("bot-speed trading" in p["text"] for p in sent()[n2:]), "hyperactive warning")
+# bad HTML falls back to plain text
+tg.send("<bad> text")
+check(sent()[-1].get("parse_mode") is None, "plain-text fallback")
+print("Part C bot ok")
+
+# ---------------- Part D: astro matches Backtest Lab engine ----------------
+ts_list = [1794000000, 1800000000, 1710000000]
+py = [[W.longitude(n, ts) for n in ("Moon", "Sun", "Mars", "Venus", "Jupiter")] + [W.moon_angle(ts)] for ts in ts_list]
+js = subprocess.run(["node", "-e", f"""
+const BT=require('/home/claude/engine-20261107.js'),A=BT.astro;
+console.log(JSON.stringify({json.dumps(ts_list)}.map(t=>['Moon','Sun','Mars','Venus','Jupiter'].map(n=>A.longitude(n,t*1000)).concat([A.moonAngle(t*1000)]))));
+"""], capture_output=True, text=True).stdout
+js = json.loads(js)
+for a, b in zip(py, js):
+    for x, y in zip(a, b):
+        check(abs(((x - y + 180) % 360) - 180) < 1e-6, f"astro mismatch {x} {y}")
+tags = W.astro_tags(1794000000, 40.7069, -74.0113, "America/New_York")
+js_tags = subprocess.run(["node", "-e", """
+const BT=require('/home/claude/engine-20261107.js'),A=BT.astro;
+const ms=1794000000*1000; const a=A.moonAngle(ms);
+const hrs=A.hoursFor(new Date(ms-5*3600e3).toISOString().slice(0,10),40.7069,-74.0113,'America/New_York');
+const m=(ms-A.utcOfLocal(new Date(ms-5*3600e3).toISOString().slice(0,10),0,'America/New_York'))/60000;
+const h=hrs[A.hourAt(hrs,m)];
+console.log(JSON.stringify({phase:A.PHASES8[Math.floor(((a+22.5)%360)/45)],hour:h.ruler,mars:A.moonAspect('Mars',ms,'all',5,'both')}));
+"""], capture_output=True, text=True).stdout
+jt = json.loads(js_tags)
+check(tags["moon_phase"] == jt["phase"] and tags["hour_ruler"] == jt["hour"], f"tags {tags} vs {jt}")
+print("Part D astro ok:", tags)
+print(f"\nALL {ok} CHECKS PASSED")
+srv.shutdown()
