@@ -1,0 +1,1354 @@
+#!/usr/bin/env python3
+"""
+whalebot_20261120.py — Solana whale checker + Telegram PAPER-copy bot.
+
+WHAT IT DOES
+  check   Audits a wallet honestly: real win rate (unsold losers included), launch snipes,
+          tokens sold that were never bought, profit concentration. Then simulates what a
+          COPIER would have earned entering 5 / 30 / 60 seconds later at the prices other
+          traders actually got on-chain, after bot fees.
+  run     Telegram bot. Watches your whale list, alerts on every buy and sell, paper-trades
+          them with live prices, keeps a ledger, and tags each trade with astro conditions
+          (moon phase, planetary hour, Moon–Mars, retrogrades) so they can be tested later.
+  chatid  Helper: send any message to your bot, then run this to see your chat ID.
+
+SAFETY
+  * Never asks for, reads or stores a private key or seed phrase. Places NO real trades.
+  * Buttons only open public web pages (chart, Jupiter, Solscan).
+  * Only answers the single Telegram chat ID you configure.
+
+ONE-TIME SETUP
+  1. Telegram: message @BotFather, send /newbot, copy the token it gives you.
+  2. Helius (free plan is enough): https://dashboard.helius.dev → copy your API key.
+  3. Give Hermes these environment variables:
+       TELEGRAM_BOT_TOKEN=123456:ABC...
+       SOLANA_RPC_URL=https://mainnet.helius-rpc.com/?api-key=YOUR_KEY
+  4. Send any message to your new bot in Telegram, then run:
+       python3 whalebot_20261120.py chatid
+     and add the number it prints as TELEGRAM_CHAT_ID.
+  5. Start the bot (keep it running):  python3 whalebot_20261120.py run
+     In Telegram: /add <wallet> <name>   /check <wallet>   /help
+
+COMMAND LINE CHECK (no Telegram needed)
+  python3 whalebot_20261120.py check <WALLET> --days 30 --size 0.5 --delays 5,30,60
+
+Requires Python 3.9+. No extra packages. Not financial advice.
+"""
+import argparse, csv, html, json, math, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request, uuid
+from datetime import date, datetime, timedelta, timezone
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None
+
+VERSION = "2026-11-20"
+UA = "whalebot/1.0"
+WSOL = "So11111111111111111111111111111111111111112"
+USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+USDT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+QUOTES = {WSOL, USDC, USDT}
+LAMPORTS = 1_000_000_000
+
+TG_BASE = os.environ.get("WHALEBOT_TG_BASE", "https://api.telegram.org")
+DEX_BASE = os.environ.get("WHALEBOT_DEX_BASE", "https://api.dexscreener.com")
+STATE_FILE = os.environ.get("WHALEBOT_STATE", "whalebot_state.json")
+REPORT_DIR = os.environ.get("WHALEBOT_REPORTS", "whale_reports")
+
+DEFAULTS = {
+    "paper_size_sol": 0.5,      # paper position size per copied buy
+    "bot_fee_pct": 1.0,         # typical Telegram trading-bot fee, each way
+    "priority_fee_sol": 0.0005, # network priority fee / tip per transaction
+    "poll_seconds": 30,         # how often to check each wallet (Helius free plan: keep ≥ 20)
+    "auto_paper": True,         # paper-copy every whale buy automatically (unbiased record)
+    "notify_sells": True,
+    "min_liquidity_usd": 10000, # flag tokens below this
+    "max_new_tx_per_poll": 15,  # skip the rest for hyperactive wallets (likely bots)
+    "astro_lat": 40.7069, "astro_lon": -74.0113, "astro_tz": "America/New_York",
+}
+
+
+# ======================================================================================
+# HTTP + Solana RPC
+# ======================================================================================
+class HTTPFail(Exception):
+    def __init__(self, code, detail):
+        super().__init__(f"HTTP {code}: {detail}")
+        self.code, self.detail = code, detail
+
+
+class RPCError(Exception):
+    def __init__(self, code, message):
+        super().__init__(f"RPC error {code}: {message}")
+        self.code, self.message = code, message
+
+
+def http(url, data=None, headers=None, timeout=30, tries=5, raw_body=None, content_type=None):
+    h = {"User-Agent": UA, "Accept": "application/json"}
+    body = None
+    if raw_body is not None:
+        body = raw_body
+        h["Content-Type"] = content_type
+    elif data is not None:
+        body = json.dumps(data).encode()
+        h["Content-Type"] = "application/json"
+    h.update(headers or {})
+    last = None
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, data=body, headers=h, method="POST" if body is not None else "GET")
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                txt = r.read().decode()
+                return json.loads(txt) if txt else None
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 429 or e.code >= 500:
+                time.sleep(min(30, 1.5 * 2 ** attempt))
+                continue
+            try:
+                detail = e.read().decode()[:400]
+            except Exception:
+                detail = ""
+            raise HTTPFail(e.code, detail)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = e
+            time.sleep(min(30, 1.5 * 2 ** attempt))
+    raise HTTPFail(0, f"network error after {tries} tries: {last}")
+
+
+class RPC:
+    """Plain Solana JSON-RPC (any provider) + Helius getTransactionsForAddress when available."""
+
+    def __init__(self, url, min_gap=0.12):
+        if not url:
+            raise SystemExit("Set SOLANA_RPC_URL (e.g. https://mainnet.helius-rpc.com/?api-key=YOUR_KEY).")
+        self.url, self.gap, self.t, self.calls = url, min_gap, 0.0, 0
+        self.gtfa_ok = None          # None = untested, True/False after first try
+        self.gtfa_reason = ""
+        self.lock = threading.Lock()
+
+    def call(self, method, params):
+        with self.lock:
+            wait = self.gap - (time.time() - self.t)
+            if wait > 0:
+                time.sleep(wait)
+            self.t = time.time()
+            self.calls += 1
+        r = http(self.url, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, timeout=60)
+        if not isinstance(r, dict):
+            raise RPCError(0, "empty response")
+        if r.get("error"):
+            e = r["error"]
+            raise RPCError(e.get("code"), e.get("message"))
+        return r.get("result")
+
+    def signatures(self, address, before=None, until=None, limit=1000):
+        opts = {"limit": limit, "commitment": "confirmed"}
+        if before:
+            opts["before"] = before
+        if until:
+            opts["until"] = until
+        return self.call("getSignaturesForAddress", [address, opts]) or []
+
+    def tx(self, sig):
+        return self.call("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0,
+                                                  "commitment": "confirmed"}])
+
+    def history(self, address, filters, order="asc", limit=100, token=None):
+        """One page of Helius getTransactionsForAddress (full, jsonParsed). Returns (items, next_token)."""
+        opts = {"transactionDetails": "full", "sortOrder": order, "limit": limit, "encoding": "jsonParsed",
+                "maxSupportedTransactionVersion": 0, "commitment": "confirmed", "filters": filters}
+        if token:
+            opts["paginationToken"] = token
+        res = self.call("getTransactionsForAddress", [address, opts]) or {}
+        return res.get("data") or [], res.get("paginationToken")
+
+
+# ======================================================================================
+# Turning transactions into trades
+# ======================================================================================
+def account_keys(tx):
+    msg = ((tx or {}).get("transaction") or {}).get("message") or {}
+    keys = [k["pubkey"] if isinstance(k, dict) else k for k in msg.get("accountKeys", [])]
+    meta = tx.get("meta") or {}
+    loaded = meta.get("loadedAddresses") or {}
+    if len(keys) < len(meta.get("preBalances") or []):
+        keys += list(loaded.get("writable") or []) + list(loaded.get("readonly") or [])
+    return keys
+
+
+def wallet_deltas(tx, owner):
+    """SOL and token balance changes for one owner in one transaction (None if failed)."""
+    if not tx:
+        return None
+    meta = tx.get("meta") or {}
+    if meta.get("err") is not None:
+        return None
+    keys = account_keys(tx)
+    sol = 0.0
+    if owner in keys:
+        i = keys.index(owner)
+        pre, post = meta.get("preBalances") or [], meta.get("postBalances") or []
+        if i < len(pre) and i < len(post):
+            sol += (post[i] - pre[i]) / LAMPORTS
+    toks = {}
+    for field, slot in (("preTokenBalances", 0), ("postTokenBalances", 1)):
+        for b in meta.get(field) or []:
+            if b.get("owner") != owner:
+                continue
+            amt = b.get("uiTokenAmount") or {}
+            try:
+                v = int(amt.get("amount", "0")) / (10 ** int(amt.get("decimals", 0)))
+            except (TypeError, ValueError):
+                continue
+            toks.setdefault(b.get("mint"), [0.0, 0.0])[slot] += v
+    w = toks.pop(WSOL, None)
+    if w:
+        sol += w[1] - w[0]
+    tokens = {m: (v[1] - v[0], v[0], v[1]) for m, v in toks.items() if abs(v[1] - v[0]) > 1e-12}
+    sigs = ((tx.get("transaction") or {}).get("signatures") or [None])
+    return {"sig": sigs[0], "time": tx.get("blockTime"), "slot": tx.get("slot"), "sol": sol, "tokens": tokens,
+            "payer": keys[0] if keys else None}
+
+
+def classify(d, min_sol=0.003):
+    """One wallet's view of one transaction → list of trade events."""
+    if not d:
+        return []
+    others = {m: v for m, v in d["tokens"].items() if m not in QUOTES}
+    if not others:
+        return []
+    base = {"time": d["time"], "sig": d["sig"], "slot": d["slot"]}
+    if len(others) > 1:
+        return [dict(base, kind="skip", why="token-to-token swap", mint=None)]
+    mint, (delta, pre, post) = next(iter(others.items()))
+    base.update(mint=mint, tokens=abs(delta), pre=pre, post=post)
+    sol = d["sol"]
+    stable = sum(v[0] for m, v in d["tokens"].items() if m in (USDC, USDT))
+    if delta > 0 and sol < -min_sol:
+        return [dict(base, kind="buy", sol=-sol)]
+    if delta < 0 and sol > min_sol:
+        return [dict(base, kind="sell", sol=sol)]
+    if (delta > 0 and stable < -0.5) or (delta < 0 and stable > 0.5):
+        return [dict(base, kind="skip", why="paid in USDC/USDT")]
+    return [dict(base, kind="recv" if delta > 0 else "send", sol=0.0)]
+
+
+def trade_at_payer(tx, mint):
+    """For market-price sampling: what the fee payer of this tx did with `mint`."""
+    keys = account_keys(tx)
+    if not keys:
+        return None
+    payer = keys[0]
+    for t in classify(wallet_deltas(tx, payer)):
+        if t.get("mint") == mint and t["kind"] in ("buy", "sell") and t["tokens"] > 0:
+            return {"time": t["time"], "slot": t["slot"], "side": t["kind"], "price": t["sol"] / t["tokens"],
+                    "payer": payer, "sig": t["sig"]}
+    return None
+
+
+# ======================================================================================
+# Prices (DexScreener, free, no key)
+# ======================================================================================
+_dex_cache = {}
+
+
+def dex_info(mints, max_age=60):
+    """Best (most liquid) pair per mint: price in USD and SOL, liquidity, FDV, launch time."""
+    now = time.time()
+    out, need = {}, []
+    for m in dict.fromkeys(mints):
+        c = _dex_cache.get(m)
+        if c and now - c["_t"] < max_age:
+            out[m] = c
+        else:
+            need.append(m)
+    for i in range(0, len(need), 30):
+        chunk = need[i:i + 30]
+        try:
+            res = http(f"{DEX_BASE}/tokens/v1/solana/{','.join(chunk)}", timeout=20, tries=3)
+        except HTTPFail:
+            continue
+        pairs = res.get("pairs") if isinstance(res, dict) else res
+        for p in pairs or []:
+            m = (p.get("baseToken") or {}).get("address")
+            if m not in chunk:
+                continue
+            liq = float(((p.get("liquidity") or {}).get("usd")) or 0)
+            cur = out.get(m)
+            if cur is None:
+                cur = out[m] = {"_t": now, "liq": -1.0, "created": None, "price_usd": None, "price_native": None,
+                                "quote": None, "url": None, "fdv": None, "symbol": "?", "name": "?"}
+            created = p.get("pairCreatedAt")
+            cur.setdefault("_created_ms", [])
+            if created:
+                cur["_created_ms"].append(created)   # earliest pair ≈ token launch
+            if liq > cur["liq"]:
+                bt = p.get("baseToken") or {}
+                cur.update(liq=liq, url=p.get("url"), fdv=p.get("fdv") or p.get("marketCap"),
+                           symbol=bt.get("symbol") or "?", name=bt.get("name") or "?",
+                           quote=(p.get("quoteToken") or {}).get("address"))
+                try:
+                    cur["price_usd"] = float(p.get("priceUsd")) if p.get("priceUsd") else None
+                except ValueError:
+                    cur["price_usd"] = None
+                try:
+                    cur["price_native"] = float(p.get("priceNative")) if p.get("priceNative") else None
+                except ValueError:
+                    cur["price_native"] = None
+        for m in chunk:
+            if m in out:
+                ms = out[m].pop("_created_ms", [])
+                out[m]["created"] = min(ms) / 1000.0 if ms else None
+                _dex_cache[m] = out[m]
+        time.sleep(0.25)
+    return out
+
+
+def sol_usd():
+    info = dex_info([WSOL]).get(WSOL)
+    return info["price_usd"] if info else None
+
+
+def price_in_sol(info, solusd):
+    if not info:
+        return None
+    if info.get("quote") == WSOL and info.get("price_native"):
+        return info["price_native"]
+    if info.get("price_usd") and solusd:
+        return info["price_usd"] / solusd
+    return None
+
+
+# ======================================================================================
+# Wallet audit ("check")
+# ======================================================================================
+def fetch_wallet_trades(rpc, wallet, days, max_tx, log=print):
+    """All trade events for `wallet` in the last `days`, newest first fetched, returned oldest first."""
+    since = int(time.time() - days * 86400)
+    events, txs, mode = [], 0, ""
+    if rpc.gtfa_ok is not False:
+        try:
+            token = None
+            while txs < max_tx:
+                items, token = rpc.history(wallet, {"blockTime": {"gte": since}, "status": "succeeded",
+                                                    "tokenAccounts": "balanceChanged"}, order="desc", token=token)
+                rpc.gtfa_ok = True
+                for it in items:
+                    txs += 1
+                    events += classify(wallet_deltas(it, wallet))
+                if not token or not items:
+                    break
+            mode = "Helius full history"
+        except RPCError as e:
+            rpc.gtfa_ok, rpc.gtfa_reason = False, str(e)
+            events, txs = [], 0
+    if rpc.gtfa_ok is False:
+        mode = "standard RPC (slower; incoming token transfers may be missed)"
+        sigs, before = [], None
+        while len(sigs) < max_tx:
+            batch = rpc.signatures(wallet, before=before, limit=1000)
+            if not batch:
+                break
+            for s in batch:
+                if s.get("blockTime") and s["blockTime"] < since:
+                    break
+                if s.get("err") is None:
+                    sigs.append(s["signature"])
+            if len(batch) < 1000 or (batch[-1].get("blockTime") or 0) < since:
+                break
+            before = batch[-1]["signature"]
+        sigs = sigs[:max_tx]
+        for i, sig in enumerate(sigs):
+            if i and i % 200 == 0:
+                log(f"  …{i}/{len(sigs)} transactions")
+            events += classify(wallet_deltas(rpc.tx(sig), wallet))
+            txs += 1
+    events = [e for e in events if e.get("time")]
+    events.sort(key=lambda e: (e["time"], e.get("slot") or 0))
+    return events, txs, mode
+
+
+def build_positions(events):
+    pos = {}
+    for e in events:
+        if e["kind"] not in ("buy", "sell", "recv", "send"):
+            continue
+        p = pos.get(e["mint"])
+        if p is None:
+            p = pos[e["mint"]] = {"mint": e["mint"], "buys": [], "sells": [], "recv": 0.0, "sent": 0.0, "cost": 0.0,
+                                  "proceeds": 0.0, "bought": 0.0, "sold": 0.0, "first": e["time"], "last": e["time"],
+                                  "first_kind": e["kind"], "first_pre": e.get("pre", 0.0), "post": 0.0, "peak": 0.0}
+        p["last"] = e["time"]
+        p["post"] = e.get("post", 0.0)
+        p["peak"] = max(p["peak"], e.get("post", 0.0), e.get("pre", 0.0))
+        if e["kind"] == "buy":
+            p["buys"].append(e); p["cost"] += e["sol"]; p["bought"] += e["tokens"]
+        elif e["kind"] == "sell":
+            p["sells"].append(e); p["proceeds"] += e["sol"]; p["sold"] += e["tokens"]
+        elif e["kind"] == "recv":
+            p["recv"] += e["tokens"]
+        else:
+            p["sent"] += e["tokens"]
+    for p in pos.values():
+        if p["buys"] and p["first_kind"] == "buy" and p["first_pre"] <= 0.01 * p["buys"][0]["tokens"]:
+            p["type"] = "normal"
+        elif not p["buys"] and p["recv"] > 0 and p["sells"]:
+            p["type"] = "free"          # sold tokens that were received, never bought
+        elif p["sells"] and not p["buys"]:
+            p["type"] = "unclear"       # held before the window, or received invisibly
+        elif p["buys"]:
+            p["type"] = "partial"       # already held some before the first buy we can see
+        else:
+            p["type"] = "other"
+    return pos
+
+
+class Market:
+    """Real prices other traders got on-chain right after a moment in time (for copy simulation)."""
+
+    def __init__(self, rpc, whale, whale_sigs_by_time):
+        self.rpc, self.whale, self.cache = rpc, whale, {}
+        self.whale_sigs = whale_sigs_by_time      # sorted [(time, sig)] of the whale's own txs (fallback anchors)
+        self.fallback_used = 0
+
+    def window(self, mint, t_start, t_end, ref_sig):
+        key = (mint, t_start)
+        if key in self.cache:
+            return self.cache[key]
+        trades = None
+        if self.rpc.gtfa_ok is not False:
+            try:
+                trades, token = [], None
+                for _ in range(6):
+                    items, token = self.rpc.history(mint, {"blockTime": {"gte": int(t_start), "lte": int(t_end)},
+                                                           "status": "succeeded"}, order="asc", token=token)
+                    self.rpc.gtfa_ok = True
+                    for it in items:
+                        tr = trade_at_payer(it, mint)
+                        if tr and tr["payer"] != self.whale:
+                            trades.append(tr)
+                    if not token or not items:
+                        break
+            except RPCError as e:
+                self.rpc.gtfa_ok, self.rpc.gtfa_reason = False, str(e)
+                trades = None
+        if trades is None:
+            trades = self._window_fallback(mint, t_start, t_end, ref_sig)
+        if trades is not None:
+            trades.sort(key=lambda x: (x["time"], x["slot"] or 0))
+        self.cache[key] = trades
+        return trades
+
+    def _window_fallback(self, mint, t_start, t_end, ref_sig):
+        anchor = next((s for t, s in self.whale_sigs if t > t_end), None)
+        found, before, reached = [], anchor, False
+        for _ in range(8):
+            batch = self.rpc.signatures(mint, before=before, until=ref_sig, limit=1000)
+            if not batch:
+                reached = True
+                break
+            for s in batch:
+                bt = s.get("blockTime") or 0
+                if s.get("err") is None and t_start <= bt <= t_end:
+                    found.append(s)
+            if len(batch) < 1000 or (batch[-1].get("blockTime") or 0) < t_start:
+                reached = True
+                break
+            before = batch[-1]["signature"]
+        if not reached and not found:
+            return None
+        found.sort(key=lambda s: (s.get("blockTime") or 0, s.get("slot") or 0))
+        trades = []
+        for s in found[:30]:
+            tr = trade_at_payer(self.rpc.tx(s["signature"]), mint)
+            if tr and tr["payer"] != self.whale:
+                trades.append(tr)
+        return trades
+
+    def first(self, trades, t_from, side):
+        if not trades:
+            return None
+        for tr in trades:
+            if tr["time"] >= t_from and tr["side"] == side:
+                return tr
+        return None
+
+
+def sell_clusters(p, gap=120):
+    """Group the whale's sells (within `gap` s) → [(time, fraction_of_holdings_sold, sig, whale_avg_price)]."""
+    out, cur = [], None
+    for s in p["sells"]:
+        if cur and s["time"] - cur["t_last"] <= gap:
+            cur["tokens"] += s["tokens"]; cur["sol"] += s["sol"]; cur["t_last"] = s["time"]
+        else:
+            cur = {"time": s["time"], "t_last": s["time"], "pre": s["pre"], "tokens": s["tokens"], "sol": s["sol"],
+                   "sig": s["sig"]}
+            out.append(cur)
+    res = []
+    for c in out:
+        frac = min(1.0, c["tokens"] / c["pre"]) if c["pre"] > 0 else 1.0
+        res.append((c["time"], frac, c["sig"], c["sol"] / c["tokens"] if c["tokens"] else None))
+    return res
+
+
+def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_extra=300):
+    """Copy the whale's FIRST buy with `size` SOL, mirror each sell cluster proportionally, `delay` s late."""
+    b0 = p["buys"][0]
+    t0 = b0["time"]
+    w = market.window(p["mint"], t0, t0 + delay + window_extra, b0["sig"])
+    entry = market.first(w, t0 + delay, "buy")
+    if entry is None:
+        return {"filled": False}
+    fee = fee_pct / 100.0
+    tokens = (size * (1 - fee) - prio) / entry["price"]
+    proceeds, used_fallback = 0.0, 0
+    for (ts, frac, sig, whale_px) in sell_clusters(p):
+        if tokens <= 0:
+            break
+        ws = market.window(p["mint"], ts, ts + delay + window_extra, sig)
+        ex = market.first(ws, ts + delay, "sell")
+        px = ex["price"] if ex else (whale_px * 0.95 if whale_px else None)
+        if px is None:
+            continue
+        if not ex:
+            used_fallback += 1
+        q = tokens * frac
+        tokens -= q
+        proceeds += q * px * (1 - fee) - prio
+    open_value = tokens * now_price_sol if (now_price_sol and tokens > 0) else 0.0
+    pnl = proceeds + open_value - size
+    return {"filled": True, "entry": entry["price"], "entry_lag": entry["time"] - t0, "pnl": pnl,
+            "ret": pnl / size, "fallback_sells": used_fallback}
+
+
+def audit(rpc, wallet, days=30, max_tx=3000, delays=(5, 30, 60), size=0.5, fee_pct=1.0, prio=0.0005,
+          max_positions=100, log=print):
+    t_start = time.time()
+    log(f"Fetching trades for {wallet} (last {days} days)…")
+    events, ntx, mode = fetch_wallet_trades(rpc, wallet, days, max_tx, log)
+    pos = build_positions(events)
+    skipped = sum(1 for e in events if e["kind"] == "skip")
+    mints = [m for m in pos]
+    log(f"  {ntx} transactions → {len(pos)} tokens. Getting current prices…")
+    solusd = sol_usd()
+    info = dex_info(mints) if mints else {}
+    now = time.time()
+    rows = []
+    for m, p in pos.items():
+        inf = info.get(m)
+        px = price_in_sol(inf, solusd)
+        dead = (not inf) or (inf.get("liq") or 0) < 1000
+        hold = max(0.0, p["post"])
+        open_val = 0.0 if dead or not px else hold * px
+        closed = hold <= 0.01 * max(p["peak"], p["bought"] + p["recv"], 1e-12)
+        pnl_closed = p["proceeds"] - p["cost"]
+        pnl = p["proceeds"] + open_val - p["cost"]
+        created = inf.get("created") if inf else None
+        snipe = bool(created and p["buys"] and p["buys"][0]["time"] - created <= 60)
+        hold_s = (p["sells"][-1]["time"] - p["buys"][0]["time"]) if (p["buys"] and p["sells"]) else None
+        rows.append(dict(p, symbol=(inf or {}).get("symbol", "?"), price_sol=px, dead=dead, open_value=open_val,
+                         closed=closed, pnl_closed=pnl_closed, pnl=pnl, snipe=snipe, hold_s=hold_s,
+                         launch_lag=(p["buys"][0]["time"] - created) if (created and p["buys"]) else None))
+    normal = [r for r in rows if r["type"] == "normal"]
+    closed = [r for r in normal if r["closed"]]
+    tracker_wins = sum(1 for r in closed if r["pnl_closed"] > 0)
+    honest_wins = sum(1 for r in normal if r["pnl"] > 0)
+    total = sum(r["pnl"] for r in normal)
+    wins = [r["pnl"] for r in normal if r["pnl"] > 0]
+    losses = [r["pnl"] for r in normal if r["pnl"] <= 0]
+    top3 = sum(sorted(wins, reverse=True)[:3])
+    free = [r for r in rows if r["type"] == "free"]
+    unclear = [r for r in rows if r["type"] in ("unclear", "partial")]
+    snipes = [r for r in normal if r["snipe"]]
+    flips = [r for r in closed if r["hold_s"] is not None and r["hold_s"] <= 60]
+    # copy simulation on the most recent positions
+    whale_sigs = sorted((e["time"], e["sig"]) for e in events if e.get("sig"))
+    market = Market(rpc, wallet, whale_sigs)
+    sample = sorted(normal, key=lambda r: r["first"])[-max_positions:]
+    sims = {d: [] for d in delays}
+    log(f"  Simulating a copier on {len(sample)} positions at {', '.join(str(d) + 's' for d in delays)} delays…")
+    for i, r in enumerate(sample):
+        if i and i % 20 == 0:
+            log(f"  …{i}/{len(sample)}")
+        for d in delays:
+            try:
+                s = simulate_copy(r, market, d, size, fee_pct, prio, r["price_sol"] if not r["dead"] else 0.0)
+            except (RPCError, HTTPFail) as e:
+                s = {"filled": False, "error": str(e)}
+            s["mint"] = r["mint"]
+            sims[d].append(s)
+            r[f"copy_{d}s"] = s.get("pnl")
+    copy = {}
+    for d in delays:
+        filled = [s for s in sims[d] if s.get("filled")]
+        copy[d] = {"filled": len(filled), "tried": len(sims[d]), "pnl": sum(s["pnl"] for s in filled),
+                   "wins": sum(1 for s in filled if s["pnl"] > 0),
+                   "fallbacks": sum(s.get("fallback_sells", 0) for s in filled)}
+    res = {
+        "wallet": wallet, "days": days, "transactions": ntx, "mode": mode, "skipped": skipped, "tokens": len(pos),
+        "normal": len(normal), "closed": len(closed), "tracker_wins": tracker_wins, "honest_wins": honest_wins,
+        "total_pnl": total, "avg_win": (sum(wins) / len(wins)) if wins else 0.0,
+        "avg_loss": (sum(losses) / len(losses)) if losses else 0.0,
+        "pf": (sum(wins) / -sum(losses)) if losses and sum(losses) < 0 else float("inf") if wins else 0.0,
+        "top3_share": (top3 / sum(wins)) if wins else 0.0,
+        "free_count": len(free), "free_sol": sum(r["proceeds"] for r in free),
+        "unclear_count": len(unclear), "unclear_sol": sum(r["proceeds"] for r in unclear),
+        "snipes": len(snipes), "flips": len(flips), "unsold": len(normal) - len(closed),
+        "unsold_losers": sum(1 for r in normal if not r["closed"] and r["pnl"] < 0),
+        "copy": copy, "size": size, "fee_pct": fee_pct, "delays": list(delays), "rows": rows,
+        "sol_usd": solusd, "seconds": time.time() - t_start, "rpc_calls": rpc.calls,
+        "history_api": "yes" if rpc.gtfa_ok else f"no ({rpc.gtfa_reason[:80]})" if rpc.gtfa_reason else "no",
+    }
+    res["verdict"] = verdict(res)
+    return res
+
+
+def verdict(r):
+    n = r["normal"]
+    if n < 20:
+        return ("❌", f"Only {n} complete trades in this window. Too few to judge. Try --days 90.")
+    mid = r["copy"].get(30) or r["copy"].get(r["delays"][len(r["delays"]) // 2])
+    snipe_share = r["snipes"] / n
+    free_share = (r["free_sol"] + r["unclear_sol"]) / max(1e-9, r["free_sol"] + r["unclear_sol"] + max(0.0, r["total_pnl"]))
+    if mid and mid["filled"] and mid["pnl"] > 0 and snipe_share < 0.3 and free_share < 0.3:
+        return ("✅", "Worth paper-trading: a copier 30 s late would still have made money. Paper-copy it for a few weeks before anything real.")
+    reasons = []
+    if mid and mid["pnl"] <= 0:
+        reasons.append("a copier 30 s late would have lost money")
+    if snipe_share >= 0.3:
+        reasons.append(f"{snipe_share:.0%} of its buys were launch snipes you can't match")
+    if free_share >= 0.3:
+        reasons.append("much of its profit came from tokens it never bought")
+    return ("❌", "Not copyable: " + "; ".join(reasons or ["results don't hold up for a copier"]) + ".")
+
+
+def report_text(r, html_mode=True):
+    b = (lambda s: f"<b>{s}</b>") if html_mode else (lambda s: s)
+    c = (lambda s: f"<code>{s}</code>") if html_mode else (lambda s: s)
+    n, cl = r["normal"], r["closed"]
+    usd = f" (≈${r['total_pnl'] * r['sol_usd']:,.0f})" if r.get("sol_usd") else ""
+    pf = "∞" if r["pf"] == float("inf") else f"{r['pf']:.2f}"
+    tracker = f"{r['tracker_wins'] / cl:.0%}" if cl else "—"
+    honest = f"{r['honest_wins'] / n:.0%}" if n else "—"
+    net = f"{r['total_pnl']:+.2f} SOL"
+    lines = [
+        f"🔎 {b('Whale check')} {c(r['wallet'][:6] + '…' + r['wallet'][-4:])} · last {r['days']} days · {r['transactions']} txs",
+        f"Complete trades analysed: {n}" + (f" (+{r['unclear_count']} excluded: held before the window)" if r["unclear_count"] else ""),
+        "",
+        f"Tracker-style win rate (sold trades only): {b(tracker)} ({r['tracker_wins']}/{cl})",
+        f"Honest win rate (unsold trades valued now): {b(honest)} ({r['honest_wins']}/{n}) · {r['unsold']} still unsold, {r['unsold_losers']} of them losing",
+        f"Net result: {b(net)}{usd} · avg win {r['avg_win']:+.2f} · avg loss {r['avg_loss']:+.2f} · profit factor {pf}",
+        f"Top 3 tokens = {r['top3_share']:.0%} of all profit",
+    ]
+    warn = []
+    if r["snipes"]:
+        warn.append(f"⚠️ {r['snipes']} launch snipes (bought within 60 s of the token's launch); copiers can't get those prices")
+    if r["free_count"]:
+        warn.append(f"⚠️ {r['free_count']} tokens sold that were never bought (received by transfer): {r['free_sol']:+.2f} SOL; that profit can't be copied")
+    if r["flips"]:
+        warn.append(f"⚠️ {r['flips']} trades held under 60 s")
+    if warn:
+        lines += [""] + warn
+    lines += ["", b(f"If you had copied ({r['size']} SOL per trade, {r['fee_pct']:g}% bot fee each way):")]
+    for d in r["delays"]:
+        cp = r["copy"][d]
+        wr = f"{cp['wins'] / cp['filled']:.0%}" if cp["filled"] else "—"
+        lines.append(f"• {d} s behind: {cp['pnl']:+.2f} SOL · win rate {wr} · {cp['filled']}/{cp['tried']} trades filled")
+    icon, text = r["verdict"]
+    lines += ["", f"{icon} {b(text)}",
+              f"\nData: Solana RPC ({r['mode']}), DexScreener prices now. {r['rpc_calls']} RPC calls, {r['seconds']:.0f} s."]
+    return "\n".join(lines)
+
+
+def save_report_csv(r):
+    os.makedirs(REPORT_DIR, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d")
+    path = os.path.join(REPORT_DIR, f"whalecheck_{r['wallet'][:8]}_{stamp}.csv")
+    cols = ["mint", "symbol", "type", "first_buy_utc", "launch_lag_s", "cost_sol", "proceeds_sol", "open_value_sol",
+            "pnl_sol", "closed", "dead", "hold_s"] + [f"copy_{d}s_pnl" for d in r["delays"]]
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for x in sorted(r["rows"], key=lambda x: x["first"]):
+            w.writerow([x["mint"], x["symbol"], x["type"],
+                        datetime.fromtimestamp(x["buys"][0]["time"], timezone.utc).strftime("%Y-%m-%d %H:%M:%S") if x["buys"] else "",
+                        f"{x['launch_lag']:.0f}" if x.get("launch_lag") is not None else "", f"{x['cost']:.4f}",
+                        f"{x['proceeds']:.4f}", f"{x['open_value']:.4f}", f"{x['pnl']:.4f}", x["closed"], x["dead"],
+                        x["hold_s"] if x["hold_s"] is not None else ""] +
+                       [f"{x.get(f'copy_{d}s'):.4f}" if x.get(f"copy_{d}s") is not None else "" for d in r["delays"]])
+    return path
+
+
+# ======================================================================================
+# Astro tags (same math as Backtest Lab) — recorded on every paper trade
+# ======================================================================================
+RAD = math.pi / 180
+PLANETS = ["Saturn", "Jupiter", "Mars", "Sun", "Venus", "Mercury", "Moon"]          # Chaldean order
+DAY_RULER = ["Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Sun"]       # Python weekday Mon=0
+PHASES8 = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous",
+           "Last Quarter", "Waning Crescent"]
+SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn",
+         "Aquarius", "Pisces"]
+_EL = {
+    "Mercury": [0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081],
+    "Venus": [0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418],
+    "Earth": [1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0, 0],
+    "Mars": [1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343],
+    "Jupiter": [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106],
+    "Saturn": [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794],
+}
+
+
+def _s(x): return math.sin(x * RAD)
+def _c(x): return math.cos(x * RAD)
+def _n(x): return x % 360.0
+def _jd(ts): return ts / 86400.0 + 2440587.5
+
+
+def _helio(name, T):
+    k = _EL[name]
+    a, e = k[0] + k[1] * T, k[2] + k[3] * T
+    I, L, wbar, Om = (k[4] + k[5] * T) * RAD, k[6] + k[7] * T, k[8] + k[9] * T, (k[10] + k[11] * T) * RAD
+    w = wbar * RAD - Om
+    M = _n(L - wbar)
+    M = (M - 360 if M > 180 else M) * RAD
+    E = M + e * math.sin(M)
+    for _ in range(8):
+        E -= (E - e * math.sin(E) - M) / (1 - e * math.cos(E))
+    xp, yp = a * (math.cos(E) - e), a * math.sqrt(1 - e * e) * math.sin(E)
+    cw, sw, cO, sO, cI = math.cos(w), math.sin(w), math.cos(Om), math.sin(Om), math.cos(I)
+    return ((cw * cO - sw * sO * cI) * xp + (-sw * cO - cw * sO * cI) * yp,
+            (cw * sO + sw * cO * cI) * xp + (-sw * sO + cw * cO * cI) * yp)
+
+
+def longitude(name, ts):
+    d = _jd(ts) - 2451545.0
+    if name == "Moon":
+        g = 357.528 + 0.9856003 * d
+        Lm, Mm, D, F = 218.316 + 13.176396 * d, 134.963 + 13.064993 * d, 297.850 + 12.190749 * d, 93.272 + 13.229350 * d
+        return _n(Lm + 6.289 * _s(Mm) + 1.274 * _s(2 * D - Mm) + 0.658 * _s(2 * D) + 0.214 * _s(2 * Mm)
+                  - 0.186 * _s(g) - 0.114 * _s(2 * F))
+    T = d / 36525
+    e = _helio("Earth", T)
+    p = (0.0, 0.0) if name == "Sun" else _helio(name, T)
+    return _n(math.atan2(p[1] - e[1], p[0] - e[0]) / RAD + 1.3969713 * T)
+
+
+def moon_angle(ts):
+    d = _jd(ts) - 2451545.0
+    g = _n(357.528 + 0.9856003 * d)
+    ls = _n(280.460 + 0.9856474 * d) + 1.915 * _s(g) + 0.020 * _s(2 * g)
+    return _n(longitude("Moon", ts) - ls)
+
+
+def is_retro(name, ts):
+    dl = longitude(name, ts + 43200) - longitude(name, ts - 43200)
+    if dl > 180: dl -= 360
+    if dl < -180: dl += 360
+    return dl < 0
+
+
+def moon_aspect(planet, ts, orb=5.0):
+    d = _n(longitude("Moon", ts) - longitude(planet, ts))
+    for name, ang in (("conjunction", 0), ("square", 90), ("opposition", 180), ("trine", 120), ("sextile", 60)):
+        for target in ([ang] if ang in (0, 180) else [ang, 360 - ang]):
+            ahead, past = _n(target - d), _n(d - target)
+            if 0 < ahead <= orb:
+                return f"{name} applying"
+            if past <= orb:
+                return f"{name} separating"
+    return ""
+
+
+def _sun_times(d, lat, lon):
+    j0 = date(d.year, d.month, d.day)
+    jd0 = _jd(datetime(j0.year, j0.month, j0.day, 12, tzinfo=timezone.utc).timestamp())
+    n = round(jd0 - 2451545.0 + 0.0008)
+    js = n - lon / 360
+    M = _n(357.5291 + 0.98560028 * js)
+    C = 1.9148 * _s(M) + 0.02 * _s(2 * M) + 0.0003 * _s(3 * M)
+    L = _n(M + C + 180 + 102.9372)
+    jt = 2451545.0 + js + 0.0053 * _s(M) - 0.0069 * _s(2 * L)
+    sdec = _s(L) * _s(23.4397)
+    cdec = math.cos(math.asin(sdec))
+    cw = max(-1.0, min(1.0, (_s(-0.833) - _s(lat) * sdec) / (_c(lat) * cdec)))
+    w = math.degrees(math.acos(cw))
+    to_ts = lambda j: (j - 2440587.5) * 86400.0
+    return to_ts(jt - w / 360), to_ts(jt + w / 360)
+
+
+def planetary_hour(ts, lat, lon, tz):
+    zone = ZoneInfo(tz) if ZoneInfo else timezone.utc
+    d = datetime.fromtimestamp(ts, zone).date()
+    rise, sset = _sun_times(d, lat, lon)
+    if rise <= ts < sset:
+        day, k = d, int((ts - rise) / ((sset - rise) / 12))
+    elif ts >= sset:
+        rise_n, _ = _sun_times(d + timedelta(days=1), lat, lon)
+        day, k = d, 12 + int((ts - sset) / ((rise_n - sset) / 12))
+    else:
+        _, set_p = _sun_times(d - timedelta(days=1), lat, lon)
+        day, k = d - timedelta(days=1), 12 + int((ts - set_p) / ((rise - set_p) / 12))
+    dr = DAY_RULER[day.weekday()]
+    return PLANETS[(PLANETS.index(dr) + min(k, 23)) % 7], dr
+
+
+def astro_tags(ts, lat, lon, tz):
+    try:
+        hr, dr = planetary_hour(ts, lat, lon, tz)
+    except Exception:
+        hr, dr = "?", "?"
+    return {"moon_phase": PHASES8[int(((moon_angle(ts) + 22.5) % 360) // 45)],
+            "moon_sign": SIGNS[int(longitude("Moon", ts) // 30)], "hour_ruler": hr, "day_ruler": dr,
+            "mercury_rx": is_retro("Mercury", ts), "venus_rx": is_retro("Venus", ts),
+            "moon_mars": moon_aspect("Mars", ts), "moon_jupiter": moon_aspect("Jupiter", ts),
+            "moon_venus": moon_aspect("Venus", ts)}
+
+
+# ======================================================================================
+# Telegram
+# ======================================================================================
+def esc(s):
+    return html.escape(str(s), quote=False)
+
+
+class TG:
+    def __init__(self, token, chat_id=None):
+        if not token:
+            raise SystemExit("Set TELEGRAM_BOT_TOKEN (from @BotFather).")
+        self.url = f"{TG_BASE}/bot{token}"
+        self.chat = str(chat_id) if chat_id else None
+        self.offset = None
+
+    def api(self, method, payload, timeout=20):
+        r = http(f"{self.url}/{method}", payload, timeout=timeout + 15, tries=3)
+        if not r or not r.get("ok"):
+            raise HTTPFail(0, f"telegram {method}: {r}")
+        return r["result"]
+
+    def send(self, text, buttons=None, chat=None):
+        chat = chat or self.chat
+        parts = [text[i:i + 3900] for i in range(0, len(text), 3900)] or [""]
+        res = None
+        for i, part in enumerate(parts):
+            payload = {"chat_id": chat, "text": part, "parse_mode": "HTML", "disable_web_page_preview": True}
+            if buttons and i == len(parts) - 1:
+                payload["reply_markup"] = {"inline_keyboard": buttons}
+            try:
+                res = self.api("sendMessage", payload)
+            except HTTPFail as e:
+                if e.code == 400:   # formatting problem: resend as plain text
+                    payload.pop("parse_mode", None)
+                    payload["text"] = html.unescape(re.sub(r"</?(b|i|code)>", "", part))
+                    res = self.api("sendMessage", payload)
+                else:
+                    raise
+        return res
+
+    def updates(self, timeout=0):
+        payload = {"timeout": timeout, "allowed_updates": ["message", "callback_query"]}
+        if self.offset is not None:
+            payload["offset"] = self.offset
+        res = self.api("getUpdates", payload, timeout=timeout)
+        for u in res:
+            self.offset = u["update_id"] + 1
+        return res
+
+    def answer(self, cb_id, text=""):
+        try:
+            self.api("answerCallbackQuery", {"callback_query_id": cb_id, "text": text[:190]})
+        except HTTPFail:
+            pass
+
+    def clear_buttons(self, chat, msg_id):
+        try:
+            self.api("editMessageReplyMarkup", {"chat_id": chat, "message_id": msg_id,
+                                                "reply_markup": {"inline_keyboard": []}})
+        except HTTPFail:
+            pass
+
+    def send_file(self, path, caption=""):
+        b = uuid.uuid4().hex
+        fields = (f"--{b}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{self.chat}\r\n"
+                  f"--{b}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{caption[:1000]}\r\n"
+                  f"--{b}\r\nContent-Disposition: form-data; name=\"document\"; filename=\"{os.path.basename(path)}\"\r\n"
+                  f"Content-Type: text/csv\r\n\r\n").encode()
+        with open(path, "rb") as f:
+            body = fields + f.read() + f"\r\n--{b}--\r\n".encode()
+        try:
+            http(f"{self.url}/sendDocument", raw_body=body, content_type=f"multipart/form-data; boundary={b}",
+                 timeout=60, tries=2)
+        except HTTPFail:
+            pass
+
+
+# ======================================================================================
+# The bot
+# ======================================================================================
+HELP = """<b>Whale paper-copy bot</b> (paper only, no real trades)
+/add &lt;wallet&gt; &lt;name&gt;  start watching a wallet
+/remove &lt;wallet or name&gt;
+/wallets  list watched wallets
+/check &lt;wallet&gt; [days]  honest audit + copy simulation
+/open  open paper positions (live value)
+/pnl  results so far, per whale
+/astro  results by moon phase / planetary hour / aspects
+/auto on|off  auto paper-copy every whale buy (now: {auto})
+/size &lt;SOL&gt;  paper size per copy (now: {size})
+/sells on|off  alerts when a whale sells
+/pause  /resume
+"""
+
+
+def short(a):
+    return f"{a[:4]}…{a[-4:]}" if a and len(a) > 10 else str(a)
+
+
+def fmt_usd(x):
+    if x is None:
+        return "?"
+    if x >= 1e6:
+        return f"${x / 1e6:.1f}M"
+    if x >= 1e3:
+        return f"${x / 1e3:.0f}K"
+    return f"${x:.0f}"
+
+
+def fmt_age(sec):
+    if sec is None:
+        return "?"
+    if sec < 3600:
+        return f"{sec / 60:.0f} min"
+    if sec < 86400:
+        return f"{sec / 3600:.1f} h"
+    return f"{sec / 86400:.0f} d"
+
+
+class Bot:
+    def __init__(self, rpc, tg, state_path=STATE_FILE, log=print):
+        self.rpc, self.tg, self.path, self.log = rpc, tg, state_path, log
+        self.state = self._load()
+        self.cfg = dict(DEFAULTS)
+        self.cfg.update(self.state.get("settings", {}))
+        self.next_poll = 0.0
+        self.busy_check = False
+
+    # ---------- state ----------
+    def _load(self):
+        if os.path.exists(self.path):
+            with open(self.path) as f:
+                st = json.load(f)
+        else:
+            st = {}
+        st.setdefault("wallets", [])
+        st.setdefault("open", [])
+        st.setdefault("closed", [])
+        st.setdefault("pending", {})
+        st.setdefault("settings", {})
+        st.setdefault("paused", False)
+        st.setdefault("counter", 0)
+        return st
+
+    def save(self):
+        self.state["settings"] = {k: self.cfg[k] for k in DEFAULTS}
+        tmp = self.path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(self.state, f, indent=1)
+        os.replace(tmp, self.path)
+
+    def wallet(self, key):
+        for w in self.state["wallets"]:
+            if w["address"] == key or w["label"].lower() == str(key).lower():
+                return w
+        return None
+
+    # ---------- main loop ----------
+    def run(self):
+        polls_month = len(self.state["wallets"]) * 86400 / max(5, self.cfg["poll_seconds"]) * 30
+        self.log(f"Bot running. ~{polls_month:,.0f} RPC credits/month for polling ({len(self.state['wallets'])} wallets).")
+        try:
+            self.tg.api("deleteWebhook", {})   # getUpdates won't work while a webhook is set
+        except HTTPFail:
+            pass
+        self.tg.send(f"🤖 Whale paper-copy bot online · {len(self.state['wallets'])} wallets · paper only. /help")
+        while True:
+            try:
+                self.step(tg_timeout=10)
+            except KeyboardInterrupt:
+                self.save()
+                raise
+            except Exception as e:   # keep running through network hiccups
+                self.log(f"[warn] {e}")
+                time.sleep(5)
+
+    def step(self, tg_timeout=0):
+        for u in self.tg.updates(timeout=tg_timeout):
+            self.handle_update(u)
+        if not self.state["paused"] and time.time() >= self.next_poll:
+            self.next_poll = time.time() + self.cfg["poll_seconds"]
+            for w in list(self.state["wallets"]):
+                try:
+                    self.poll_wallet(w)
+                except (RPCError, HTTPFail) as e:
+                    self.log(f"[warn] {w['label']}: {e}")
+            self.save()
+
+    # ---------- watching wallets ----------
+    def poll_wallet(self, w):
+        if not w.get("last_sig"):
+            newest = self.rpc.signatures(w["address"], limit=1)
+            w["last_sig"] = newest[0]["signature"] if newest else None
+            return
+        new = self.rpc.signatures(w["address"], until=w["last_sig"], limit=100)
+        if not new:
+            return
+        w["last_sig"] = new[0]["signature"]
+        ok = [s for s in reversed(new) if s.get("err") is None]
+        cap = int(self.cfg["max_new_tx_per_poll"])
+        if len(ok) > cap:
+            self.tg.send(f"⚡ {esc(w['label'])} made {len(ok)} transactions in {self.cfg['poll_seconds']} s. "
+                         f"That's bot-speed trading no copier can follow. Checking only the latest {cap}.")
+            ok = ok[-cap:]
+        for s in ok:
+            tx = self.rpc.tx(s["signature"])
+            for t in classify(wallet_deltas(tx, w["address"])):
+                if t["kind"] == "buy":
+                    self.on_buy(w, t)
+                elif t["kind"] == "sell":
+                    self.on_sell(w, t)
+
+    def tags(self, ts=None):
+        return astro_tags(ts or time.time(), self.cfg["astro_lat"], self.cfg["astro_lon"], self.cfg["astro_tz"])
+
+    def record(self, label):
+        cl = [p for p in self.state["closed"] if p["label"] == label]
+        if not cl:
+            return "no paper history yet"
+        wins = sum(1 for p in cl if p["pnl"] > 0)
+        return f"paper record {wins}/{len(cl)} wins, {sum(p['pnl'] for p in cl):+.3f} SOL"
+
+    def on_buy(self, w, t):
+        info = dex_info([t["mint"]], max_age=15).get(t["mint"])
+        solusd = sol_usd()
+        sym = info["symbol"] if info else short(t["mint"])
+        age = (time.time() - info["created"]) if info and info.get("created") else None
+        flags = []
+        if not info or (info.get("liq") or 0) < self.cfg["min_liquidity_usd"]:
+            flags.append(f"low liquidity ({fmt_usd(info.get('liq') if info else None)})")
+        if age is not None and age < 600:
+            flags.append(f"brand-new token ({fmt_age(age)} old)")
+        if info and info.get("created") and t["time"] - info["created"] <= 60:
+            flags.append("launch snipe: bought within 60 s of launch, so you can't get that price")
+        tg = self.tags(t["time"])
+        lines = [f"🐋 <b>{esc(w['label'])}</b> bought <b>${esc(sym)}</b> · {t['sol']:.2f} SOL"
+                 + (f" (≈${t['sol'] * solusd:,.0f})" if solusd else ""),
+                 f"{esc(info['name']) if info else 'Unknown token'} · MC {fmt_usd(info.get('fdv') if info else None)} · "
+                 f"liq {fmt_usd(info.get('liq') if info else None)} · age {fmt_age(age)}",
+                 f"<i>{self.record(w['label'])}</i>",
+                 f"🔮 {tg['moon_phase']} · Moon in {tg['moon_sign']} · {tg['hour_ruler']} hour"
+                 + (f" · Moon–Mars {tg['moon_mars']}" if tg["moon_mars"] else "")]
+        if flags:
+            lines.append("⚠️ " + "; ".join(flags))
+        self.state["counter"] += 1
+        pid = str(self.state["counter"])
+        self.state["pending"][pid] = {"wallet": w["address"], "label": w["label"], "mint": t["mint"], "symbol": sym,
+                                      "whale_sol": t["sol"], "whale_tokens": t["tokens"], "time": t["time"],
+                                      "sig": t["sig"]}
+        if len(self.state["pending"]) > 300:
+            for k in list(self.state["pending"])[:-300]:
+                del self.state["pending"][k]
+        caip = urllib.parse.quote(f"solana:101/address:{t['mint']}", safe="")
+        info_links = [{"text": "📈 Chart", "url": (info or {}).get("url") or f"https://dexscreener.com/solana/{t['mint']}"},
+                      {"text": "🧾 Whale's tx", "url": f"https://solscan.io/tx/{t['sig']}"}]
+        trade_links = [{"text": "👻 Swap in Phantom", "url": f"https://phantom.app/ul/v1/swap/?buy={caip}&sell="},
+                       {"text": "🪐 Jupiter", "url": f"https://jup.ag/swap/SOL-{t['mint']}"}]
+        if self.cfg["auto_paper"]:
+            msg = self.paper_open(pid)
+            lines.append(msg)
+            buttons = [[{"text": "↩️ Undo paper copy", "callback_data": f"U|{pid}"}], info_links, trade_links]
+        else:
+            buttons = [[{"text": f"📝 Paper copy {self.cfg['paper_size_sol']:g} SOL", "callback_data": f"P|{pid}"},
+                        {"text": "🙈 Skip", "callback_data": f"S|{pid}"}], info_links, trade_links]
+        self.tg.send("\n".join(lines), buttons)
+
+    def paper_open(self, pid):
+        pend = self.state["pending"].get(pid)
+        if not pend:
+            return "That alert is too old to copy."
+        if any(p["pid"] == pid for p in self.state["open"]):
+            return "Already paper-copied."
+        info = dex_info([pend["mint"]], max_age=5).get(pend["mint"])
+        px = price_in_sol(info, sol_usd())
+        if not px:
+            return "⚠️ No live price for this token, so it can't be paper-copied (often a sign of no real liquidity)."
+        size, fee, prio = self.cfg["paper_size_sol"], self.cfg["bot_fee_pct"] / 100, self.cfg["priority_fee_sol"]
+        tokens = (size * (1 - fee) - prio) / px
+        whale_px = pend["whale_sol"] / pend["whale_tokens"] if pend["whale_tokens"] else None
+        now = time.time()
+        pos = {"pid": pid, "wallet": pend["wallet"], "label": pend["label"], "mint": pend["mint"],
+               "symbol": pend["symbol"], "size": size, "tokens": tokens, "tokens_start": tokens, "entry": px,
+               "whale_entry": whale_px, "opened": now, "delay_s": now - pend["time"], "proceeds": 0.0,
+               "whale_exit_value": 0.0, "whale_frac_sold": 0.0, "astro": self.tags(pend["time"])}
+        self.state["open"].append(pos)
+        gap = f" · {px / whale_px - 1:+.1%} vs whale's price" if whale_px else ""
+        return f"📝 Paper-copied {size:g} SOL at {px:.3g} SOL/token, {pos['delay_s']:.0f} s after the whale{gap}"
+
+    def on_sell(self, w, t):
+        frac = min(1.0, t["tokens"] / t["pre"]) if t.get("pre") else 1.0
+        mine = [p for p in self.state["open"] if p["wallet"] == w["address"] and p["mint"] == t["mint"]]
+        whale_px = t["sol"] / t["tokens"] if t["tokens"] else None
+        if not mine:
+            if self.cfg["notify_sells"]:
+                info = dex_info([t["mint"]], max_age=30).get(t["mint"])
+                sym = info["symbol"] if info else short(t["mint"])
+                self.tg.send(f"💸 {esc(w['label'])} sold {frac:.0%} of ${esc(sym)} for {t['sol']:.2f} SOL (no paper position)")
+            return
+        info = dex_info([t["mint"]], max_age=5).get(t["mint"])
+        px = price_in_sol(info, sol_usd()) or (whale_px * 0.95 if whale_px else 0.0)
+        fee, prio = self.cfg["bot_fee_pct"] / 100, self.cfg["priority_fee_sol"]
+        for p in mine:
+            q = p["tokens"] * frac
+            p["tokens"] -= q
+            got = q * px * (1 - fee) - prio
+            p["proceeds"] += got
+            if whale_px and p.get("whale_entry"):
+                p["whale_exit_value"] += (1 - p["whale_frac_sold"]) * frac * whale_px / p["whale_entry"]
+                p["whale_frac_sold"] += (1 - p["whale_frac_sold"]) * frac
+            done = p["tokens"] <= 0.01 * p["tokens_start"]
+            if done:
+                p["pnl"] = p["proceeds"] - p["size"]
+                p["closed"] = time.time()
+                p["whale_ret"] = (p["whale_exit_value"] / p["whale_frac_sold"] - 1) if p["whale_frac_sold"] else None
+                self.state["open"].remove(p)
+                self.state["closed"].append(p)
+                wr = f" · whale made {p['whale_ret']:+.0%}" if p.get("whale_ret") is not None else ""
+                icon = "✅" if p["pnl"] > 0 else "🔻"
+                self.tg.send(f"{icon} {esc(p['label'])} sold ${esc(p['symbol'])}. Paper copy closed: "
+                             f"<b>{p['pnl']:+.3f} SOL ({p['pnl'] / p['size']:+.0%})</b>{wr} · held {fmt_age(p['closed'] - p['opened'])}")
+            else:
+                self.tg.send(f"💸 {esc(p['label'])} sold {frac:.0%} of ${esc(p['symbol'])}. Paper copy sold the same share for {got:.3f} SOL")
+
+    # ---------- Telegram input ----------
+    def handle_update(self, u):
+        if "callback_query" in u:
+            cq = u["callback_query"]
+            chat = str(((cq.get("message") or {}).get("chat") or {}).get("id"))
+            if chat != self.tg.chat:
+                return
+            kind, _, pid = (cq.get("data") or "").partition("|")
+            if kind == "P":
+                text = self.paper_open(pid)
+            elif kind == "U":
+                before = len(self.state["open"])
+                self.state["open"] = [p for p in self.state["open"] if p["pid"] != pid]
+                text = "Paper copy removed." if len(self.state["open"]) < before else "Nothing to undo (already closed?)."
+            else:
+                text = "Skipped."
+            self.tg.answer(cq["id"], text)
+            self.tg.clear_buttons(chat, (cq.get("message") or {}).get("message_id"))
+            if kind in ("P", "U"):
+                self.tg.send(text)
+            self.save()
+            return
+        msg = u.get("message") or {}
+        chat = str((msg.get("chat") or {}).get("id"))
+        text = (msg.get("text") or "").strip()
+        if chat != self.tg.chat:
+            return
+        if not text.startswith("/"):
+            return
+        cmd, *args = text.split()
+        cmd = cmd.split("@")[0].lower()
+        reply = self.command(cmd, args)
+        if reply:
+            self.tg.send(reply)
+        self.save()
+
+    def command(self, cmd, args):
+        cfg = self.cfg
+        if cmd in ("/start", "/help"):
+            return HELP.format(auto="on" if cfg["auto_paper"] else "off", size=cfg["paper_size_sol"])
+        if cmd == "/add":
+            if not args or not (32 <= len(args[0]) <= 44):
+                return "Usage: /add &lt;wallet address&gt; &lt;name&gt;"
+            if self.wallet(args[0]):
+                return "Already watching that wallet."
+            label = " ".join(args[1:]) or short(args[0])
+            self.state["wallets"].append({"address": args[0], "label": label, "last_sig": None})
+            return (f"👀 Watching <b>{esc(label)}</b> ({short(args[0])}). New trades from now on will alert here.\n"
+                    f"Tip: run /check {args[0]} to see if it's actually copyable.")
+        if cmd == "/remove":
+            w = self.wallet(" ".join(args)) if args else None
+            if not w:
+                return "Not found. /wallets shows the list."
+            self.state["wallets"].remove(w)
+            return f"Stopped watching {esc(w['label'])}."
+        if cmd == "/wallets":
+            if not self.state["wallets"]:
+                return "No wallets yet. /add &lt;wallet&gt; &lt;name&gt;"
+            return "\n".join(f"• <b>{esc(w['label'])}</b> <code>{w['address']}</code> · {self.record(w['label'])}"
+                             for w in self.state["wallets"])
+        if cmd == "/open":
+            return self.open_text()
+        if cmd == "/pnl":
+            return self.pnl_text()
+        if cmd == "/astro":
+            return self.astro_text()
+        if cmd == "/auto":
+            if args and args[0].lower() in ("on", "off"):
+                cfg["auto_paper"] = args[0].lower() == "on"
+            return f"Auto paper-copy is {'on' if cfg['auto_paper'] else 'off'}."
+        if cmd == "/sells":
+            if args and args[0].lower() in ("on", "off"):
+                cfg["notify_sells"] = args[0].lower() == "on"
+            return f"Sell alerts are {'on' if cfg['notify_sells'] else 'off'}."
+        if cmd == "/size":
+            try:
+                v = float(args[0])
+                if not 0 < v <= 1000:
+                    raise ValueError
+                cfg["paper_size_sol"] = v
+            except (IndexError, ValueError):
+                return "Usage: /size 0.5"
+            return f"Paper size set to {v:g} SOL."
+        if cmd == "/pause":
+            self.state["paused"] = True
+            return "⏸ Paused. /resume to continue."
+        if cmd == "/resume":
+            self.state["paused"] = False
+            for w in self.state["wallets"]:
+                w["last_sig"] = None   # skip what happened while paused
+            return "▶️ Watching again (trades made while paused are skipped)."
+        if cmd == "/check":
+            if not args:
+                return "Usage: /check &lt;wallet&gt; [days]"
+            if self.busy_check:
+                return "A check is already running; I'll post it when done."
+            days = int(args[1]) if len(args) > 1 and args[1].isdigit() else 30
+            threading.Thread(target=self._check_thread, args=(args[0], days), daemon=True).start()
+            return f"🔎 Checking {short(args[0])} over {days} days… this can take a few minutes."
+        return "Unknown command. /help"
+
+    def _check_thread(self, wallet, days):
+        self.busy_check = True
+        try:
+            rpc = RPC(self.rpc.url, self.rpc.gap)
+            r = audit(rpc, wallet, days=days, size=self.cfg["paper_size_sol"], fee_pct=self.cfg["bot_fee_pct"],
+                      prio=self.cfg["priority_fee_sol"], log=self.log)
+            self.tg.send(report_text(r))
+            path = save_report_csv(r)
+            self.tg.send_file(path, "Per-token details")
+        except Exception as e:
+            self.tg.send(f"Check failed: {esc(e)}")
+        finally:
+            self.busy_check = False
+
+    def open_text(self):
+        if not self.state["open"]:
+            return "No open paper positions."
+        info = dex_info([p["mint"] for p in self.state["open"]], max_age=20)
+        solusd = sol_usd()
+        lines, tot = ["<b>Open paper positions</b>"], 0.0
+        for p in self.state["open"]:
+            px = price_in_sol(info.get(p["mint"]), solusd) or 0.0
+            val = p["tokens"] * px + p["proceeds"]
+            pnl = val - p["size"]
+            tot += pnl
+            lines.append(f"• ${esc(p['symbol'])} ({esc(p['label'])}) {pnl:+.3f} SOL ({pnl / p['size']:+.0%}) · "
+                         f"{fmt_age(time.time() - p['opened'])}")
+        lines.append(f"Total open: <b>{tot:+.3f} SOL</b>")
+        return "\n".join(lines)
+
+    def pnl_text(self):
+        cl = self.state["closed"]
+        if not cl:
+            return "No closed paper trades yet."
+        lines = ["<b>Paper results</b> (closed trades)"]
+        by = {}
+        for p in cl:
+            by.setdefault(p["label"], []).append(p)
+        for label, ps in sorted(by.items(), key=lambda kv: -sum(p["pnl"] for p in kv[1])):
+            wins = sum(1 for p in ps if p["pnl"] > 0)
+            wr = [p["whale_ret"] for p in ps if p.get("whale_ret") is not None]
+            whale = f" · whale avg {sum(wr) / len(wr):+.0%}" if wr else ""
+            mine = sum(p["pnl"] / p["size"] for p in ps) / len(ps)
+            lines.append(f"• <b>{esc(label)}</b>: {wins}/{len(ps)} wins · {sum(p['pnl'] for p in ps):+.3f} SOL · "
+                         f"your avg {mine:+.0%}{whale}")
+        tot = sum(p["pnl"] for p in cl)
+        wins = sum(1 for p in cl if p["pnl"] > 0)
+        lines.append(f"\nAll: {wins}/{len(cl)} wins ({wins / len(cl):.0%}) · <b>{tot:+.3f} SOL</b>")
+        if len(cl) < 30:
+            lines.append(f"<i>{len(cl)} trades is too few to judge. Aim for 30+ per whale.</i>")
+        return "\n".join(lines)
+
+    def astro_text(self):
+        cl = self.state["closed"]
+        if not cl:
+            return "No closed paper trades yet."
+        lines = ["<b>Paper results by sky conditions</b> (closed trades)"]
+        for key, title in (("moon_phase", "Moon phase"), ("hour_ruler", "Planetary hour"),
+                           ("moon_mars", "Moon–Mars"), ("moon_jupiter", "Moon–Jupiter")):
+            groups = {}
+            for p in cl:
+                v = (p.get("astro") or {}).get(key) or "none"
+                groups.setdefault(v, []).append(p)
+            lines.append(f"\n<b>{title}</b>")
+            for v, ps in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+                wins = sum(1 for p in ps if p["pnl"] > 0)
+                lines.append(f"• {esc(v)}: {len(ps)} trades · {wins / len(ps):.0%} wins · {sum(p['pnl'] for p in ps):+.3f} SOL")
+        lines.append("\n<i>Groups under 20 trades are mostly noise. Treat this as a list of ideas to test, not results.</i>")
+        return "\n".join(lines)
+
+
+# ======================================================================================
+# CLI
+# ======================================================================================
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Solana whale checker + Telegram paper-copy bot (paper only).")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check", help="audit a wallet + copy simulation")
+    c.add_argument("wallet")
+    c.add_argument("--days", type=int, default=30)
+    c.add_argument("--max-tx", type=int, default=3000)
+    c.add_argument("--delays", default="5,30,60")
+    c.add_argument("--size", type=float, default=0.5)
+    c.add_argument("--fee", type=float, default=1.0, help="bot fee %% each way")
+    c.add_argument("--positions", type=int, default=100, help="most recent positions to simulate")
+    c.add_argument("--telegram", action="store_true", help="also post the report to Telegram")
+    sub.add_parser("run", help="start the Telegram bot")
+    sub.add_parser("chatid", help="show the chat ID of whoever messaged your bot")
+    a = ap.parse_args(argv)
+    rpc_url = os.environ.get("SOLANA_RPC_URL")
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if a.cmd == "chatid":
+        tg = TG(token)
+        ups = tg.api("getUpdates", {"timeout": 0})
+        chats = {str((u.get("message") or {}).get("chat", {}).get("id")): (u.get("message") or {}).get("chat", {}).get("first_name", "")
+                 for u in ups if u.get("message")}
+        if not chats:
+            print("No messages yet. Send any message to your bot in Telegram, then run this again.")
+        for cid, name in chats.items():
+            print(f"TELEGRAM_CHAT_ID={cid}   ({name})")
+        return
+    rpc = RPC(rpc_url)
+    if a.cmd == "check":
+        delays = tuple(int(x) for x in a.delays.split(",") if x.strip())
+        r = audit(rpc, a.wallet, days=a.days, max_tx=a.max_tx, delays=delays, size=a.size, fee_pct=a.fee,
+                  max_positions=a.positions)
+        print()
+        print(report_text(r, html_mode=False))
+        path = save_report_csv(r)
+        print(f"\nPer-token details: {path}")
+        if a.telegram:
+            tg = TG(token, chat)
+            tg.send(report_text(r))
+            tg.send_file(path, "Per-token details")
+        return
+    if a.cmd == "run":
+        if not chat:
+            raise SystemExit("Set TELEGRAM_CHAT_ID first (run: python3 whalebot_20261120.py chatid).")
+        Bot(rpc, TG(token, chat)).run()
+
+
+if __name__ == "__main__":
+    main()

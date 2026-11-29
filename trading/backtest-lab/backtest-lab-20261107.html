@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest Lab — Day Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4f4f2; --surface-1:#fcfcfb; --surface-2:#f0efec; --border:#e2e1dc;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#7a7974;
+  --series-1:#2a78d6; --series-2:#eb6834; --pos:#2a78d6; --neg:#e34948; --mid:#f0efec;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b; --accent:#2a78d6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#111110; --surface-1:#1a1a19; --surface-2:#232321; --border:#32322f;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8e8d86;
+    --series-1:#3987e5; --series-2:#d95926; --pos:#3987e5; --neg:#e66767; --mid:#383835;
+    --accent:#3987e5;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.45 Inter,system-ui,sans-serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--surface-1)}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em}
+header .sub{color:var(--text-secondary);font-size:13px}
+.pill{margin-left:auto;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-secondary);border:1px solid var(--border)}
+.pill.ok{color:var(--text-primary)}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:0;min-height:calc(100vh - 62px)}
+aside{border-right:1px solid var(--border);background:var(--surface-1);padding:16px;overflow:auto}
+main{padding:20px 24px;overflow:auto;min-width:0}
+@media (max-width:900px){.layout{grid-template-columns:1fr} aside{border-right:none;border-bottom:1px solid var(--border)}}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:12px;margin:0 0 12px}
+legend{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);padding:0 4px}
+label{display:block;font-size:12px;color:var(--text-secondary);margin:8px 0 3px}
+input,select{width:100%;padding:7px 9px;border-radius:7px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);font:inherit;font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 label{margin-top:8px}
+button{font:inherit;font-weight:600;font-size:13px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--text-muted)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;width:100%;padding:11px;font-size:14px}
+.drop{border:1.5px dashed var(--border);border-radius:9px;padding:14px;text-align:center;color:var(--text-secondary);font-size:12.5px;cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--text-primary)}
+.drop input{display:none}
+.hint{font-size:12px;color:var(--text-muted);margin-top:6px}
+.blurb{font-size:12.5px;color:var(--text-secondary);margin:6px 0 2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 4px}
+.card .desc{color:var(--text-secondary);font-size:12.5px;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.tile .k{font-size:11.5px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em}
+.tile .v{font-size:22px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--text-muted)}
+.verdict{list-style:none;margin:0;padding:0}
+.verdict li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:13.5px}
+.verdict li:first-child{border-top:none}
+.badge{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;height:fit-content;margin-top:1px;border:1px solid var(--border);white-space:nowrap}
+.badge.bad{color:var(--critical);border-color:var(--critical)}
+.badge.warn{color:var(--text-primary);border-color:var(--warning)}
+.badge.good{color:var(--good);border-color:var(--good)}
+.badge.info{color:var(--text-secondary)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}
+th:first-child,td:first-child{text-align:left}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.chartbox{position:relative;height:260px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:1200px){.grid2{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.toolbar select,.toolbar input{width:auto}
+.empty{color:var(--text-secondary);text-align:center;padding:60px 20px}
+.empty h2{color:var(--text-primary)}
+.heat td{text-align:center;min-width:64px;cursor:default}
+.heat td.best{outline:2px solid var(--text-primary);outline-offset:-2px}
+.heat th{text-align:center}
+.note{font-size:12.5px;color:var(--text-secondary)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text-primary);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+ol.steps{margin:6px 0 0;padding-left:20px;color:var(--text-secondary);font-size:13px}
+ol.steps li{margin:4px 0}
+.hidden{display:none}
+.phead{margin:14px 0 2px;font-size:11.5px;font-weight:700;color:var(--text-primary);border-top:1px solid var(--border);padding-top:10px}
+.neg{color:var(--neg)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Backtest Lab</h1>
+    <div class="sub">Day-trading strategy tester · intraday bars · always flat by the close</div>
+  </div>
+  <span id="dataPill" class="pill">No data loaded</span>
+</header>
+<div class="layout">
+<aside>
+  <fieldset>
+    <legend>1 · Data</legend>
+    <div id="drop" class="drop">
+      <strong>Drop a CSV here</strong> or click to choose<br>
+      <span class="hint">Intraday bars: time, open, high, low, close, volume</span>
+      <input id="file" type="file" accept=".csv,.txt,text/csv">
+    </div>
+    <button id="demoBtn" style="width:100%;margin-top:8px">Load fake demo data</button>
+    <label for="tz">Market time zone</label>
+    <select id="tz">
+      <option value="America/New_York">New York (US stocks)</option>
+      <option value="America/Chicago">Chicago (CME futures)</option>
+      <option value="Europe/London">London</option>
+      <option value="UTC">UTC</option>
+    </select>
+    <div class="hint">Timestamps with no zone are treated as already in this zone.</div>
+    <div class="row2">
+      <div><label>Session open</label><input id="sStart" type="time" value="09:30"></div>
+      <div><label>Session close</label><input id="sEnd" type="time" value="16:00"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2 · Strategy</legend>
+    <select id="strategy"></select>
+    <div id="stratBlurb" class="blurb"></div>
+    <div id="params"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3 · Trade rules</legend>
+    <label>Direction</label>
+    <select id="direction"><option value="both">Long and short</option><option value="long">Long only</option><option value="short">Short only</option></select>
+    <div class="row2">
+      <div><label>No entries before</label><input id="eStart" type="time" value="09:30"></div>
+      <div><label>No entries after</label><input id="eEnd" type="time" value="15:00"></div>
+    </div>
+    <div class="row2">
+      <div><label>Go flat at</label><input id="flat" type="time" value="15:55"></div>
+      <div><label>Max trades / day</label><input id="maxTrades" type="number" min="1" step="1" value="1"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4 · Size &amp; costs</legend>
+    <div class="row2">
+      <div><label>Account ($)</label><input id="account" type="number" value="25000" step="1000"></div>
+      <div><label>Max leverage</label><input id="leverage" type="number" value="4" step="0.5" min="0.5"></div>
+    </div>
+    <label>Position sizing</label>
+    <select id="sizing"><option value="risk">Risk a fixed $ per trade</option><option value="fixed">Fixed number of shares</option></select>
+    <div class="row2">
+      <div><label>Risk per trade ($)</label><input id="risk" type="number" value="100" step="10"></div>
+      <div><label>Shares (fixed mode)</label><input id="shares" type="number" value="100" step="10"></div>
+    </div>
+    <div class="row2">
+      <div><label>Commission / share / side</label><input id="comm" type="number" value="0.005" step="0.001"></div>
+      <div><label>Slippage / share / side</label><input id="slip" type="number" value="0.01" step="0.01"></div>
+    </div>
+    <div class="hint">Leave slippage on. Testing with zero costs is how people fool themselves.</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5 · Honesty check</legend>
+    <label>In-sample share of days (the rest is out-of-sample)</label>
+    <select id="split"><option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7" selected>70%</option><option value="0.8">80%</option><option value="1">100% (no holdout — not recommended)</option></select>
+    <div class="hint">Tune settings while looking only at in-sample. The out-of-sample part is the test it hasn't seen.</div>
+  </fieldset>
+
+  <button id="runBtn" class="primary">Run backtest</button>
+</aside>
+
+<main>
+  <div id="empty" class="empty">
+    <h2>Load price data to start</h2>
+    <p>Drop in a CSV of intraday bars (1–15 minute is typical) or try the fake demo data to see how it works.</p>
+    <div class="card" style="text-align:left;max-width:640px;margin:24px auto">
+      <h2>The daily routine</h2>
+      <ol class="steps">
+        <li>Export intraday bars for your symbol from your charting platform or broker (TradingView, thinkorswim, Webull, or a data provider). The more months, the better.</li>
+        <li>Load the file, pick a strategy, and run it with realistic costs.</li>
+        <li>Read the verdict first. Fix one thing at a time, judging only by the <em>in-sample</em> numbers.</li>
+        <li>Check the out-of-sample column. If it falls apart there, the "fix" was curve-fitting.</li>
+        <li>Save the run to the log, then paste the summary to Claude to review together.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" id="moonCard">
+    <h2>Moon phase test on daily data (the "Does the Moon Affect Stocks?" chart)</h2>
+    <p class="desc">Load a <strong>daily</strong> price file (e.g. SPY 1993–today from the downloader with <code>--interval 1d</code>). Each day's close-to-close return is credited to the moon phase at the market close, and each phase's returns are compounded, just like the video. Then come the checks the video didn't do.</p>
+    <div class="toolbar">
+      <label class="drop" style="padding:8px 12px;margin:0">Choose daily CSV<input id="dyFile" type="file" accept=".csv,.txt" style="display:none"></label>
+      <button id="dyRandom">Load random fake data (no moon effect)</button>
+      <span id="dyPill" class="note">No daily data loaded</span>
+    </div>
+    <div class="toolbar">
+      <label style="margin:0">Phase at</label><input id="dyClose" type="time" value="16:00" style="width:110px">
+      <select id="dyTz"><option value="America/New_York">New York</option><option value="UTC">UTC (crypto)</option><option value="America/Chicago">Chicago</option><option value="Europe/London">London</option></select>
+      <label style="margin:0">Phase boundaries</label><select id="dyConv"><option value="centered">centered on exact phases (standard)</option><option value="start">start at exact phases</option></select>
+      <label style="margin:0">Drop biggest days</label><input id="dyTop" type="number" value="0" min="0" max="100" style="width:70px">
+      <label style="margin:0">Split year</label><input id="dySplit" type="number" value="2009" style="width:80px">
+      <label style="margin:0">Same data the claim came from?</label><select id="dySame"><option value="yes">yes (e.g. SPY since 1993)</option><option value="no">no, fresh data (other market/period)</option></select>
+      <button id="dyRun">Run moon phase test</button>
+    </div>
+    <div id="dyOut"></div>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="card">
+      <h2>Verdict</h2>
+      <p class="desc" id="verdictSub"></p>
+      <ul id="verdict" class="verdict"></ul>
+      <div class="toolbar" style="margin:12px 0 0">
+        <button id="saveRun">Save run to daily log</button>
+        <button id="copySummary">Copy summary for Claude</button>
+      </div>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="card">
+      <h2>In-sample vs out-of-sample</h2>
+      <p class="desc">The right-hand column is the one that counts. It covers days the settings were not tuned on.</p>
+      <div style="overflow:auto"><table id="cmp"></table></div>
+    </div>
+
+    <div class="card" id="studyCard">
+      <h2>Astro event study: does price move as predicted while the Moon aspects a planet?</h2>
+      <p class="desc">This tests the claim directly, without any trading rules. It compares the average 5-minute (or whatever your bar size is) price change while the aspect is in orb against every other bar in the session. Then it moves the aspect windows to random other days 500 times to see how often chance alone gives a result this strong. Overnight gaps are excluded because you're flat overnight.</p>
+      <div class="toolbar">
+        <label style="margin:0">Moon to</label>
+        <select id="stPlanet"><option>Mars</option><option>Saturn</option><option>Jupiter</option><option>Venus</option><option>Mercury</option><option>Sun</option></select>
+        <select id="stSet"><option value="conj">Conjunction</option><option value="sq">Square</option><option value="opp">Opposition</option><option value="tri">Trine</option><option value="sext">Sextile</option><option value="hard">Conj + square + opposition</option><option value="soft">Sextile + trine</option><option value="all">All five aspects</option></select>
+        <select id="stPhase"><option value="both">applying or separating</option><option value="applying">applying only</option><option value="separating">separating only</option></select>
+        <label style="margin:0">Claim: price goes</label><select id="stDir"><option value="down">down</option><option value="up">up</option></select>
+        <label style="margin:0">Orb ±</label><input id="stOrb" type="number" value="5" step="0.5" min="0.5" style="width:70px">
+        <span id="stOrbHrs" class="note"></span>
+        <button id="stRun">Run event study</button>
+      </div>
+      <div id="stOut"></div>
+    </div>
+
+    <div class="card" id="angleCard">
+      <h2>Planet on the angles: does price move after a planet hits the ASC, MC, DSC or IC line?</h2>
+      <p class="desc">This finds every time the planet crosses an angle at the location below during market hours (rising = ASC, culminating = MC, setting = DSC, lower culmination = IC, as on astrocartography maps). It then measures the price from that bar's open to the end of the window. The comparison is <strong>the same clock times on other days</strong>, because markets have time-of-day habits and "up 60%" only matters if it beats what those hours normally do.</p>
+      <div class="toolbar">
+        <label style="margin:0">Planet</label>
+        <select id="anPlanet"><option>Venus</option><option>Jupiter</option><option>Mars</option><option>Saturn</option><option>Mercury</option><option>Sun</option><option>Moon</option></select>
+        <label style="margin:0"><input type="checkbox" id="anASC" checked style="width:auto"> ASC</label>
+        <label style="margin:0"><input type="checkbox" id="anMC" checked style="width:auto"> MC</label>
+        <label style="margin:0"><input type="checkbox" id="anDSC" checked style="width:auto"> DSC</label>
+        <label style="margin:0"><input type="checkbox" id="anIC" checked style="width:auto"> IC</label>
+        <label style="margin:0">Window after crossing (min)</label><input id="anWin" type="number" value="60" step="15" min="5" style="width:80px">
+        <label style="margin:0">Planet motion</label><select id="anMotion"><option value="any">direct or retrograde</option><option value="direct">direct only</option><option value="retro">retrograde only</option></select>
+        <label style="margin:0">Claim: price goes</label><select id="anDir"><option value="up">up</option><option value="down">down</option></select>
+      </div>
+      <div class="toolbar">
+        <label style="margin:0">Location lat</label><input id="anLat" type="number" value="40.7069" step="0.01" style="width:100px">
+        <label style="margin:0">lon</label><input id="anLon" type="number" value="-74.0113" step="0.01" style="width:100px">
+        <span class="note">NYSE by default. Chicago (CME) is 41.88, −87.63.</span>
+        <button id="anRun">Run line-crossing study</button>
+      </div>
+      <div class="toolbar">
+        <strong style="font-size:12.5px">Whole-sign version:</strong>
+        <span class="note">the planet counts as angular for as long as it's in these houses, counted by sign from the rising sign:</span>
+        <input id="wsHouses" class="mono" value="1,4,7,10" style="width:120px">
+        <button id="wsRun">Run whole-sign study</button>
+      </div>
+      <div class="toolbar">
+        <strong style="font-size:12.5px">Retrograde:</strong>
+        <span class="note">do prices move differently on the days the planet above is retrograde? (uses the claim direction above)</span>
+        <button id="rxRun">Run retrograde study</button>
+      </div>
+      <div id="anOut"></div>
+    </div>
+
+    <div class="card" id="signCard">
+      <h2>Sign study: are moves bigger (or up/down) while a body is in a sign?</h2>
+      <p class="desc">"Explodes up or down" is a claim about move SIZE, so choose "bigger moves". It compares the average absolute 5-minute move while the body is in the sign against all other session bars, then checks that against random calendar shifts.</p>
+      <div class="toolbar">
+        <select id="sgBody"><option value="Moon">Moon</option><option value="ASC">Rising sign (Ascendant)</option><option value="Sun">Sun</option><option value="Mercury">Mercury</option><option value="Venus">Venus</option><option value="Mars">Mars</option><option value="Jupiter">Jupiter</option><option value="Saturn">Saturn</option></select>
+        <label style="margin:0">in</label>
+        <select id="sgSign"></select>
+        <label style="margin:0">Claim</label>
+        <select id="sgClaim"><option value="vol">bigger moves (either way)</option><option value="up">price goes up</option><option value="down">price goes down</option></select>
+        <button id="sgRun">Run sign study</button>
+      </div>
+      <p class="note" id="sgFreq"></p>
+      <div id="sgOut"></div>
+    </div>
+
+    <div class="card" id="calCard">
+      <h2>Calendar risk: which months and weekdays are wildest?</h2>
+      <p class="desc">Average daily range (high to low, as % of the open) and how often the day moved more than 1%, computed from your loaded data. Use it to size down in rough months. With only a few years of data, each month is a handful of samples, so the "years" column matters.</p>
+      <div id="calOut" class="grid2" style="gap:12px"></div>
+    </div>
+
+    <div class="card" id="datesCard">
+      <h2>Your own dates: tariffs, news, anything</h2>
+      <p class="desc">Paste dates (one per line or comma-separated, YYYY-MM-DD), e.g. tariff announcement or implementation days. It compares those days (plus any days before/after you choose) with all other days, for both volatility and direction, and checks against random dates. Keep implementation and announcement dates as separate lists and test them separately.</p>
+      <div class="toolbar" style="align-items:flex-start">
+        <textarea id="cdDates" class="mono" rows="4" style="flex:1;min-width:240px;background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:8px" placeholder="2025-04-02&#10;2025-04-09&#10;..."></textarea>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label style="margin:0">Trading days before</label><input id="cdBefore" type="number" value="2" min="0" max="20" style="width:80px">
+          <label style="margin:0">Trading days after</label><input id="cdAfter" type="number" value="0" min="0" max="20" style="width:80px">
+          <button id="cdRun">Test these dates</button>
+        </div>
+      </div>
+      <div id="cdOut"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Account equity</h2>
+        <p class="desc">End-of-day account value. The color changes where the out-of-sample period starts.</p>
+        <div class="chartbox"><canvas id="eqChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Daily profit and loss</h2>
+        <p class="desc">Each bar is one trading day after costs (blue = gain, red = loss).</p>
+        <div class="chartbox"><canvas id="dayChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Replay a day</h2>
+      <p class="desc">Check that trades happen where you expect. If they don't, the rules aren't doing what you think.</p>
+      <div class="toolbar"><select id="daySel"></select><span id="dayInfo" class="note"></span></div>
+      <p id="astroDay" class="note" style="margin:0 0 8px"></p>
+      <div class="chartbox" style="height:300px"><canvas id="pxChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2>Trades</h2>
+      <div class="toolbar"><span id="tradeCount" class="note"></span><button id="copyTrades">Copy trades as CSV</button></div>
+      <div class="scroll"><table id="tradesTbl"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Parameter sweep</h2>
+      <p class="desc">Tries every combination of two settings on the <strong>in-sample</strong> days only, then tests the best one out-of-sample. Look for a broad area of good results. One bright cell surrounded by bad ones is luck.</p>
+      <div class="toolbar">
+        <label style="margin:0">Rows</label><select id="swX"></select><input id="swXv" class="mono" style="width:170px">
+        <label style="margin:0">Columns</label><select id="swY"></select><input id="swYv" class="mono" style="width:170px">
+        <label style="margin:0">Score by</label>
+        <select id="swM"><option value="net">Net P&amp;L</option><option value="expR">Avg R per trade</option><option value="pf">Profit factor</option></select>
+        <button id="swRun">Run sweep</button>
+      </div>
+      <div id="swOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>Daily log</h2>
+      <p class="desc">Saved in this browser only. Use "Copy log" to keep a record or share it with Claude.</p>
+      <div class="toolbar"><button id="copyLog">Copy log</button><button id="clearLog">Clear log</button></div>
+      <div class="scroll"><table id="logTbl"></table></div>
+    </div>
+  </div>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+// Backtest Lab engine — intraday, one symbol, long/short, flat by end of day.
+// Works in the browser (window.BT) and in node (module.exports).
+(function (root) {
+  'use strict';
+  const BT = {};
+
+  // ---------- CSV parsing ----------
+  const fmtCache = {};
+  function tzParts(ms, tz) {
+    let f = fmtCache[tz];
+    if (!f) {
+      f = fmtCache[tz] = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      });
+    }
+    const o = {};
+    for (const p of f.formatToParts(new Date(ms))) o[p.type] = p.value;
+    return { y: +o.year, mo: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute };
+  }
+
+  // Returns {y,mo,d,h,mi} in market time, or null.
+  function parseStamp(raw, tz) {
+    let s = String(raw).trim().replace(/^"|"$/g, '');
+    if (!s) return null;
+    if (/^\d{9,13}(\.\d+)?$/.test(s)) {           // unix seconds / ms
+      let n = +s; if (n < 1e12) n *= 1000;
+      return tzParts(n, tz);
+    }
+    const hasZone = /(Z|[+-]\d{2}:?\d{2})$/.test(s);
+    if (hasZone) {
+      const ms = Date.parse(s.replace(' ', 'T'));
+      if (!isNaN(ms)) return tzParts(ms, tz);
+    }
+    let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+    if (m) return ampm({ y: +m[1], mo: +m[2], d: +m[3], h: +m[4], mi: +m[5] }, m[7]);
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+    if (m) {
+      let y = +m[3]; if (y < 100) y += 2000;
+      return ampm({ y, mo: +m[1], d: +m[2], h: +m[4], mi: +m[5] }, m[7]);
+    }
+    return null;
+  }
+  function ampm(p, ap) {
+    if (!ap) return p;
+    ap = ap.toUpperCase();
+    if (ap === 'PM' && p.h < 12) p.h += 12;
+    if (ap === 'AM' && p.h === 12) p.h = 0;
+    return p;
+  }
+
+  BT.parseCSV = function (text, tz) {
+    tz = tz || 'America/New_York';
+    const lines = text.replace(/\r/g, '').split('\n').filter(l => l.trim());
+    if (lines.length < 3) throw new Error('The file has fewer than 3 rows.');
+    const first = lines[0];
+    const delim = [',', ';', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+    const head = first.split(delim).map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+    const find = (...names) => head.findIndex(h => names.some(n => h === n));
+    const findStart = (...names) => head.findIndex(h => names.some(n => h.startsWith(n)));
+    let iT = find('time', 'datetime', 'timestamp', 'date/time', 'date_time', 'dt', 'ts_event', 'timestamp_utc');
+    let iD = find('date', 'day');
+    const iO = findStart('open'), iH = findStart('high'), iL = findStart('low');
+    let iC = find('close', 'last', 'c'); if (iC < 0) iC = findStart('close');
+    const iV = findStart('vol');
+    if ([iO, iH, iL, iC].some(i => i < 0)) throw new Error('Could not find open/high/low/close columns. Header seen: ' + head.join(', '));
+    if (iT < 0 && iD < 0) throw new Error('Could not find a time or date column.');
+    const bars = [];
+    let bad = 0;
+    for (let k = 1; k < lines.length; k++) {
+      const c = lines[k].split(delim);
+      let stamp;
+      if (iT >= 0 && iD >= 0 && iT !== iD && !/\d{4}|\//.test(c[iT] || '')) stamp = c[iD] + ' ' + c[iT];
+      else if (iT >= 0) stamp = c[iT];
+      else stamp = c[iD];
+      const p = parseStamp(stamp, tz);
+      const o = +c[iO], h = +c[iH], l = +c[iL], cl = +c[iC];
+      if (!p || ![o, h, l, cl].every(isFinite) || cl <= 0) { bad++; continue; }
+      const v = iV >= 0 ? +c[iV] : NaN;
+      bars.push(mkBar(p, o, h, l, cl, isFinite(v) ? v : NaN));
+    }
+    if (bars.length < 3) throw new Error('No usable intraday rows. Does the time column include a clock time (e.g. 2024-03-01 09:35)?');
+    return finishBars(bars, bad);
+  };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function mkBar(p, o, h, l, c, v) {
+    return {
+      key: Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi),
+      day: p.y + '-' + pad(p.mo) + '-' + pad(p.d),
+      mins: p.h * 60 + p.mi,
+      o, h: Math.max(h, o, c), l: Math.min(l, o, c), c, v
+    };
+  }
+  function finishBars(bars, bad) {
+    bars.sort((a, b) => a.key - b.key);
+    const out = [];
+    for (const b of bars) if (!out.length || out[out.length - 1].key !== b.key) out.push(b);
+    const diffs = [];
+    for (let i = 1; i < out.length && diffs.length < 5000; i++)
+      if (out[i].day === out[i - 1].day) diffs.push(out[i].mins - out[i - 1].mins);
+    diffs.sort((a, b) => a - b);
+    const barMin = diffs.length ? diffs[Math.floor(diffs.length / 2)] : 0;
+    if (!barMin) throw new Error('Could not see more than one bar per day. This tool needs intraday bars (1–60 minute).');
+    const hasVol = out.some(b => isFinite(b.v) && b.v > 0);
+    return { bars: out, barMin, hasVol, skipped: bad };
+  }
+
+  // ---------- Synthetic demo data (clearly fake) ----------
+  BT.demoData = function (days, seed) {
+    days = days || 120; let s = seed || 7;
+    const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const bars = [];
+    let px = 450, date = new Date(Date.UTC(2026, 0, 5));
+    let made = 0;
+    while (made < days) {
+      const wd = date.getUTCDay();
+      if (wd !== 0 && wd !== 6) {
+        const p = { y: date.getUTCFullYear(), mo: date.getUTCMonth() + 1, d: date.getUTCDate() };
+        px *= 1 + gauss() * 0.006;                      // overnight gap
+        const drift = gauss() * 0.0001;                 // trend of the day
+        const dayVol = 0.0009 * (0.6 + rnd());
+        for (let k = 0; k < 78; k++) {
+          const mins = 570 + k * 5;
+          const u = 1 + 1.6 * Math.pow((k - 38.5) / 38.5, 2); // U-shaped volatility
+          const o = px;
+          const c = o * (1 + drift + gauss() * dayVol * u);
+          const h = Math.max(o, c) * (1 + Math.abs(gauss()) * dayVol * 0.5 * u);
+          const l = Math.min(o, c) * (1 - Math.abs(gauss()) * dayVol * 0.5 * u);
+          const v = Math.round(200000 * u * (0.5 + rnd()));
+          bars.push(mkBar({ ...p, h: Math.floor(mins / 60), mi: mins % 60 }, r2(o), r2(h), r2(l), r2(c), v));
+          px = c;
+        }
+        made++;
+      }
+      date = new Date(date.getTime() + 86400000);
+    }
+    return finishBars(bars, 0);
+  };
+  function r2(x) { return Math.round(x * 100) / 100; }
+
+  // ---------- Astronomy (no libraries; ~1 minute sun / ~0.3° moon accuracy) ----------
+  const RAD = Math.PI / 180;
+  const sinD = x => Math.sin(x * RAD), cosD = x => Math.cos(x * RAD);
+  const norm = x => ((x % 360) + 360) % 360;
+  const A = BT.astro = {};
+  A.PLANETS = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon']; // Chaldean order
+  A.DAY_RULER = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']; // Sunday..Saturday
+  A.QUALITY_NAMES = { hd: 'hot & dry', hm: 'hot & moist', cd: 'cold & dry', cm: 'cold & moist' };
+  // Moon quarters, classical (Ptolemy, Tetrabiblos I.8): waxing to 1st qtr moist, to full hot, to last qtr dry, to new cold
+  A.MOON_Q = [
+    { name: 'New → First Quarter (waxing crescent)', q: 'hm' },
+    { name: 'First Quarter → Full (waxing gibbous)', q: 'hd' },
+    { name: 'Full → Last Quarter (waning gibbous)', q: 'cd' },
+    { name: 'Last Quarter → New (waning crescent)', q: 'cm' }
+  ];
+  const jd = ms => ms / 86400000 + 2440587.5;
+  // Sunrise/sunset (UTC ms) for the calendar date y-mo-d at lat/lon (east +)
+  A.sunTimes = function (y, mo, d, lat, lon) {
+    const JD0 = jd(Date.UTC(y, mo - 1, d, 12));
+    const n = Math.round(JD0 - 2451545.0 + 0.0008);
+    const Js = n - lon / 360;
+    const M = norm(357.5291 + 0.98560028 * Js);
+    const C = 1.9148 * sinD(M) + 0.02 * sinD(2 * M) + 0.0003 * sinD(3 * M);
+    const L = norm(M + C + 180 + 102.9372);
+    const Jt = 2451545.0 + Js + 0.0053 * sinD(M) - 0.0069 * sinD(2 * L);
+    const sdec = sinD(L) * sinD(23.4397), cdec = Math.cos(Math.asin(sdec));
+    const cw = (sinD(-0.833) - sinD(lat) * sdec) / (cosD(lat) * cdec);
+    if (cw < -1 || cw > 1) return null;
+    const w = Math.acos(cw) / RAD;
+    const toMs = J => (J - 2440587.5) * 86400000;
+    return { rise: toMs(Jt - w / 360), set: toMs(Jt + w / 360) };
+  };
+  // Moon–Sun elongation in degrees (0 = new, 180 = full)
+  A.moonAngle = function (ms) {
+    const d = jd(ms) - 2451545.0;
+    const g = norm(357.528 + 0.9856003 * d);
+    const ls = norm(280.460 + 0.9856474 * d) + 1.915 * sinD(g) + 0.020 * sinD(2 * g);
+    const Lm = 218.316 + 13.176396 * d, Mm = 134.963 + 13.064993 * d;
+    const D = 297.850 + 12.190749 * d, F = 93.272 + 13.229350 * d;
+    const lm = Lm + 6.289 * sinD(Mm) + 1.274 * sinD(2 * D - Mm) + 0.658 * sinD(2 * D)
+      + 0.214 * sinD(2 * Mm) - 0.186 * sinD(g) - 0.114 * sinD(2 * F);
+    return norm(lm - ls);
+  };
+  A.moonQuarter = ms => Math.floor(A.moonAngle(ms) / 90) % 4;
+  A.illumination = ms => (1 - cosD(A.moonAngle(ms))) / 2;
+  // Market-local minutes of a UTC ms, relative to local midnight of `day` (can be <0 or >1440)
+  function localMins(ms, tz, day) {
+    const p = tzParts(ms, tz);
+    const k = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi);
+    const [y, m, dd] = day.split('-').map(Number);
+    return (k - Date.UTC(y, m - 1, dd)) / 60000;
+  }
+  // UTC ms for a market-local minute of `day` (approximate via offset at local noon)
+  function utcOfLocal(day, mins, tz) {
+    const [y, m, d] = day.split('-').map(Number);
+    const guess = Date.UTC(y, m - 1, d, 12);
+    const off = localMins(guess, tz, day) - 720; // local - utc, minutes
+    return Date.UTC(y, m - 1, d) + (mins - off) * 60000;
+  }
+  A.utcOfLocal = utcOfLocal;
+  // Planetary hours covering the local calendar day: [{start,end (local mins), ruler, night, n}]
+  const hourCache = {};
+  A.hoursFor = function (day, lat, lon, tz) {
+    const ck = day + '|' + lat + '|' + lon + '|' + tz;
+    if (hourCache[ck]) return hourCache[ck];
+    const [y, m, d] = day.split('-').map(Number);
+    const t0 = A.sunTimes(y, m, d, lat, lon);
+    const nx = new Date(Date.UTC(y, m - 1, d + 1)), pv = new Date(Date.UTC(y, m - 1, d - 1));
+    const t1 = A.sunTimes(nx.getUTCFullYear(), nx.getUTCMonth() + 1, nx.getUTCDate(), lat, lon);
+    const tm = A.sunTimes(pv.getUTCFullYear(), pv.getUTCMonth() + 1, pv.getUTCDate(), lat, lon);
+    if (!t0 || !t1 || !tm) return (hourCache[ck] = []);
+    const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const out = [];
+    const push = (from, to, startRuler, night, dayName) => {
+      let idx = A.PLANETS.indexOf(startRuler);
+      const len = (to - from) / 12;
+      for (let k = 0; k < 12; k++) {
+        out.push({ start: localMins(from + k * len, tz, day), end: localMins(from + (k + 1) * len, tz, day),
+          ruler: A.PLANETS[(idx + k) % 7], night, n: k + 1, of: dayName });
+      }
+    };
+    // previous evening's night hours (ruler continues from yesterday's day hours)
+    const ywd = (wd + 6) % 7;
+    push(tm.set, t0.rise, A.PLANETS[(A.PLANETS.indexOf(A.DAY_RULER[ywd]) + 12) % 7], true, A.DAY_RULER[ywd]);
+    push(t0.rise, t0.set, A.DAY_RULER[wd], false, A.DAY_RULER[wd]);
+    push(t0.set, t1.rise, A.PLANETS[(A.PLANETS.indexOf(A.DAY_RULER[wd]) + 12) % 7], true, A.DAY_RULER[wd]);
+    return (hourCache[ck] = out.filter(h => h.end > 0 && h.start < 1440));
+  };
+  A.hourAt = function (hours, mins) {
+    for (let i = 0; i < hours.length; i++) if (mins >= hours[i].start && mins < hours[i].end) return i;
+    return -1;
+  };
+  // ---- Planet positions: JPL approximate Keplerian elements (Standish), valid 1800–2050 ----
+  const EL = {
+    Mercury: [0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081],
+    Venus:   [0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418],
+    Earth:   [1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0, 0],
+    Mars:    [1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343],
+    Jupiter: [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106],
+    Saturn:  [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794]
+  };
+  function helio(name, T) {
+    const k = EL[name];
+    const a = k[0] + k[1] * T, e = k[2] + k[3] * T, I = (k[4] + k[5] * T) * RAD;
+    const L = k[6] + k[7] * T, wbar = k[8] + k[9] * T, Om = (k[10] + k[11] * T) * RAD;
+    const w = wbar * RAD - Om;
+    let M = norm(L - wbar); if (M > 180) M -= 360; M *= RAD;
+    let E = M + e * Math.sin(M);
+    for (let i = 0; i < 8; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    const xp = a * (Math.cos(E) - e), yp = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    const cw = Math.cos(w), sw = Math.sin(w), cO = Math.cos(Om), sO = Math.sin(Om), cI = Math.cos(I);
+    const sI = Math.sin(I);
+    return [(cw * cO - sw * sO * cI) * xp + (-sw * cO - cw * sO * cI) * yp,
+            (cw * sO + sw * cO * cI) * xp + (-sw * sO + cw * cO * cI) * yp,
+            (sw * sI) * xp + (cw * sI) * yp];
+  }
+  // Geocentric ecliptic longitude (degrees, of date) of Sun/planets; Moon via the lunar series
+  A.longitude = function (name, ms) {
+    if (name === 'Moon') {
+      const d = jd(ms) - 2451545.0;
+      const g = 357.528 + 0.9856003 * d;
+      const Lm = 218.316 + 13.176396 * d, Mm = 134.963 + 13.064993 * d, D = 297.850 + 12.190749 * d, F = 93.272 + 13.229350 * d;
+      return norm(Lm + 6.289 * sinD(Mm) + 1.274 * sinD(2 * D - Mm) + 0.658 * sinD(2 * D) + 0.214 * sinD(2 * Mm) - 0.186 * sinD(g) - 0.114 * sinD(2 * F));
+    }
+    const T = (jd(ms) - 2451545.0) / 36525;
+    const e = helio('Earth', T);
+    const p = name === 'Sun' ? [0, 0] : helio(name, T);
+    return norm(Math.atan2(p[1] - e[1], p[0] - e[0]) / RAD + 1.3969713 * T);
+  };
+  // Geocentric ecliptic latitude (degrees)
+  A.latitude = function (name, ms) {
+    if (name === 'Sun') return 0;
+    if (name === 'Moon') {
+      const d = jd(ms) - 2451545.0, F = 93.272 + 13.229350 * d, Mm = 134.963 + 13.064993 * d, D = 297.850 + 12.190749 * d;
+      return 5.128 * sinD(F) + 0.281 * sinD(Mm + F) + 0.278 * sinD(Mm - F) + 0.173 * sinD(2 * D - F);
+    }
+    const T = (jd(ms) - 2451545.0) / 36525;
+    const e = helio('Earth', T), p = helio(name, T);
+    const dx = p[0] - e[0], dy = p[1] - e[1], dz = p[2] - e[2];
+    return Math.atan2(dz, Math.hypot(dx, dy)) / RAD;
+  };
+  // Hour angle and altitude of a body at a place (degrees). In-mundo, like astrocartography lines.
+  A.horizon = function (name, ms, lat, lon) {
+    const T = (jd(ms) - 2451545.0) / 36525;
+    const lam = A.longitude(name, ms) * RAD, bet = A.latitude(name, ms) * RAD;
+    const eps = (23.4393 - 0.0130 * T) * RAD;
+    const ra = Math.atan2(Math.sin(lam) * Math.cos(eps) - Math.tan(bet) * Math.sin(eps), Math.cos(lam)) / RAD;
+    const dec = Math.asin(Math.sin(bet) * Math.cos(eps) + Math.cos(bet) * Math.sin(eps) * Math.sin(lam));
+    const gmst = 280.46061837 + 360.98564736629 * (jd(ms) - 2451545.0) + 0.000387933 * T * T;
+    const H = norm(gmst + lon - ra);                    // 0 = on MC, 180 = on IC
+    const alt = Math.asin(sinD(lat) * Math.sin(dec) + cosD(lat) * Math.cos(dec) * cosD(H)) / RAD;
+    return { H, alt };
+  };
+  // Retrograde = geocentric longitude decreasing
+  A.isRetro = function (name, ms) {
+    if (name === 'Sun' || name === 'Moon') return false;
+    let d = A.longitude(name, ms + 432e5) - A.longitude(name, ms - 432e5);
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    return d < 0;
+  };
+  BT.retroStudy = function (bars, o) {
+    return BT.conditionStudy(bars, o, ms => A.isRetro(o.planet, ms) ? { k: 'Rx' } : null);
+  };
+  // Ecliptic longitude of the Ascendant (degrees) at a place
+  A.ascendant = function (ms, lat, lon) {
+    const T = (jd(ms) - 2451545.0) / 36525, eps = (23.4393 - 0.0130 * T) * RAD;
+    const ramc = norm(280.46061837 + 360.98564736629 * (jd(ms) - 2451545.0) + 0.000387933 * T * T + lon) * RAD;
+    return norm(Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(eps) + Math.tan(lat * RAD) * Math.sin(eps))) / RAD);
+  };
+  // Whole-sign house (1–12) of a body: its sign counted from the rising sign
+  A.wholeSignHouse = function (name, ms, lat, lon) {
+    const s = Math.floor(A.longitude(name, ms) / 30), a = Math.floor(A.ascendant(ms, lat, lon) / 30);
+    return ((s - a + 12) % 12) + 1;
+  };
+  // Times (local minutes of `day`) when `name` crosses ASC (rises), MC, DSC (sets), IC between fromMin and toMin
+  A.angleCrossings = function (name, day, lat, lon, tz, fromMin, toMin) {
+    const base = utcOfLocal(day, 0, tz), step = 2, out = [];
+    let prev = null;
+    for (let m = fromMin; m <= toMin + step; m += step) {
+      const ms = base + m * 60000, h = A.horizon(name, ms, lat, lon);
+      if (prev) {
+        const f = (a, b) => prev.m + step * a / (a - b);            // linear interpolation of a zero crossing
+        const hp = prev.h.H > 180 ? prev.h.H - 360 : prev.h.H, hc = h.H > 180 ? h.H - 360 : h.H;
+        if (hp < 0 && hc >= 0 && hc - hp < 90) out.push({ angle: 'MC', mins: f(hp, hc) });
+        if (prev.h.H < 180 && h.H >= 180) out.push({ angle: 'IC', mins: f(prev.h.H - 180, h.H - 180) });
+        if (prev.h.alt < 0 && h.alt >= 0) out.push({ angle: 'ASC', mins: f(prev.h.alt, h.alt) });
+        if (prev.h.alt >= 0 && h.alt < 0) out.push({ angle: 'DSC', mins: f(prev.h.alt, h.alt) });
+      }
+      prev = { m, h };
+    }
+    return out.filter(e => e.mins >= fromMin && e.mins <= toMin);
+  };
+
+  // ---- Event study: price move in the W minutes after a planet crosses an angle ----
+  // o: {planet, angles:Set, windowMin, lat, lon, tz, sessionStart, sessionEnd, barMin, perms}
+  BT.angleStudy = function (bars, o) {
+    const days = BT.groupDays(bars, o.sessionStart, o.sessionEnd);
+    const W = o.windowMin, bm = o.barMin;
+    const windowRet = (D, m) => {                        // open of first bar at/after m → close of last bar ending by m+W
+      const b = D.bars; let i = b.findIndex(x => x.mins >= m);
+      if (i < 0) return null;
+      let k = -1;
+      for (let j = i; j < b.length && b[j].mins + bm <= m + W + 0.001; j++) k = j;
+      if (k < i) return null;
+      if (b[k].mins + bm < m + W - bm) return null;     // window cut short by a data gap / session end
+      return Math.log(b[k].c / b[i].o);
+    };
+    const events = [];
+    days.forEach((D, di) => {
+      const xs = A.angleCrossings(o.planet, D.day, o.lat, o.lon, o.tz, o.sessionStart, o.sessionEnd - W);
+      for (const x of xs) {
+        if (!o.angles.has(x.angle)) continue;
+        const r = windowRet(D, Math.ceil(x.mins / bm) * bm);
+        if (r === null) continue;
+        const rx = A.isRetro(o.planet, utcOfLocal(D.day, x.mins, o.tz));
+        if (o.motion === 'direct' && rx) continue;
+        if (o.motion === 'retro' && !rx) continue;
+        events.push({ day: D.day, di, angle: x.angle, mins: x.mins, ret: r, rx });
+      }
+    });
+    const n = events.length, up = events.filter(e => e.ret > 0).length;
+    const meanRet = n ? events.reduce((s, e) => s + e.ret, 0) / n : 0;
+    // Baseline: same clock-time windows on randomly chosen other days (controls for time-of-day habits)
+    let seed = 4242; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const perms = o.perms || 500, nd = days.length;
+    let geUp = 0, leUp = 0, sumBaseUp = 0, sumBaseRet = 0, cnt = 0, geRet = 0;
+    for (let p = 0; p < perms; p++) {
+      let u = 0, s = 0, c = 0;
+      for (const e of events) {
+        let r = null, tries = 0;
+        while (r === null && tries++ < 5) {
+          const j = Math.floor(rnd() * nd); if (j === e.di) continue;
+          r = windowRet(days[j], Math.ceil(e.mins / bm) * bm);
+        }
+        if (r === null) continue;
+        c++; s += r; if (r > 0) u++;
+      }
+      if (!c) continue;
+      cnt++; sumBaseUp += u / c; sumBaseRet += s / c;
+      if (u / c >= up / n) geUp++;
+      if (u / c <= up / n) leUp++;
+      if (s / c >= meanRet) geRet++;
+    }
+    const byAngle = {};
+    for (const a of ['ASC', 'MC', 'DSC', 'IC']) {
+      const es = events.filter(e => e.angle === a);
+      byAngle[a] = { n: es.length, up: es.filter(e => e.ret > 0).length, mean: es.length ? es.reduce((s, e) => s + e.ret, 0) / es.length : 0 };
+    }
+    for (const [k, f] of [['Direct', e => !e.rx], ['Retrograde', e => e.rx]]) {
+      const es = events.filter(f);
+      byAngle[k] = { n: es.length, up: es.filter(e => e.ret > 0).length, mean: es.length ? es.reduce((s, e) => s + e.ret, 0) / es.length : 0 };
+    }
+    // Wilson 95% interval for the up-rate
+    const z = 1.96, ph = n ? up / n : 0, den = 1 + z * z / n;
+    const ci = n ? [(ph + z * z / (2 * n) - z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n))) / den,
+                    (ph + z * z / (2 * n) + z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n))) / den] : [0, 0];
+    return { days: nd, events, n, up, upRate: ph, ci, meanRet,
+      baseUp: cnt ? sumBaseUp / cnt : 0, baseRet: cnt ? sumBaseRet / cnt : 0,
+      pUp: (geUp + 1) / (cnt + 1), pDown: (leUp + 1) / (cnt + 1), pRet: (geRet + 1) / (cnt + 1), perms: cnt, byAngle };
+  };
+
+  A.SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  // body: planet name or 'ASC' (rising sign at lat/lon)
+  BT.signStudy = function (bars, o) {
+    return BT.conditionStudy(bars, o, ms => {
+      const lon = o.body === 'ASC' ? A.ascendant(ms, o.lat, o.lon) : A.longitude(o.body, ms);
+      return Math.floor(lon / 30) === o.sign ? { k: A.SIGNS[o.sign] } : null;
+    });
+  };
+  BT.wholeSignStudy = function (bars, o) {
+    return BT.conditionStudy(bars, o, ms => { const h = A.wholeSignHouse(o.planet, ms, o.lat, o.lon); return o.houses.has(h) ? { k: 'H' + h } : null; });
+  };
+
+  A.ASPECTS = { conj: [0, 'conjunction'], sext: [60, 'sextile'], sq: [90, 'square'], tri: [120, 'trine'], opp: [180, 'opposition'] };
+  A.ASPECT_SETS = { conj: ['conj'], sq: ['sq'], opp: ['opp'], tri: ['tri'], sext: ['sext'], hard: ['conj', 'sq', 'opp'], conjopp: ['conj', 'opp'], soft: ['sext', 'tri'], all: ['conj', 'sext', 'sq', 'tri', 'opp'] };
+  // Which aspect (if any) Moon makes to `planet` at ms, within orb degrees.
+  // phase: 'both' | 'applying' (Moon still closing on exact) | 'separating' (past exact). The Moon is always the faster body.
+  A.moonAspect = function (planet, ms, set, orb, phase) {
+    const d = norm(A.longitude('Moon', ms) - A.longitude(planet, ms));   // grows as the Moon moves on
+    for (const k of A.ASPECT_SETS[set]) {
+      const ang = A.ASPECTS[k][0];
+      for (const target of (ang === 0 || ang === 180) ? [ang] : [ang, 360 - ang]) {
+        const ahead = norm(target - d);          // degrees still to go until exact
+        const past = norm(d - target);           // degrees since exact
+        const applying = ahead > 0 && ahead <= orb, separating = past <= orb;
+        if (applying && phase !== 'separating') return { k, sep: ahead, applying: true, waxing: target <= 180 };
+        if (separating && phase !== 'applying') return { k, sep: past, applying: false, waxing: target <= 180 };
+      }
+    }
+    return null;
+  };
+  // UTC ms of a bar's midpoint (cached UTC offset per day)
+  const offCache = {};
+  A.barUTC = function (bar, tz, barMin) {
+    const ck = bar.day + tz;
+    if (offCache[ck] === undefined) offCache[ck] = utcOfLocal(bar.day, 0, tz) - Date.UTC(...bar.day.split('-').map((x, i) => i === 1 ? x - 1 : +x));
+    const [y, m, d] = bar.day.split('-').map(Number);
+    return Date.UTC(y, m - 1, d) + offCache[ck] + (bar.mins + barMin / 2) * 60000;
+  };
+
+  // ---- Event study: do prices fall while the Moon aspects a planet? ----
+  // opts: {planet, set, orb, tz, sessionStart, sessionEnd, barMin, perms}
+  BT.aspectStudy = function (bars, o) {
+    return BT.conditionStudy(bars, o, ms => A.moonAspect(o.planet, ms, o.set, o.orb, o.phase));
+  };
+  // Generic: compare bar returns while cond(ms) is truthy (returns {k,...}) vs other session bars
+  BT.conditionStudy = function (bars, o, cond) {
+    const days = BT.groupDays(bars, o.sessionStart, o.sessionEnd);
+    const perDay = [];       // per day: array of {r, active, k}
+    let lastActive = null;
+    const events = []; let cur = null;
+    for (const D of days) {
+      const arr = [];
+      for (let j = 1; j < D.bars.length; j++) {               // bar-to-bar returns inside the session (no overnight gaps)
+        const b = D.bars[j], r = Math.log(b.c / D.bars[j - 1].c);
+        const asp = cond(A.barUTC(b, o.tz, o.barMin));
+        arr.push({ r, a: !!asp, k: asp ? asp.k : null });
+        if (asp) {
+          if (!cur || cur.day !== D.day || cur.k !== asp.k || cur.lastJ !== j - 1) {
+            cur = { day: D.day, k: asp.k, waxing: asp.waxing, start: b.mins, end: b.mins, ret: 0, n: 0, minSep: asp.sep ?? 0, lastJ: j };
+            events.push(cur);
+          }
+          cur.ret += r; cur.n++; cur.end = b.mins; cur.lastJ = j; cur.minSep = Math.min(cur.minSep, asp.sep ?? 0);
+        }
+      }
+      perDay.push(arr);
+    }
+    const flat = perDay.flat();
+    const meanDiff = (flags) => {
+      let sa = 0, na = 0, si = 0, ni = 0;
+      for (let i = 0; i < flat.length; i++) { if (flags[i]) { sa += flat[i].r; na++; } else { si += flat[i].r; ni++; } }
+      return { ma: na ? sa / na : 0, mi: ni ? si / ni : 0, na, ni };
+    };
+    const real = flat.map(x => x.a);
+    const obs = meanDiff(real);
+    const absDiff = (flags) => {
+      let sa = 0, na = 0, si = 0, ni = 0;
+      for (let i = 0; i < flat.length; i++) { const v = Math.abs(flat[i].r); if (flags[i]) { sa += v; na++; } else { si += v; ni++; } }
+      return { ma: na ? sa / na : 0, mi: ni ? si / ni : 0 };
+    };
+    const obsAbs = absDiff(real);
+    let asVol = 0;
+    let va = 0, vi = 0;
+    for (const x of flat) { if (x.a) va += (x.r - obs.ma) ** 2; else vi += (x.r - obs.mi) ** 2; }
+    va /= Math.max(1, obs.na - 1); vi /= Math.max(1, obs.ni - 1);
+    const t = (obs.ma - obs.mi) / Math.sqrt(va / Math.max(1, obs.na) + vi / Math.max(1, obs.ni) || 1);
+    // Permutation: move each day's aspect pattern to a random other day (keeps time-of-day structure)
+    let seed = 99; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const nd = perDay.length, perms = o.perms || 500;
+    let asLow = 0, asHigh = 0;
+    const dayFlags = perDay.map(a => a.map(x => x.a));
+    for (let p = 0; p < perms; p++) {
+      const shift = 1 + Math.floor(rnd() * (nd - 1));
+      const flags = [];
+      for (let i = 0; i < nd; i++) {
+        const src = dayFlags[(i + shift) % nd], len = perDay[i].length;
+        for (let j = 0; j < len; j++) flags.push(src[Math.min(j, src.length - 1)] || false);
+      }
+      const m = meanDiff(flags);
+      if (m.ma - m.mi <= obs.ma - obs.mi) asLow++;
+      if (m.ma - m.mi >= obs.ma - obs.mi) asHigh++;
+      if (o.vol) { const v = absDiff(flags); if (v.ma / (v.mi || 1e-12) >= obsAbs.ma / (obsAbs.mi || 1e-12)) asVol++; }
+    }
+    const down = events.filter(e => e.ret < 0).length;
+    return {
+      days: days.length, bars: flat.length, activeBars: obs.na,
+      meanActive: obs.ma, meanOther: obs.mi, diff: obs.ma - obs.mi, t,
+      absActive: obsAbs.ma, absOther: obsAbs.mi, volRatio: obsAbs.mi ? obsAbs.ma / obsAbs.mi : 0, pVol: (asVol + 1) / (perms + 1),
+      pLower: (asLow + 1) / (perms + 1), pHigher: (asHigh + 1) / (perms + 1), perms,
+      events, eventsDown: down, eventsUp: events.length - down,
+      avgEventRet: events.length ? events.reduce((s, e) => s + e.ret, 0) / events.length : 0
+    };
+  };
+
+  A.DEFAULT_QUALITIES ={ Saturn: 'cd', Jupiter: 'hm', Mars: 'hd', Sun: 'hd', Venus: 'cm', Mercury: 'cd', Moon: 'cm' };
+
+  // ---------- Strategies ----------
+  // onBar(j, dayBars, pos) runs at the CLOSE of bar j and may return:
+  //   {entry:{side, stop, target?, targetR?}}  -> filled at next bar's open
+  //   {exit:true}                               -> market exit at next bar's open
+  //   {target: price}                           -> update open position's limit target
+  BT.STRATEGIES = {
+    orb: {
+      name: 'Opening Range Breakout',
+      blurb: 'Marks the high and low of the first N minutes. Buys a close above the range, shorts a close below it. Stop on the other side (or middle) of the range.',
+      params: [
+        { key: 'orMinutes', label: 'Opening range (minutes)', def: 15, step: 5, sweep: '5,10,15,20,30,45,60' },
+        { key: 'targetR', label: 'Profit target (R, 0 = hold to flat)', def: 2, step: 0.5, sweep: '0,1,1.5,2,3,4' },
+        { key: 'stopMode', label: 'Stop placement', def: 'range', options: [['range', 'Other side of range'], ['mid', 'Middle of range']] },
+        { key: 'minRangePct', label: 'Skip day if range < % of price', def: 0, step: 0.05, sweep: '0,0.1,0.2,0.3,0.5' }
+      ],
+      create(p, ctx) {
+        let hi, lo, ready, valid, prevC;
+        return {
+          dayStart() { hi = -Infinity; lo = Infinity; ready = false; valid = true; prevC = null; },
+          onBar(j, b, pos) {
+            const bar = b[j];
+            if (bar.mins < ctx.sessionStart + p.orMinutes) {
+              if (bar.mins >= ctx.sessionStart) { hi = Math.max(hi, bar.h); lo = Math.min(lo, bar.l); }
+              prevC = bar.c; return null;
+            }
+            if (!ready) {
+              ready = true;
+              if (hi === -Infinity) valid = false;
+              else if ((hi - lo) / bar.c * 100 < p.minRangePct || hi === lo) valid = false;
+            }
+            let sig = null;
+            if (valid && !pos) {
+              const mid = (hi + lo) / 2;
+              if (bar.c > hi && (prevC === null || prevC <= hi))
+                sig = { entry: { side: 1, stop: p.stopMode === 'mid' ? mid : lo, targetR: p.targetR } };
+              else if (bar.c < lo && (prevC === null || prevC >= lo))
+                sig = { entry: { side: -1, stop: p.stopMode === 'mid' ? mid : hi, targetR: p.targetR } };
+            }
+            prevC = bar.c;
+            return sig;
+          }
+        };
+      }
+    },
+    vwap: {
+      name: 'VWAP Reversion',
+      blurb: 'Fades stretches away from the session VWAP. Buys a close more than K standard deviations below VWAP (shorts above), targets a return to VWAP.',
+      params: [
+        { key: 'warmup', label: 'Warm-up before trading (minutes)', def: 30, step: 5, sweep: '15,30,45,60' },
+        { key: 'entrySd', label: 'Entry stretch (std devs from VWAP)', def: 2, step: 0.25, sweep: '1.5,1.75,2,2.25,2.5,3' },
+        { key: 'stopSd', label: 'Stop distance (extra std devs)', def: 1, step: 0.25, sweep: '0.5,0.75,1,1.5,2' }
+      ],
+      create(p, ctx) {
+        let pv, vv, pv2;
+        return {
+          dayStart() { pv = 0; vv = 0; pv2 = 0; },
+          onBar(j, b, pos) {
+            const bar = b[j];
+            const tp = (bar.h + bar.l + bar.c) / 3;
+            const v = ctx.hasVol ? (bar.v > 0 ? bar.v : 0) : 1;
+            pv += tp * v; vv += v; pv2 += tp * tp * v;
+            if (!vv) return null;
+            const vwap = pv / vv;
+            const sd = Math.sqrt(Math.max(0, pv2 / vv - vwap * vwap));
+            if (pos) return { target: vwap };
+            if (bar.mins < ctx.sessionStart + p.warmup || sd <= 0) return null;
+            if (bar.c < vwap - p.entrySd * sd) return { entry: { side: 1, stop: bar.c - p.stopSd * sd, target: vwap } };
+            if (bar.c > vwap + p.entrySd * sd) return { entry: { side: -1, stop: bar.c + p.stopSd * sd, target: vwap } };
+            return null;
+          }
+        };
+      }
+    },
+    ema: {
+      name: 'EMA Crossover',
+      blurb: 'Goes long when the fast EMA crosses above the slow EMA, short on the cross below. Stop is a multiple of ATR; exits on the opposite cross.',
+      params: [
+        { key: 'fast', label: 'Fast EMA (bars)', def: 9, step: 1, sweep: '5,8,9,12,15' },
+        { key: 'slow', label: 'Slow EMA (bars)', def: 21, step: 1, sweep: '20,21,26,34,50' },
+        { key: 'atrMult', label: 'Stop (× ATR 14)', def: 1.5, step: 0.25, sweep: '1,1.5,2,2.5,3' },
+        { key: 'targetR', label: 'Profit target (R, 0 = none)', def: 0, step: 0.5, sweep: '0,1,2,3' },
+        { key: 'exitOnCross', label: 'Exit on opposite cross', def: 'yes', options: [['yes', 'Yes'], ['no', 'No']] }
+      ],
+      create(p, ctx) {
+        let ef = null, es = null, atr = null, prevC = null, prevDiff = null, count = 0;
+        const kf = 2 / (p.fast + 1), ks = 2 / (p.slow + 1), ka = 1 / 14;
+        return {
+          dayStart() {},
+          onBar(j, b, pos) {
+            const bar = b[j];
+            const tr = prevC === null ? bar.h - bar.l : Math.max(bar.h - bar.l, Math.abs(bar.h - prevC), Math.abs(bar.l - prevC));
+            atr = atr === null ? tr : atr + ka * (tr - atr);
+            ef = ef === null ? bar.c : ef + kf * (bar.c - ef);
+            es = es === null ? bar.c : es + ks * (bar.c - es);
+            prevC = bar.c; count++;
+            const diff = ef - es;
+            const up = prevDiff !== null && prevDiff <= 0 && diff > 0;
+            const dn = prevDiff !== null && prevDiff >= 0 && diff < 0;
+            prevDiff = diff;
+            if (count < Math.max(p.slow, 14)) return null;
+            if (pos) {
+              if (p.exitOnCross === 'yes' && ((pos.side > 0 && dn) || (pos.side < 0 && up))) return { exit: true };
+              return null;
+            }
+            const tR = p.targetR > 0 ? p.targetR : 0;
+            if (up) return { entry: { side: 1, stop: bar.c - p.atrMult * atr, targetR: tR } };
+            if (dn) return { entry: { side: -1, stop: bar.c + p.atrMult * atr, targetR: tR } };
+            return null;
+          }
+        };
+      }
+    }
+  };
+
+  const ACT = [['long', 'Buy (long)'], ['short', 'Sell short'], ['skip', 'Stay out']];
+  const QOPT = [['hd', 'Hot & dry'], ['hm', 'Hot & moist'], ['cd', 'Cold & dry'], ['cm', 'Cold & moist']];
+  BT.STRATEGIES.astro = {
+    name: 'Planetary Hours + Moon (Picatrix qualities)',
+    blurb: 'At the start of each planetary hour, takes the position you assign to the ruling planet\'s quality (hot/cold, moist/dry). The moon\'s quarter can confirm or veto. Exits when the hour ends, at the stop, or at the close. Hours are computed from sunrise and sunset at the exchange.',
+    params: [
+      { header: 'Timing' },
+      { key: 'timing', label: 'Which ruler sets the bias', def: 'hour', options: [['hour', 'Planetary hour ruler'], ['day', 'Planetary day ruler']] },
+      { key: 'moonMode', label: 'Moon quarter filter', def: 'ignore', options: [['ignore', 'Ignore the moon'], ['heat', 'Moon must match hot/cold'], ['full', 'Moon must match both qualities'], ['moonOnly', 'Use the moon quarter instead of planets']] },
+      { header: 'What to do in each quality' },
+      { key: 'hd', label: 'Hot & dry', def: 'long', options: ACT },
+      { key: 'hm', label: 'Hot & moist', def: 'long', options: ACT },
+      { key: 'cd', label: 'Cold & dry', def: 'short', options: ACT },
+      { key: 'cm', label: 'Cold & moist', def: 'skip', options: ACT },
+      { header: 'Risk' },
+      { key: 'atrMult', label: 'Stop (× ATR 14)', def: 2, step: 0.25, sweep: '1,1.5,2,2.5,3,4' },
+      { key: 'targetR', label: 'Profit target (R, 0 = hold for the hour)', def: 0, step: 0.5, sweep: '0,1,1.5,2,3' },
+      { key: 'hold', label: 'If the next hour gives the same direction', def: 'yes', options: [['yes', 'Keep holding'], ['no', 'Exit anyway']] },
+      { header: 'Planet qualities (traditions differ; set to your source)' },
+      ...A.PLANETS.map(p => ({ key: 'q' + p, label: p, def: A.DEFAULT_QUALITIES[p], options: QOPT })),
+      { header: 'Exchange location (for sunrise/sunset)' },
+      { key: 'lat', label: 'Latitude', def: 40.7069, step: 0.01, noSweep: true },
+      { key: 'lon', label: 'Longitude (west is negative)', def: -74.0113, step: 0.01, noSweep: true }
+    ],
+    // Bias for a market-local minute of a day -> {dir, ruler, quality, moonQ, hourIdx}
+    bias(p, tz, day, mins) {
+      const hours = A.hoursFor(day, p.lat, p.lon, tz);
+      const hi = A.hourAt(hours, mins);
+      if (hi < 0) return { dir: 0, hourIdx: -1 };
+      const h = hours[hi];
+      const ruler = p.timing === 'day' ? (h.of) : h.ruler;
+      const mq = A.moonQuarter(A.utcOfLocal(day, mins, tz));
+      const moonQual = A.MOON_Q[mq].q;
+      const q = p.moonMode === 'moonOnly' ? moonQual : p['q' + ruler];
+      let act = p[q];
+      if (p.moonMode === 'heat' && q[0] !== moonQual[0]) act = 'skip';
+      if (p.moonMode === 'full' && q !== moonQual) act = 'skip';
+      const dir = act === 'long' ? 1 : act === 'short' ? -1 : 0;
+      const key = p.moonMode === 'moonOnly' ? 'm' + mq : (p.timing === 'day' ? 'd' : 'h' + hi);
+      return { dir, ruler, quality: q, moonQ: mq, hourIdx: key, hour: h };
+    },
+    create(p, ctx) {
+      const self = BT.STRATEGIES.astro;
+      let atr = null, prevC = null, count = 0, enteredKeys;
+      return {
+        dayStart() { enteredKeys = new Set(); },
+        onBar(j, b, pos) {
+          const bar = b[j];
+          const tr = prevC === null ? bar.h - bar.l : Math.max(bar.h - bar.l, Math.abs(bar.h - prevC), Math.abs(bar.l - prevC));
+          atr = atr === null ? tr : atr + (tr - atr) / 14; prevC = bar.c; count++;
+          const nx = b[j + 1];
+          if (!nx || count < 14) return null;
+          const now = self.bias(p, ctx.tz, bar.day, nx.mins);
+          const entry = now.dir !== 0 && !enteredKeys.has(now.hourIdx)
+            ? { side: now.dir, stop: bar.c - now.dir * p.atrMult * atr, targetR: p.targetR, tag: now.hourIdx } : null;
+          if (pos) {
+            if (pos.tag === now.hourIdx) return null;                        // same hour: hold
+            if (now.dir === pos.side && p.hold === 'yes') { pos.tag = now.hourIdx; enteredKeys.add(now.hourIdx); return null; }
+            if (entry) enteredKeys.add(now.hourIdx);
+            return { exit: true, then: entry };
+          }
+          if (entry) { enteredKeys.add(now.hourIdx); return { entry }; }
+          return null;
+        }
+      };
+    }
+  };
+
+  const PLANET_OPT = [['Mars', 'Mars'], ['Saturn', 'Saturn'], ['Jupiter', 'Jupiter'], ['Venus', 'Venus'], ['Mercury', 'Mercury'], ['Sun', 'Sun']];
+  const SET_OPT = [['conj', 'Conjunction only'], ['sq', 'Square only'], ['opp', 'Opposition only'], ['tri', 'Trine only'], ['sext', 'Sextile only'], ['hard', 'Conjunction, square, opposition'], ['soft', 'Sextile + trine'], ['conjopp', 'Conjunction + opposition'], ['all', 'All five major aspects']];
+  const PHASE_OPT = [['both', 'Applying and separating'], ['applying', 'Applying only (before exact)'], ['separating', 'Separating only (after exact)']];
+  BT.STRATEGIES.aspect = {
+    name: 'Moon–Planet Aspect (e.g. Moon–Mars)',
+    blurb: 'Trades only while the Moon is within orb of an aspect to the chosen planet. The default tests "Moon conjunct Mars → price drops": short while the aspect is in orb, exit when it separates, at the stop, or at the close.',
+    params: [
+      { key: 'planet', label: 'Planet the Moon aspects', def: 'Mars', options: PLANET_OPT },
+      { key: 'set', label: 'Aspects that count', def: 'conj', options: SET_OPT },
+      { key: 'phase', label: 'Applying or separating', def: 'both', options: PHASE_OPT },
+      { key: 'orb', label: 'Orb (degrees; Moon moves ~0.55°/hour)', def: 5, step: 0.5, sweep: '1,2,3,4,5,6,8,10' },
+      { key: 'action', label: 'During the aspect', def: 'short', options: [['short', 'Sell short'], ['long', 'Buy (long)'], ['flip', 'Buy while applying, short once separating']] },
+      { key: 'atrMult', label: 'Stop (× ATR 14)', def: 2, step: 0.25, sweep: '1,1.5,2,3,4' },
+      { key: 'targetR', label: 'Profit target (R, 0 = until aspect separates)', def: 0, step: 0.5, sweep: '0,1,2,3' }
+    ],
+    create(p, ctx) {
+      let atr = null, prevC = null, count = 0, entered;
+      return {
+        dayStart() { entered = new Set(); },
+        onBar(j, b, pos) {
+          const bar = b[j];
+          const tr = prevC === null ? bar.h - bar.l : Math.max(bar.h - bar.l, Math.abs(bar.h - prevC), Math.abs(bar.l - prevC));
+          atr = atr === null ? tr : atr + (tr - atr) / 14; prevC = bar.c; count++;
+          const nx = b[j + 1];
+          if (!nx || count < 14) return null;
+          const phase = p.action === 'flip' ? 'both' : p.phase;
+          const asp = A.moonAspect(p.planet, A.barUTC(nx, ctx.tz, ctx.barMin || 5), p.set, p.orb, phase);
+          const side = !asp ? 0 : p.action === 'flip' ? (asp.applying ? 1 : -1) : p.action === 'long' ? 1 : -1;
+          const key = asp ? asp.k + (p.action === 'flip' ? (asp.applying ? '-a' : '-s') : '') : null;
+          const entry = asp && !entered.has(key) ? { side, stop: bar.c - side * p.atrMult * atr, targetR: p.targetR, tag: key } : null;
+          if (pos) {
+            if (!asp) return { exit: true };
+            if (side !== pos.side) { if (entry) entered.add(key); return { exit: true, then: entry }; }   // flip at exact
+            return null;
+          }
+          if (entry) { entered.add(key); return { entry }; }
+          return null;
+        }
+      };
+    }
+  };
+
+  BT.defaultParams = function (stratKey) {
+    const o = {};
+    for (const p of BT.STRATEGIES[stratKey].params) if (p.key) o[p.key] = p.def;
+    return o;
+  };
+
+  // ---------- Engine ----------
+  // cfg: {strategy, params, sessionStart, sessionEnd, entryStart, entryEnd, flatTime (mins),
+  //       direction:'both'|'long'|'short', maxTrades, account, sizing:'risk'|'fixed', risk, shares,
+  //       leverage, comm (per share per side), slip (per share per side), days (optional Set of days to include)}
+  BT.groupDays = function (bars, sessionStart, sessionEnd) {
+    const days = []; let cur = null;
+    for (const b of bars) {
+      if (b.mins < sessionStart || b.mins >= sessionEnd) continue;
+      if (!cur || cur.day !== b.day) { cur = { day: b.day, bars: [] }; days.push(cur); }
+      cur.bars.push(b);
+    }
+    return days;
+  };
+
+  BT.run = function (days, cfg, hasVol) {
+    const S = BT.STRATEGIES[cfg.strategy];
+    const ctx = { sessionStart: cfg.sessionStart, hasVol, tz: cfg.tz || 'America/New_York', barMin: cfg.barMin || 5 };
+    const strat = S.create(cfg.params, ctx);
+    const trades = [];
+    const slip = cfg.slip, comm = cfg.comm;
+    for (const D of days) {
+      const b = D.bars;
+      strat.dayStart(b);
+      let last = -1;
+      for (let j = 0; j < b.length; j++) if (b[j].mins < cfg.flatTime) last = j;
+      let pos = null, pending = null, nToday = 0;
+      const close = (bar, raw, fill, reason) => {
+        const gross = pos.side * (raw - pos.rawEntry) * pos.qty;
+        const commission = 2 * comm * pos.qty;
+        const net = pos.side * (fill - pos.entry) * pos.qty - commission;
+        trades.push({
+          day: D.day, side: pos.side, qty: pos.qty,
+          entryMins: pos.entryMins, exitMins: bar.mins,
+          entry: pos.entry, exit: fill, stop: pos.stop, target: pos.target,
+          risk: pos.risk, gross, net, costs: gross - net, R: pos.risk > 0 ? net / pos.risk : 0, reason, tag: pos.tag
+        });
+        pos = null;
+      };
+      for (let j = 0; j <= last; j++) {
+        const bar = b[j];
+        // 1) pending orders fill at this bar's open
+        const fillEntry = (e) => {
+            const side = e.side;
+            const fill = bar.o + side * slip;
+            const dist = side * (fill - e.stop);
+            if (dist > 0) {
+              let qty;
+              if (cfg.sizing === 'risk') qty = Math.floor(cfg.risk / dist);
+              else qty = Math.floor(cfg.shares);
+              const cap = Math.floor(cfg.account * cfg.leverage / fill);
+              qty = Math.max(0, Math.min(qty, cap));
+              if (qty > 0) {
+                let target = null;
+                if (e.target != null) target = e.target;
+                else if (e.targetR > 0) target = fill + side * e.targetR * dist;
+                pos = { side, qty, entry: fill, rawEntry: bar.o, stop: e.stop, target, entryMins: bar.mins, risk: qty * dist, tag: e.tag };
+                nToday++;
+              }
+            }
+        };
+        const canEnter = (e) => {
+          const dirOK = cfg.direction === 'both' || (cfg.direction === 'long' && e.side > 0) || (cfg.direction === 'short' && e.side < 0);
+          return dirOK && nToday < cfg.maxTrades && bar.mins >= cfg.entryStart && bar.mins < cfg.entryEnd;
+        };
+        if (pending) {
+          if (pending.type === 'entry' && !pos) fillEntry(pending.e);
+          else if (pending.type === 'exit' && pos) {
+            close(bar, bar.o, bar.o - pos.side * slip, 'signal');
+            if (pending.then && canEnter(pending.then)) fillEntry(pending.then);
+          }
+          pending = null;
+        }
+        // 2) stops & targets inside this bar (stop checked first = conservative)
+        if (pos) {
+          const s = pos.side;
+          if (s > 0) {
+            if (bar.o <= pos.stop) close(bar, bar.o, bar.o - slip, 'stop');
+            else if (bar.l <= pos.stop) close(bar, pos.stop, pos.stop - slip, 'stop');
+            else if (pos.target != null && bar.o >= pos.target) close(bar, bar.o, bar.o, 'target');
+            else if (pos.target != null && bar.h >= pos.target) close(bar, pos.target, pos.target, 'target');
+          } else {
+            if (bar.o >= pos.stop) close(bar, bar.o, bar.o + slip, 'stop');
+            else if (bar.h >= pos.stop) close(bar, pos.stop, pos.stop + slip, 'stop');
+            else if (pos.target != null && bar.o <= pos.target) close(bar, bar.o, bar.o, 'target');
+            else if (pos.target != null && bar.l <= pos.target) close(bar, pos.target, pos.target, 'target');
+          }
+        }
+        // 3) forced flat at the close of the last bar before flat time
+        if (pos && j === last) { close(bar, bar.c, bar.c - pos.side * slip, 'flat'); }
+        // 4) strategy sees the closed bar
+        const sig = strat.onBar(j, b, pos);
+        if (j >= last || !sig) continue;
+        if (pos) {
+          if (sig.exit) pending = { type: 'exit', then: sig.then || null };
+          else if (sig.target != null) pos.target = sig.target;
+        } else if (sig.entry) {
+          const nx = b[j + 1];
+          const side = sig.entry.side;
+          const dirOK = cfg.direction === 'both' || (cfg.direction === 'long' && side > 0) || (cfg.direction === 'short' && side < 0);
+          if (dirOK && nToday < cfg.maxTrades && nx.mins >= cfg.entryStart && nx.mins < cfg.entryEnd)
+            pending = { type: 'entry', e: sig.entry };
+        }
+      }
+    }
+    return trades;
+  };
+
+  // ---------- Statistics ----------
+  BT.stats = function (trades, dayList, account) {
+    const n = trades.length;
+    const st = { trades: n, days: dayList.length };
+    let gp = 0, gl = 0, w = 0, l = 0, costs = 0, gross = 0, sumR = 0, streak = 0, maxStreak = 0;
+    for (const t of trades) {
+      costs += t.costs; gross += t.gross; sumR += t.R;
+      if (t.net > 0) { gp += t.net; w++; streak = 0; }
+      else { gl += -t.net; l++; streak++; maxStreak = Math.max(maxStreak, streak); }
+    }
+    st.net = gp - gl; st.gross = gross; st.costs = costs;
+    st.winRate = n ? w / n : 0;
+    st.avgWin = w ? gp / w : 0; st.avgLoss = l ? gl / l : 0;
+    st.pf = gl > 0 ? gp / gl : (gp > 0 ? Infinity : 0);
+    st.expectancy = n ? st.net / n : 0; st.expR = n ? sumR / n : 0;
+    st.maxLosingStreak = maxStreak;
+    // daily P&L
+    const byDay = new Map(dayList.map(d => [d, 0]));
+    for (const t of trades) byDay.set(t.day, (byDay.get(t.day) || 0) + t.net);
+    const daily = [...byDay.entries()];
+    st.daily = daily;
+    st.daysTraded = new Set(trades.map(t => t.day)).size;
+    let eq = account, peak = account, dd = 0, ddPct = 0;
+    const curve = [];
+    for (const [d, p] of daily) {
+      eq += p; peak = Math.max(peak, eq);
+      dd = Math.max(dd, peak - eq); ddPct = Math.max(ddPct, (peak - eq) / peak);
+      curve.push([d, eq]);
+    }
+    st.curve = curve; st.maxDD = dd; st.maxDDPct = ddPct;
+    const vals = daily.map(x => x[1]);
+    const mean = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, vals.length - 1));
+    st.sharpe = sd > 0 ? (mean / sd) * Math.sqrt(252) : 0;
+    st.bestDay = vals.length ? Math.max(...vals) : 0;
+    st.worstDay = vals.length ? Math.min(...vals) : 0;
+    st.returnPct = st.net / account;
+    return st;
+  };
+
+  // ---------- Honest verdict ----------
+  BT.verdict = function (all, ins, oos, info) {
+    const v = [];
+    const money = x => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    if (info.demo) v.push(['bad', 'This is fake, computer-generated data. These results say nothing about any real market. They only show that the tool works. Load a real CSV.']);
+    if (all.trades === 0) { v.push(['bad', 'No trades were taken. Check the session times, entry window and that the data covers market hours.']); return v; }
+    if (all.trades < 30) v.push(['bad', `Only ${all.trades} trade${all.trades===1?'':'s'}. That's far too few to tell skill from luck. You need at least 100, ideally several hundred.`]);
+    else if (all.trades < 100) v.push(['warn', `${all.trades} trades is still a small sample. Treat this as a hint, not proof.`]);
+    if (all.days < 60) v.push(['warn', `Only ${all.days} trading days of data. A strategy should survive several months and different market moods (trending, choppy, high and low volatility).`]);
+    if (all.net <= 0) v.push(['bad', `It loses money after costs: ${money(all.net)} net. As tested, don't trade it.`]);
+    else if (all.pf < 1.2) v.push(['warn', `Profit factor ${all.pf.toFixed(2)} is thin. Small changes in slippage or fills could wipe out the edge.`]);
+    if (all.gross > 0 && all.costs > 0.5 * all.gross) v.push(['warn', `Costs eat ${Math.round(all.costs / all.gross * 100)}% of the gross profit. The edge is mostly paying your broker.`]);
+    if (all.gross <= 0 && all.trades > 0) v.push(['bad', 'It loses money even before commissions and slippage, so there is no edge to protect.']);
+    if (ins && oos && ins.trades >= 10 && oos.trades >= 5) {
+      if (ins.net > 0 && oos.net <= 0) v.push(['bad', `Profitable in the in-sample period (${money(ins.net)}) but lost money out-of-sample (${money(oos.net)}). That's the classic sign of a strategy fit to old noise.`]);
+      else if (ins.net > 0 && oos.net > 0 && oos.expR < ins.expR * 0.5) v.push(['warn', `Out-of-sample results per trade are less than half the in-sample ones (${oos.expR.toFixed(2)}R vs ${ins.expR.toFixed(2)}R). Expect live results to be worse still.`]);
+      else if (ins.net > 0 && oos.net > 0) v.push(['good', `It held up on data it wasn't tuned on (out-of-sample ${money(oos.net)}, ${oos.expR.toFixed(2)}R per trade). That's encouraging, but not proof.`]);
+    }
+    if (all.net > 0 && all.bestDay > 0.5 * all.net) v.push(['warn', `One day made ${Math.round(all.bestDay / all.net * 100)}% of the total profit. Without that day the picture changes a lot.`]);
+    if (all.maxLosingStreak >= 8) v.push(['warn', `It had ${all.maxLosingStreak} losses in a row. Ask yourself honestly whether you would keep following it through that.`]);
+    if (all.net > 0 && all.maxDD > all.net) v.push(['warn', `The worst drawdown (${money(all.maxDD)}) was bigger than the total profit (${money(all.net)}).`]);
+    if (!info.hasVol && info.strategy === 'vwap') v.push(['warn', 'Your file has no volume column, so "VWAP" here is really a plain time-weighted average.']);
+    if (info.strategy === 'astro') {
+      v.push(['info', 'For context: planetary hours and hot/cold/wet/dry qualities have never been tested on markets in published research. A moon effect has been found in stock index returns (about 3–5% a year higher around new moons than full moons), but that\'s roughly 0.01–0.02% a day, far smaller than normal intraday swings.']);
+      if (info.control) {
+        const c = info.control;
+        const msg = `Random-assignment test: we shuffled which planet gets which quality ${c.n} times and reran. Your assignment beat ${c.beat} of ${c.n} shuffles (median shuffle ${money(c.median)}).`;
+        if (c.beat / c.n >= 0.95) v.push(['good', msg + ' That\'s unusual for chance alone. Confirm it holds out-of-sample and on other symbols before trusting it.']);
+        else if (c.beat / c.n >= 0.75) v.push(['warn', msg + ' Better than most, but random assignments do this often. It isn\'t evidence yet.']);
+        else v.push(['bad', msg + ' Random planet–quality assignments do about as well or better, so the qualities aren\'t adding anything here.']);
+      }
+    }
+    if (!v.some(x => x[0] !== 'good')) v.push(['good', 'No red flags in this run. Next steps: test other symbols and periods, then paper trade it live before using real money.']);
+    v.push(['info', 'Backtests flatter. Real fills are worse, especially on stops and fast moves. This assumes you get the next bar\'s open plus your slippage setting, and it can\'t see what happens inside a bar.']);
+    return v;
+  };
+
+  // ---------- Calendar volatility: per-day range and |return| grouped by month and weekday ----------
+  BT.calendarStats = function (bars, sessionStart, sessionEnd) {
+    const days = BT.groupDays(bars, sessionStart, sessionEnd).filter(D => D.bars.length > 3);
+    const rows = days.map(D => {
+      const b = D.bars, hi = Math.max(...b.map(x => x.h)), lo = Math.min(...b.map(x => x.l));
+      const [y, m, d] = D.day.split('-').map(Number);
+      return { day: D.day, month: m, wd: new Date(Date.UTC(y, m - 1, d)).getUTCDay(), range: (hi - lo) / b[0].o, ret: b[b.length - 1].c / b[0].o - 1 };
+    });
+    const group = key => {
+      const g = {};
+      for (const r of rows) { const k = key(r); (g[k] = g[k] || []).push(r); }
+      return g;
+    };
+    const summarize = arr => ({ n: arr.length, range: arr.reduce((s, r) => s + r.range, 0) / arr.length,
+      bigDays: arr.filter(r => Math.abs(r.ret) > 0.01).length / arr.length, up: arr.filter(r => r.ret > 0).length / arr.length });
+    const all = summarize(rows);
+    const byMonth = Object.entries(group(r => r.month)).map(([k, a]) => ({ k: +k, ...summarize(a), years: new Set(a.map(r => r.day.slice(0, 4))).size }));
+    const byWd = Object.entries(group(r => r.wd)).map(([k, a]) => ({ k: +k, ...summarize(a) }));
+    return { all, byMonth: byMonth.sort((a, b) => a.k - b.k), byWd: byWd.sort((a, b) => a.k - b.k), rows };
+  };
+
+  // ---------- Your own dates: are those days (± a few days) different? ----------
+  // dates: array of 'YYYY-MM-DD'; before/after: trading days around each date to include
+  BT.customDatesStudy = function (bars, o) {
+    const cal = BT.calendarStats(bars, o.sessionStart, o.sessionEnd), rows = cal.rows;
+    const idx = new Map(rows.map((r, i) => [r.day, i]));
+    const flag = new Array(rows.length).fill(false);
+    let matched = 0;
+    for (const d of o.dates) {
+      let i = idx.get(d);
+      if (i === undefined) { i = rows.findIndex(r => r.day >= d); if (i < 0 || rows[i].day.slice(0, 7) !== d.slice(0, 7) && Date.parse(rows[i].day) - Date.parse(d) > 5 * 864e5) continue; }
+      matched++;
+      for (let k = Math.max(0, i - o.before); k <= Math.min(rows.length - 1, i + o.after); k++) flag[k] = true;
+    }
+    const stat = f => {
+      const a = rows.filter((r, i) => f(i));
+      if (!a.length) return { n: 0, range: 0, ret: 0, up: 0 };
+      return { n: a.length, range: a.reduce((s, r) => s + r.range, 0) / a.length, ret: a.reduce((s, r) => s + r.ret, 0) / a.length, up: a.filter(r => r.ret > 0).length / a.length };
+    };
+    const inS = stat(i => flag[i]), outS = stat(i => !flag[i]);
+    // permutation: circularly shift the flagged pattern
+    let seed = 777; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const perms = o.perms || 1000, n = rows.length; let geVol = 0, geRet = 0, leRet = 0;
+    for (let p = 0; p < perms; p++) {
+      const s = 1 + Math.floor(rnd() * (n - 1));
+      let ra = 0, rr = 0, c = 0;
+      for (let i = 0; i < n; i++) if (flag[(i + s) % n]) { ra += rows[i].range; rr += rows[i].ret; c++; }
+      if (!c) continue;
+      if (ra / c >= inS.range) geVol++;
+      if (rr / c >= inS.ret) geRet++;
+      if (rr / c <= inS.ret) leRet++;
+    }
+    return { matched, total: o.dates.length, inS, outS, ratio: outS.range ? inS.range / outS.range : 0,
+      pVol: (geVol + 1) / (perms + 1), pUp: (geRet + 1) / (perms + 1), pDown: (leRet + 1) / (perms + 1), perms,
+      days: rows.filter((r, i) => flag[i]) };
+  };
+
+  // ---------- Daily data + 8-phase moon study ----------
+  A.PHASES8 = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
+  BT.parseDaily = function (text) {
+    const lines = text.replace(/\r/g, '').split('\n').filter(l => l.trim());
+    const first = lines[0];
+    const delim = [',', ';', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+    const head = first.split(delim).map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+    let iD = head.findIndex(h => ['date', 'time', 'datetime', 'timestamp', 'day'].includes(h));
+    let iC = head.findIndex(h => h === 'adj close' || h === 'adj_close' || h === 'adjclose');
+    const adjusted = iC >= 0;
+    if (iC < 0) iC = head.findIndex(h => h === 'close' || h === 'last' || h.startsWith('close'));
+    if (iD < 0 || iC < 0) throw new Error('Need a date column and a close column. Header seen: ' + head.join(', '));
+    const m = new Map();
+    for (let k = 1; k < lines.length; k++) {
+      const c = lines[k].split(delim), raw = (c[iD] || '').trim().replace(/^"|"$/g, ''), cl = +c[iC];
+      if (!isFinite(cl) || cl <= 0) continue;
+      let day = null;
+      if (/^\d{9,13}$/.test(raw)) { let n = +raw; if (n < 1e12) n *= 1000; day = new Date(n).toISOString().slice(0, 10); }
+      else { const x = raw.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/) || raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (x) day = x[1].length === 4 ? `${x[1]}-${pad(+x[2])}-${pad(+x[3])}` : `${x[3]}-${pad(+x[1])}-${pad(+x[2])}`; }
+      if (day) m.set(day, cl);
+    }
+    const rows = [...m.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([day, c]) => ({ day, c }));
+    if (rows.length < 50) throw new Error('Fewer than 50 daily rows found.');
+    return { rows, adjusted };
+  };
+  // o: {tz, closeMin, convention:'centered'|'start', removeTop, perms, split}
+  BT.moonPhaseStudy = function (daily, o) {
+    const rows = daily.rows, rets = [];
+    for (let i = 1; i < rows.length; i++) {
+      const ms = utcOfLocal(rows[i].day, o.closeMin, o.tz), ang = A.moonAngle(ms);
+      const ph = o.convention === 'start' ? Math.floor(ang / 45) % 8 : Math.floor(((ang + 22.5) % 360) / 45);
+      rets.push({ day: rows[i].day, r: Math.log(rows[i].c / rows[i - 1].c), ph });
+    }
+    // optionally drop the N biggest absolute days
+    let use = rets;
+    if (o.removeTop > 0) {
+      const cut = new Set([...rets].sort((a, b) => Math.abs(b.r) - Math.abs(a.r)).slice(0, o.removeTop).map(x => x.day));
+      use = rets.filter(x => !cut.has(x.day));
+    }
+    const sums = r => { const s = new Array(8).fill(0), n = new Array(8).fill(0); for (const x of r) { s[x.ph] += x.r; n[x.ph]++; } return { s, n }; };
+    const tot = sums(use);
+    const phases = A.PHASES8.map((name, k) => {
+      const xs = use.filter(x => x.ph === k).map(x => x.r), mean = xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
+      const sd = Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, xs.length - 1));
+      return { name, days: xs.length, cum: Math.exp(tot.s[k]) - 1, mean, t: sd ? mean / (sd / Math.sqrt(xs.length)) : 0, up: xs.filter(v => v > 0).length / (xs.length || 1) };
+    });
+    // cumulative curves (sampled weekly-ish)
+    const curve = A.PHASES8.map(() => []), labels = [], acc = new Array(8).fill(0);
+    use.forEach((x, i) => { acc[x.ph] += x.r; if (i % 5 === 0 || i === use.length - 1) { labels.push(x.day); acc.forEach((v, k) => curve[k].push((Math.exp(v) - 1) * 100)); } });
+    // split before/after
+    const splitDay = o.split || '2009-01-01';
+    const half = f => { const z = sums(use.filter(f)); return z.s.map((v, k) => ({ cum: Math.exp(v) - 1, days: z.n[k] })); };
+    const before = half(x => x.day < splitDay), after = half(x => x.day >= splitDay);
+    // permutation: shift the phase labels by a random number of trading days (keeps the 8-phase rhythm, breaks the link to the sky)
+    let seed = 2026; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const perms = o.perms || 1000, n = use.length, phs = use.map(x => x.ph);
+    const realBest = Math.max(...tot.s), realSpread = Math.max(...tot.s) - Math.min(...tot.s);
+    const wc = 7, realWC = tot.s[wc];
+    let geBest = 0, geWC = 0, geSpread = 0;
+    for (let p = 0; p < perms; p++) {
+      const sh = 5 + Math.floor(rnd() * (n - 10)), s = new Array(8).fill(0);
+      for (let i = 0; i < n; i++) s[phs[(i + sh) % n]] += use[i].r;
+      if (Math.max(...s) >= realBest) geBest++;
+      if (s[wc] >= realWC) geWC++;
+      if (Math.max(...s) - Math.min(...s) >= realSpread) geSpread++;
+    }
+    const best = phases.reduce((a, b) => b.cum > a.cum ? b : a);
+    return { phases, curve, labels, before, after, splitDay, first: rows[0].day, last: rows[rows.length - 1].day, days: use.length,
+      buyHold: Math.exp(use.reduce((a, x) => a + x.r, 0)) - 1, best, removed: o.removeTop || 0,
+      pBest: (geBest + 1) / (perms + 1), pWC: (geWC + 1) / (perms + 1), pSpread: (geSpread + 1) / (perms + 1), perms, adjusted: daily.adjusted };
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = BT;
+  else root.BT = BT;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const S = { data:null, name:'', demo:false, res:null, charts:{} };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const toMin = v => { const [h,m] = (v||'0:0').split(':').map(Number); return h*60+m; };
+const hhmm = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const money = (x,d=0) => (x<0?'-$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = x => (x*100).toFixed(1)+'%';
+const fmtPF = x => x===Infinity?'∞':x.toFixed(2);
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'),1800); }
+async function copy(text){ try{ await navigator.clipboard.writeText(text); toast('Copied'); }catch(e){ showCopyBox(text); } }
+function showCopyBox(text){
+  const w=document.createElement('div'); w.className='card'; w.style.cssText='position:fixed;inset:10% 10%;z-index:9;display:flex;flex-direction:column;gap:8px';
+  w.innerHTML='<strong>Copy this text</strong><textarea class="mono" style="flex:1;width:100%;background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:8px"></textarea><button>Close</button>';
+  w.querySelector('textarea').value=text; w.querySelector('button').onclick=()=>w.remove(); document.body.appendChild(w); w.querySelector('textarea').select();
+}
+
+// ----- strategy controls -----
+for (const [k,s] of Object.entries(BT.STRATEGIES)) { const o=document.createElement('option'); o.value=k; o.textContent=s.name; $('strategy').appendChild(o); }
+function buildParams(){
+  const s=BT.STRATEGIES[$('strategy').value];
+  $('stratBlurb').textContent=s.blurb;
+  $('params').innerHTML='';
+  for (const p of s.params){
+    if (p.header){ const h=document.createElement('div'); h.className='phead'; h.textContent=p.header; $('params').appendChild(h); continue; }
+    const l=document.createElement('label'); l.textContent=p.label; $('params').appendChild(l);
+    let el;
+    if (p.options){ el=document.createElement('select'); for(const [v,t] of p.options){const o=document.createElement('option');o.value=v;o.textContent=t;el.appendChild(o);} el.value=p.def; }
+    else { el=document.createElement('input'); el.type='number'; el.step=p.step; el.value=p.def; }
+    el.dataset.key=p.key; $('params').appendChild(el);
+  }
+  $('maxTrades').value = {orb:1,vwap:3,ema:3,astro:8,aspect:2}[$('strategy').value]||3;
+  buildSweepControls();
+}
+function readParams(){
+  const o={}; const s=BT.STRATEGIES[$('strategy').value];
+  for (const p of s.params){ if(!p.key) continue; const el=$('params').querySelector(`[data-key="${p.key}"]`); o[p.key]=p.options?el.value:+el.value; }
+  return o;
+}
+function readCfg(params){
+  return {
+    strategy:$('strategy').value, params:params||readParams(),
+    sessionStart:toMin($('sStart').value), sessionEnd:toMin($('sEnd').value),
+    entryStart:toMin($('eStart').value), entryEnd:toMin($('eEnd').value), flatTime:toMin($('flat').value),
+    direction:$('direction').value, maxTrades:Math.max(1,+$('maxTrades').value||1),
+    account:+$('account').value||25000, leverage:+$('leverage').value||1,
+    sizing:$('sizing').value, risk:+$('risk').value||100, shares:+$('shares').value||100,
+    comm:+$('comm').value||0, slip:+$('slip').value||0, tz:$('tz').value, barMin:S.data?S.data.barMin:5
+  };
+}
+$('strategy').onchange=buildParams;
+
+// ----- data loading -----
+function setData(d,name,demo){
+  S.data=d; S.name=name; S.demo=demo;
+  const days=new Set(d.bars.map(b=>b.day));
+  const first=d.bars[0].day, last=d.bars[d.bars.length-1].day;
+  $('dataPill').textContent=`${demo?'FAKE DEMO DATA':name} · ${d.bars.length.toLocaleString()} bars · ${d.barMin}-min · ${days.size} days (${first} → ${last})${d.hasVol?'':' · no volume'}${d.skipped?` · ${d.skipped} rows skipped`:''}`;
+  $('dataPill').classList.add('ok');
+  run();
+}
+function readFile(f){
+  const r=new FileReader();
+  r.onload=()=>{ try{ setData(BT.parseCSV(r.result,$('tz').value), f.name, false); } catch(e){ toast('Could not read file'); $('dataPill').textContent='Error: '+e.message; } };
+  r.readAsText(f);
+}
+$('drop').onclick=()=>$('file').click();
+$('file').onchange=e=>{ if(e.target.files[0]) readFile(e.target.files[0]); };
+['dragover','dragenter'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over');}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('over');}));
+$('drop').addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) readFile(f); });
+$('demoBtn').onclick=()=>setData(BT.demoData(120,7),'demo',true);
+$('runBtn').onclick=()=>run();
+
+// ----- run -----
+function splitDays(days){
+  const k=+$('split').value; const n=Math.round(days.length*k);
+  return { ins:days.slice(0,n), oos:days.slice(n) };
+}
+function run(){
+  if(!S.data){ toast('Load data first'); return; }
+  const cfg=readCfg();
+  const days=BT.groupDays(S.data.bars,cfg.sessionStart,cfg.sessionEnd);
+  if(!days.length){ toast('No bars inside the session times'); return; }
+  const trades=BT.run(days,cfg,S.data.hasVol);
+  const {ins,oos}=splitDays(days);
+  const insSet=new Set(ins.map(d=>d.day));
+  const all=BT.stats(trades,days.map(d=>d.day),cfg.account);
+  const sIn=BT.stats(trades.filter(t=>insSet.has(t.day)),ins.map(d=>d.day),cfg.account);
+  const sOut=oos.length?BT.stats(trades.filter(t=>!insSet.has(t.day)),oos.map(d=>d.day),cfg.account):null;
+  S.res={cfg,days,trades,all,ins:sIn,oos:sOut,oosStart:oos.length?oos[0].day:null,control:null};
+  if(cfg.strategy==='astro') S.res.control=controlTest(days,cfg);
+  render();
+}
+
+function controlTest(days,cfg){
+  let seed=12345; const rnd=()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; };
+  const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const planets=BT.astro.PLANETS, quals=['hd','hm','cd','cm'], dayList=days.map(d=>d.day);
+  const nets=[]; const n=40;
+  for(let k=0;k<n;k++){
+    const p={...cfg.params};
+    if(p.moonMode==='moonOnly'){ const acts=shuffle(quals.map(q=>p[q])); quals.forEach((q,i)=>p[q]=acts[i]); }
+    else { const qs=shuffle(planets.map(pl=>p['q'+pl])); planets.forEach((pl,i)=>p['q'+pl]=qs[i]); }
+    nets.push(BT.stats(BT.run(days,{...cfg,params:p},S.data.hasVol),dayList,cfg.account).net);
+  }
+  nets.sort((a,b)=>a-b);
+  return { n, beat:nets.filter(x=>x<S.res.all.net).length, median:nets[Math.floor(n/2)] };
+}
+function render(){
+  const R=S.res, a=R.all;
+  $('empty').classList.add('hidden'); $('results').classList.remove('hidden');
+  const strat=BT.STRATEGIES[R.cfg.strategy];
+  $('verdictSub').textContent=`${strat.name} · ${S.demo?'fake demo data':S.name} · ${a.days} days · ${paramText(R.cfg)}`;
+  const v=BT.verdict(a,R.ins,R.oos,{demo:S.demo,hasVol:S.data.hasVol,strategy:R.cfg.strategy,control:R.control});
+  const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Good',info:'i Note'};
+  $('verdict').innerHTML=v.map(([k,t])=>`<li><span class="badge ${k}">${lab[k]}</span><span>${t}</span></li>`).join('');
+  const tiles=[
+    ['Net P&L',money(a.net),`${pct(a.returnPct)} of account · costs ${money(a.costs)}`],
+    ['Trades',a.trades,`on ${a.daysTraded} of ${a.days} days`],
+    ['Win rate',pct(a.winRate),`avg win ${money(a.avgWin)} · avg loss ${money(a.avgLoss)}`],
+    ['Profit factor',fmtPF(a.pf),'gross wins ÷ gross losses'],
+    ['Avg per trade',a.expR.toFixed(2)+'R',money(a.expectancy,2)+' per trade'],
+    ['Max drawdown',money(a.maxDD),pct(a.maxDDPct)+' from peak'],
+  ];
+  $('tiles').innerHTML=tiles.map(([k,v,s])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  const cols=[['In-sample',R.ins],['Out-of-sample',R.oos],['All',a]].filter(c=>c[1]);
+  const rows=[['Days',s=>s.days],['Trades',s=>s.trades],['Net P&L',s=>money(s.net)],['Before costs',s=>money(s.gross)],['Costs',s=>money(s.costs)],
+    ['Win rate',s=>pct(s.winRate)],['Profit factor',s=>fmtPF(s.pf)],['Avg R / trade',s=>s.expR.toFixed(2)],['Avg $ / trade',s=>money(s.expectancy,2)],
+    ['Max drawdown',s=>money(s.maxDD)],['Worst day',s=>money(s.worstDay)],['Best day',s=>money(s.bestDay)],['Longest losing streak',s=>s.maxLosingStreak],['Sharpe (daily, annualized)',s=>s.sharpe.toFixed(2)]];
+  $('cmp').innerHTML='<tr><th>Measure</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+rows.map(([n,f])=>`<tr><td>${n}</td>${cols.map(c=>`<td>${f(c[1])}</td>`).join('')}</tr>`).join('');
+  drawEquity(); drawDaily(); fillDays(); drawTrades(); renderLog(); renderCalendar();
+}
+function paramText(cfg){
+  const s=BT.STRATEGIES[cfg.strategy];
+  return s.params.filter(p=>p.key).map(p=>`${p.key}=${cfg.params[p.key]}`).join(', ')+`, ${cfg.direction}, max ${cfg.maxTrades}/day, entries ${hhmm(cfg.entryStart)}–${hhmm(cfg.entryEnd)}, flat ${hhmm(cfg.flatTime)}`;
+}
+
+// ----- charts -----
+function baseOpts(){
+  const grid=css('--border'), tick=css('--text-muted');
+  return { responsive:true, maintainAspectRatio:false, animation:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{labels:{color:css('--text-secondary'),boxWidth:12,boxHeight:2}},tooltip:{}},
+    scales:{x:{ticks:{color:tick,maxTicksLimit:6,maxRotation:0,autoSkipPadding:24},grid:{display:false}},
+            y:{ticks:{color:tick},grid:{color:grid},border:{display:false}}} };
+}
+function mk(id,cfg){ if(S.charts[id]) S.charts[id].destroy(); S.charts[id]=new Chart($(id),cfg); }
+function drawEquity(){
+  const R=S.res, c=R.all.curve, labels=c.map(x=>x[0]);
+  const k=R.oosStart?labels.indexOf(R.oosStart):-1;
+  const ins=c.map((x,i)=>k<0||i<k?x[1]:null);
+  const oos=c.map((x,i)=>k>=0&&i>=k-1?x[1]:null);
+  const ds=[{label:'In-sample',data:ins,borderColor:css('--series-1'),borderWidth:2,pointRadius:0,tension:0}];
+  if(k>=0) ds.push({label:'Out-of-sample',data:oos,borderColor:css('--series-2'),borderWidth:2,pointRadius:0,tension:0});
+  const o=baseOpts(); o.plugins.tooltip.callbacks={label:t=>t.raw==null?null:`${t.dataset.label}: ${money(t.raw)}`};
+  o.scales.y.ticks.callback=v=>money(v);
+  mk('eqChart',{type:'line',data:{labels,datasets:ds},options:o});
+}
+function drawDaily(){
+  const d=S.res.all.daily, pos=css('--pos'), neg=css('--neg');
+  const o=baseOpts(); o.plugins.legend.display=false; o.plugins.tooltip.callbacks={label:t=>money(t.raw)};
+  o.scales.y.ticks.callback=v=>money(v);
+  mk('dayChart',{type:'bar',data:{labels:d.map(x=>x[0]),datasets:[{label:'Daily P&L',data:d.map(x=>x[1]),
+    backgroundColor:d.map(x=>x[1]>=0?pos:neg),borderRadius:4,borderSkipped:false,categoryPercentage:0.9,barPercentage:0.9}]},options:o});
+}
+function fillDays(){
+  const R=S.res; const traded=new Set(R.trades.map(t=>t.day));
+  const sel=$('daySel'); const keep=sel.value;
+  sel.innerHTML=R.days.map(d=>`<option value="${d.day}">${d.day}${traded.has(d.day)?' • traded':''}</option>`).join('');
+  sel.value=R.days.some(d=>d.day===keep)?keep:(R.trades[0]?R.trades[0].day:R.days[0].day);
+  drawDay();
+}
+$('daySel').onchange=drawDay;
+function drawDay(){
+  const R=S.res, day=$('daySel').value, D=R.days.find(d=>d.day===day); if(!D) return;
+  const labels=D.bars.map(b=>hhmm(b.mins));
+  const ts=R.trades.filter(t=>t.day===day);
+  const at=(m,px)=>{ const a=D.bars.map(()=>null); const i=D.bars.findIndex(b=>b.mins===m); if(i>=0) a[i]=px; return a; };
+  const merge=arrs=>arrs.reduce((acc,a)=>acc.map((v,i)=>v??a[i]),D.bars.map(()=>null));
+  const longE=merge(ts.filter(t=>t.side>0).map(t=>at(t.entryMins,t.entry)));
+  const shortE=merge(ts.filter(t=>t.side<0).map(t=>at(t.entryMins,t.entry)));
+  const exits=merge(ts.map(t=>at(t.exitMins,t.exit)));
+  const o=baseOpts(); o.plugins.tooltip.callbacks={label:t=>t.raw==null?null:`${t.dataset.label}: ${t.raw.toFixed(2)}`};
+  o.plugins.legend.labels.usePointStyle=true; o.plugins.legend.labels.boxHeight=8;
+  mk('pxChart',{type:'line',data:{labels,datasets:[
+    {label:'Close',data:D.bars.map(b=>b.c),borderColor:css('--text-secondary'),borderWidth:2,pointRadius:0},
+    {label:'Long entry',data:longE,showLine:false,pointStyle:'triangle',pointRadius:9,pointBackgroundColor:css('--series-1'),pointBorderColor:css('--surface-1'),pointBorderWidth:2},
+    {label:'Short entry',data:shortE,showLine:false,pointStyle:'triangle',rotation:180,pointRadius:9,pointBackgroundColor:css('--series-2'),pointBorderColor:css('--surface-1'),pointBorderWidth:2},
+    {label:'Exit',data:exits,showLine:false,pointStyle:'rectRot',pointRadius:8,pointBackgroundColor:css('--text-primary'),pointBorderColor:css('--surface-1'),pointBorderWidth:2}
+  ]},options:o});
+  if(R.cfg.strategy==='astro'){
+    const p=R.cfg.params, hrs=BT.astro.hoursFor(day,p.lat,p.lon,R.cfg.tz).filter(h=>h.end>R.cfg.sessionStart&&h.start<R.cfg.sessionEnd);
+    const mq=BT.astro.MOON_Q[BT.astro.moonQuarter(BT.astro.utcOfLocal(day,720,R.cfg.tz))].name;
+    $('astroDay').innerHTML=`<strong>Moon:</strong> ${mq} · <strong>Hours in session:</strong> `+hrs.map(h=>{const q=p['q'+h.ruler];return `${hhmm(Math.round(Math.max(h.start,0)))} ${h.ruler} (${BT.astro.QUALITY_NAMES[q]} → ${p[q]})`;}).join(' · ');
+  } else $('astroDay').innerHTML='';
+  $('dayInfo').textContent=ts.length?ts.map(t=>`${t.side>0?'Long':'Short'} ${t.qty} @ ${t.entry.toFixed(2)} → ${t.exit.toFixed(2)} (${t.reason}) ${money(t.net)}`).join(' · '):'No trades this day.';
+}
+function drawTrades(){
+  const T=S.res.trades;
+  $('tradeCount').textContent=`${T.length} trades`;
+  const astro=S.res.cfg.strategy==='astro', P=S.res.cfg.params;
+  const why=t=>{ if(!astro) return ''; const b=BT.STRATEGIES.astro.bias(P,S.res.cfg.tz,t.day,t.entryMins); return `<td style="text-align:left">${P.moonMode==='moonOnly'?'Moon':b.ruler} · ${BT.astro.QUALITY_NAMES[b.quality]}</td>`; };
+  const head='<tr><th>Day</th>'+(astro?'<th style="text-align:left">Ruler · quality</th>':'')+'<th>Side</th><th>In</th><th>Out</th><th>Shares</th><th>Entry</th><th>Exit</th><th>Stop</th><th>Exit reason</th><th>Net</th><th>R</th></tr>';
+  $('tradesTbl').innerHTML=head+T.slice().reverse().slice(0,1000).map(t=>`<tr><td>${t.day}</td>${why(t)}<td>${t.side>0?'Long':'Short'}</td><td>${hhmm(t.entryMins)}</td><td>${hhmm(t.exitMins)}</td><td>${t.qty}</td><td>${t.entry.toFixed(2)}</td><td>${t.exit.toFixed(2)}</td><td>${t.stop.toFixed(2)}</td><td>${t.reason}</td><td class="${t.net<0?'neg':''}">${money(t.net,2)}</td><td>${t.R.toFixed(2)}</td></tr>`).join('');
+}
+$('copyTrades').onclick=()=>{
+  if(!S.res) return;
+  copy('day,side,entry_time,exit_time,shares,entry,exit,stop,reason,net,R\n'+S.res.trades.map(t=>[t.day,t.side>0?'long':'short',hhmm(t.entryMins),hhmm(t.exitMins),t.qty,t.entry.toFixed(4),t.exit.toFixed(4),t.stop.toFixed(4),t.reason,t.net.toFixed(2),t.R.toFixed(3)].join(',')).join('\n'));
+};
+
+// ----- sweep -----
+function buildSweepControls(){
+  const ps=BT.STRATEGIES[$('strategy').value].params.filter(p=>p.key&&!p.options&&!p.noSweep);
+  const opt=ps.map(p=>`<option value="${p.key}">${p.label}</option>`).join('');
+  $('swX').innerHTML=opt; $('swY').innerHTML=opt;
+  $('swX').value=ps[0].key; $('swY').value=(ps[1]||ps[0]).key;
+  const sync=()=>{ for(const [s,i] of [['swX','swXv'],['swY','swYv']]){ const p=ps.find(p=>p.key===$(s).value); $(i).value=p.sweep; } };
+  $('swX').onchange=()=>{ const p=ps.find(p=>p.key===$('swX').value); $('swXv').value=p.sweep; };
+  $('swY').onchange=()=>{ const p=ps.find(p=>p.key===$('swY').value); $('swYv').value=p.sweep; };
+  sync(); $('swOut').innerHTML='';
+}
+$('swRun').onclick=()=>{
+  if(!S.data){ toast('Load data first'); return; }
+  const xk=$('swX').value, yk=$('swY').value, m=$('swM').value;
+  if(xk===yk){ toast('Pick two different settings'); return; }
+  const xs=$('swXv').value.split(',').map(Number).filter(isFinite).slice(0,12);
+  const ys=$('swYv').value.split(',').map(Number).filter(isFinite).slice(0,12);
+  const base=readCfg();
+  const days=BT.groupDays(S.data.bars,base.sessionStart,base.sessionEnd);
+  const {ins,oos}=splitDays(days); const insDays=ins.map(d=>d.day);
+  const grid=[]; let best=null;
+  for(const x of xs){ const row=[]; for(const y of ys){
+    const params={...base.params,[xk]:x,[yk]:y};
+    if(base.strategy==='ema' && params.fast>=params.slow){ row.push(null); continue; }
+    const st=BT.stats(BT.run(ins,{...base,params},S.data.hasVol),insDays,base.account);
+    const score=m==='pf'?(st.pf===Infinity?99:st.pf):st[m];
+    const cell={x,y,st,score,params}; row.push(cell);
+    if(st.trades>=20 && (!best||score>best.score)) best=cell;
+  } grid.push(row); }
+  const vals=grid.flat().filter(Boolean).map(c=>c.score);
+  const center=m==='pf'?1:0; const span=Math.max(1e-9,...vals.map(v=>Math.abs(v-center)));
+  const color=v=>{ const t=Math.min(1,Math.abs(v-center)/span); const c=v>=center?css('--pos'):css('--neg'); return `color-mix(in oklab, ${c} ${Math.round(t*85)}%, ${css('--mid')})`; };
+  const fmt=v=>m==='net'?money(v):m==='pf'?(v>=99?'∞':v.toFixed(2)):v.toFixed(2)+'R';
+  let html=`<div style="overflow:auto"><table class="heat"><tr><th>${xk} ↓ / ${yk} →</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr>`;
+  grid.forEach((row,i)=>{ html+=`<tr><th>${xs[i]}</th>`+row.map(c=>c?`<td class="${c===best?'best':''}" style="background:${color(c.score)}" title="${c.st.trades} trades · ${money(c.st.net)} · PF ${fmtPF(c.st.pf)}">${fmt(c.score)}<div style="font-size:10.5px;opacity:.75">${c.st.trades} tr</div></td>`:'<td>—</td>').join('')+'</tr>'; });
+  html+='</table></div>';
+  if(best){
+    let oosLine='No out-of-sample days (split is 100%).';
+    if(oos.length){
+      const so=BT.stats(BT.run(oos,{...base,params:best.params},S.data.hasVol),oos.map(d=>d.day),base.account);
+      const held=so.net>0;
+      oosLine=`On the out-of-sample days it made <strong>${money(so.net)}</strong> over ${so.trades} trades (${so.expR.toFixed(2)}R per trade, PF ${fmtPF(so.pf)}). ${held?'It held up. Still check that its neighbours on the grid look good too.':'<strong>It did not hold up.</strong> The in-sample "best" was probably fitted to noise.'}`;
+    }
+    html+=`<p class="note" style="margin-top:10px">Best in-sample (outlined, at least 20 trades): <strong>${xk}=${best.x}, ${yk}=${best.y}</strong>, ${money(best.st.net)} over ${best.st.trades} trades. ${oosLine}</p><button id="swUse">Use these settings</button>`;
+  } else html+='<p class="note">No combination reached 20 trades in-sample. You need more data.</p>';
+  $('swOut').innerHTML=html;
+  if(best) $('swUse').onclick=()=>{ for(const [k,v] of Object.entries(best.params)){ const el=$('params').querySelector(`[data-key="${k}"]`); if(el) el.value=v; } run(); toast('Settings applied'); };
+};
+
+// ----- astro event study -----
+const orbHrs=()=>{ const o=+$('stOrb').value||0, one=$('stPhase').value!=='both'; $('stOrbHrs').textContent=`≈ ${Math.round(o*(one?1:2)/13.2*24)} h window each time`; };
+$('stPhase').onchange=orbHrs;
+$('stOrb').oninput=orbHrs; orbHrs();
+$('stRun').onclick=()=>{
+  if(!S.data){ toast('Load data first'); return; }
+  $('stOut').innerHTML='<p class="note">Computing Moon and planet positions for every bar…</p>';
+  setTimeout(()=>{
+    const cfg=readCfg();
+    const r=BT.aspectStudy(S.data.bars,{planet:$('stPlanet').value,set:$('stSet').value,phase:$('stPhase').value,orb:+$('stOrb').value,tz:cfg.tz,sessionStart:cfg.sessionStart,sessionEnd:cfg.sessionEnd,barMin:S.data.barMin,perms:500});
+    S.study={...r,planet:$('stPlanet').value,set:$('stSet').value,phase:$('stPhase').value,dir:$('stDir').value,orb:+$('stOrb').value};
+    renderStudy();
+  },30);
+};
+function renderStudy(){
+  const r=S.study; const bp=x=>(x*1e4).toFixed(2)+' bps';
+  const setName=$('stSet').selectedOptions[0].textContent.toLowerCase();
+  const n=r.events.length;
+  const up=r.dir==='up', p=up?r.pHigher:r.pLower, ok=up?r.diff>0:r.diff<0, word=up?'rise':'fall';
+  const what=`Moon ${$('stSet').selectedOptions[0].textContent.toLowerCase()} ${r.planet}${r.phase!=='both'?' ('+r.phase+')':''}`;
+  let verdict, cls;
+  if(S.demo){ verdict='This is fake, computer-generated data, so any result here is pure chance. Load real prices.'; cls='bad'; }
+  else if(n<20){ verdict=`Only ${n} windows fell inside market hours. That's too few to conclude anything. Download more years of data.`; cls='bad'; }
+  else if(ok && p<0.05){ verdict=`Prices did ${word} more during ${what} than at other times, and only ${(p*100).toFixed(1)}% of random shuffles did as well. That supports the claim on this data. Before trusting it, confirm it on a different symbol and a different time period. Test the exact same settings, without adjusting them.`; cls='good'; }
+  else if(ok){ verdict=`Prices leaned the predicted way during ${what}, but ${(p*100).toFixed(0)}% of random shuffles did as well. That's indistinguishable from chance.`; cls='warn'; }
+  else { verdict=`On this data, prices did NOT ${word} during ${what}. They went the other way, ${bp(Math.abs(r.diff))} per bar compared with other times. The claim fails this test.`; cls='bad'; }
+  const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Supported'};
+  const rows=r.events.slice().reverse().map(e=>`<tr><td>${e.day}</td><td style="text-align:left">${BT.astro.ASPECTS[e.k][1]}${e.k==='sq'?(e.waxing?' (waxing)':' (waning)'):''}</td><td>${hhmm(e.start)}–${hhmm(e.end+S.data.barMin)}</td><td>${e.minSep.toFixed(2)}°</td><td class="${e.ret<0?'neg':''}">${((Math.exp(e.ret)-1)*100).toFixed(2)}%</td></tr>`).join('');
+  $('stOut').innerHTML=`
+    <ul class="verdict"><li><span class="badge ${cls}">${lab[cls]}</span><span>${verdict}</span></li>
+    <li><span class="badge info">i Note</span><span>Every extra combination you try (other planets, aspects, orbs) raises the odds of a chance "hit". At a 5% cutoff, about 1 test in 20 passes by luck. Decide on your rule first, then test it once on fresh data.</span></li></ul>
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile"><div class="k">Aspect windows</div><div class="v">${n}</div><div class="s">in market hours · ${r.days} days</div></div>
+      <div class="tile"><div class="k">Windows that ${up?'rose':'fell'}</div><div class="v">${n?Math.round((up?r.eventsUp:r.eventsDown)/n*100):0}%</div><div class="s">${up?r.eventsUp:r.eventsDown} of ${n} (50% = coin flip)</div></div>
+      <div class="tile"><div class="k">Avg move per window</div><div class="v">${((Math.exp(r.avgEventRet)-1)*100).toFixed(2)}%</div><div class="s">start to end of the in-orb window</div></div>
+      <div class="tile"><div class="k">Per bar: aspect vs other</div><div class="v">${r.diff>=0?'+':''}${bp(r.diff)}</div><div class="s">${bp(r.meanActive)} vs ${bp(r.meanOther)} · t = ${r.t.toFixed(2)}</div></div>
+      <div class="tile"><div class="k">Random shuffles as ${up?'high':'low'}</div><div class="v">${(p*100).toFixed(1)}%</div><div class="s">of ${r.perms} (under 5% = notable)</div></div>
+    </div>
+    <p class="note">${what}, orb ${r.phase==='both'?'±':''}${r.orb}° · ${r.activeBars.toLocaleString()} of ${r.bars.toLocaleString()} session bars were in orb. 1 bp = 0.01%.</p>
+    <div class="scroll"><table><tr><th>Day</th><th style="text-align:left">Aspect</th><th>In orb (session)</th><th>Closest</th><th>Price change</th></tr>${rows||'<tr><td colspan="5" style="text-align:center">No windows during market hours</td></tr>'}</table></div>`;
+}
+
+// ----- planet-on-angles study -----
+$('anRun').onclick=()=>{
+  if(!S.data){ toast('Load data first'); return; }
+  $('anOut').innerHTML='<p class="note">Finding every angle crossing in market hours…</p>';
+  setTimeout(()=>{
+    const cfg=readCfg(); const angles=new Set(['ASC','MC','DSC','IC'].filter(a=>$('an'+a).checked));
+    if(!angles.size){ $('anOut').innerHTML='<p class="note">Tick at least one angle.</p>'; return; }
+    const r=BT.angleStudy(S.data.bars,{planet:$('anPlanet').value,angles,windowMin:+$('anWin').value||60,motion:$('anMotion').value,lat:+$('anLat').value,lon:+$('anLon').value,tz:cfg.tz,sessionStart:cfg.sessionStart,sessionEnd:cfg.sessionEnd,barMin:S.data.barMin,perms:400});
+    renderAngle(r,$('anDir').value,$('anPlanet').value,[...angles].join('/'),+$('anWin').value||60);
+  },30);
+};
+function renderAngle(r,dir,planet,angs,W){
+  const up=dir==='up', pct=x=>(x*100).toFixed(1)+'%', rate=up?r.upRate:1-r.upRate, base=up?r.baseUp:1-r.baseUp;
+  const p=up?r.pUp:r.pDown, ci=up?r.ci:[1-r.ci[1],1-r.ci[0]];
+  const word=up?'rose':'fell';
+  let v,cls;
+  if(S.demo){ v='This is fake, computer-generated data, so any result here is pure chance. Load real prices.'; cls='bad'; }
+  else if(r.n<50){ v=`Only ${r.n} crossings with a full ${W}-minute window. You need at least 50, ideally hundreds. Load more history.`; cls='bad'; }
+  else if(rate>base && p<0.05){ v=`After ${planet} hit the ${angs}, price ${word} ${pct(rate)} of the time, compared with ${pct(base)} at the same clock times on other days. Only ${(p*100).toFixed(1)}% of random-day comparisons did as well. That supports the claim on this data. Rerun the identical settings on another symbol or period before trusting it.`; cls='good'; }
+  else if(rate>base){ v=`Price ${word} ${pct(rate)} of the time after the crossing, but the same clock times on other days ${word} ${pct(base)} of the time, and ${(p*100).toFixed(0)}% of random-day comparisons did as well. The edge is indistinguishable from chance.`; cls='warn'; }
+  else { v=`Price ${word} only ${pct(rate)} of the time after the crossing, compared with ${pct(base)} at the same times on other days. The claim fails this test.`; cls='bad'; }
+  const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Supported'};
+  const ang=Object.entries(r.byAngle).filter(([,x])=>x.n).map(([a,x])=>`<tr><td>${a}</td><td>${x.n}</td><td>${pct((up?x.up:x.n-x.up)/x.n)}</td><td class="${x.mean<0?'neg':''}">${((Math.exp(x.mean)-1)*100).toFixed(3)}%</td></tr>`).join('');
+  const rows=r.events.slice().reverse().slice(0,500).map(e=>`<tr><td>${e.day}</td><td>${e.angle}</td><td>${hhmm(Math.round(e.mins))}</td><td class="${e.ret<0?'neg':''}">${((Math.exp(e.ret)-1)*100).toFixed(2)}%</td></tr>`).join('');
+  $('anOut').innerHTML=`
+    <ul class="verdict"><li><span class="badge ${cls}">${lab[cls]}</span><span>${v}</span></li>
+    <li><span class="badge info">i Note</span><span>A 60% hit rate on 50 events could easily be luck. The "likely range" under the hit rate is where the true rate probably lies. If it includes the same-times baseline, the result isn't settled. Which angles fall in market hours depends on the season, because it depends on where Venus is relative to the Sun.</span></li></ul>
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile"><div class="k">Crossings tested</div><div class="v">${r.n}</div><div class="s">over ${r.days} days · ${W}-min window</div></div>
+      <div class="tile"><div class="k">Price ${word}</div><div class="v">${pct(rate)}</div><div class="s">likely range ${pct(ci[0])}–${pct(ci[1])}</div></div>
+      <div class="tile"><div class="k">Same times, other days</div><div class="v">${pct(base)}</div><div class="s">the bar to beat (not 50%)</div></div>
+      <div class="tile"><div class="k">Avg move after crossing</div><div class="v">${((Math.exp(r.meanRet)-1)*100).toFixed(3)}%</div><div class="s">vs ${((Math.exp(r.baseRet)-1)*100).toFixed(3)}% on other days</div></div>
+      <div class="tile"><div class="k">Random-day checks as good</div><div class="v">${(p*100).toFixed(1)}%</div><div class="s">of ${r.perms} (under 5% = notable)</div></div>
+    </div>
+    <div class="grid2" style="gap:12px">
+      <div><table><tr><th>Angle / motion</th><th>Crossings</th><th>% ${word}</th><th>Avg move</th></tr>${ang}</table></div>
+      <div class="scroll" style="max-height:260px"><table><tr><th>Day</th><th>Angle</th><th>Crossing</th><th>Move in window</th></tr>${rows}</table></div>
+    </div>`;
+}
+
+$('wsRun').onclick=()=>{
+  if(!S.data){ toast('Load data first'); return; }
+  const houses=new Set($('wsHouses').value.split(',').map(Number).filter(h=>h>=1&&h<=12));
+  if(!houses.size){ toast('Enter house numbers 1–12'); return; }
+  $('anOut').innerHTML='<p class="note">Working out the rising sign and the planet\'s house for every bar…</p>';
+  setTimeout(()=>{
+    const cfg=readCfg(), planet=$('anPlanet').value, up=$('anDir').value==='up';
+    const r=BT.wholeSignStudy(S.data.bars,{planet,houses,lat:+$('anLat').value,lon:+$('anLon').value,tz:cfg.tz,sessionStart:cfg.sessionStart,sessionEnd:cfg.sessionEnd,barMin:S.data.barMin,perms:500});
+    const bp=x=>(x*1e4).toFixed(2)+' bps', p=up?r.pHigher:r.pLower, ok=up?r.diff>0:r.diff<0, word=up?'rise':'fall', n=r.events.length;
+    const what=`${planet} in whole-sign house${houses.size>1?'s':''} ${[...houses].join(', ')}`;
+    let v,cls;
+    if(S.demo){ v='This is fake, computer-generated data, so any result here is pure chance. Load real prices.'; cls='bad'; }
+    else if(n<30){ v=`Only ${n} stretches of ${what} fell in market hours. Too few. Load more history.`; cls='bad'; }
+    else if(ok&&p<0.05){ v=`Prices did ${word} more while ${what} than at other times, and only ${(p*100).toFixed(1)}% of random day-shuffles did as well. That supports the claim on this data. Rerun the identical settings on another symbol or period.`; cls='good'; }
+    else if(ok){ v=`Prices leaned the predicted way while ${what}, but ${(p*100).toFixed(0)}% of random day-shuffles did as well. Indistinguishable from chance.`; cls='warn'; }
+    else { v=`Prices did NOT ${word} while ${what}. They went the other way, ${bp(Math.abs(r.diff))} per bar compared with other times. The claim fails this test.`; cls='bad'; }
+    const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Supported'};
+    const by={}; for(const e of r.events){ (by[e.k]=by[e.k]||{n:0,up:0,ret:0}); by[e.k].n++; by[e.k].ret+=e.ret; if(e.ret>0) by[e.k].up++; }
+    const hrows=Object.entries(by).sort().map(([k,x])=>`<tr><td>House ${k.slice(1)}</td><td>${x.n}</td><td>${Math.round((up?x.up:x.n-x.up)/x.n*100)}%</td><td class="${x.ret<0?'neg':''}">${((Math.exp(x.ret/x.n)-1)*100).toFixed(3)}%</td></tr>`).join('');
+    const ups=up?r.eventsUp:r.eventsDown;
+    $('anOut').innerHTML=`<ul class="verdict"><li><span class="badge ${cls}">${lab[cls]}</span><span>${v}</span></li></ul>
+      <div class="tiles" style="margin-top:12px">
+        <div class="tile"><div class="k">Stretches in market hours</div><div class="v">${n}</div><div class="s">${r.activeBars.toLocaleString()} of ${r.bars.toLocaleString()} bars</div></div>
+        <div class="tile"><div class="k">Stretches that ${up?'rose':'fell'}</div><div class="v">${n?Math.round(ups/n*100):0}%</div><div class="s">${ups} of ${n}</div></div>
+        <div class="tile"><div class="k">Per bar: in house vs other</div><div class="v">${r.diff>=0?'+':''}${bp(r.diff)}</div><div class="s">${bp(r.meanActive)} vs ${bp(r.meanOther)}</div></div>
+        <div class="tile"><div class="k">Random shuffles as ${up?'high':'low'}</div><div class="v">${(p*100).toFixed(1)}%</div><div class="s">of ${r.perms} (under 5% = notable)</div></div>
+      </div>
+      <table><tr><th>House</th><th>Stretches</th><th>% ${up?'rose':'fell'}</th><th>Avg move per stretch</th></tr>${hrows}</table>
+      <p class="note">Each house lasts about 2 hours on average (the rising sign changes roughly every 2 hours, faster or slower by sign). Day-shuffles keep the time-of-day pattern, so normal intraday habits are accounted for.</p>`;
+  },30);
+};
+
+$('rxRun').onclick=()=>{
+  if(!S.data){ toast('Load data first'); return; }
+  const planet=$('anPlanet').value;
+  if(planet==='Sun'||planet==='Moon'){ toast('The Sun and Moon never go retrograde'); return; }
+  $('anOut').innerHTML='<p class="note">Checking the planet\'s motion for every bar…</p>';
+  setTimeout(()=>{
+    const cfg=readCfg(), up=$('anDir').value==='up';
+    const r=BT.retroStudy(S.data.bars,{planet,tz:cfg.tz,sessionStart:cfg.sessionStart,sessionEnd:cfg.sessionEnd,barMin:S.data.barMin,perms:500});
+    const days=new Set(r.events.map(e=>e.day)).size, periods=countPeriods(r.events.map(e=>e.day));
+    const bp=x=>(x*1e4).toFixed(2)+' bps', p=up?r.pHigher:r.pLower, ok=up?r.diff>0:r.diff<0, word=up?'rise':'fall';
+    let v,cls;
+    if(S.demo){ v='This is fake, computer-generated data, so any result here is pure chance. Load real prices.'; cls='bad'; }
+    else if(periods<4){ v=`Your data contains only ${periods} ${planet} retrograde period${periods===1?'':'s'} (${days} trading days). The days inside one period all share the same market mood, so this is closer to ${periods} sample${periods===1?'':'s'} than ${days}. No conclusion is possible. You'd need ${planet==='Venus'?'15+ years (Venus goes retrograde about every 19 months)':planet==='Mercury'?'2+ years (Mercury goes retrograde 3–4 times a year)':'many years'} of data.`; cls='bad'; }
+    else if(ok&&p<0.05){ v=`Prices did ${word} more on ${planet} retrograde days (${days} days, ${periods} periods), and only ${(p*100).toFixed(1)}% of random calendar shifts did as well. That supports the claim on this data.`; cls='good'; }
+    else if(ok){ v=`Prices leaned the predicted way during ${planet} retrograde, but ${(p*100).toFixed(0)}% of random calendar shifts did as well. Indistinguishable from chance.`; cls='warn'; }
+    else { v=`Prices did NOT ${word} during ${planet} retrograde. They did ${bp(Math.abs(r.diff))} per bar the other way compared with direct days. The claim fails this test.`; cls='bad'; }
+    const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Supported'};
+    $('anOut').innerHTML=`<ul class="verdict"><li><span class="badge ${cls}">${lab[cls]}</span><span>${v}</span></li>
+      <li><span class="badge info">i Note</span><span>The random check shifts the whole retrograde calendar to other dates, keeping each period in one piece, so a single lucky stretch can't pass as many independent wins.</span></li></ul>
+      <div class="tiles" style="margin-top:12px">
+        <div class="tile"><div class="k">Retrograde periods</div><div class="v">${periods}</div><div class="s">${days} trading days of ${r.days}</div></div>
+        <div class="tile"><div class="k">Per bar: retrograde vs direct</div><div class="v">${r.diff>=0?'+':''}${bp(r.diff)}</div><div class="s">${bp(r.meanActive)} vs ${bp(r.meanOther)}</div></div>
+        <div class="tile"><div class="k">Random shifts as ${up?'high':'low'}</div><div class="v">${(p*100).toFixed(1)}%</div><div class="s">of ${r.perms} (under 5% = notable)</div></div>
+      </div>`;
+  },30);
+};
+function countPeriods(dayList){
+  const ds=[...new Set(dayList)].sort(); let n=0, prev=null;
+  for(const d of ds){ const t=Date.parse(d); if(prev===null||t-prev>10*86400000) n++; prev=t; }
+  return n;
+}
+
+// ----- sign study -----
+$('sgSign').innerHTML=BT.astro.SIGNS.map((s,i)=>`<option value="${i}" ${i===4?'selected':''}>${s}</option>`).join('');
+const sgFreq=()=>{ const b=$('sgBody').value; $('sgFreq').textContent={Moon:'The Moon spends about 2½ days in each sign, every 27 days, so roughly 13 visits a year.',ASC:'The rising sign changes about every 2 hours. Each sign rises once a day, but only some of them during market hours, depending on the season.',Sun:'The Sun spends one month a year in each sign, so 5 years gives only 5 separate visits.',Mercury:'Mercury takes 2–8 weeks per sign. A few visits a year.',Venus:'Venus takes about 4–5 weeks per sign (longer when retrograde). About 1 visit a year.',Mars:'Mars takes about 6–7 weeks per sign. About 1 visit every 2 years.',Jupiter:'Jupiter stays a year in each sign. 1 visit every 12 years, so it can\'t be tested on intraday data.',Saturn:'Saturn stays about 2½ years in each sign. 1 visit every 29 years, so it can\'t be tested.'}[b]; };
+$('sgBody').onchange=sgFreq; sgFreq();
+$('sgRun').onclick=()=>{
+  if(!S.data){ toast('Load data first'); return; }
+  $('sgOut').innerHTML='<p class="note">Working out positions for every bar…</p>';
+  setTimeout(()=>{
+    const cfg=readCfg(), body=$('sgBody').value, sign=+$('sgSign').value, claim=$('sgClaim').value;
+    const r=BT.signStudy(S.data.bars,{body,sign,vol:claim==='vol',lat:+$('anLat').value,lon:+$('anLon').value,tz:cfg.tz,sessionStart:cfg.sessionStart,sessionEnd:cfg.sessionEnd,barMin:S.data.barMin,perms:500});
+    const visits=countPeriods(r.events.map(e=>e.day)), days=new Set(r.events.map(e=>e.day)).size;
+    const what=`${body==='ASC'?'Leo rising'.replace('Leo',BT.astro.SIGNS[sign]):body+' in '+BT.astro.SIGNS[sign]}`;
+    const bp=x=>(x*1e4).toFixed(2)+' bps';
+    let p, ok, effect;
+    if(claim==='vol'){ p=r.pVol; ok=r.volRatio>1; effect=`moves were ${((r.volRatio-1)*100).toFixed(0)}% ${r.volRatio>=1?'bigger':'smaller'} than at other times`; }
+    else { const up=claim==='up'; p=up?r.pHigher:r.pLower; ok=up?r.diff>0:r.diff<0; effect=`price drifted ${bp(r.diff)} per bar compared with other times`; }
+    const samples=body==='ASC'?r.events.length:visits;
+    let v,cls;
+    if(S.demo){ v='This is fake, computer-generated data, so any result here is pure chance. Load real prices.'; cls='bad'; }
+    else if(samples<8){ v=`Only ${samples} separate ${body==='ASC'?'rising periods':'visits'} to the sign in your data. Too few to conclude anything.`; cls='bad'; }
+    else if(ok&&p<0.05){ v=`While ${what}, ${effect}, and only ${(p*100).toFixed(1)}% of random calendar shifts did as well. That supports the claim on this data. Confirm it on another symbol or period with the same settings.`; cls='good'; }
+    else if(ok){ v=`While ${what}, ${effect}, but ${(p*100).toFixed(0)}% of random calendar shifts did as well. Indistinguishable from chance.`; cls='warn'; }
+    else { v=`While ${what}, ${effect}. The claim fails this test.`; cls='bad'; }
+    const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Supported'};
+    $('sgOut').innerHTML=`<ul class="verdict"><li><span class="badge ${cls}">${lab[cls]}</span><span>${v}</span></li></ul>
+      <div class="tiles" style="margin-top:12px">
+        <div class="tile"><div class="k">${body==='ASC'?'Rising periods':'Separate visits'}</div><div class="v">${samples}</div><div class="s">${days} trading days touched</div></div>
+        <div class="tile"><div class="k">Avg move size in sign</div><div class="v">${bp(r.absActive)}</div><div class="s">vs ${bp(r.absOther)} other times</div></div>
+        <div class="tile"><div class="k">Size ratio</div><div class="v">${r.volRatio.toFixed(2)}×</div><div class="s">1.00× = no difference</div></div>
+        <div class="tile"><div class="k">Direction per bar</div><div class="v">${r.diff>=0?'+':''}${bp(r.diff)}</div><div class="s">in sign minus other times</div></div>
+        <div class="tile"><div class="k">Random shifts as strong</div><div class="v">${(p*100).toFixed(1)}%</div><div class="s">of ${r.perms} (under 5% = notable)</div></div>
+      </div>`;
+  },30);
+};
+
+// ----- calendar risk -----
+function renderCalendar(){
+  const cfg=S.res.cfg, c=BT.calendarStats(S.data.bars,cfg.sessionStart,cfg.sessionEnd);
+  const M=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const pct=x=>(x*100).toFixed(2)+'%', maxR=Math.max(...c.byMonth.map(x=>x.range),...c.byWd.map(x=>x.range));
+  const bar=x=>`<span style="display:inline-block;height:8px;border-radius:4px;background:var(--series-1);width:${Math.round(x/maxR*80)}px;vertical-align:middle;margin-right:6px"></span>`;
+  const flag=x=>x.range>c.all.range*1.2?' <span class="badge warn" style="font-size:10px">rough</span>':'';
+  $('calOut').innerHTML=`<div><table><tr><th>Month</th><th style="text-align:left">Avg daily range</th><th>&gt;1% days</th><th>Up days</th><th>Years</th></tr>${c.byMonth.map(x=>`<tr><td>${M[x.k]}${flag(x)}</td><td style="text-align:left">${bar(x.range)}${pct(x.range)}</td><td>${Math.round(x.bigDays*100)}%</td><td>${Math.round(x.up*100)}%</td><td>${x.years}</td></tr>`).join('')}<tr><td><strong>All</strong></td><td style="text-align:left">${pct(c.all.range)}</td><td>${Math.round(c.all.bigDays*100)}%</td><td>${Math.round(c.all.up*100)}%</td><td></td></tr></table></div>
+  <div><table><tr><th>Weekday</th><th style="text-align:left">Avg daily range</th><th>&gt;1% days</th><th>Up days</th></tr>${c.byWd.map(x=>`<tr><td>${W[x.k]}${flag(x)}</td><td style="text-align:left">${bar(x.range)}${pct(x.range)}</td><td>${Math.round(x.bigDays*100)}%</td><td>${Math.round(x.up*100)}%</td></tr>`).join('')}</table>
+  <p class="note">"Rough" = average range at least 20% above normal. A practical rule: in rough periods, cut your risk per trade (e.g. halve it) rather than stopping altogether.</p></div>`;
+}
+$('cdRun').onclick=()=>{
+  if(!S.data){ toast('Load data first'); return; }
+  const dates=[...new Set(($('cdDates').value.match(/\d{4}-\d{2}-\d{2}/g)||[]))].sort();
+  if(!dates.length){ toast('Paste dates as YYYY-MM-DD'); return; }
+  const cfg=readCfg();
+  const r=BT.customDatesStudy(S.data.bars,{dates,before:+$('cdBefore').value||0,after:+$('cdAfter').value||0,sessionStart:cfg.sessionStart,sessionEnd:cfg.sessionEnd,perms:1000});
+  const pct=x=>(x*100).toFixed(2)+'%';
+  let v,cls;
+  if(S.demo){ v='This is fake, computer-generated data, so any result here is pure chance. Load real prices.'; cls='bad'; }
+  else if(r.matched<5){ v=`Only ${r.matched} of your ${r.total} dates fall inside the loaded data. Load data covering those dates, or add more dates.`; cls='bad'; }
+  else if(r.ratio>1&&r.pVol<0.05){ v=`These days were ${((r.ratio-1)*100).toFixed(0)}% more volatile than normal, and random dates matched that only ${(r.pVol*100).toFixed(1)}% of the time. Real effect on this data, so trade smaller on these days.`; cls='good'; }
+  else if(r.ratio>1){ v=`These days were ${((r.ratio-1)*100).toFixed(0)}% more volatile than normal, but random dates matched that ${(r.pVol*100).toFixed(0)}% of the time. Not clearly different yet.`; cls='warn'; }
+  else { v=`These days were not more volatile than normal (${r.ratio.toFixed(2)}× normal range).`; cls='bad'; }
+  const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Supported'};
+  $('cdOut').innerHTML=`<ul class="verdict"><li><span class="badge ${cls}">${lab[cls]}</span><span>${v}</span></li></ul>
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile"><div class="k">Dates matched</div><div class="v">${r.matched} / ${r.total}</div><div class="s">${r.inS.n} trading days flagged</div></div>
+      <div class="tile"><div class="k">Avg range on these days</div><div class="v">${pct(r.inS.range)}</div><div class="s">vs ${pct(r.outS.range)} normal · ${r.ratio.toFixed(2)}×</div></div>
+      <div class="tile"><div class="k">Avg day's move</div><div class="v">${pct(r.inS.ret)}</div><div class="s">vs ${pct(r.outS.ret)} normal</div></div>
+      <div class="tile"><div class="k">Up days</div><div class="v">${Math.round(r.inS.up*100)}%</div><div class="s">vs ${Math.round(r.outS.up*100)}% normal</div></div>
+      <div class="tile"><div class="k">Random dates as volatile</div><div class="v">${(r.pVol*100).toFixed(1)}%</div><div class="s">of ${r.perms} (under 5% = notable)</div></div>
+    </div>`;
+};
+
+// ----- daily moon phase study -----
+let DY=null, dyFake=false;
+function setDaily(d,name,fake){ DY=d; dyFake=fake; $('dyPill').textContent=`${fake?'RANDOM FAKE DATA':name} · ${d.rows.length.toLocaleString()} days (${d.rows[0].day} → ${d.rows[d.rows.length-1].day})${d.adjusted?' · adjusted for dividends':' · price only (no dividends)'}`; runDaily(); }
+$('dyFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ setDaily(BT.parseDaily(r.result),f.name,false); }catch(err){ $('dyPill').textContent='Error: '+err.message; } }; r.readAsText(f); };
+$('dyRandom').onclick=()=>{
+  let s=1+Math.floor(Math.random()*2147483000); const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}, g=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
+  const rows=[]; let px=45, d=new Date(Date.UTC(1993,0,29)), end=Date.now();
+  while(d.getTime()<end){ if(d.getUTCDay()%6){ px*=Math.exp(0.0003+0.012*g()); rows.push({day:d.toISOString().slice(0,10),c:px}); } d=new Date(d.getTime()+864e5); }
+  setDaily({rows,adjusted:true},'random',true);
+};
+$('dyRun').onclick=()=>{ if(!DY){ toast('Load a daily file first'); return; } runDaily(); };
+function runDaily(){
+  const o={tz:$('dyTz').value,closeMin:toMin($('dyClose').value),convention:$('dyConv').value,removeTop:+$('dyTop').value||0,split:($('dySplit').value||'2009')+'-01-01',perms:1000};
+  const r=BT.moonPhaseStudy(DY,o), same=$('dySame').value==='yes', P=BT.astro.PHASES8;
+  const pct=x=>(x>=0?'+':'')+(x*100).toFixed(0)+'%', wc=r.phases[7];
+  const v=[];
+  if(dyFake) v.push(['bad','This is random fake data with NO moon effect. Whatever "wins" here won purely by chance. Notice how convincing the chart still looks.']);
+  if(same) v.push([r.pBest<0.05?'good':'warn',`Best phase: ${r.best.name} (${pct(r.best.cum)}). Because the claim was found by looking at this same data, the fair question is: how often does the best of 8 random phase-labelings do this well? Answer: ${(r.pBest*100).toFixed(1)}% of the time. ${r.pBest<0.05?'That\'s rare, so this is a real candidate. Now test it on fresh data.':'That\'s common, so the winner could easily be luck.'}`]);
+  else v.push([r.pWC<0.05&&wc.cum>0?'good':(wc.cum>0?'warn':'bad'),`Pre-stated claim, Waning Crescent strongest: it earned ${pct(wc.cum)}. Random relabelings matched that ${(r.pWC*100).toFixed(1)}% of the time. ${r.pWC<0.05&&wc.cum>0?'It holds on fresh data, which is real evidence.':'It does not clearly hold on fresh data.'}`]);
+  const b=r.before[7], a=r.after[7], avg=arr=>Math.exp(arr.reduce((s,x)=>s+Math.log(1+x.cum),0)/8)-1, ab=avg(r.before), aa=avg(r.after);
+  const beats=b.cum>ab&&a.cum>aa;
+  v.push([beats?'good':'warn',`Waning Crescent vs the average phase: before ${o.split.slice(0,4)} ${pct(b.cum)} vs ${pct(ab)}; from ${o.split.slice(0,4)} on ${pct(a.cum)} vs ${pct(aa)}. ${beats?'It beat the average phase in both periods (random data often does too, so this is necessary but not enough).':'It did not beat the average phase in both periods, so the effect isn\'t consistent.'}`]);
+  if(!r.removed) v.push(['info','Try "Drop biggest days" = 10 or 20. If the ranking flips, a handful of crash or rebound days were driving it.']);
+  else v.push(['info',`With the ${r.removed} biggest days removed, the best phase is ${r.best.name} (${pct(r.best.cum)}).`]);
+  v.push(['info','Day traders are flat overnight. These are close-to-close returns, so most of any effect may happen overnight, outside your trades.']);
+  if(dyFake) for(const x of v) if(x[0]==='good'){ x[0]='warn'; x[1]+=' On this fake data that\'s a false alarm: with no real effect, checks like this still pass about 1 time in 20. Click the button again for a new random series.'; }
+  const lab={bad:'✕ Problem',warn:'! Caution',good:'✓ Good',info:'i Note'};
+  const order=r.phases.map((p,k)=>({...p,k})).sort((x,y)=>y.cum-x.cum);
+  $('dyOut').innerHTML=`<ul class="verdict">${v.map(([k,t])=>`<li><span class="badge ${k}">${lab[k]}</span><span>${t}</span></li>`).join('')}</ul>
+    <div class="grid2" style="margin-top:12px">
+      <div class="chartbox" style="height:340px"><canvas id="dyChart"></canvas></div>
+      <div><table><tr><th>Phase</th><th>Days</th><th>Compounded</th><th>Avg day</th><th>Up days</th><th>Before ${o.split.slice(0,4)}</th><th>After</th></tr>
+      ${order.map(p=>`<tr><td>${p.name}</td><td>${p.days}</td><td class="${p.cum<0?'neg':''}">${pct(p.cum)}</td><td>${(p.mean*100).toFixed(3)}%</td><td>${Math.round(p.up*100)}%</td><td class="${r.before[p.k].cum<0?'neg':''}">${pct(r.before[p.k].cum)}</td><td class="${r.after[p.k].cum<0?'neg':''}">${pct(r.after[p.k].cum)}</td></tr>`).join('')}
+      <tr><td><strong>Buy &amp; hold</strong></td><td>${r.days}</td><td>${pct(r.buyHold)}</td><td></td><td></td><td></td><td></td></tr></table>
+      <p class="note">${r.first} → ${r.last}. ${r.adjusted?'Uses adjusted closes (dividends included).':'Price only: dividends not included, so totals are lower than total return.'} Spread between best and worst phase: random labelings were this wide ${(r.pSpread*100).toFixed(1)}% of the time.</p></div>
+    </div>`;
+  const cols=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#6250d6','#e34948'];
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches, colsD=['#3987e5','#d95926','#199e70','#c98500','#d55181','#008300','#9085e9','#e66767'];
+  const o2=baseOpts(); o2.plugins.legend.labels.boxHeight=2; o2.plugins.tooltip.callbacks={label:t=>`${t.dataset.label}: ${t.raw.toFixed(0)}%`};
+  o2.scales.y.ticks.callback=v=>v+'%';
+  mk('dyChart',{type:'line',data:{labels:r.labels,datasets:P.map((n,k)=>({label:n,data:r.curve[k],borderColor:(dark?colsD:cols)[k],borderWidth:k===7?2.5:1.5,pointRadius:0,tension:0}))},options:o2});
+}
+
+// ----- log & summary -----
+const LOGKEY='btlab-log-v1';
+function getLog(){ try{ return JSON.parse(localStorage.getItem(LOGKEY)||'[]'); }catch(e){ return []; } }
+function setLog(l){ try{ localStorage.setItem(LOGKEY,JSON.stringify(l)); return true; }catch(e){ return false; } }
+function entry(){
+  const R=S.res; const a=R.all;
+  return { when:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;})(), data:S.demo?'FAKE DEMO':S.name, strategy:BT.STRATEGIES[R.cfg.strategy].name,
+    settings:paramText(R.cfg), costs:`comm ${R.cfg.comm}/sh, slip ${R.cfg.slip}/sh`, days:a.days, trades:a.trades, net:Math.round(a.net), pf:+(a.pf===Infinity?99:a.pf).toFixed(2),
+    expR:+a.expR.toFixed(3), winRate:+a.winRate.toFixed(3), maxDD:Math.round(a.maxDD),
+    insNet:Math.round(R.ins.net), oosNet:R.oos?Math.round(R.oos.net):null, oosTrades:R.oos?R.oos.trades:0, oosExpR:R.oos?+R.oos.expR.toFixed(3):null };
+}
+function summaryText(){
+  const R=S.res; const e=entry();
+  const v=BT.verdict(R.all,R.ins,R.oos,{demo:S.demo,hasVol:S.data.hasVol,strategy:R.cfg.strategy,control:R.control}).filter(x=>x[0]!=='info').map(x=>'- '+x[1]).join('\n');
+  return `BACKTEST LAB RUN — ${e.when}
+Data: ${e.data} (${S.data.barMin}-min bars, ${e.days} days, ${S.res.days[0].day} → ${S.res.days[S.res.days.length-1].day})
+Strategy: ${e.strategy}
+Settings: ${e.settings}
+Sizing: ${R.cfg.sizing==='risk'?'risk $'+R.cfg.risk+'/trade':R.cfg.shares+' shares'}, account $${R.cfg.account}, ${e.costs}
+All: ${e.trades} trades, net $${e.net}, PF ${e.pf}, ${e.expR}R/trade, win ${(e.winRate*100).toFixed(1)}%, max DD $${e.maxDD}
+In-sample: net $${e.insNet}, ${R.ins.trades} trades, ${R.ins.expR.toFixed(2)}R/trade
+Out-of-sample: ${R.oos?`net $${e.oosNet}, ${e.oosTrades} trades, ${e.oosExpR}R/trade`:'none'}
+Verdict:
+${v}`;
+}
+$('copySummary').onclick=()=>{ if(S.res) copy(summaryText()); };
+$('saveRun').onclick=()=>{ if(!S.res) return; const l=getLog(); l.unshift(entry()); if(setLog(l.slice(0,300))) toast('Saved to log'); else toast('This browser blocked saving. Use Copy summary.'); renderLog(); };
+let clearArmed=false;
+$('clearLog').onclick=()=>{ if(!clearArmed){ clearArmed=true; $('clearLog').textContent='Click again to clear'; setTimeout(()=>{clearArmed=false;$('clearLog').textContent='Clear log';},3000); return; } setLog([]); clearArmed=false; $('clearLog').textContent='Clear log'; renderLog(); };
+$('copyLog').onclick=()=>{ const l=getLog(); if(!l.length){toast('Log is empty');return;} const keys=Object.keys(l[0]); copy(keys.join('\t')+'\n'+l.map(e=>keys.map(k=>e[k]).join('\t')).join('\n')); };
+function renderLog(){
+  const l=getLog();
+  $('logTbl').innerHTML='<tr><th>When</th><th>Data</th><th>Strategy</th><th>Trades</th><th>Net</th><th>PF</th><th>R/trade</th><th>Out-of-sample net</th><th>Max DD</th><th>Settings</th></tr>'+
+    (l.length?l.map(e=>`<tr><td>${e.when}</td><td>${e.data}</td><td>${e.strategy}</td><td>${e.trades}</td><td class="${e.net<0?'neg':''}">${money(e.net)}</td><td>${e.pf}</td><td>${e.expR}</td><td class="${e.oosNet<0?'neg':''}">${e.oosNet==null?'—':money(e.oosNet)}</td><td>${money(e.maxDD)}</td><td style="text-align:left">${e.settings}</td></tr>`).join(''):'<tr><td colspan="10" style="text-align:center;color:var(--text-muted)">No saved runs yet</td></tr>');
+}
+
+buildParams();
+})();
+</script>
+</body>
+</html>
