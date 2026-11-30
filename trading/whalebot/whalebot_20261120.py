@@ -150,13 +150,21 @@ class RPC:
         return self.call("getSignaturesForAddress", [address, opts]) or []
 
     def tx(self, sig):
-        return self.call("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0,
+        try:
+            return self._tx(sig)
+        except RPCError as e:
+            if e.code == -32015:      # newer tx version than we asked for: skip it, don't crash
+                return None
+            raise
+
+    def _tx(self, sig):
+        return self.call("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1,
                                                   "commitment": "confirmed"}])
 
     def history(self, address, filters, order="asc", limit=100, token=None):
         """One page of Helius getTransactionsForAddress (full, jsonParsed). Returns (items, next_token)."""
         opts = {"transactionDetails": "full", "sortOrder": order, "limit": limit, "encoding": "jsonParsed",
-                "maxSupportedTransactionVersion": 0, "commitment": "confirmed", "filters": filters}
+                "maxSupportedTransactionVersion": 1, "commitment": "confirmed", "filters": filters}
         if token:
             opts["paginationToken"] = token
         res = self.call("getTransactionsForAddress", [address, opts]) or {}
