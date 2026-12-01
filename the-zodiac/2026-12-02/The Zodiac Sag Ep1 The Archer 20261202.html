@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sagittarius · Sign Season 20261201</title>
+<title>Sagittarius · The Zodiac 20261201</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 /* VOICE  handheld-RPG codex of the Archer: playful, cosmic, scholarly underneath
@@ -86,7 +86,7 @@ button:focus-visible,.menu li:focus-visible{outline:3px solid var(--e);outline-o
 <canvas id="c" aria-label="Animated Sagittarius pixel print"></canvas>
 <div class="ctl"><button id="bPrint" aria-pressed="false">PRINT ONLY</button><button id="bPause" aria-pressed="false">PAUSE</button></div>
 <div class="ui" id="ui">
- <div class="win top lab"><span>SIGN SEASON</span><span><b>♐&#xFE0E; SAGITTARIUS</b> · 240°–270°</span><span><i>LV 9</i> · FIRE · MUTABLE</span></div>
+ <div class="win top lab"><span>THE ZODIAC</span><span><b>♐&#xFE0E; SAGITTARIUS</b> · 240°–270°</span><span><i>LV 9</i> · FIRE · MUTABLE</span></div>
  <div class="mid" id="mid">
   <div class="win card scene" data-s="title">
    <h1>SAGITTARIUS</h1>
@@ -227,7 +227,7 @@ window.setT=function(t){
  {const bk=document.getElementById('book');if(bk)bk.style.transform='rotateY('+(-50+(((t-seg[0])*75)%360))+'deg) rotateX(-8deg)'}
  document.querySelectorAll('.scene').forEach(el=>el.classList.toggle('on',el.dataset.s.split(' ').includes(scene)));
  const e=EP[0];const L=window.LINES||{};
- if(scene==='title'){document.getElementById('titleTxt').innerHTML='EP 1<br>THE<br>ARCHER';who.textContent='SIGN SEASON · SAGITTARIUS';txt.textContent=typed('Sign Season. Sagittarius. Episode one: The Archer.',L.t1||0.6,t);src.textContent=''}
+ if(scene==='title'){document.getElementById('titleTxt').innerHTML='EP 1<br>THE<br>ARCHER';who.textContent='THE ZODIAC · SAGITTARIUS';txt.textContent=typed('The Zodiac. Sagittarius. Episode one: The Archer.',L.t1||0.6,t);src.textContent=''}
  if(scene==='codex'){const k=t<10?0:1;who.textContent='CODEX';txt.textContent=typed(CODEX_LINES[k],k?10:4.4,t);src.textContent='SOURCES · PLATO, TIMAEUS · KEPLER (1596) · COUSTO (1978)'}
  if(scene==='myth'){const k=(L.m2&&t>=L.m2-0.3)?1:0;who.textContent=e.t;txt.textContent=typed(e.pages[k],k?L.m2:(L.m1||seg[0]+0.4),t);src.textContent='SOURCES · '+e.s}
  if(scene==='bump')document.getElementById('bumpTxt').textContent=typed('THE ARCHER DOESN’T CHASE.',L.b1||seg[0]+0.3,t)+(t>=(L.b2||1e9)-0.1?' '+typed('HE AIMS.',L.b2,t):'');
