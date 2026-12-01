@@ -1,0 +1,20 @@
+# The Zodiac drop
+
+The Zodiac is the weekly sign series (formerly "Sign Season"). Works like the HTM daily drop. One folder per release date: `the-zodiac/YYYY-MM-DD/`
+- `*.html` — the episode (pixel engine; video mode is driven by `setT`)
+- `*-posts-*.md` — caption + the voice script (one continuous narration, 5 paragraphs)
+- `*.m4a` — the music bed for that episode
+- `cyd-wordmark-glow-*.png` — the logo splash the episode opens on
+- images the page loads (`wall-phone.png`, `htm-cover.jpg`)
+- `READY` — written last; only pick up a folder once this file exists
+
+## Choose_bot steps
+1. Read the **Voice script** in the posts .md and make **one** voice file with the regular Hack The Matrix voice and settings (same as the HTM day videos). Read it as one take. Leave a full breath (about 1 second) between paragraphs and follow any pronunciation note in the script.
+2. Render: `python3 tools/zodiac_render_mp4.py the-zodiac/YYYY-MM-DD <voice file> <out.mp4>`
+   - Opens on the glow logo splash (2.4 s), then the episode.
+   - Scene cuts and the emoji captions follow the pauses in the voice. Video length = voice + about 6 s.
+   - Music is ducked under the voice; final loudness is about -15 LUFS.
+   - Needs the colour emoji font: `sudo apt install fonts-noto-color-emoji` (one time).
+3. Check the JSON it prints: no scene should be shorter than about 2 s. If one is, the paragraph pauses were too short: regenerate the voice with longer pauses.
+4. Final cut for review: push the MP4 and the voice file to the **`renders`** branch (not main), in `the-zodiac/YYYY-MM-DD/final/`, named `the-zodiac-<sign>-ep<N>-final-YYYYMMDD.mp4` and `…-voice-YYYYMMDD.wav`. Also send Vic the MP4 on Discord.
+5. Don't post anything until Vic approves (same rule as HTM).
