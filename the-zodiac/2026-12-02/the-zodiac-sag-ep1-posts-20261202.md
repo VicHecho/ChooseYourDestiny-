@@ -23,4 +23,4 @@ The Archer doesn't chase. He aims.
 
 Explore every sign in our new interactive Zodiac experience. Grab the new Sagittarius wallpapers. And pick up The Metaphysical Dayplanner, Hack The Matrix.
 
-We're in the second decan now, ruled by the Moon, through December eleventh. Next Wednesday: the sky, the stars and the planets. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the second decan now, ruled by the Moon, through December eleventh. New episodes every day. Tomorrow: Jupiter's metal, tin. Vibrate high my friends. Only at Choose Your Destiny dot U.S
