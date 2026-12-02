@@ -54,10 +54,17 @@ promo = [S(3, k) for k in range(len(sents[3]))] + [S(4)]          # one promo ca
 TL = [[0, S(1), 'title'], [S(1), S(2), 'myth'], [S(2), S(3), 'bump']] + \
      [[promo[k], promo[k + 1], 'promo%d' % (k + 1)] for k in range(len(sents[3]))] + [[S(4), V, 'end']]
 LINES = {'t1': LEAD, 'm1': round(S(1) + 0.2, 2), 'm2': round(S(1, 1) + 0.2, 2) if len(sents[1]) > 1 else 1e9,
-         'b1': round(S(2) + 0.2, 2), 'b2': round(S(2, 1) + 0.2, 2) if len(sents[2]) > 1 else 1e9}
+         'b1': round(S(2) + 0.2, 2), 'b2': round(S(2, 1) + 0.2, 2) if len(sents[2]) > 1 else 1e9,
+         'ms': [round(S(1, j) + 0.2, 2) for j in range(len(sents[1]))]}   # every sentence start in the main paragraph (page turns)
 
 # ---- 3. captions: 2–4 word chunks, timed by characters inside each sentence, one emoji per chunk ----
-EMOJI = [(r'alchemist', '⚗️'), (r'element|periodic|stannum', '🧪'), (r'crackle|\bcry\b', '🔊'), (r'\btin\b', '🔩'),
+EMOJI = [(r'beethoven|symphony|music|deaf', '🎼'), (r'twain|comet', '☄️'), (r'blake|poet|poem|angels', '✍️'),
+         (r'topaz|gem|stone|emerald|sapphire|amethyst|turquoise|peridot', '💎'), (r'tarot|wands|card', '🃏'),
+         (r'square|sixteen|thirty-four', '🔢'), (r'tetrahedron|plato|kepler|solid', '🔺'), (r'herb|oak|dandelion|balm|agrimony|culpeper|plant', '🌿'),
+         (r'hips|thighs|stride|legs', '🦵'), (r'black hole|galaxy|nebula|teapot|milky', '🌌'), (r'heal|medicine', '⚕️'),
+         (r'hertz|note|sound|solfeggio|tone|humming', '🎵'), (r'degree|solstice', '📐'), (r'saturn', '⏳'), (r'galileo|largest|giant', '🔭'),
+         (r'hope|feathers', '🪶'), (r'reading|ethics|wrote', '📖'), (r'storm|sail', '⛵'), (r'fortune|rich|luck', '🍀'), (r'capricorn', '♑'),
+         (r'alchemist', '⚗️'), (r'element|periodic|stannum', '🧪'), (r'crackle|\bcry\b', '🔊'), (r'\btin\b', '🔩'),
          (r'\bmetal', '⚙️'), (r'voices', '🗣️'), (r'\bbend', '🌀'), (r'break', '💥'), (r'\baim', '🎯'), (r'\b(bow|arrow|archer|hunter)', '🏹'), (r'centaur', '🐎'), (r'scorpion', '🦂'),
          (r'antares|heart', '❤️'), (r'\bstars?\b', '✨'), (r'\bsky\b', '🌌'), (r'chiron|wise|old writers', '📜'),
          (r'heroes', '🦸'), (r'teacher', '📚'), (r'chase', '🏃'), (r'sagittarius', '♐'), (r'zodiac', '🔮'),
