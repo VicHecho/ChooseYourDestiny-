@@ -1,8 +1,8 @@
 # The Zodiac drop
 
-The Zodiac is the weekly sign series (formerly "Sign Season"). Works like the HTM daily drop. One folder per release date: `the-zodiac/YYYY-MM-DD/`
-- `*.html` — the episode (pixel engine; video mode is driven by `setT`)
-- `*-posts-*.md` — caption + the voice script (one continuous narration, 5 paragraphs)
+The Zodiac is the daily sign series (formerly "Sign Season"): one new episode every day. Works like the HTM daily drop. One folder per release date: `the-zodiac/YYYY-MM-DD/`
+- `*.html` — the episode (pixel engine; video mode is driven by `setT`). From Ep 2 on, everything episode-specific sits in the `window.EPV` block at the top of the script (titles, text, art, bump, end card, which promo cards)
+- `*-posts-*.md` — caption + the voice script (one continuous narration, 5 paragraphs: title, main, bump, promos — one sentence per promo card — end)
 - `*.m4a` — the music bed for that episode
 - `cyd-wordmark-glow-*.png` — the logo splash the episode opens on
 - images the page loads (`wall-phone.png`, `htm-cover.jpg`)

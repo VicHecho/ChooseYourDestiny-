@@ -24,7 +24,7 @@ body = md.split('## Voice script', 1)[1]
 body = body.split('\n**', 1)[1].split('\n', 1)[1]                    # skip the instruction line and the **1 · …** heading
 paras = [re.sub(r'\s+', ' ', p).strip() for p in re.split(r'\n\s*\n', body) if p.strip() and not p.strip().startswith('**')]
 sents = [[s for s in re.split(r'(?<=[.!?:])\s+(?=[A-Z])', p) if s] for p in paras]
-assert len(paras) == 5, 'voice script needs 5 paragraphs: title, myth, bump, promos (3 sentences), end — found %d' % len(paras)
+assert len(paras) == 5, 'voice script needs 5 paragraphs: title, myth, bump, promos (one sentence per promo card), end — found %d' % len(paras)
 
 # ---- 2. voice: length + pauses -> sentence start/end times ----
 def probe(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
@@ -50,15 +50,15 @@ for i, j, s in flat:
 S = lambda i, j=0: round(float(LEAD + starts[(i, j)] - (0.2 if (i, j) != (0, 0) else 0)), 2)
 
 V = round(LEAD + D + TAIL, 2)
-promo = [S(3, k) for k in range(min(3, len(sents[3])))] + [S(4)]
-while len(promo) < 4: promo.insert(-1, round((promo[-2] + promo[-1]) / 2, 2))
-TL = [[0, S(1), 'title'], [S(1), S(2), 'myth'], [S(2), S(3), 'bump'],
-      [promo[0], promo[1], 'promo1'], [promo[1], promo[2], 'promo2'], [promo[2], promo[3], 'promo3'], [S(4), V, 'end']]
+promo = [S(3, k) for k in range(len(sents[3]))] + [S(4)]          # one promo card per sentence of paragraph 4
+TL = [[0, S(1), 'title'], [S(1), S(2), 'myth'], [S(2), S(3), 'bump']] + \
+     [[promo[k], promo[k + 1], 'promo%d' % (k + 1)] for k in range(len(sents[3]))] + [[S(4), V, 'end']]
 LINES = {'t1': LEAD, 'm1': round(S(1) + 0.2, 2), 'm2': round(S(1, 1) + 0.2, 2) if len(sents[1]) > 1 else 1e9,
          'b1': round(S(2) + 0.2, 2), 'b2': round(S(2, 1) + 0.2, 2) if len(sents[2]) > 1 else 1e9}
 
 # ---- 3. captions: 2–4 word chunks, timed by characters inside each sentence, one emoji per chunk ----
-EMOJI = [(r'\baim', '🎯'), (r'\b(bow|arrow|archer|hunter)', '🏹'), (r'centaur', '🐎'), (r'scorpion', '🦂'),
+EMOJI = [(r'alchemist', '⚗️'), (r'element|periodic|stannum', '🧪'), (r'crackle|\bcry\b', '🔊'), (r'\btin\b', '🔩'),
+         (r'\bmetal', '⚙️'), (r'voices', '🗣️'), (r'\bbend', '🌀'), (r'break', '💥'), (r'\baim', '🎯'), (r'\b(bow|arrow|archer|hunter)', '🏹'), (r'centaur', '🐎'), (r'scorpion', '🦂'),
          (r'antares|heart', '❤️'), (r'\bstars?\b', '✨'), (r'\bsky\b', '🌌'), (r'chiron|wise|old writers', '📜'),
          (r'heroes', '🦸'), (r'teacher', '📚'), (r'chase', '🏃'), (r'sagittarius', '♐'), (r'zodiac', '🔮'),
          (r'wallpaper', '📱'), (r'dayplanner|hack the matrix', '📖'), (r'moon', '🌙'), (r'decan', '🌗'),
