@@ -231,7 +231,7 @@ window.setT=function(t){
  if(scene==='codex'){const k=t<10?0:1;who.textContent='CODEX';txt.textContent=typed(CODEX_LINES[k],k?10:4.4,t);src.textContent='SOURCES · PLATO, TIMAEUS · KEPLER (1596) · COUSTO (1978)'}
  if(scene==='myth'){const k=(L.m2&&t>=L.m2-0.3)?1:0;who.textContent=e.t;txt.textContent=typed(e.pages[k],k?L.m2:(L.m1||seg[0]+0.4),t);src.textContent='SOURCES · '+e.s}
  if(scene==='bump')document.getElementById('bumpTxt').textContent=typed('THE ARCHER DOESN’T CHASE.',L.b1||seg[0]+0.3,t)+(t>=(L.b2||1e9)-0.1?' '+typed('HE AIMS.',L.b2,t):'');
- if(scene==='end')document.getElementById('endTxt').innerHTML='<span class=dec>NOW · DECAN II · ☽&#xFE0E; MOON · DEC 2–11</span><br><br>SOURCES<br>ALLEN · STAR-NAMES (1899) P.353<br>BULFINCH · AGE OF FABLE CH.X<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEXT WED · 3 NEW EPISODES<br><b>THE SKY · STARS · PLANETS</b>';
+ if(scene==='end')document.getElementById('endTxt').innerHTML='<span class=dec>NOW · DECAN II · ☽&#xFE0E; MOON · DEC 2–11</span><br><br>SOURCES<br>ALLEN · STAR-NAMES (1899) P.353<br>BULFINCH · AGE OF FABLE CH.X<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>TOMORROW · JUPITER’S METAL: TIN</b>';
  draw();
 };
 if(VID)window.setT(Number(Q.get('t')||5));
