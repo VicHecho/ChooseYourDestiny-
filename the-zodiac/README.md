@@ -7,10 +7,11 @@ The Zodiac is the daily sign series (formerly "Sign Season"): one new episode ev
 - `cyd-wordmark-glow-*.png` — the logo splash the episode opens on
 - images the page loads (`wall-phone.png`, `htm-cover.jpg`)
 - `*-preview-*.txt` — ready-to-paste preview text for Vic's personal TikTok
+- covers live in `the-zodiac/covers/` (one per episode, built on the sign's wallpaper)
 - `READY` — written last; only pick up a folder once this file exists
 
 ## Choose_bot steps
-Render each episode at **6:00 AM ET on its air day** (the folder date), push it to `renders` and send Vic the MP4 **plus the full text of that day's `*-preview-*.txt`** (paste it as a message so he can copy it straight into his personal TikTok, and push the .txt to `renders` next to the MP4). Vic has until 3:30 PM to reject it; if he does not, Claude schedules it for 6:00 PM that day on Instagram, TikTok, YouTube and Threads. If Vic rejects it, fix and re-render as he asks.
+Render each episode at **6:00 AM ET on its air day** (the folder date), push it to `renders` and send Vic the MP4 **plus the full text of that day's `*-preview-*.txt`** (paste it as a message so he can copy it straight into his personal TikTok, and push the .txt to `renders` next to the MP4), **and attach that day's cover image** `the-zodiac/covers/the-zodiac-sag-epNN-cover-YYYYMMDD.jpg` (two-digit episode number) so he can set it as the TikTok cover. Vic has until 3:30 PM to reject it; if he does not, Claude schedules it for 6:00 PM that day on Instagram, TikTok, YouTube and Threads. If Vic rejects it, fix and re-render as he asks.
 
 1. Read the **Voice script** in the posts .md and make **one** voice file with the regular Hack The Matrix voice and settings (same as the HTM day videos). Read it as one take. Leave a full breath (about 1 second) between paragraphs and follow any pronunciation note in the script.
 2. Render: `python3 tools/zodiac_render_mp4.py the-zodiac/YYYY-MM-DD <voice file> <out.mp4>`
