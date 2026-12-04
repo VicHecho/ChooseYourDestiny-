@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+
+<style>@font-face{font-family:"Press Start 2P";src:url(Silkscreen-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:var(--w);height:var(--h);overflow:hidden;background:#05060f;font-family:Tahoma,"Liberation Sans",Arial,sans-serif;position:relative}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(ellipse at 50% 18%,rgba(60,90,255,.28),transparent 60%),
+ repeating-linear-gradient(0deg,rgba(80,255,170,.05) 0 1px,transparent 1px 28px),
+ repeating-linear-gradient(90deg,rgba(80,255,170,.05) 0 1px,transparent 1px 28px),#05060f}
+.top{position:absolute;left:0;right:0;text-align:center}
+.top img{height:var(--logo)}
+.tag{font:var(--tagsz)/1.4 "Press Start 2P",monospace;color:#9fe7ff;letter-spacing:2px;margin-top:6px}
+.grid{position:absolute;display:grid;gap:var(--gap)}
+.w{background:#c0c0c0;border:3px solid;border-color:#fff #000 #000 #fff;box-shadow:inset -3px -3px 0 #808080,inset 3px 3px 0 #dfdfdf,6px 6px 0 rgba(0,0,0,.5);display:flex;flex-direction:column}
+.t{height:var(--tb);background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:var(--tbf) "Press Start 2P",monospace;display:flex;align-items:center;padding:0 8px;gap:8px;white-space:nowrap;overflow:hidden}
+.t i{margin-left:auto;font-style:normal;display:flex;gap:3px}.t i b{width:calc(var(--tb) - 10px);height:calc(var(--tb) - 12px);background:#c0c0c0;border:2px solid;border-color:#fff #000 #000 #fff}
+.b{flex:1;display:flex;gap:var(--ig);align-items:center;padding:var(--pad)}
+.ic{flex:none;width:var(--ic);height:var(--ic);display:grid;place-items:center;font-size:calc(var(--ic) * .62);background:#000;border:3px solid;border-color:#808080 #fff #fff #808080}
+.tx h3{font:var(--h3) "Press Start 2P",monospace;color:#000;line-height:1.35;margin-bottom:6px}
+.tx p{font-size:var(--p);color:#202020;line-height:1.3;font-weight:bold}
+.free{display:inline-block;background:#00a86b;color:#fff;font:var(--fr) "Press Start 2P",monospace;padding:3px 6px;margin-top:6px}
+.soon{background:#ff8a00}
+.task{position:absolute;left:0;right:0;bottom:0;height:var(--task);background:#c0c0c0;border-top:3px solid #fff;display:flex;align-items:center;gap:10px;padding:0 10px}
+.st{height:calc(var(--task) - 12px);padding:0 14px;display:flex;align-items:center;gap:10px;font:bold var(--stf) Tahoma,Arial;border:3px solid;border-color:#fff #000 #000 #fff}
+.st i{width:24px;height:22px;background:conic-gradient(#f00 0 25%,#0a0 0 50%,#00f 0 75%,#ff0 0)}
+.url{margin-left:auto;height:calc(var(--task) - 12px);padding:0 16px;display:flex;align-items:center;font:var(--urlf) "Press Start 2P",monospace;border:3px solid;border-color:#808080 #fff #fff #808080;color:#000}
+</style></head>
+<body>
+<div id="bg"></div>
+<div class="top" id="top"><img src="logo.png" alt="Choose Your Destiny"><div class="tag">EVERYTHING AT CHOOSE YOUR DESTINY · DEC 2026</div></div>
+<div class="grid" id="grid"></div>
+<div class="task"><div class="st"><i></i>Start</div><div class="url">CHOOSEYOURDESTINY.US</div></div>
+<script>
+const O=[
+ ['HACK_THE_MATRIX.EXE','📘','The Metaphysical Dayplanner','The book + the 31-day course ($33): codes, classes, journal.',''],
+ ['TRANSMISSIONS.EXE','📡','Daily Transmissions','Each day’s codes & videos, posted daily.','FREE'],
+ ['THE_ZODIAC.EXE','♐','The Zodiac','A new episode every day. Now: Sagittarius → Capricorn Dec 22.','FREE'],
+ ['SUBLIMINALS.EXE','🌙','Sleep Subliminals','8-hour sleep subliminals with solfeggio tones.','FREE'],
+ ['FACE_READING.EXE','🧿','Face Reading','Chinese, Western & Samudrika traditions. Brutally honest.','FREE'],
+ ['PSYCHIC_GAMES.EXE','🔮','Psychic Games','Test your intuition. Climb the leaderboards.','FREE'],
+ ['ORACLE_ORB.EXE','🟣','Oracle Orb','Ask the orb a question.','FREE'],
+ ['THE_WALL.EXE','🧱','The Wall','Post intentions, petitions & wins with the community.','FREE'],
+ ['SESSIONS.EXE','📅','Spiritual Advice Sessions','Book a 1-on-1 session with Vic. 2027 bookings open.',''],
+ ['MERCH.EXE','👕','Merch','Tees, hoodies, jorts, hats, sweats, crystal rings & Shiva’s Eye.',''],
+ ['CRYSTALS.EXE','💎','Rings & Shiva’s Eye','Engraved crystal rings and Shiva’s Eye stones. $12.99.',''],
+ ['WALLPAPERS.EXE','📱','Wallpapers','Matrix & zodiac wallpapers, still and animated.','FREE'],
+ ['PROVISIONS.EXE','🌿','Earthy Provisions','Stones, herbs & the nations who knew them.','SOON'],
+];
+const V=new URLSearchParams(location.search).get('v')||'h';
+const g=document.getElementById('grid'),tp=document.getElementById('top');
+const set=(o)=>Object.entries(o).forEach(([k,v])=>document.body.style.setProperty('--'+k,v));
+let list=O;
+if(V==='h'){set({w:'1920px',h:'1080px',logo:'160px',tagsz:'18px',gap:'18px',tb:'38px',tbf:'14px',ig:'16px',pad:'14px',ic:'76px',h3:'18px',p:'18px',fr:'12px',task:'56px',stf:'20px',urlf:'14px'});
+ tp.style.top='18px';Object.assign(g.style,{left:'50px',right:'50px',top:'230px',bottom:'80px',gridTemplateColumns:'repeat(4,1fr)',gridTemplateRows:'repeat(3,1fr)'});list=O.filter(x=>x[0]!=='CRYSTALS.EXE')}
+else{set({w:'1080px',h:'1920px',logo:'200px',tagsz:'18px',gap:'16px',tb:'36px',tbf:'13px',ig:'14px',pad:'12px',ic:'70px',h3:'17px',p:'18px',fr:'12px',task:'64px',stf:'22px',urlf:'16px'});
+ tp.style.top='40px';Object.assign(g.style,{left:'34px',right:'34px',top:'300px',bottom:'100px',gridTemplateColumns:'repeat(2,1fr)',gridTemplateRows:'repeat(7,1fr)'});list=O.map(x=>x[0]==='MERCH.EXE'?[x[0],x[1],x[2],'Tees, hoodies, jorts, hats & sweats.',x[4]]:x).concat([['MORE.EXE','✨','And more','Bookings, client intake, leaderboards & new drops weekly.','']])}
+g.innerHTML=list.map(([f,ic,h,p,b])=>`<div class="w"><div class="t">${f}<i><b></b><b></b></i></div><div class="b"><div class="ic">${ic}</div><div class="tx"><h3>${h}</h3><p>${p}</p>${b?`<span class="free ${b==='SOON'?'soon':''}">${b==='SOON'?'COMING SOON':'FREE'}</span>`:''}</div></div></div>`).join('');
+</script></body></html>
