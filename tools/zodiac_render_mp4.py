@@ -1,4 +1,4 @@
-# zodiac_render_mp4.py — render a The Zodiac episode: pixel-engine HTML + one voice file + music -> MP4 (1080x1920).
+# zodiac_render_mp4.py — render a The Zodiac (or The Apothecary) episode: pixel-engine HTML + one voice file + music -> MP4 (1080x1920).
 # Same idea as htm_render_mp4.py: seeks the page frame by frame (window.setT) and screenshots it, so every frame is exact.
 # - Opens on a 0.6 s glow-logo flash (cyd-wordmark-glow-*.png in the folder), then straight into the hook.
 # - Scene cuts follow the narration: the voice script in the posts .md is split into paragraphs and sentences, and each
@@ -102,7 +102,7 @@ OVERLAY_CSS = """
 #zcap.pop{animation:none}
 """
 OVERLAY_JS = """([caps, splash, logo, tl]) => {
- const st = document.createElement('style'); st.textContent = %s; document.head.appendChild(st);
+ const st = document.createElement('style'); st.textContent = %s + (window.CAP_CSS || ''); document.head.appendChild(st);   // a show can bring its own caption style
  const sp = document.createElement('div'); sp.id = 'zsplash'; sp.innerHTML = '<img src="' + logo + '">'; document.body.appendChild(sp);
  const cp = document.createElement('div'); cp.id = 'zcap'; document.body.appendChild(cp);
  const img = sp.querySelector('img');
@@ -115,7 +115,8 @@ OVERLAY_JS = """([caps, splash, logo, tl]) => {
   } else sp.style.display = 'none';
   const seg = tl.find(x => t >= x[0] && t < x[1]) || tl[tl.length - 1];
   if (seg[2] === 'bump') { cp.innerHTML = ''; return; }            // the bump card already shows the line, big
-  cp.style.top = /promo|end/.test(seg[2]) ? '1560px' : '1340px';  // no dialog box on promo/end cards: sit lower
+  const CT = window.CAP_TOP || {};                                     // a show can set its own caption heights
+  cp.style.top = /promo|end/.test(seg[2]) ? (CT.low || '1560px') : (CT.main || '1340px');  // no dialog box on promo/end cards: sit lower
   const c = caps.find(c => t >= c[0] && t < c[1]);
   if (!c) { cp.innerHTML = ''; return; }
   const box = '<span class="b">' + (c[3] ? '<span class="e">' + c[3] + '</span>' : '') + c[2].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';

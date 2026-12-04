@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Apothecary · Ep 1 · Turquoise 20261204</title>
+<meta name="viewport" content="width=1080">
+<style>
+/* ===== Windows 95 look, 1080×1920 ===== */
+:root{--teal:#008080;--face:#c0c0c0;--hi:#ffffff;--lo:#808080;--dk:#000000;--navy:#000080;--tq:#3fd0c0;--tq2:#1aa89a;--gold:#ffd86b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--teal);font-family:"Microsoft Sans Serif",Tahoma,"Liberation Sans",Arial,sans-serif;color:#000}
+.bevel{background:var(--face);border:4px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -4px -4px 0 var(--lo),inset 4px 4px 0 #dfdfdf}
+.sunk{background:#fff;border:4px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 4px 4px 0 var(--dk)}
+.win{position:absolute;left:60px;right:60px}
+.tb{height:64px;background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:bold;font-size:34px;display:flex;align-items:center;padding:0 10px 0 16px;letter-spacing:.5px}
+.tb .ico{width:36px;height:36px;margin-right:14px;background:var(--tq);border:3px solid #fff;transform:rotate(45deg) scale(.8)}
+.tb .bt{margin-left:auto;display:flex;gap:6px}
+.tb .bt span{width:46px;height:42px;font-size:28px;line-height:34px;text-align:center;color:#000}
+.body{padding:26px}
+.scene{position:absolute;inset:0;display:none}.scene.on{display:block}
+/* desktop + taskbar (always) */
+#desk{position:absolute;inset:0}
+.icons{position:absolute;left:40px;top:60px;display:flex;flex-direction:column;gap:46px}
+.icon{width:170px;text-align:center;color:#fff;font-size:26px;text-shadow:2px 2px 0 #000}
+.icon i{display:block;width:96px;height:84px;margin:0 auto 10px;image-rendering:pixelated}
+.i-pc{background:linear-gradient(#c0c0c0,#c0c0c0) 10px 6px/76px 54px no-repeat,linear-gradient(#000080,#000080) 16px 12px/64px 42px no-repeat,linear-gradient(#808080,#808080) 30px 62px/36px 18px no-repeat}
+.i-bin{background:linear-gradient(#e0e0e0,#9a9a9a) 22px 10px/52px 70px no-repeat}
+.i-ap{background:radial-gradient(circle at 50% 55%,var(--tq) 0 30px,transparent 31px),linear-gradient(#7b5b2a,#7b5b2a) 26px 6px/44px 14px no-repeat}
+.task{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;gap:12px;padding:0 12px;border-top:4px solid #fff}
+.start{height:68px;padding:0 20px;display:flex;align-items:center;gap:12px;font-weight:bold;font-size:32px}
+.start i{width:36px;height:32px;background:conic-gradient(#f00 0 25%,#0a0 0 50%,#00f 0 75%,#ff0 0)}
+.tbtn{height:68px;flex:1;max-width:420px;display:flex;align-items:center;padding:0 18px;font-size:28px;font-weight:bold;white-space:nowrap;overflow:hidden}
+.clock{margin-left:auto;height:68px;padding:0 22px;display:flex;align-items:center;font-size:28px}
+/* title */
+#ttl .win{top:520px}
+#ttlName{font-size:110px;font-weight:bold;line-height:1.02;letter-spacing:2px;color:var(--navy);margin:8px 0 26px}
+#ttlWho{font-size:30px;letter-spacing:6px;color:#444}
+.prog{height:64px;padding:6px;display:flex;gap:6px;margin-top:20px}
+.prog b{width:34px;background:var(--navy)}
+#ttlLine{margin-top:24px;font-size:34px;min-height:84px;font-family:"Liberation Mono",monospace}
+/* main: properties */
+#main .win{top:110px;bottom:150px}
+.tabs{display:flex;gap:4px;padding:18px 22px 0}
+.tab{padding:12px 24px;font-size:30px;border:4px solid;border-color:#fff #000 transparent #fff;background:var(--face);position:relative;top:4px}
+.tab.on{top:0;padding-bottom:18px;font-weight:bold;z-index:2}
+.panel{margin:0 22px;padding:28px;min-height:1180px;position:relative}
+.stone{width:100%;height:470px;display:flex;align-items:center;justify-content:center}
+.row{display:flex;font-size:31px;padding:9px 0;border-bottom:2px dotted #888}
+.row b{width:330px;flex:none}
+#pageTxt{margin-top:22px;font-size:40px;line-height:1.32;min-height:300px}
+#src{position:absolute;left:28px;right:28px;bottom:22px;font-size:22px;color:#333;letter-spacing:.5px}
+/* bump: error dialog */
+#bump .win{top:640px;left:110px;right:110px}
+.err{display:flex;gap:30px;align-items:flex-start;padding:40px 34px}
+.err .x{flex:none;width:110px;height:110px;border-radius:50%;background:#e00;color:#fff;font-size:84px;font-weight:bold;text-align:center;line-height:104px;border:4px solid #800}
+#bumpTxt{font-size:54px;font-weight:bold;line-height:1.2}
+.ok{display:block;margin:10px auto 34px;width:220px;height:76px;font-size:34px;text-align:center;line-height:64px;outline:3px dotted #000;outline-offset:-14px}
+/* promo */
+#promo1 .win{top:420px}
+.promo h2{font-size:64px;color:var(--navy);margin-bottom:14px}
+.promo p{font-size:36px;line-height:1.35;margin-bottom:26px}
+.promo .go{display:inline-block;padding:18px 34px;font-size:36px;font-weight:bold}
+.ring{width:300px;height:300px;margin:10px auto 30px;border-radius:50%;border:34px solid var(--gold);box-shadow:0 0 0 6px #8a6d1d inset,0 0 0 6px #8a6d1d;position:relative}
+.ring:after{content:'';position:absolute;left:50%;top:-80px;width:110px;height:110px;margin-left:-55px;border-radius:24px;background:radial-gradient(circle at 35% 35%,#7fb3ff,#1f3fae 60%,#0b1a5a);transform:rotate(45deg);border:6px solid #8a6d1d}
+/* end: shutdown */
+#end{background:#000}
+#end .shut{position:absolute;left:0;right:0;top:420px;text-align:center;color:#ff9a3c;font-size:64px;line-height:1.3;font-weight:bold;letter-spacing:1px}
+#endTxt{position:absolute;left:80px;right:80px;top:820px;text-align:center;color:#fff;font-size:34px;line-height:1.55;font-family:"Liberation Mono",monospace}
+#endTxt b{color:var(--tq)}
+</style></head><body>
+<div id="desk">
+ <div class="icons"><div class="icon"><i class="i-pc"></i>My Computer</div><div class="icon"><i class="i-bin"></i>Recycle Bin</div><div class="icon"><i class="i-ap"></i>Apothecary</div></div>
+ <div class="task bevel"><div class="start bevel"><i></i>Start</div><div class="tbtn bevel" id="tbtn">APOTHECARY.EXE</div><div class="clock sunk" id="clk" style="background:var(--face);box-shadow:none">6:00 PM</div></div>
+</div>
+
+<div class="scene" id="ttl"><div class="win bevel"><div class="tb"><i class="ico"></i>APOTHECARY.EXE<div class="bt"><span class="bevel">_</span><span class="bevel">□</span><span class="bevel">×</span></div></div>
+ <div class="body"><div id="ttlWho"></div><div id="ttlName"></div><div style="font-size:28px">Loading <span id="ttlFile"></span>…</div>
+ <div class="prog sunk" id="prog"></div><div id="ttlLine"></div></div></div></div>
+
+<div class="scene" id="main"><div class="win bevel"><div class="tb"><i class="ico"></i><span id="mainTitle"></span><div class="bt"><span class="bevel">?</span><span class="bevel">×</span></div></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="panel bevel"><div class="stone" id="art"></div><div id="rows"></div><div id="pageTxt"></div><div id="src"></div></div></div></div>
+
+<div class="scene" id="bump"><div class="win bevel"><div class="tb">Apothecary<div class="bt"><span class="bevel">×</span></div></div>
+ <div class="err"><div class="x">×</div><div id="bumpTxt"></div></div><div class="ok bevel">OK</div></div></div>
+
+<div class="scene" id="promo1"><div class="win bevel"><div class="tb"><i class="ico"></i>SHOP.EXE<div class="bt"><span class="bevel">_</span><span class="bevel">□</span><span class="bevel">×</span></div></div>
+ <div class="body promo" id="promoBody"></div></div></div>
+
+<div class="scene" id="end"><div class="shut">It’s now safe to turn off<br>your computer.</div><div id="endTxt"></div></div>
+
+<script>
+/* ==== EPISODE CONFIG (edit this block for each new episode) ==== */
+window.EPV={
+ who:'THE APOTHECARY · STONES',
+ name:'EP 1<br>TURQUOISE',
+ file:'TURQUOISE.EXE',
+ titleLine:'C:\\APOTHECARY> run turquoise',
+ tabs:['General','Southwest','Nations','World'],
+ rows:[['Mineral','copper · aluminium · water'],['Hardness','5–6 (Mohs)'],['Colour','blue: copper · green: iron'],['Birthstone','December']],
+ pages:['Copper, aluminium and water, locked into stone. Blue from the copper, green where iron slips in.',
+        'Cerrillos Hills, New Mexico: Ancestral Puebloans mined it for centuries. One of North America’s largest ancient mines.',
+        'Diné: Tsoodził, the sacred mountain of the south, is adorned with turquoise. Zuni artists set it in needlepoint inlay.',
+        'Aztec mosaic masks. Nishapur, Persia: 2,000 years of mining. Europe named it for its road: the “Turkish stone”.'],
+ pageOf:[0,1,2,2,3,3],
+ src:'SOURCES · POGUE, THE TURQUOIS (1915) · KUNZ, GEMS AND PRECIOUS STONES OF NORTH AMERICA (1890)',
+ art:'stone', artColors:['#3fd0c0','#1aa89a','#7ee8d8'],
+ bump:['EMPIRES FALL.','THE STONE STAYS.'],
+ promoHTML:'<div class="ring"></div><h2>Crystals & rings</h2><p>Engraved crystal rings and stones, made for the ones who carry their stones with them.</p><span class="go bevel">Open the shop ▸</span>',
+ endHTML:'THE APOTHECARY · EP 1 · TURQUOISE<br><br>SOURCES<br>POGUE · THE TURQUOIS (1915)<br>KUNZ · GEMS & PRECIOUS STONES OF N. AMERICA (1890)<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY'
+};
+</script>
+<script>
+(function(){
+const V=window.EPV,$=id=>document.getElementById(id);
+let TL=[[0,6,'ttl'],[6,40,'main'],[40,44,'bump'],[44,48,'promo1'],[48,56,'end']];
+window.setTL=tl=>{TL=tl};
+const typed=(s,t0,t)=>t<t0?'':s.slice(0,Math.floor((t-t0)*38));
+// static content
+$('ttlWho').textContent=V.who;$('ttlName').innerHTML=V.name;$('ttlFile').textContent=V.file;$('mainTitle').textContent=V.file.replace('.EXE','')+' Properties';
+$('tbtn').textContent=V.file;$('promoBody').innerHTML=V.promoHTML;$('endTxt').innerHTML=V.endHTML;$('src').textContent=V.src;
+$('rows').innerHTML=V.rows.map(r=>'<div class="row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
+$('tabs').innerHTML=V.tabs.map((x,i)=>'<div class="tab'+(i?'':' on')+'">'+x+'</div>').join('');
+// stone art (SVG, faceted with veins)
+function stoneSVG(t,k){const c=V.artColors;const wob=Math.sin(t*1.6)*6;let veins='';for(let i=0;i<7;i++){const y=60+i*42+Math.sin(t+i)*4;veins+='<path d="M'+(70+i*9)+' '+y+' q60 '+(-20+i*7)+' 120 0 t130 '+(10-i*3)+'" stroke="#2b2b2b" stroke-width="5" fill="none" opacity=".55"/>'}
+ return '<svg viewBox="0 0 420 380" width="560" height="470" style="image-rendering:pixelated;transform:translateY('+wob+'px)"><defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="'+c[2]+'"/><stop offset=".55" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient><clipPath id="cl"><polygon points="70,120 150,40 300,50 380,150 350,300 210,350 90,300 40,200"/></clipPath></defs>'+
+ '<polygon points="70,120 150,40 300,50 380,150 350,300 210,350 90,300 40,200" fill="url(#g)" stroke="#000" stroke-width="8"/><g clip-path="url(#cl)">'+veins+'</g>'+
+ '<polygon points="150,40 210,150 70,120" fill="#fff" opacity=".18"/><polygon points="300,50 210,150 380,150" fill="#000" opacity=".08"/>'+
+ '<rect x="'+(60+((t*120)%360))+'" y="40" width="18" height="300" fill="#fff" opacity=".35" clip-path="url(#cl)"/></svg>'}
+let lastArt=-1;
+window.setT=function(t){
+ const seg=TL.find(x=>t>=x[0]&&t<x[1])||TL[TL.length-1];const scene=seg[2];
+ document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===scene||(scene.startsWith('promo')&&s.id==='promo1')));
+ $('desk').style.display=scene==='end'?'none':'block';
+ const L=window.LINES||{};
+ if(scene==='ttl'||scene==='title'){$('ttl').classList.add('on');const p=Math.min(1,(t-seg[0])/Math.max(1,(seg[1]-seg[0])*0.8));const n=Math.round(p*24);$('prog').innerHTML='<b></b>'.repeat(n);$('ttlLine').textContent=typed(V.titleLine,(L.t1||0.4),t)}
+ if(scene==='myth'||scene==='main'){$('main').classList.add('on');const ms=L.ms||[seg[0]+0.4,1e9];let si=0;for(let i=0;i<ms.length;i++)if(t>=ms[i]-0.3)si=i;const pg=Math.min(V.pageOf[Math.min(si,V.pageOf.length-1)],V.pages.length-1);
+  document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('on',i===pg));$('rows').style.display=pg===0?'block':'none';
+  const ps=ms[V.pageOf.indexOf(pg)]||seg[0]+0.4;$('pageTxt').textContent=typed(V.pages[pg],ps,t);
+  const k=Math.floor(t*12);if(k!==lastArt){$('art').innerHTML=stoneSVG(t,pg);lastArt=k}}
+ if(scene==='bump'){const b1=L.b1||seg[0]+0.3,b2=L.b2||1e9;$('bumpTxt').textContent=typed(V.bump[0],b1,t)+(V.bump[1]&&t>=b2-0.1?' '+typed(V.bump[1],b2,t):'')}
+ const m=Math.floor(t)%60;$('clk').textContent='6:'+String(m).padStart(2,'0')+' PM';
+};
+// map Zodiac scene names onto ours so the same render tool works
+const _setTL=window.setTL;window.setTL=tl=>_setTL(tl.map(x=>[x[0],x[1],x[2]==='title'?'ttl':x[2]==='myth'?'main':x[2]]));
+window.CAP_TOP={main:'1590px',low:'1590px'};
+window.CAP_CSS=`#zcap .b{display:inline-block;max-width:900px;padding:18px 28px;background:#ffffe1;border:4px solid #000;box-shadow:8px 8px 0 rgba(0,0,0,.45);text-align:center;font:bold 46px/1.3 Tahoma,"Liberation Sans",Arial,sans-serif;color:#000}
+#zcap .b:empty{display:none}
+#zcap .e{font:56px/1 'Noto Color Emoji';margin-right:16px;vertical-align:-6px}`;
+if(!/video=1/.test(location.search)){let t0=performance.now();(function loop(){setT((performance.now()-t0)/1000%56);requestAnimationFrame(loop)})()}else setT(0);
+})();
+</script>
+</body></html>
