@@ -1,8 +1,8 @@
-# The Apothecary (working title)
+# Earthy Provisions
 
 Daily stones & herbs show in a Windows 95 style that matches the "program window" carousel on chooseyourdestiny.us.
 Same pipeline as The Zodiac: one folder per episode (`*.html` episode page, `*-posts-*.md` with caption + voice script, music `.m4a`, `cyd-wordmark-glow-*.png`).
-Render with `python3 tools/zodiac_render_mp4.py apothecary/<folder> <voice file> <out.mp4>` (the page brings its own Win95 caption style).
+Render with `python3 tools/zodiac_render_mp4.py earthy-provisions/<folder> <voice file> <out.mp4>` (the page brings its own Win95 caption style).
 
 Rules for every episode: name the nation or tradition behind every use; history and lore only, never health advice; credit the source on screen; handle sacred plants with care or leave them out.
 

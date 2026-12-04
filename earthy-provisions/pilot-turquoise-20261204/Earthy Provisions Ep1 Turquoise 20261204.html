@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>The Apothecary · Ep 1 · Turquoise 20261204</title>
+<html lang="en"><head><meta charset="utf-8"><title>Earthy Provisions · Ep 1 · Turquoise 20261204</title>
 <meta name="viewport" content="width=1080">
 <style>
-/* ===== The Apothecary · Windows 95 workstation × PC-98 dashboard · 1080×1920 ===== */
+/* ===== Earthy Provisions · Windows 95 workstation × PC-98 dashboard · 1080×1920 ===== */
 :root{--face:#c0c0c0;--hi:#fff;--lo:#808080;--dk:#000;--navy:#000080;--sky:#1084d0;--ink:#101010;--tq:#3fd0c0;--gold:#ffd86b;--amber:#ff9a3c}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#004f4f;font-family:Tahoma,"Microsoft Sans Serif","Liberation Sans",Arial,sans-serif;color:var(--ink)}
@@ -86,7 +86,7 @@ canvas{image-rendering:pixelated;display:block}
 <div id="dlg"><div id="spk"></div><div id="big"></div><div id="line"></div><div id="cur">▼</div><div id="srcl"></div></div>
 <div id="task"><div class="tbn st"><i></i>Start</div><div class="tbn dn" id="tb1"></div><div class="tbn">LOCATOR.EXE</div><div class="tbn" id="clk"></div></div>
 <div class="ov" id="oLoad"><div class="w" id="load"><div class="t"><i class="ic"></i>Opening file…</div><div id="loadTxt"></div><div class="bar sunk" id="lbar"></div></div></div>
-<div class="ov" id="oErr"><div class="dim"></div><div class="w" id="err"><div class="t"><i class="ic"></i>Apothecary<span class="bx"><i>×</i></span></div><div class="eb"><div class="x">×</div><div id="bumpTxt"></div></div><div class="btns"><span class="f">OK</span><span>Details &gt;&gt;</span></div></div></div>
+<div class="ov" id="oErr"><div class="dim"></div><div class="w" id="err"><div class="t"><i class="ic"></i>Provisions<span class="bx"><i>×</i></span></div><div class="eb"><div class="x">×</div><div id="bumpTxt"></div></div><div class="btns"><span class="f">OK</span><span>Details &gt;&gt;</span></div></div></div>
 <div class="ov" id="oShop"><div class="dim"></div><div class="w" id="shop"><div class="t"><i class="ic"></i>SHOP.EXE · chooseyourdestiny.us<span class="bx"><i>_</i><i>□</i><i>×</i></span></div><div id="shopBody"></div></div></div>
 <div class="ov" id="oShut"><div class="dim"></div><div class="w" id="shut"><div class="t"><i class="ic"></i>Shut Down Windows<span class="bx"><i>×</i></span></div>
  <div class="rad"><div style="margin-bottom:18px">Are you sure you want to:</div><div><i class="on"></i>Shut down the computer?</div><div><i></i>Restart the computer?</div><div><i></i>Restart in MS-DOS mode?</div></div><div class="btns"><span class="f">Yes</span><span>No</span></div></div></div>
@@ -95,8 +95,8 @@ canvas{image-rendering:pixelated;display:block}
 <script>
 /* ==== EPISODE CONFIG (edit this block for each new episode) ==== */
 window.EPV={
- show:'THE APOTHECARY', ep:1, name:'TURQUOISE', file:'TURQUOISE.BMP', kind:'STONES',
- titleLine:'C:\\APOTHECARY> open turquoise.bmp',
+ show:'EARTHY PROVISIONS', ep:1, name:'TURQUOISE', file:'TURQUOISE.BMP', kind:'STONES',
+ titleLine:'C:\\PROVISIONS> open turquoise.bmp',
  fields:[['SPECIMEN','TQ-001'],['CLASS','phosphate'],['SYSTEM','triclinic'],['MOHS','5–6'],['S.G.','2.6–2.9'],['R.I.','1.61–1.65']],
  vstat:['turquoise.bmp','160×100 · 16 col','zoom 600%'],
  palette:['#06231f','#0d4a43','#14706a','#1aa89a','#3fd0c0','#8ff0e0','#e8fffb'], matrix:['#2a1a10','#5a4026'],
@@ -192,7 +192,7 @@ window.setT=function(t){
  const pi=scene==='myth'?Math.min(V.pageOf[Math.min(si,V.pageOf.length-1)],V.pages.length-1):V.pages.length-1,P=V.pages[pi];
  if(redraw){drawStone(t,SH);drawLoc(P.view,P.pts.length?P.pts:['cer'],t,P.pts[P.pts.length-1]||null)}
  props(P);
- if(scene==='myth'){setCmd(P.cmd);$('spk').textContent='APOTHECARY · '+P.ptitle.toUpperCase();const ps=ms[V.pageOf.indexOf(pi)]||seg[0]+0.4;$('line').textContent=typed(P.text,ps,t)}
+ if(scene==='myth'){setCmd(P.cmd);$('spk').textContent='PROVISIONS · '+P.ptitle.toUpperCase();const ps=ms[V.pageOf.indexOf(pi)]||seg[0]+0.4;$('line').textContent=typed(P.text,ps,t)}
  if(scene==='bump'){$('oErr').classList.add('on');setCmd('LORE');const b1=L.b1||seg[0]+0.3,b2=L.b2||1e9;$('bumpTxt').textContent=typed(V.bump[0],b1,t)+(V.bump[1]&&t>=b2-0.1?' '+typed(V.bump[1],b2,t):'');$('spk').textContent='SYSTEM';$('line').textContent='A fatal truth has occurred.'}
  if(/^promo/.test(scene)){$('oShop').classList.add('on');setCmd('SHOP');if(redraw)drawRing(t);$('spk').textContent='SHOP';$('line').textContent='Crystals & engraved rings · '+V.shop.price}
  if(scene==='end'){setCmd('SOURCES');if(sp<0.3){$('oShut').classList.add('on');$('spk').textContent='SYSTEM';$('line').textContent='Saving your session…'}else{$('black').style.display='block';$('bsPct').textContent=Math.min(100,Math.round((sp-0.3)/0.6*100))+'% complete'}}
