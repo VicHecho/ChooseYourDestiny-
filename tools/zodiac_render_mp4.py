@@ -1,6 +1,6 @@
 # zodiac_render_mp4.py — render a The Zodiac episode: pixel-engine HTML + one voice file + music -> MP4 (1080x1920).
 # Same idea as htm_render_mp4.py: seeks the page frame by frame (window.setT) and screenshots it, so every frame is exact.
-# - Opens on the glow Choose Your Destiny logo splash (cyd-wordmark-glow-*.png in the folder).
+# - Opens on a 0.6 s glow-logo flash (cyd-wordmark-glow-*.png in the folder), then straight into the hook.
 # - Scene cuts follow the narration: the voice script in the posts .md is split into paragraphs and sentences, and each
 #   sentence start is snapped to the nearest pause heard in the voice file.
 # - Burned-in captions with emojis, timed to the same sentence map.
@@ -12,8 +12,8 @@ from playwright.async_api import async_playwright
 
 folder, voice, out = (os.path.abspath(a) for a in sys.argv[1:4])
 fps = int(sys.argv[4]) if len(sys.argv) > 4 else 30
-SPLASH, TAIL, WORKERS = 2.4, 3.2, 4
-LEAD = SPLASH + 0.5                                                   # voice starts just after the logo splash
+SPLASH, TAIL, WORKERS = 0.6, 3.2, 4                                  # short logo flash; the hook comes right after (first seconds decide retention)
+LEAD = SPLASH + 0.15                                                  # voice starts as the flash clears
 html = glob.glob(folder + '/*.html')[0]
 md = open(glob.glob(folder + '/*-posts-*.md')[0], encoding='utf-8').read()
 music = sorted(glob.glob(folder + '/*.m4a') + glob.glob(folder + '/*.wav'))[0]
@@ -109,8 +109,8 @@ OVERLAY_JS = """([caps, splash, logo, tl]) => {
  window.__ov = t => {
   if (t < splash) {                                  // neon flicker on, slow push, fade out
    sp.style.display = 'flex';
-   const on = t < 0.25 ? 0 : t < 0.32 ? 1 : t < 0.40 ? 0.15 : t < 0.47 ? 1 : t < 0.52 ? 0.4 : 1;
-   const out = t > splash - 0.45 ? Math.max(0, (splash - t) / 0.45) : 1;
+   const on = t < 0.04 ? 0 : t < 0.10 ? 1 : t < 0.14 ? 0.3 : 1;          // quick neon flicker
+   const out = t > splash - 0.2 ? Math.max(0, (splash - t) / 0.2) : 1;
    img.style.opacity = on; sp.style.opacity = out; img.style.transform = 'scale(' + (1 + 0.05 * t / splash) + ')';
   } else sp.style.display = 'none';
   const seg = tl.find(x => t >= x[0] && t < x[1]) || tl[tl.length - 1];

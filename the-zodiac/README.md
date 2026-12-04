@@ -15,7 +15,7 @@ Render each episode at **6:00 AM ET on its air day** (the folder date), push it 
 
 1. Read the **Voice script** in the posts .md and make **one** voice file with the regular Hack The Matrix voice and settings (same as the HTM day videos). Read it as one take. Leave a full breath (about 1 second) between paragraphs and follow any pronunciation note in the script.
 2. Render: `python3 tools/zodiac_render_mp4.py the-zodiac/YYYY-MM-DD <voice file> <out.mp4>`
-   - Opens on the glow logo splash (2.4 s), then the episode.
+   - Opens on a quick glow-logo flash (0.6 s), then straight into the hook.
    - Scene cuts and the emoji captions follow the pauses in the voice. Video length = voice + about 6 s.
    - Music is ducked under the voice; final loudness is about -15 LUFS.
    - Needs the colour emoji font: `sudo apt install fonts-noto-color-emoji` (one time).
