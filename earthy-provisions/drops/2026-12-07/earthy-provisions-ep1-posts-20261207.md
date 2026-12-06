@@ -26,3 +26,6 @@ Utah juniper. One of the Earth's provisions.
 Grab the free Utah juniper wallpapers.
 
 Next time: smoke. How the Paiute, Shoshone and Washo burned juniper to clear sickness from a home. Only at Choose Your Destiny dot U.S
+
+## Cover
+earthy-provisions/covers/earthy-provisions-ep1-cover-20261207.jpg (approved; template tools/earthy-gen/cover_template_20261206.py)
