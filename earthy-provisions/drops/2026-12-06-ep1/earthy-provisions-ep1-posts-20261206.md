@@ -1,5 +1,5 @@
 # Earthy Provisions · Episode 1 posts
-Utah Juniper 1/7 · Meet the Tree · 2026-12-07
+Utah Juniper 1/7 · Meet the Tree · 2026-12-06
 
 ## Text posts
 
