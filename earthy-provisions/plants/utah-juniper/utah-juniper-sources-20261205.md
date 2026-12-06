@@ -25,3 +25,11 @@ Still needed: Cunningham's Juniper entry (astrology side); Culpeper's Juniper Bu
 - Job 30:4: juniper roots eaten in hard times (ep 5)
 - Psalm 120:4: "coals of juniper" (ep 2, smoke)
 - On-screen note: the KJV "juniper" is the Hebrew rotem, a desert broom (Retama raetam), not a true juniper.
+
+## Direction update (Vic, 2026-12-05 late)
+Quiet stretches get depth, not filler. Rotate per plant/episode:
+- Americas sky systems: Maya astrology parallels (full Indigenous sky series still saved for Sagittarius 2027)
+- Carlos Castaneda books (present as "Castaneda wrote"; their factual status is disputed)
+- Ignatius Donnelly, Atlantis: The Antediluvian World (1882) and Ragnarok: The Age of Fire and Gravel (1883), public domain; present as Donnelly's claims
+- Local folk use through time: urban legends, hoodoo, New Orleans practice, Southern gothic
+Juniper leads: gin and juniper (Prohibition, New Orleans), cedar-in-the-graveyard beliefs (Ozark/Southern, red cedar = a juniper), Mesoamerican junipers and incense-smoke parallels (copal)
