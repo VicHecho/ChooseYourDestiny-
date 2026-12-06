@@ -1,0 +1,16 @@
+# Utah Juniper (Juniperus osteosperma; old name J. utahensis) — source map
+Working notes, 2026-12-05. Paraphrased; Moerman's text is copyrighted, do not copy it verbatim.
+
+Master index: Moerman, Daniel E. *Native American Medicinal Plants: An Ethnobotanical Dictionary.* Timber Press, 2009 (8th printing 2021). Abridged from *Native American Ethnobotany* (1998). Medicinal uses only.
+
+| Nation | Moerman cite | Original source | Status |
+|---|---|---|---|
+| Havasupai | 171:206 | Weber & Seaman 1985, *Havasupai Habitat: A. F. Whiting's Ethnography of a Traditional Indian Culture*, Univ. of Arizona Press | Copyrighted: paraphrase + credit |
+| Hopi | 164:157 (as J. utahensis) | Vestal 1940, "Notes on a Collection of Plants from the Hopi Indian Region of Arizona Made by J. G. Owens in 1891," Botanical Museum Leaflets (Harvard) 8(8):153-168 | Status to check: paraphrase for now |
+| Hopi | 174:37 (as J. utahensis) | Whiting 1939, *Ethnobotany of the Hopi*, Museum of Northern Arizona Bulletin 15 | Status to check: paraphrase for now |
+| Dine (Navajo) | 76:152 | Hocking 1956, "Some Plant Materials Used Medicinally and Otherwise by the Navaho Indians in the Chaco Canyon, New Mexico," El Palacio 56:146-165 | Status to check: paraphrase for now |
+| Paiute, Shoshoni, Washo | 155:92-96 / 155:93-96 | Train, Henrichs & Archer 1941, *Medicinal Uses of Plants by Indian Tribes of Nevada*, USDA | US government work, public domain: original wording can be quoted |
+| Northern Paiute | 49:130 | Fowler 1989, *Willard Z. Park's Ethnographic Notes on the Northern Paiute of Western Nevada 1933-1940*, Univ. of Utah Press | Copyrighted: paraphrase + credit |
+
+Possible addition: Chamberlin 1911, *The Ethno-Botany of the Gosiute Indians of Utah* (Moerman no. 31; public domain). Check it for juniper.
+Still needed: Cunningham's Juniper entry (astrology side); Culpeper's Juniper Bush entry (European juniper, labeled as such).
