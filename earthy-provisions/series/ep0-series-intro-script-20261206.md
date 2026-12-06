@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Ep 0: Welcome to the Provisions
-Draft v7, 2026-12-06 (groups wording matches Ep 1) · target under 3:00 (~390 words) · awaiting Vic's OK
+Draft v8, 2026-12-06 (10-second promo tag added) · target under 3:00 (~390 words) · awaiting Vic's OK
 
 [BOOT-UP, 0:00]
 (Windows 95 startup chime. A desktop loads. Icons: Stones. Herbs. Cultures. One double-click.)
@@ -26,8 +26,13 @@ We tell the story. What you do with a plant is on you and whoever you trust to g
 [FIRST FILE, 2:20]
 Our first file: a gray, twisted tree that holds the desert hillsides together. Seven groups. Seven episodes. The Utah juniper.
 (Cursor double-clicks: UTAH_JUNIPER.TXT)
-Open the files yourself at chooseyourdestiny.us.
 This is Earthy Provisions.
+
+[QUICK PROMOS, 2:35]  (about 10 seconds, three quick cards)
+(Card 1: the spinning book) Our book, Hack The Matrix.
+(Card 2: PROVISIONS.EXE desktop) The Earthy Provisions interactive experience.
+(Card 3: wallpapers sliding in) And free wallpapers.
+All at chooseyourdestiny.us.
 
 [ON-SCREEN SOURCES]
 Moerman, Native American Medicinal Plants (2009) · Train, Henrichs & Archer, Medicinal Uses of Plants by Indian Tribes of Nevada (USDA, 1941)
