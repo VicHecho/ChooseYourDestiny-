@@ -1,0 +1,35 @@
+# YouTube upload budget plan (Vic's rule, 2026-12-06)
+
+## Why
+On Dec 6 at 12:30 PM, YouTube refused Earthy Provisions Ep 1: "The user has exceeded the number of videos they may upload."
+That was the 11th upload in 24 hours. The channel's limit is roughly **10 uploads per rolling 24 hours**. Verifying the channel (youtube.com/verify) should raise it.
+
+## Normal day = 6 uploads (fits)
+| Slot (ET) | Upload |
+|---|---|
+| HTM day videos (via Choose_bot handoff) | Briefing, Vault, Expansion, Glitch = 4 |
+| 12:30 PM | Earthy Provisions = 1 |
+| 6:00 PM | The Zodiac = 1 |
+
+Spare: about 4 for promos, compilations and launches.
+
+## Priority when the budget is tight (highest first)
+1. Earthy Provisions episode (never dropped)
+2. The Zodiac episode (never dropped)
+3. HTM Briefing
+4. HTM Vault
+5. Promos / long videos (move them to a quieter day rather than drop a show)
+6. HTM Expansion: dropped from YouTube **second**
+7. HTM Glitch: dropped from YouTube **first** (it recaps the day, so it's the one to give up)
+
+A dropped HTM video still goes to Instagram, TikTok, Threads and Facebook. Only YouTube is skipped.
+
+## Who applies it
+- **Choose_bot social handoff** (scheduled task that puts HTM on YouTube/IG/TikTok) checks the rolling-24 h YouTube count before each HTM item. It drops Glitch, then Expansion, if adding it would reach 10.
+- **Launch days** (new show, Ep 0, big promos): Claude plans the extra uploads ahead and drops HTM Glitch (then Expansion) from YouTube that day.
+- If a show episode still gets refused, Claude reschedules it YouTube-only for the next morning (8:30 AM ET), when the window has cleared.
+
+## Dec 6 applied
+- HTM Day 6 Glitch (4 PM): YouTube removed.
+- HTM Day 6 Expansion (1 PM): YouTube moved to a YouTube-only post at 8:15 PM, after the window cleared.
+- Earthy Provisions Ep 1: YouTube retry Dec 7 at 8:30 AM.
