@@ -103,6 +103,7 @@ table.list{width:100%;border-collapse:collapse}
  .t .bx button.mx{display:none}
 }
 @media (prefers-reduced-motion:reduce){.dlg .cur{animation:none}}
+.btn[aria-pressed="true"]{border-color:#000 #fff #fff #000;background:#d4d4d4}
 </style>
 </head>
 <body>
@@ -171,6 +172,7 @@ const SPEC=[
    {t:'Kemet',ep:'j5',text:'Egypt’s embalmers used juniper. In a 26th-dynasty embalming workshop at Saqqara, chemists found juniper or cypress oil and tar in 60% of the jars tested. The “cedar oil” Herodotus described was likely juniper.',rows:[['Culture','Kemet (Ancient Egypt)'],['Site','Saqqara embalming workshop'],['Era','26th Dynasty'],['Use','embalming oils and tar'],['Trees','Mediterranean junipers, cousins'],['Record','Rageot et al., Nature 2023']],pts:['saqqara'],view:'world'},
    {t:'Mississippian',ep:'j6',text:'At Cahokia, builders raised circles of red cedar posts, a juniper cousin, that lined up with sunrise at the solstices and equinoxes. Archaeologists call it Woodhenge.',rows:[['Culture','Mississippian'],['Site','Cahokia, Illinois'],['Tree','red cedar, J. virginiana'],['First circle','24 posts, more added by 12s'],['Use','solar calendar']],pts:['cahokia'],view:'world'},
    {t:'Scripture',ep:'j1',text:'“As he lay and slept under a juniper tree, behold, then an angel touched him, and said unto him, Arise and eat.” 1 Kings 19:5. The Hebrew word is rotem, a desert broom, not a true juniper.',rows:[['Book','1 Kings 19:4–5 (KJV)'],['Who','Elijah, in the wilderness'],['Hebrew','rotem, a desert broom']],pts:[]}],
+  cut:'utah-juniper-cutout-20261206.webp',cutSrc:'Sargent, Manual of the Trees of North America (1905), coloured',
   src:'Moerman, Native American Medicinal Plants (2009) · Train, Henrichs & Archer, USDA (1941) · Rageot et al., Nature (2023) · Cahokia Mounds State Historic Site · KJV 1 Kings 19'},
 ];
 const PLACES={cer:[35.44,-106.12,'CERRILLOS'],tsoo:[35.24,-107.61,'TSOODZIŁ'],zuni:[35.07,-108.85,'ZUNI'],tenoch:[19.43,-99.13,'TENOCHTITLAN'],nish:[36.21,58.80,'NISHAPUR'],serabit:[29.04,33.46,'SERABIT'],saqqara:[29.87,31.22,'SAQQARA'],cahokia:[38.66,-90.06,'CAHOKIA'],
@@ -324,11 +326,12 @@ const OPEN={
 };
 function bindRows(root){root.querySelectorAll('tr.row').forEach(r=>{const go=()=>{if(r.dataset.s)openSpec(r.dataset.s,r.dataset.p)};r.ondblclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()};if(matchMedia('(hover:none)').matches)r.onclick=go})}
 function openSpec(id,place){const S=SPEC.find(s=>s.id===id);if(!S)return;let tab=0,page=0;
- const w=win('spec-'+id,S.file+' Properties','<div class="viewer"><div><div class="frame"><canvas class="stoneC" width="160" height="100"></canvas></div><div class="fields">'+S.fields.map(f=>'<div class="fld sunk"><b>'+f[0]+'</b>'+f[1]+'</div>').join('')+'</div></div>'+
+ const w=win('spec-'+id,S.file+' Properties','<div class="viewer"><div><div class="frame" style="position:relative"><canvas class="stoneC" width="160" height="100"></canvas>'+(S.cut?'<img class="cutImg" src="'+S.cut+'" alt="'+esc(S.name)+' specimen, after '+esc(S.cutSrc)+'" style="display:none;position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;background:#f0c98a">':'')+'</div>'+(S.cut?'<div style="display:flex;gap:6px;margin:6px 0"><button class="btn" data-vw="px" aria-pressed="true">Pixel</button><button class="btn" data-vw="sp" aria-pressed="false">Specimen</button></div>':'')+'<div class="fields">'+S.fields.map(f=>'<div class="fld sunk"><b>'+f[0]+'</b>'+f[1]+'</div>').join('')+'</div></div>'+
   '<div style="display:flex;flex-direction:column;min-height:0"><div class="tabs" role="tablist">'+S.tabs.map((t,i)=>'<button class="tab" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+(aired(t.ep)?'':'🔒 ')+t.t+'</button>').join('')+'</div><div class="panel" role="tabpanel"></div></div></div>'+
   '<div class="dlg" tabindex="0" aria-live="polite"><div class="who">EARTHY PROVISIONS · '+(S.kind==='Herb'?S.name.toUpperCase()+' · EP 1–7':'EP '+S.ep)+'</div><div class="txt"></div><div class="src">SOURCES · '+esc(S.src)+'</div><span class="cur">▼</span></div>',
   {w:820,h:560,x:90,y:24,stat:[S.file.toLowerCase(),'160×100 · 16 col','EP '+S.ep],init:w=>{
    (S.kind==='Herb'?drawHerb:drawStone)(w.querySelector('.stoneC'),S,S.ep*7);
+   w.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{const sp=b.dataset.vw==='sp';w.querySelector('.cutImg').style.display=sp?'block':'none';w.querySelectorAll('[data-vw]').forEach(x=>x.setAttribute('aria-pressed',x===b))});if(S.cut){const im=w.querySelector('.cutImg');im.style.display='block';w.querySelector('[data-vw=sp]').setAttribute('aria-pressed','true');w.querySelector('[data-vw=px]').setAttribute('aria-pressed','false')}
    const panel=w.querySelector('.panel'),txt=w.querySelector('.txt');let typer;
    const show=i=>{tab=i;const T=S.tabs[i];if(!aired(T.ep)){w.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panel.innerHTML='<div class="empty">🔒 This tab unlocks with '+epLabel(T.ep)+'.</div>';clearInterval(typer);txt.textContent='Coming up in '+epLabel(T.ep)+'. Watch for it.';return}w.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panel.innerHTML=T.rows.map(r=>'<div class="pr"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+(T.pts.length?'<p style="margin-top:8px"><button class="btn" data-loc>Plot in LOCATOR.EXE</button></p>':'');
     const lb=panel.querySelector('[data-loc]');if(lb)lb.onclick=()=>OPEN.locator(T.pts,T.view);
