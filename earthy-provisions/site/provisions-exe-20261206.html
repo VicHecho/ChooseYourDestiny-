@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVISIONS.EXE · Earthy Provisions · Choose Your Destiny</title>
+<style>
+/* PROVISIONS.EXE · the Earthy Provisions companion: a Windows 95 desktop of stones, herbs and the nations who used them.
+   Same look as the show: silver windows, navy title bars, teal desktop, PC-98 dialogue box, the shut-down screen with Vic's doodle. */
+:root{--face:#c0c0c0;--hi:#fff;--lo:#808080;--dk:#000;--navy:#000080;--sky:#1084d0;--ink:#101010;--desk:#007070;--tq:#3fd0c0;--amber:#ff9a3c;--gold:#d7a35a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--desk);font:13px/1.35 Tahoma,"Microsoft Sans Serif","Segoe UI",Arial,sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit}
+#desk{position:fixed;inset:0 0 40px 0;background:var(--desk) repeating-linear-gradient(0deg,transparent 0 26px,rgba(255,255,255,.03) 26px 27px),repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.03) 26px 27px)}
+#icons{position:absolute;left:8px;top:8px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,88px);gap:4px 10px;height:calc(100% - 16px)}
+.ico{width:84px;height:84px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;color:#fff;text-align:center;padding:4px}
+.ico canvas{width:36px;height:36px;image-rendering:pixelated}
+.ico span{font-size:12px;line-height:1.2;padding:1px 3px}
+.ico:focus-visible span,.ico.sel span{background:var(--navy);outline:1px dotted #fff}
+.ico:focus-visible{outline:none}
+.w{position:absolute;min-width:260px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -2px -2px 0 var(--lo),inset 2px 2px 0 #dfdfdf,4px 4px 0 rgba(0,0,0,.3);display:flex;flex-direction:column}
+.w.min{display:none}
+.t{height:24px;flex:none;background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff;font-weight:bold;display:flex;align-items:center;padding:0 3px 0 6px;gap:6px;cursor:move;user-select:none;white-space:nowrap;overflow:hidden}
+.w:not(.top) .t{background:linear-gradient(90deg,#808080,#b5b5b5);color:#d4d4d4}
+.t .tt{overflow:hidden;text-overflow:ellipsis}
+.t .bx{margin-left:auto;display:flex;gap:2px}
+.t .bx button{width:20px;height:18px;background:var(--face);border:2px solid;border-color:#fff #000 #000 #fff;color:#000;font-size:11px;line-height:12px;cursor:pointer;padding:0}
+.menu{display:flex;gap:14px;padding:3px 8px;flex:none}.menu u{text-decoration:underline}
+.body{flex:1;min-height:0;overflow:auto;padding:8px}
+.sunk{background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px 0 #000}
+.btn{min-width:76px;height:26px;padding:0 10px;background:var(--face);border:2px solid;border-color:#fff #000 #000 #fff;box-shadow:inset -1px -1px 0 var(--lo);cursor:pointer}
+.btn:active,.btn[aria-pressed=true]{border-color:#000 #fff #fff #000}
+.btn:focus-visible,.tab:focus-visible,.row:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.stat{display:flex;gap:3px;flex:none;padding:2px}.stat div{flex:1;padding:2px 6px;border:1px solid;border-color:var(--lo) #fff #fff var(--lo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* list view */
+table.list{width:100%;border-collapse:collapse}
+.list th{position:sticky;top:0;background:var(--face);text-align:left;font-weight:normal;padding:3px 6px;border:2px solid;border-color:#fff #000 #000 #fff}
+.list td{padding:3px 6px;white-space:nowrap}
+.list tr.row{cursor:pointer}.list tr.row:hover td,.list tr.row:focus td{background:var(--navy);color:#fff}
+.list td.dim{color:#777}
+/* properties */
+.tabs{display:flex;gap:0;padding:0 6px;flex:none;position:relative;top:2px;flex-wrap:wrap}
+.tab{padding:3px 10px;background:var(--face);border:2px solid;border-bottom:0;border-color:#fff #000 #000 #fff;margin-right:-2px;cursor:pointer;border-radius:3px 3px 0 0}
+.tab[aria-selected=true]{position:relative;top:-2px;padding-bottom:5px;z-index:1}
+.panel{border:2px solid;border-color:#fff #000 #000 #fff;margin:0 6px 6px;padding:10px;flex:1;min-height:0;overflow:auto}
+.pr{display:flex;padding:4px 0;border-bottom:1px dotted #999;gap:8px}.pr b{width:120px;flex:none;font-weight:normal;color:#333}
+.viewer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.frame{padding:6px;background:linear-gradient(#5b1b12,#8a2a1b);border:4px double var(--gold)}
+.frame canvas{width:100%;aspect-ratio:8/5;image-rendering:pixelated}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:8px}
+.fld{font-size:11px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fld b{color:#666;font-weight:normal;margin-right:5px}
+.dlg{margin-top:10px;background:#06061a;border:3px solid var(--gold);box-shadow:0 0 0 2px #000,0 0 0 4px #8a2a1b;padding:10px 12px 8px;color:#f2f2f2;font-family:"Courier New",monospace;min-height:96px;position:relative;cursor:pointer}
+.dlg .who{color:var(--amber);font-weight:bold;font-family:Tahoma,sans-serif;font-size:12px;margin-bottom:4px}
+.dlg .src{color:#8c8ca8;font-size:10px;margin-top:6px}
+.dlg .cur{position:absolute;right:10px;bottom:6px;color:var(--amber);animation:bl .8s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+/* locator */
+#locC{width:100%;aspect-ratio:2/1;image-rendering:pixelated;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+/* shop */
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.item{padding:8px;display:flex;flex-direction:column;gap:6px}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid;border-color:var(--lo) #fff #fff var(--lo)}
+.item .pr2{font-weight:bold;color:#006a5e;font-size:15px}
+.item a{color:var(--navy)}
+.item img.noimg{background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/8px 8px}
+/* recycle bin, notes */
+.note{padding:8px;font-family:"Courier New",monospace;white-space:pre-wrap}
+.empty{padding:16px;color:#555}
+/* taskbar */
+#task{position:fixed;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:4px;padding:3px;background:var(--face);border-top:2px solid #fff;z-index:9000}
+.tb{height:32px;padding:0 8px;display:flex;align-items:center;gap:6px;font-weight:bold;background:var(--face);border:2px solid;border-color:#fff #000 #000 #fff;cursor:pointer;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb.dn{border-color:#000 #fff #fff #000;background:repeating-conic-gradient(#d4d4d4 0 25%,#fff 0 50%) 0 0/2px 2px}
+.tb i{width:16px;height:16px;flex:none;background:conic-gradient(#f00 0 25%,#0a0 0 50%,#00f 0 75%,#ff0 0)}
+#tasks{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}
+#clk{padding:0 10px;height:32px;display:flex;align-items:center;border:2px solid;border-color:var(--lo) #fff #fff var(--lo);white-space:nowrap}
+#start{position:fixed;left:3px;bottom:40px;width:240px;display:none;z-index:9500;padding-left:28px}
+#start.on{display:block}
+#start::before{content:"PROVISIONS 95";position:absolute;left:0;top:0;bottom:0;width:28px;background:linear-gradient(0deg,var(--navy),var(--sky));color:#c0c0c0;font-weight:bold;font-size:16px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:right;padding:8px 4px}
+#start button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;background:none;border:0;text-align:left;cursor:pointer}
+#start button:hover,#start button:focus-visible{background:var(--navy);color:#fff;outline:none}
+#start hr{border:0;border-top:1px solid var(--lo);border-bottom:1px solid #fff;margin:3px 4px}
+/* shut down + black screen */
+#shade{position:fixed;inset:0;background:repeating-conic-gradient(rgba(0,0,0,.55) 0 25%,transparent 0 50%) 0 0/2px 2px;display:none;z-index:9800}
+#shade.on{display:block}
+#shut{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);z-index:9900;display:none}
+#shut.on{display:flex}
+.rad div{display:flex;align-items:center;gap:8px;margin:6px 0}
+.rad input{accent-color:#000}
+#black{position:fixed;inset:0;background:#000;color:#fff;z-index:10000;display:none;padding:clamp(24px,7vw,90px);overflow:auto;font-family:"Segoe UI",Tahoma,sans-serif}
+#black.on{display:block}
+#black img.d{width:clamp(240px,32vw,440px);margin-bottom:24px;display:block}
+#black h1{font-size:clamp(20px,3vw,34px);font-weight:300;max-width:900px;margin-bottom:18px}
+#black p{font-size:clamp(14px,1.6vw,18px);max-width:900px;margin:8px 0;color:#ddd}
+#pct{font-size:clamp(18px,2.4vw,26px);margin:20px 0}
+.qrrow{display:flex;gap:18px;align-items:flex-start;margin-top:18px;flex-wrap:wrap}
+.qrrow img{width:96px;height:96px;background:#fff;padding:4px}
+#black a{color:#9cf}
+@media (max-width:720px){
+ #icons{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,84px);grid-template-rows:none;height:auto;right:8px}
+ .w{left:4px!important;right:4px!important;top:6px!important;width:auto!important;height:calc(100% - 12px)!important}
+ .viewer{grid-template-columns:1fr}
+ .t .bx button.mx{display:none}
+}
+@media (prefers-reduced-motion:reduce){.dlg .cur{animation:none}}
+</style>
+</head>
+<body>
+<div id="desk" role="application" aria-label="PROVISIONS.EXE desktop">
+ <div id="icons"></div>
+</div>
+<div id="task">
+ <button class="tb" id="bStart" aria-haspopup="menu" aria-expanded="false"><i></i>Start</button>
+ <div id="tasks"></div>
+ <div id="clk"></div>
+</div>
+<div class="w" id="start" role="menu">
+ <button role="menuitem" data-open="stones">💎 Stones</button>
+ <button role="menuitem" data-open="herbs">🌿 Herbs</button>
+ <button role="menuitem" data-open="cultures">🏺 Cultures</button>
+ <button role="menuitem" data-open="locator">🧭 LOCATOR.EXE</button>
+ <button role="menuitem" data-open="find">🔎 Find Files…</button>
+ <button role="menuitem" data-open="episodes">📼 Episodes</button>
+ <button role="menuitem" data-open="shop">🛒 SHOP.EXE</button>
+ <button role="menuitem" data-open="readme">📄 README.TXT</button>
+ <hr>
+ <button role="menuitem" id="bShut">⏻ Shut Down…</button>
+</div>
+<div id="shade"></div>
+<div class="w top" id="shut" role="dialog" aria-modal="true" aria-labelledby="shutT">
+ <div class="t"><span class="tt" id="shutT">Shut Down Provisions</span><span class="bx"><button aria-label="Close" data-x>×</button></span></div>
+ <div class="body"><div class="rad" role="radiogroup" aria-label="Shut down options">
+  <div style="margin-bottom:10px">Are you sure you want to:</div>
+  <div><input type="radio" name="sd" id="sd1" checked><label for="sd1">Shut down the computer?</label></div>
+  <div><input type="radio" name="sd" id="sd2"><label for="sd2">Restart the computer?</label></div>
+  <div><input type="radio" name="sd" id="sd3"><label for="sd3">Restart in MS-DOS mode?</label></div></div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:14px"><button class="btn" id="sdYes">Yes</button><button class="btn" data-x>No</button></div></div>
+</div>
+<div id="black" role="dialog" aria-modal="true" aria-label="Shut down screen">
+ <img class="d" src="vic-doodle-20261204.png" alt="Vic's doodle">
+ <h1>Your mind ran into something old and needs to restart.</h1>
+ <p>We’re just collecting the sources, then we’ll be back tomorrow with a new episode.</p>
+ <div id="pct">0% complete</div>
+ <div class="qrrow"><img src="cyd-qr-20261204.png" alt="QR code for chooseyourdestiny.us">
+  <div><p>For every stone, herb and episode, visit <a href="https://chooseyourdestiny.us">chooseyourdestiny.us</a></p>
+  <p>If you call a support person, give them this info:</p>
+  <p><b>Stop code:</b> EMPIRES_FALL_THE_STONE_STAYS</p></div></div>
+ <p style="margin-top:28px"><button class="btn" id="bBoot" style="color:#000">Press any key to restart</button></p>
+</div>
+<script>
+/* ===== DATA (add one entry per episode; herbs arrive with Vic's book) ===== */
+const SPEC=[
+ {id:'turquoise',kind:'Stone',file:'TURQUOISE.BMP',name:'Turquoise',ep:1,code:'TQ-001',status:'Pilot',
+  fields:[['SPECIMEN','TQ-001'],['CLASS','phosphate'],['SYSTEM','triclinic'],['MOHS','5–6'],['S.G.','2.6–2.9'],['R.I.','1.61–1.65']],
+  palette:['#06231f','#0d4a43','#14706a','#1aa89a','#3fd0c0','#8ff0e0','#e8fffb'],matrix:['#2a1a10','#5a4026'],
+  tabs:[
+   {t:'General',text:'Copper, aluminium and water, locked into stone. Blue from the copper, green where iron slips in.',rows:[['Formula','CuAl₆(PO₄)₄(OH)₈·4H₂O'],['Colour','blue (copper), green (iron)'],['Lustre','waxy to subvitreous'],['Streak','white to greenish'],['Birthstone','December'],['Name','“Turkish stone”']],pts:[]},
+   {t:'Site',text:'Cerrillos Hills, New Mexico. Ancestral Puebloans mined turquoise here for centuries, one of the largest ancient mines in North America.',rows:[['Region','Cerrillos Hills, NM'],['Coords','35.44°N 106.12°W'],['Worked by','Ancestral Puebloans'],['Era','from c. 900 CE'],['Notable','Mt. Chalchihuitl mine']],pts:['cer'],view:'sw'},
+   {t:'Cultures',text:'Diné: Tsoodził, the sacred mountain of the south, is adorned with turquoise. Zuni artists set it in needlepoint inlay.',rows:[['Diné','Tsoodził · south · turquoise'],['Tsoodził','Mount Taylor, NM'],['Zuni','needlepoint inlay'],['Pueblo','Cerrillos mines']],pts:['cer','tsoo','zuni'],view:'sw'},
+   {t:'World',text:'The Mexica built mosaic masks of it. In Persia, the mines of Nishapur have run for 2,000 years. Europe named it for its road: the “Turkish stone”.',rows:[['Mexica (Aztec)','mosaic masks'],['Persia','Nishapur mines'],['Age','2,000+ years'],['Name','Fr. “turquoise”']],pts:['cer','tenoch','nish'],view:'world'},
+   {t:'Kemet',text:'In Kemet, miners cut turquoise from the Sinai at Serabit el-Khadim, where a temple honored Hathor, Lady of Turquoise.',rows:[['Culture','Kemet (Ancient Egypt)'],['Mines','Serabit el-Khadim, Sinai'],['Patron','Hathor, Lady of Turquoise'],['Use','jewelry, amulets, inlay']],pts:['serabit'],view:'world'}],
+  src:'Pogue, The Turquois (1915) · Kunz, Gems and Precious Stones of North America (1890)'},
+ {id:'juniper',kind:'Herb',file:'UTAH_JUNIPER.TXT',name:'Utah Juniper',ep:1,code:'UJ-001',status:'Ep 1 of 7',
+  fields:[['SPECIMEN','UJ-001'],['FAMILY','Cupressaceae'],['GENUS','Juniperus'],['SPECIES','osteosperma'],['OLD NAME','J. utahensis'],['SAYS','“cedar”']],
+  palette:['#1b2a24','#2f4a3c','#4a6b55','#6f8f74','#9db39a'],cone:['#5a7fa8','#a9c3dc'],
+  tabs:[
+   {t:'General',text:'Juniperus osteosperma: “bone seed,” for the hard seed inside each cone. Its older name was J. utahensis. Out west, most people just call it cedar.',rows:[['Name','osteo = bone · sperma = seed'],['Old name','Juniperus utahensis'],['Local name','cedar'],['“Berries”','fleshy seed cones'],['Seeds','usually one per cone'],['Range','Great Basin, Colorado Plateau']],pts:[]},
+   {t:'Tell apart',text:'Rocky Mountain juniper has thin, drooping twig tips. Utah juniper’s are stout and point out or up, and its cones are bigger. One-seed juniper has a resin gland on its leaves; Utah juniper does not.',rows:[['vs Rocky Mtn.','stout tips, bigger cones'],['vs One-seed','no leaf resin gland'],['Cones','blue-gray, waxy bloom']],pts:[]},
+   {t:'Great Basin',text:'In Nevada, Paiute, Shoshone and Washo burned its branches to clear a home after illness, and breathed the smoke for headaches and colds.',rows:[['Paiute','teas for cramps, colds, fevers; smoke for headaches'],['Northern Paiute','roasted-berry steam for pains'],['Shoshone','washes for measles and smallpox'],['Washo','smoke for headaches; branches burned after illness'],['Record','Train, Henrichs & Archer 1941 · Fowler 1989']],pts:['paiute','npaiute','shosh','washo'],view:'sw'},
+   {t:'Plateau',text:'On the Colorado Plateau, Hopi women drank a branch tea during confinement after birth. Diné ate the seeds for headaches and washed hair with it. Havasupai used green branches for colds.',rows:[['Hopi · hohu','branch tea after childbirth'],['Diné','seeds for headaches; hair wash'],['Havasupai','green branches for colds'],['Hualapai','joq'],['Ute','wah up’'],['Record','Vestal 1940 · Whiting 1939 · Hocking 1956 · Weber & Seaman 1985']],pts:['hopi','dine','havasu'],view:'sw'},
+   {t:'Kemet',text:'Egypt’s embalmers used juniper. In a 26th-dynasty embalming workshop at Saqqara, chemists found juniper or cypress oil and tar in 60% of the jars tested. The “cedar oil” Herodotus described was likely juniper.',rows:[['Culture','Kemet (Ancient Egypt)'],['Site','Saqqara embalming workshop'],['Era','26th Dynasty'],['Use','embalming oils and tar'],['Trees','Mediterranean junipers, cousins'],['Record','Rageot et al., Nature 2023']],pts:['saqqara'],view:'world'},
+   {t:'Mississippian',text:'At Cahokia, builders raised circles of red cedar posts, a juniper cousin, that lined up with sunrise at the solstices and equinoxes. Archaeologists call it Woodhenge.',rows:[['Culture','Mississippian'],['Site','Cahokia, Illinois'],['Tree','red cedar, J. virginiana'],['First circle','24 posts, more added by 12s'],['Use','solar calendar']],pts:['cahokia'],view:'world'},
+   {t:'Scripture',text:'“As he lay and slept under a juniper tree, behold, then an angel touched him, and said unto him, Arise and eat.” 1 Kings 19:5. The Hebrew word is rotem, a desert broom, not a true juniper.',rows:[['Book','1 Kings 19:4–5 (KJV)'],['Who','Elijah, in the wilderness'],['Hebrew','rotem, a desert broom']],pts:[]}],
+  src:'Moerman, Native American Medicinal Plants (2009) · Train, Henrichs & Archer, USDA (1941) · Rageot et al., Nature (2023) · Cahokia Mounds State Historic Site · KJV 1 Kings 19'},
+];
+const PLACES={cer:[35.44,-106.12,'CERRILLOS'],tsoo:[35.24,-107.61,'TSOODZIŁ'],zuni:[35.07,-108.85,'ZUNI'],tenoch:[19.43,-99.13,'TENOCHTITLAN'],nish:[36.21,58.80,'NISHAPUR'],serabit:[29.04,33.46,'SERABIT'],saqqara:[29.87,31.22,'SAQQARA'],cahokia:[38.66,-90.06,'CAHOKIA'],
+ paiute:[38.95,-118.80,'PAIUTE'],npaiute:[40.05,-119.60,'N. PAIUTE'],shosh:[39.25,-114.90,'SHOSHONE'],washo:[38.95,-119.75,'WASHO'],
+ hopi:[35.83,-110.38,'HOPI'],dine:[35.68,-109.05,'DINÉ'],havasu:[36.24,-112.69,'HAVASUPAI']};
+const VIEWS={sw:[-122,-102,31,43],world:[-130,80,0,60],all:[-170,180,-50,70]};
+const NATIONS=[
+ {n:'Kemet (Ancient Egypt)',spec:'turquoise',use:'Sinai turquoise mines; Hathor, Lady of Turquoise',place:'serabit'},
+ {n:'Kemet (Ancient Egypt)',spec:'juniper',use:'juniper oils and tar in embalming',place:'saqqara'},
+ {n:'Mississippian (Cahokia)',spec:'juniper',use:'red cedar posts of Woodhenge, a sun calendar',place:'cahokia'},
+ {n:'Paiute',spec:'juniper',use:'teas for cramps and colds; smoke for headaches',place:'paiute'},
+ {n:'Northern Paiute',spec:'juniper',use:'roasted-berry steam for pains',place:'npaiute'},
+ {n:'Shoshone',spec:'juniper',use:'washes for measles and smallpox',place:'shosh'},
+ {n:'Washo',spec:'juniper',use:'branches burned to clear a home after illness',place:'washo'},
+ {n:'Hopi',spec:'juniper',use:'branch tea after childbirth',place:'hopi'},
+ {n:'Diné (Navajo)',spec:'juniper',use:'seeds for headaches; hair wash',place:'dine'},
+ {n:'Havasupai',spec:'juniper',use:'green branches for colds',place:'havasu'},
+ {n:'Diné (Navajo)',spec:'turquoise',use:'Tsoodził, sacred mountain of the south, adorned with turquoise',place:'tsoo'},
+ {n:'Zuni',spec:'turquoise',use:'needlepoint and inlay jewelry',place:'zuni'},
+ {n:'Ancestral Puebloans',spec:'turquoise',use:'mined the Cerrillos Hills from c. 900 CE',place:'cer'},
+ {n:'Mexica (Aztec)',spec:'turquoise',use:'mosaic masks and shields',place:'tenoch'},
+ {n:'Persia',spec:'turquoise',use:'the Nishapur mines, 2,000+ years',place:'nish'}];
+const EPISODES=[
+ {f:'EP00_WELCOME.AVI',show:'Welcome to the Provisions',s:'',st:'Script in review'},
+ {f:'EP01_UTAH_JUNIPER.AVI',show:'Utah Juniper 1/7 · Meet the Tree',s:'juniper',st:'Script in review'},
+ {f:'EP02_UTAH_JUNIPER.AVI',show:'Utah Juniper 2/7 · Smoke',s:'juniper',st:'In research'},
+ {f:'EP03_UTAH_JUNIPER.AVI',show:'Utah Juniper 3/7 · Great Basin Medicine',s:'juniper',st:'In research'},
+ {f:'EP04_UTAH_JUNIPER.AVI',show:'Utah Juniper 4/7 · Colorado Plateau',s:'juniper',st:'In research'},
+ {f:'EP05_UTAH_JUNIPER.AVI',show:'Utah Juniper 5/7 · Daily Life',s:'juniper',st:'In research'},
+ {f:'EP06_UTAH_JUNIPER.AVI',show:'Utah Juniper 6/7 · Astrology',s:'juniper',st:'In research'},
+ {f:'EP07_UTAH_JUNIPER.AVI',show:'Utah Juniper 7/7 · Medical Astrology',s:'juniper',st:'In research'},
+ {f:'PILOT_TURQUOISE.AVI',show:'Turquoise (pilot)',s:'turquoise',st:'Pilot'}];
+const SHOP=[
+ {t:'“Choose Your Destiny” Engraved Crystal Rings',p:'$12.99',u:'https://chooseyourdestiny.us/products/choose-your-destiny-engraved-lapis-lazuli-crystal-rings',img:'https://cdn.shopify.com/s/files/1/0664/8178/2959/files/Screenshot_2025-09-01_at_5.38.27_PM.png?v=1756840014'},
+ {t:'Shiva’s Eye',p:'$12.99',u:'https://chooseyourdestiny.us/products/shivas-eye',img:'https://cdn.shopify.com/s/files/1/0664/8178/2959/files/il_fullxfull.4275807404_d2lh.jpg?v=1756697028'}];
+const BIN=[
+ ['HEALS_EVERYTHING.TXT','Deleted: health claims. Earthy Provisions shares history and lore only, never health advice.'],
+ ['NO_SOURCE.DOC','Deleted: lore without a source. Every use on screen names its book.'],
+ ['THEY_ALL_BELIEVED.TXT','Deleted: “they all believed…” Where possible, every use names the group it comes from.']];
+
+/* ===== tiny window manager ===== */
+const $=s=>document.querySelector(s),desk=$('#desk'),tasks=$('#tasks');let Z=10,openW={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function focusW(w){document.querySelectorAll('.w.top').forEach(x=>x.classList.remove('top'));w.classList.add('top');w.classList.remove('min');w.style.zIndex=++Z;tasks.querySelectorAll('.tb').forEach(b=>b.classList.toggle('dn',b.dataset.w===w.id))}
+function win(id,title,html,o={}){
+ if(openW[id]){focusW(openW[id]);if(o.update)o.update(openW[id]);return openW[id]}
+ const w=document.createElement('div');w.className='w';w.id=id;w.setAttribute('role','dialog');w.setAttribute('aria-label',title);
+ const n=Object.keys(openW).length;const dw=Math.min(o.w||460,innerWidth-24),dh=Math.min(o.h||360,innerHeight-60);
+ Object.assign(w.style,{left:Math.max(6,Math.min(innerWidth-dw-6,(o.x??120)+n*24))+'px',top:Math.max(6,Math.min(innerHeight-dh-50,(o.y??30)+n*24))+'px',width:dw+'px',height:dh+'px'});
+ w.innerHTML='<div class="t"><span class="tt">'+esc(title)+'</span><span class="bx"><button aria-label="Minimize" data-m>_</button><button class="mx" aria-label="Maximize" data-mx>□</button><button aria-label="Close" data-c>×</button></span></div>'+(o.menu?'<div class="menu">'+o.menu+'</div>':'')+'<div class="body">'+html+'</div>'+(o.stat?'<div class="stat">'+o.stat.map(s=>'<div>'+esc(s)+'</div>').join('')+'</div>':'');
+ desk.appendChild(w);openW[id]=w;
+ const tb=document.createElement('button');tb.className='tb';tb.dataset.w=id;tb.textContent=title;tasks.appendChild(tb);
+ tb.onclick=()=>{if(w.classList.contains('top')&&!w.classList.contains('min')){w.classList.add('min');tb.classList.remove('dn')}else focusW(w)};
+ w.addEventListener('pointerdown',()=>focusW(w));
+ w.querySelector('[data-c]').onclick=()=>{w.remove();tb.remove();delete openW[id];o.onClose&&o.onClose()};
+ w.querySelector('[data-m]').onclick=e=>{e.stopPropagation();w.classList.add('min');tb.classList.remove('dn')};
+ let saved=null;w.querySelector('[data-mx]').onclick=()=>{if(saved){Object.assign(w.style,saved);saved=null}else{saved={left:w.style.left,top:w.style.top,width:w.style.width,height:w.style.height};Object.assign(w.style,{left:'0px',top:'0px',width:innerWidth+'px',height:(innerHeight-40)+'px'})}o.onResize&&o.onResize(w)};
+ const t=w.querySelector('.t');t.addEventListener('pointerdown',e=>{if(e.target.closest('button')||innerWidth<=720)return;const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop;t.setPointerCapture(e.pointerId);
+  const mv=ev=>{w.style.left=Math.max(-w.offsetWidth+60,Math.min(innerWidth-60,ev.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-64,ev.clientY-sy))+'px'};
+  t.addEventListener('pointermove',mv);t.addEventListener('pointerup',()=>t.removeEventListener('pointermove',mv),{once:true})});
+ focusW(w);o.init&&o.init(w);return w}
+
+/* ===== pixel icons ===== */
+const ICONS=[
+ ['stones','Stones','folder','#3fd0c0'],['herbs','Herbs','folder','#6ac46a'],['cultures','Cultures','folder','#d7a35a'],
+ ['locator','LOCATOR.EXE','globe'],['find','Find Files','find'],['episodes','Episodes','tape'],['shop','SHOP.EXE','cart'],['readme','README.TXT','doc'],['bin','Recycle Bin','bin']];
+function drawIcon(c,kind,col){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const P=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)};
+ if(kind==='folder'){P(2,4,7,3,'#e8c44a');P(2,6,14,9,'#f5d96b');P(2,6,14,1,'#fff6c0');P(2,14,14,1,'#a8801c');P(6,9,6,4,col)}
+ if(kind==='globe'){P(4,3,10,12,'#1e5fd0');P(3,5,12,8,'#1e5fd0');P(6,5,3,3,'#3fbf5f');P(10,8,3,4,'#3fbf5f');P(5,11,2,2,'#3fbf5f');P(8,2,2,14,'#c0c0c0')}
+ if(kind==='find'){P(3,3,8,8,'#000');P(4,4,6,6,'#9fe8ff');P(10,10,2,2,'#000');P(11,11,3,3,'#7a4a20');P(13,13,3,3,'#7a4a20')}
+ if(kind==='tape'){P(2,5,14,9,'#222');P(4,7,3,3,'#fff');P(11,7,3,3,'#fff');P(5,11,8,2,'#d7a35a')}
+ if(kind==='cart'){P(2,4,3,1,'#000');P(4,5,11,6,'#c0c0c0');P(4,5,11,1,'#000');P(4,11,11,1,'#000');P(5,13,2,2,'#000');P(12,13,2,2,'#000');P(6,7,7,2,'#3fd0c0')}
+ if(kind==='doc'){P(4,2,10,14,'#fff');P(4,2,10,1,'#777');for(let i=0;i<5;i++)P(6,5+i*2,6,1,'#555')}
+ if(kind==='bin'){P(4,5,10,11,'#c0c0c0');P(3,4,12,2,'#777');P(7,2,4,2,'#777');for(let i=0;i<3;i++)P(6+i*3,7,1,7,'#555')}}
+const iconBox=$('#icons');
+ICONS.forEach(([id,label,kind,col])=>{const b=document.createElement('button');b.className='ico';b.innerHTML='<canvas width="18" height="18"></canvas><span>'+label+'</span>';drawIcon(b.querySelector('canvas'),kind,col);
+ b.onclick=()=>{iconBox.querySelectorAll('.ico').forEach(i=>i.classList.remove('sel'));b.classList.add('sel');if(matchMedia('(hover:none)').matches)OPEN[id]()};b.ondblclick=()=>OPEN[id]();
+ b.onkeydown=e=>{if(e.key==='Enter')OPEN[id]()};iconBox.appendChild(b)});
+
+/* ===== dithered pixel stone (same method as the show) ===== */
+function hash(x,y){let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)}
+function noise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,s=t=>t*t*(3-2*t);const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*s(xf)+(c-a)*s(yf)+(a-b-c+d)*s(xf)*s(yf)}
+const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1,y*2.1)*.3+noise(x*4.3,y*4.3)*.15,B4=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function drawStone(c,S,seed){const x=c.getContext('2d'),W=c.width,H=c.height,img=x.createImageData(W,H);const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const pal=S.palette.map(hex),mat=S.matrix.map(hex);
+ const shape=[];for(let i=0;i<14;i++)shape.push(0.78+0.22*hash(i+seed,3));
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){const dx=(X-W/2)/(W*0.39),dy=(y-H/2)/(H*0.40),a=(Math.atan2(dy,dx)+Math.PI*2)%(Math.PI*2),f=a/(Math.PI*2)*14,i=Math.floor(f),u=f-i,r=shape[i%14]*(1-u)+shape[(i+1)%14]*u,d=Math.hypot(dx,dy)/r;const o=(y*W+X)*4;
+  let col;if(d>1){col=[(X+y)%2?24:18,(X+y)%2?8:6,(X+y)%2?6:4]}else{let v=fbm(X/14+seed,y/14)*0.9+(1-d)*0.35-(dx+dy)*0.12;const vein=Math.abs(noise(X/7+seed*3,y/7)-0.5)<0.035||Math.abs(noise(X/11,y/11+seed)-0.5)<0.02;
+   if(vein&&d<0.96)col=mat[(B4[y%4][X%4]>7)?1:0];else{let k=Math.floor(v*pal.length+B4[y%4][X%4]/16-0.5);k=Math.max(0,Math.min(pal.length-1,k));if(d>0.93)k=Math.max(0,k-2);col=pal[k]}}
+  img.data[o]=col[0];img.data[o+1]=col[1];img.data[o+2]=col[2];img.data[o+3]=255}x.putImageData(img,0,0)}
+
+function drawHerb(c,S,seed){const x=c.getContext('2d'),W=c.width,H=c.height;x.imageSmoothingEnabled=false;
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){const t=y/H;x.fillStyle=(y<H*0.72)?((B4[y%4][X%4]/16)<t*0.9?'#d9a86a':'#f0c98a'):((X+y)%2?'#8a5a32':'#6e4626');x.fillRect(X,y,1,1)}
+ const P=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(Math.round(a),Math.round(b),w,h)};
+ let tx=W*0.5,ty=H*0.74;for(let i=0;i<26;i++){const k=i/26;tx+=Math.sin(i*0.7+seed)*1.1;P(tx-3*(1-k)-1,ty-i*1.4,4*(1-k)+2,2,i%3?'#5a4632':'#3d2f22')}
+ const pal=S.palette;for(let n=0;n<70;n++){const a=hash(n,seed)*Math.PI*2,r=Math.sqrt(hash(seed,n))*W*0.26,cx=W*0.5+Math.cos(a)*r*1.3,cy=H*0.33+Math.sin(a)*r*0.7;const v=Math.floor(hash(n*3,seed)*pal.length);P(cx-3,cy-2,6,4,pal[v]);P(cx-2,cy-3,4,1,pal[Math.min(pal.length-1,v+1)])}
+ for(let n=0;n<26;n++){const a=hash(n+9,seed*2)*Math.PI*2,r=Math.sqrt(hash(seed*3,n))*W*0.25,cx=W*0.5+Math.cos(a)*r*1.3,cy=H*0.33+Math.sin(a)*r*0.7;P(cx,cy,2,2,S.cone[0]);P(cx,cy,1,1,S.cone[1])}}
+
+/* ===== locator ===== */
+const LAND=[[[-168,66],[-140,70],[-95,72],[-80,63],[-64,60],[-55,50],[-70,43],[-76,35],[-81,25],[-97,26],[-97,19],[-87,21],[-83,10],[-78,8],[-92,15],[-105,20],[-112,31],[-118,34],[-124,42],[-124,48],[-135,58],[-150,60],[-165,60]],
+ [[-78,8],[-60,10],[-50,0],[-35,-6],[-40,-22],[-58,-38],[-66,-55],[-74,-50],[-71,-20],[-81,-5]],
+ [[-10,36],[-9,44],[-2,48],[-5,58],[8,63],[20,70],[40,68],[30,60],[28,46],[40,41],[26,40],[18,40],[12,44],[3,43]],
+ [[-17,21],[-10,35],[10,37],[32,31],[43,12],[51,11],[40,-15],[32,-28],[20,-35],[12,-17],[9,4],[-8,4],[-17,14]],
+ [[26,40],[36,36],[34,28],[44,13],[58,22],[67,25],[73,20],[80,8],[88,22],[98,16],[104,1],[109,12],[110,22],[122,31],[122,40],[130,43],[142,52],[160,60],[180,66],[180,72],[110,77],[70,73],[50,68],[40,68],[30,60],[40,41]],
+ [[114,-22],[122,-18],[132,-12],[142,-11],[153,-26],[147,-38],[138,-35],[129,-32],[115,-34]]];
+function drawLand(x,W,H,l0,l1,b0,b1){x.fillStyle='#0b5a3a';const P=(lo,la)=>[(lo-l0)/(l1-l0)*W,H-(la-b0)/(b1-b0)*H];
+ LAND.forEach(poly=>{x.beginPath();poly.forEach(([lo,la],i)=>{const [px,py]=P(lo,la);i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fill()});
+ const img=x.getImageData(0,0,W,H),d=img.data;for(let i=0;i<d.length;i+=4){const px=(i/4)%W,py=Math.floor(i/4/W);if(d[i+1]>60&&(px+py)%2){d[i]=20;d[i+1]=120;d[i+2]=80}}x.putImageData(img,0,0)}
+
+function drawMap(c,view,pts){const x=c.getContext('2d'),W=c.width,H=c.height,[l0,l1,b0,b1]=VIEWS[view]||VIEWS.all;x.fillStyle='#001c1c';x.fillRect(0,0,W,H);x.imageSmoothingEnabled=false;drawLand(x,W,H,l0,l1,b0,b1);
+ const step=view==='sw'?1:10;x.fillStyle='#0a4848';for(let lo=Math.ceil(l0/step)*step;lo<=l1;lo+=step){const px=Math.round((lo-l0)/(l1-l0)*W);for(let y=0;y<H;y+=2)x.fillRect(px,y,1,1)}
+ for(let la=Math.ceil(b0/step)*step;la<=b1;la+=step){const py=Math.round(H-(la-b0)/(b1-b0)*H);for(let X=0;X<W;X+=2)x.fillRect(X,py,1,1)}
+ x.font='8px monospace';x.textBaseline='top';pts.forEach((k,i)=>{const p=PLACES[k];if(!p)return;const px=Math.round((p[1]-l0)/(l1-l0)*W),py=Math.round(H-(p[0]-b0)/(b1-b0)*H);
+  x.fillStyle='#ffd86b';x.fillRect(px-2,py-2,5,5);x.fillStyle='#000';x.fillRect(px,py,1,1);x.fillStyle='#8ff0e0';x.fillText(p[2],Math.min(W-60,px+5),Math.max(0,py-4+(i%2)*9))})}
+
+/* ===== windows ===== */
+const OPEN={
+ stones(){win('stones','C:\\PROVISIONS\\STONES','<table class="list sunk" role="grid"><thead><tr><th>Name</th><th>Specimen</th><th>Episode</th><th>Status</th></tr></thead><tbody>'+SPEC.filter(s=>s.kind==='Stone').map(s=>'<tr class="row" tabindex="0" data-s="'+s.id+'"><td>💎 '+s.file+'</td><td>'+s.code+'</td><td>EP '+s.ep+'</td><td class="dim">'+s.status+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Double-click a file to open its Properties. More stones are on the way: Olmec jade and serpentine, the turquoise of Kemet, and more.</p>',
+  {w:470,h:260,x:110,y:20,menu:'<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span>',stat:[SPEC.length+' object(s)','Stones'],init:bindRows})},
+ herbs(){win('herbs','C:\\PROVISIONS\\HERBS','<table class="list sunk" role="grid"><thead><tr><th>Name</th><th>Specimen</th><th>Episodes</th><th>Status</th></tr></thead><tbody>'+SPEC.filter(s=>s.kind==='Herb').map(s=>'<tr class="row" tabindex="0" data-s="'+s.id+'"><td>🌿 '+s.file+'</td><td>'+s.code+'</td><td>EP 1–7</td><td class="dim">'+s.status+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Double-click a file to open its Properties. One plant may take several episodes. Slow and meticulous, on purpose.</p>',
+  {w:470,h:260,x:150,y:60,menu:'<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span>',stat:[SPEC.filter(s=>s.kind==='Herb').length+' object(s)','Herbs'],init:bindRows})},
+ cultures(){win('cultures','C:\\PROVISIONS\\CULTURES','<table class="list sunk"><thead><tr><th>Culture</th><th>Use</th><th>File</th></tr></thead><tbody>'+NATIONS.map(n=>'<tr class="row" tabindex="0" data-s="'+n.spec+'" data-p="'+n.place+'"><td>🏺 '+esc(n.n)+'</td><td>'+esc(n.use)+'</td><td class="dim">'+n.spec.toUpperCase()+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Where possible, every use names the group it comes from.</p>',
+  {w:600,h:320,x:180,y:90,stat:[NATIONS.length+' entries','Kemet · Mississippian · Olmec first, where the record allows'],init:bindRows})},
+ locator(pts,view){pts=pts||Object.keys(PLACES);view=view||'all';
+  win('locator','LOCATOR.EXE','<canvas id="locC" class="sunk" width="320" height="160"></canvas><div class="chips">'+Object.entries(PLACES).map(([k,p])=>'<button class="btn" data-k="'+k+'">'+p[2]+'</button>').join('')+'</div><div id="locR" style="margin-top:6px;font-family:Courier New,monospace"></div>',
+  {w:420,h:340,x:Math.max(20,innerWidth-460),y:40,init:w=>{drawMap(w.querySelector('#locC'),view,pts);w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const p=PLACES[b.dataset.k];drawMap(w.querySelector('#locC'),Math.abs(p[1])<120&&p[1]<-100?'sw':'world',[b.dataset.k]);w.querySelector('#locR').textContent='> '+p[2]+'  '+Math.abs(p[0]).toFixed(2)+'°'+(p[0]>=0?'N':'S')+' '+Math.abs(p[1]).toFixed(2)+'°'+(p[1]>=0?'E':'W')})},
+   update:w=>drawMap(w.querySelector('#locC'),view,pts)})},
+ find(){win('find','Find: All Files','<label for="q">Named:</label> <input id="q" class="sunk" style="width:60%;padding:3px" placeholder="stone, herb, culture or place"><div id="res" class="sunk" style="margin-top:8px;min-height:140px"></div>',
+  {w:420,h:300,x:220,y:120,init:w=>{const q=w.querySelector('#q'),r=w.querySelector('#res');const run=()=>{const s=q.value.trim().toLowerCase();const hits=[];
+   SPEC.forEach(x=>{if(!s||(x.name+x.tabs.map(t=>t.text+t.rows.flat().join(' ')).join(' ')).toLowerCase().includes(s))hits.push([(x.kind==='Herb'?'🌿 ':'💎 ')+x.file,x.id])});
+   NATIONS.forEach(n=>{if(s&&(n.n+n.use).toLowerCase().includes(s))hits.push(['🏺 '+n.n,n.spec])});
+   r.innerHTML=hits.length?'<table class="list">'+hits.map(h=>'<tr class="row" tabindex="0" data-s="'+h[1]+'"><td>'+esc(h[0])+'</td></tr>').join('')+'</table>':'<div class="empty">There are no items to show in this view.</div>';bindRows(r)};q.oninput=run;run();q.focus()}})},
+ episodes(){win('episodes','C:\\PROVISIONS\\EPISODES','<table class="list sunk"><thead><tr><th>File</th><th>Show</th><th>Status</th></tr></thead><tbody>'+EPISODES.map(e=>'<tr class="row" tabindex="0" data-s="'+e.s+'"><td>📼 '+e.f+'</td><td>Earthy Provisions · '+esc(e.show)+'</td><td class="dim">'+e.st+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Episodes play here once they air. Until then, open a file to read its properties.</p>',{w:560,h:340,x:260,y:120,stat:[EPISODES.length+' object(s)','Each episode under 3:00'],init:bindRows})},
+ shop(){win('shop','SHOP.EXE · chooseyourdestiny.us','<div class="shopgrid">'+SHOP.map(p=>'<div class="item sunk"><img src="'+p.img+'" alt="'+esc(p.t)+'" loading="lazy" onerror="this.classList.add(\'noimg\');this.removeAttribute(\'src\')"><b>'+esc(p.t)+'</b><span class="pr2">'+p.p+'</span><a href="'+p.u+'" target="_blank" rel="noopener">Open in store ▸</a></div>').join('')+'</div>',{w:460,h:380,x:300,y:60,stat:['Carry your stone with you','Secure: chooseyourdestiny.us']})},
+ readme(){win('readme','README.TXT - Notepad','<div class="note sunk">EARTHY PROVISIONS\n=================\nA show about the stones and plants of\nthe Earth, and how our distant cousins\nand other groups interacted with them\nin the recent past.\n\nYou will find an extensive range of\ngroups and cultures in these files.\nKemet, Mississippian and Olmec first,\nwherever the record allows.\n\nRULES OF THIS MACHINE\n- Where possible, every use names the\n  group it comes from.\n- History and lore only. Never health advice.\n- Every fact shows its source.\n\nHOW TO USE\nDouble-click a folder: Stones, Herbs,\nCultures. Open a file to read its\nProperties. LOCATOR.EXE plots where\nit comes from. Start > Shut Down when your\nmind needs a restart.\n\nchooseyourdestiny.us</div>',{w:400,h:400,x:70,y:70,menu:'<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span>'})},
+ bin(){win('bin','Recycle Bin','<table class="list sunk"><thead><tr><th>Name</th><th>Why it was deleted</th></tr></thead><tbody>'+BIN.map(b=>'<tr><td>🗑 '+b[0]+'</td><td style="white-space:normal">'+esc(b[1])+'</td></tr>').join('')+'</tbody></table>',{w:560,h:270,x:200,y:200,stat:[BIN.length+' object(s)','Myths and bad habits we threw out']})}
+};
+function bindRows(root){root.querySelectorAll('tr.row').forEach(r=>{const go=()=>openSpec(r.dataset.s,r.dataset.p);r.ondblclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()};if(matchMedia('(hover:none)').matches)r.onclick=go})}
+function openSpec(id,place){const S=SPEC.find(s=>s.id===id);if(!S)return;let tab=0,page=0;
+ const w=win('spec-'+id,S.file+' Properties','<div class="viewer"><div><div class="frame"><canvas class="stoneC" width="160" height="100"></canvas></div><div class="fields">'+S.fields.map(f=>'<div class="fld sunk"><b>'+f[0]+'</b>'+f[1]+'</div>').join('')+'</div></div>'+
+  '<div style="display:flex;flex-direction:column;min-height:0"><div class="tabs" role="tablist">'+S.tabs.map((t,i)=>'<button class="tab" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+t.t+'</button>').join('')+'</div><div class="panel" role="tabpanel"></div></div></div>'+
+  '<div class="dlg" tabindex="0" aria-live="polite"><div class="who">EARTHY PROVISIONS · '+(S.kind==='Herb'?S.name.toUpperCase()+' · EP 1–7':'EP '+S.ep)+'</div><div class="txt"></div><div class="src">SOURCES · '+esc(S.src)+'</div><span class="cur">▼</span></div>',
+  {w:820,h:560,x:90,y:24,stat:[S.file.toLowerCase(),'160×100 · 16 col','EP '+S.ep],init:w=>{
+   (S.kind==='Herb'?drawHerb:drawStone)(w.querySelector('.stoneC'),S,S.ep*7);
+   const panel=w.querySelector('.panel'),txt=w.querySelector('.txt');let typer;
+   const show=i=>{tab=i;const T=S.tabs[i];w.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panel.innerHTML=T.rows.map(r=>'<div class="pr"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+(T.pts.length?'<p style="margin-top:8px"><button class="btn" data-loc>Plot in LOCATOR.EXE</button></p>':'');
+    const lb=panel.querySelector('[data-loc]');if(lb)lb.onclick=()=>OPEN.locator(T.pts,T.view);
+    clearInterval(typer);const s=T.text;if(matchMedia('(prefers-reduced-motion: reduce)').matches){txt.textContent=s;return}let n=0;txt.textContent='';typer=setInterval(()=>{txt.textContent=s.slice(0,n+=2);if(n>=s.length)clearInterval(typer)},18)};
+   w.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+   const dlg=w.querySelector('.dlg');const nx=()=>show((tab+1)%S.tabs.length);dlg.onclick=nx;dlg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){nx();e.preventDefault()}};
+   let start=0;if(place){const i=S.tabs.findIndex(t=>t.pts.includes(place)&&['Cultures','Great Basin','Plateau','Kemet','Mississippian'].includes(t.t));if(i>=0)start=i}show(start)}})}
+
+/* ===== start menu, clock, shut down ===== */
+const st=$('#start'),bs=$('#bStart');
+bs.onclick=e=>{e.stopPropagation();const on=!st.classList.contains('on');st.classList.toggle('on',on);bs.classList.toggle('dn',on);bs.setAttribute('aria-expanded',on);if(on)st.querySelector('button').focus()};
+document.addEventListener('click',e=>{if(!st.contains(e.target)){st.classList.remove('on');bs.classList.remove('dn');bs.setAttribute('aria-expanded',false)}});
+st.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{st.classList.remove('on');bs.classList.remove('dn');OPEN[b.dataset.open]()});
+const clk=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};clk();setInterval(clk,15000);
+const shut=$('#shut'),shade=$('#shade'),black=$('#black');
+$('#bShut').onclick=()=>{st.classList.remove('on');shade.classList.add('on');shut.classList.add('on');$('#sdYes').focus()};
+shut.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{shade.classList.remove('on');shut.classList.remove('on')});
+$('#sdYes').onclick=()=>{const restart=!$('#sd1').checked;shut.classList.remove('on');shade.classList.remove('on');if(restart){location.reload();return}
+ black.classList.add('on');let p=0;const pct=$('#pct');const tick=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*9));pct.textContent=p+'% complete';if(p>=100)clearInterval(tick)},220);$('#bBoot').focus()};
+const boot=()=>{black.classList.remove('on')};$('#bBoot').onclick=boot;document.addEventListener('keydown',e=>{if(black.classList.contains('on')&&e.key!=='Tab')boot();if(e.key==='Escape'){shade.classList.remove('on');shut.classList.remove('on');st.classList.remove('on')}});
+
+/* first boot: README + Utah Juniper */
+OPEN.readme();openSpec('juniper');
+</script>
+</body>
+</html>

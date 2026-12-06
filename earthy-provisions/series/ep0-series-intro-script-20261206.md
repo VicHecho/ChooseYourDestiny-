@@ -1,15 +1,15 @@
 # EARTHY PROVISIONS · Ep 0: Welcome to the Provisions
-Draft v4, 2026-12-06 · target under 3:00 (~390 words) · awaiting Vic's OK
+Draft v5, 2026-12-06 · target under 3:00 (~390 words) · awaiting Vic's OK
 
 [BOOT-UP, 0:00]
-(Windows 95 startup chime. A desktop loads. Icons: Stones. Herbs. Nations. One double-click.)
+(Windows 95 startup chime. A desktop loads. Icons: Stones. Herbs. Cultures. One double-click.)
 Welcome to Earthy Provisions. Every stone and every plant on this desktop has a story older than any empire. This show opens those files, one at a time.
 
 [WHAT THIS IS, 0:20]
-Earthy Provisions is a series about the stones and plants of the Earth, and how our distant cousins and other groups interacted with them in the recent past. Not a quick fact and a pretty picture. Each plant gets its own run of episodes, sometimes seven, sometimes more, until the story is told right.
+Earthy Provisions is a series about the stones and plants of the Earth, and how our distant cousins and other groups interacted with them in the recent past. Not a quick fact and a pretty picture. Each plant gets its own run of episodes, sometimes seven, sometimes more, until the story is told right. And the stones are coming too: Olmec jade, the turquoise of Kemet, and more.
 
 [WHOSE KNOWLEDGE, 0:40]
-Across these files you'll find an extensive range of groups and cultures: desert nations and river towns, healers, farmers, conjure workers and old herbalists. Where possible, every use is credited to the people it came from and the record that kept it. And when the old reports saved someone's exact words, we'll read them to you as written.
+Across these files you'll find an extensive range of groups and cultures: desert nations and river towns, healers, farmers, conjure workers and old herbalists. Kemet, the Mississippian mound builders and the Olmec come first, wherever the record allows. Where possible, every use is credited to the people it came from and the record that kept it. And when the old reports saved someone's exact words, we'll read them to you as written.
 
 [WHAT EACH PLANT GETS, 1:05]
 Every plant gets the same deep treatment:
@@ -20,12 +20,13 @@ What the sky says: astrology, and the old art of medical astrology, which tied e
 [THE DEEP CUTS, 1:35]
 And then we go further. Parallels from the Maya and other sky-watchers of the Americas. Lost-world theories from Ignatius Donnelly's Atlantis and his age of fire. The desert sorcery of Carlos Castaneda's books. Folk belief through the centuries: urban legends, New Orleans practice, Southern gothic graveyard lore, and the old Voodoo Tales whenever our plant turns up in them. Scripture and the classics, too. Different plant, different road.
 
-[THE RULES, 2:05]
-This is history and lore, not medical advice. Some of these plants are strong, and some are poison. Learn the story here, and leave the remedies to the people who carry them.
+[THE RULES, 2:05]  (PLACEHOLDER: Vic to pick the wording)
+History and lore only, not medical advice.
 
 [FIRST FILE, 2:20]
 Our first file: a gray, twisted tree that holds the desert hillsides together. Seven nations. Seven episodes. The Utah juniper.
 (Cursor double-clicks: UTAH_JUNIPER.TXT)
+Open the files yourself at chooseyourdestiny.us.
 This is Earthy Provisions.
 
 [ON-SCREEN SOURCES]
