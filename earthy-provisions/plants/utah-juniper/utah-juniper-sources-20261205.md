@@ -14,3 +14,14 @@ Master index: Moerman, Daniel E. *Native American Medicinal Plants: An Ethnobota
 
 Possible addition: Chamberlin 1911, *The Ethno-Botany of the Gosiute Indians of Utah* (Moerman no. 31; public domain). Check it for juniper.
 Still needed: Cunningham's Juniper entry (astrology side); Culpeper's Juniper Bush entry (European juniper, labeled as such).
+
+## Series plan (7 episodes, agreed 2026-12-05)
+1 Meet the tree · 2 Smoke & cleansing · 3 Great Basin medicine · 4 Colorado Plateau · 5 Daily life · 6 Astrology · 7 Medical astrology
+- Eps 6-7 use the European tradition for now, labeled as such. Indigenous American sky systems wait for the Sagittarius 2027 revisit (Vic's call).
+- Vic's OK: fill thin or quiet stretches with quotes from the Bible and other well-known books. Public-domain texts (KJV, pre-1929) can be quoted freely; modern books get short quotes, credited.
+
+## Quote bank (KJV, public domain)
+- 1 Kings 19:4-5: Elijah rests under a juniper tree (ep 1 or 2)
+- Job 30:4: juniper roots eaten in hard times (ep 5)
+- Psalm 120:4: "coals of juniper" (ep 2, smoke)
+- On-screen note: the KJV "juniper" is the Hebrew rotem, a desert broom (Retama raetam), not a true juniper.
