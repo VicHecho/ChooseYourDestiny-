@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Ep 0: Welcome to the Provisions
-Draft v6, 2026-12-06 · target under 3:00 (~390 words) · awaiting Vic's OK
+Draft v7, 2026-12-06 (groups wording matches Ep 1) · target under 3:00 (~390 words) · awaiting Vic's OK
 
 [BOOT-UP, 0:00]
 (Windows 95 startup chime. A desktop loads. Icons: Stones. Herbs. Cultures. One double-click.)
@@ -14,7 +14,7 @@ Across these files you'll find an extensive range of groups and cultures: desert
 [WHAT EACH PLANT GETS, 1:05]
 Every plant gets the same deep treatment:
 Who it is: its names, where it grows, and how to tell it from its look-alikes.
-What it did: medicine, smoke, food, shelter and ceremony, nation by nation.
+What it did: medicine, smoke, food, shelter and ceremony, group by group.
 What the sky says: astrology, and the old art of medical astrology, which tied every herb to a planet and every planet to the body.
 
 [THE DEEP CUTS, 1:35]
@@ -24,7 +24,7 @@ And then we go further. Parallels from the Maya and other sky-watchers of the Am
 We tell the story. What you do with a plant is on you and whoever you trust to guide you. Choose Your Destiny.
 
 [FIRST FILE, 2:20]
-Our first file: a gray, twisted tree that holds the desert hillsides together. Seven nations. Seven episodes. The Utah juniper.
+Our first file: a gray, twisted tree that holds the desert hillsides together. Seven groups. Seven episodes. The Utah juniper.
 (Cursor double-clicks: UTAH_JUNIPER.TXT)
 Open the files yourself at chooseyourdestiny.us.
 This is Earthy Provisions.
