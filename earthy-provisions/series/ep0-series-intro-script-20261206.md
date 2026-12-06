@@ -1,15 +1,15 @@
 # EARTHY PROVISIONS · Ep 0: Welcome to the Provisions
-Draft v8, 2026-12-06 (10-second promo tag added) · target under 3:00 (~390 words) · awaiting Vic's OK
+Draft v9, 2026-12-06 (Vic's line edits) · target under 3:00 (~390 words) · awaiting Vic's OK
 
 [BOOT-UP, 0:00]
 (Windows 95 startup chime. A desktop loads. Icons: Stones. Herbs. Cultures. One double-click.)
 Welcome to Earthy Provisions. Every stone and every plant on this desktop has a story older than any empire. This show opens those files, one at a time.
 
 [WHAT THIS IS, 0:20]
-Earthy Provisions is a series about the stones and plants of the Earth, and how our distant cousins and other groups interacted with them in the recent past. Not a quick fact and a pretty picture. Each plant gets its own run of episodes, sometimes seven, sometimes more, until the story is told right. And the stones are coming too: Olmec jade, the turquoise of Kemet, and more.
+Earthy Provisions is a series about the stones and plants of the Earth, and how our distant cousins and other groups interacted with them in the recent past. Not a quick fact and a pretty picture. Each plant gets its own run of episodes, sometimes 7, possibly more, until the story is told right. And the stones are coming too: Olmec jade, the turquoise of Kemet, and more.
 
 [WHOSE KNOWLEDGE, 0:40]
-Across these files you'll find an extensive range of groups and cultures: desert nations and river towns, healers, farmers, conjure workers and old herbalists. Kemet, the Mississippian mound builders and the Olmec come first, wherever the record allows. Where possible, every use is credited to the people it came from and the record that kept it. And when the old reports saved someone's exact words, we'll read them to you as written.
+Across these files you'll find an extensive range of groups and cultures: desert nations and river towns, healers, farmers, conjure workers and old herbalists. Where possible, every use is credited to the people it reportedly came from and the record that kept it. And when the old reports saved someone's exact words, we'll read them to you as written.
 
 [WHAT EACH PLANT GETS, 1:05]
 Every plant gets the same deep treatment:
@@ -24,7 +24,7 @@ And then we go further. Parallels from the Maya and other sky-watchers of the Am
 We tell the story. What you do with a plant is on you and whoever you trust to guide you. Choose Your Destiny.
 
 [FIRST FILE, 2:20]
-Our first file: a gray, twisted tree that holds the desert hillsides together. Seven groups. Seven episodes. The Utah juniper.
+Our first file: a gray, twisted tree that holds the desert hillsides together. A purification herb, known for its wide utility, from gin recipes to ghost beads. The Utah juniper.
 (Cursor double-clicks: UTAH_JUNIPER.TXT)
 This is Earthy Provisions.
 
