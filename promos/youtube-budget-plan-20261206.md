@@ -27,9 +27,9 @@ A dropped HTM video still goes to Instagram, TikTok, Threads and Facebook. Only 
 ## Who applies it
 - **Choose_bot social handoff** (scheduled task that puts HTM on YouTube/IG/TikTok) checks the rolling-24 h YouTube count before each HTM item. It drops Glitch, then Expansion, if adding it would reach 10.
 - **Launch days** (new show, Ep 0, big promos): Claude plans the extra uploads ahead and drops HTM Glitch (then Expansion) from YouTube that day.
-- If a show episode still gets refused, Claude reschedules it YouTube-only for the next morning (8:30 AM ET), when the window has cleared.
+- **No spillover (Vic, Dec 6):** whatever doesn't post on its own day is dropped. Each day starts fresh with that day's content. A refused upload can be retried later the same day; it never moves to the next day.
 
 ## Dec 6 applied
 - HTM Day 6 Glitch (4 PM): YouTube removed.
 - HTM Day 6 Expansion (1 PM): YouTube moved to a YouTube-only post at 8:15 PM, after the window cleared.
-- Earthy Provisions Ep 1: YouTube retry Dec 7 at 8:30 AM.
+- Earthy Provisions Ep 1: not on YouTube (refused; no spillover, the Dec 7 retry was cancelled and is now a Metricool draft).
