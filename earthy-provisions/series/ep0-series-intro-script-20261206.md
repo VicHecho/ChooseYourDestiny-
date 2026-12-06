@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Ep 0: Welcome to the Provisions
-Draft v5, 2026-12-06 · target under 3:00 (~390 words) · awaiting Vic's OK
+Draft v6, 2026-12-06 · target under 3:00 (~390 words) · awaiting Vic's OK
 
 [BOOT-UP, 0:00]
 (Windows 95 startup chime. A desktop loads. Icons: Stones. Herbs. Cultures. One double-click.)
@@ -20,8 +20,8 @@ What the sky says: astrology, and the old art of medical astrology, which tied e
 [THE DEEP CUTS, 1:35]
 And then we go further. Parallels from the Maya and other sky-watchers of the Americas. Lost-world theories from Ignatius Donnelly's Atlantis and his age of fire. The desert sorcery of Carlos Castaneda's books. Folk belief through the centuries: urban legends, New Orleans practice, Southern gothic graveyard lore, and the old Voodoo Tales whenever our plant turns up in them. Scripture and the classics, too. Different plant, different road.
 
-[THE RULES, 2:05]  (PLACEHOLDER: Vic to pick the wording)
-History and lore only, not medical advice.
+[THE RULES, 2:05]
+We tell the story. What you do with a plant is on you and whoever you trust to guide you. Choose Your Destiny.
 
 [FIRST FILE, 2:20]
 Our first file: a gray, twisted tree that holds the desert hillsides together. Seven nations. Seven episodes. The Utah juniper.
