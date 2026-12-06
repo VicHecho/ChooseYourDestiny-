@@ -40,8 +40,8 @@ TOTAL = TL[-1][1]
 
 PAGES = [
  dict(cmd='VIEW', ptitle='Boot-up', img='desk', rows=[['Folders', 'Stones · Herbs · Cultures'], ['Tools', 'LOCATOR.EXE · Find Files'], ['Files', 'one at a time'], ['Rule', 'every fact shows its source']], view='world', pts=[]),
- dict(cmd='VIEW', ptitle='What this is', img='stones', rows=[['Show', 'stones and plants of the Earth'], ['Pace', 'a run of episodes per plant'], ['Stones', 'Olmec jade · Kemet turquoise'], ['Length', 'under 3 minutes each']], view='world', pts=['saqqara', 'laventa']),
- dict(cmd='CULTURES', ptitle='Groups and cultures', img='cultures', rows=[['First', 'Kemet · Mississippian · Olmec'], ['Range', 'desert nations to river towns'], ['Credit', 'where possible, every use'], ['Old reports', 'read as written']], view='world', pts=['saqqara', 'cahokia', 'laventa']),
+ dict(cmd='VIEW', ptitle='What this is', img='stones', rows=[['Show', 'stones and plants of the Earth'], ['Pace', '7 episodes, possibly more'], ['Stones', 'Olmec jade · Kemet turquoise'], ['Length', 'under 3 minutes each']], view='world', pts=['saqqara', 'laventa']),
+ dict(cmd='CULTURES', ptitle='Groups and cultures', img='cultures', rows=[['Range', 'desert nations to river towns'], ['Also', 'healers, farmers, conjure workers'], ['Credit', 'where possible, every use'], ['Old reports', 'read as written']], view='world', pts=['saqqara', 'cahokia', 'laventa']),
  dict(cmd='VIEW', ptitle='Every plant gets', img='branch', rows=[['Who it is', 'names, range, look-alikes'], ['What it did', 'medicine, smoke, food, shelter'], ['', 'ceremony, group by group'], ['The sky', 'astrology + medical astrology']], view='world', pts=[]),
  dict(cmd='LORE', ptitle='The deep cuts', img='episodes', rows=[['Sky', 'Maya and the Americas'], ['Lost worlds', 'Donnelly, Atlantis · Ragnarok'], ['Desert', 'Castaneda, as he wrote it'], ['Folk', 'New Orleans · Southern gothic'], ['Tales', 'Voodoo Tales, when the plant appears']], view='world', pts=['maya', 'nola']),
  dict(cmd='SOURCES', ptitle='The rules', img='desk', rows=[['We', 'tell the story'], ['You', 'and who you trust to guide you'], ['', 'Choose Your Destiny']], view='world', pts=[]),
@@ -53,7 +53,7 @@ SRCLINE = 'SOURCES · MOERMAN 2009 · TRAIN, HENRICHS & ARCHER, USDA 1941 · SAR
 
 EPV = dict(palette=['#1b2a24','#4a6b55','#9db39a'], matrix=['#3d2f22','#5a4632'], show='EARTHY PROVISIONS', ep=0, name='WELCOME', file='WELCOME.TXT', kind='ALL FILES',
            titleLine='C:\\PROVISIONS> dir /s',
-           fields=[['FOLDERS', 'Stones · Herbs · Cultures'], ['FIRST FILE', 'Utah juniper'], ['EPISODES', '7 + more'], ['FIRST', 'Kemet · Mississippian'], ['AND', 'Olmec'], ['LENGTH', 'under 3:00']],
+           fields=[['FOLDERS', 'Stones · Herbs · Cultures'], ['FIRST FILE', 'Utah juniper'], ['EPISODES', '7 + more'], ['STONES', 'Olmec jade · Kemet turquoise'], ['CULTURES', 'A to Z'], ['LENGTH', 'under 3:00']],
            vstat=['provisions.exe', 'desktop · 1995', 'zoom 100%'],
            cmds=['VIEW', 'MAP', 'CULTURES', 'LORE', 'SHOP', 'SOURCES'],
            imgs={'branch': 'uj-branch-20261206.webp', 'cones': 'uj-cones-20261206.webp', 'desk': 'desk-20261206.webp', 'stones': 'stones-20261206.webp', 'cultures': 'cultures-20261206.webp', 'episodes': 'episodes-20261206.webp'},
