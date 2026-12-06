@@ -33,3 +33,4 @@ Quiet stretches get depth, not filler. Rotate per plant/episode:
 - Ignatius Donnelly, Atlantis: The Antediluvian World (1882) and Ragnarok: The Age of Fire and Gravel (1883), public domain; present as Donnelly's claims
 - Local folk use through time: urban legends, hoodoo, New Orleans practice, Southern gothic
 Juniper leads: gin and juniper (Prohibition, New Orleans), cedar-in-the-graveyard beliefs (Ozark/Southern, red cedar = a juniper), Mesoamerican junipers and incense-smoke parallels (copal)
+- Voodoo tales (Vic's "The Rabbit" voodoo series): Louisiana Voodoo stories and rabbit-trickster tales. Public-domain wells: Mooney, Myths of the Cherokee (1900), whose trickster is Rabbit; Harris, Uncle Remus (1880), Br'er Rabbit from Black Southern oral tradition. Where the rabbit tales came from (West Africa, Cherokee, or both) is debated; say so. Keep Voodoo (religion) and hoodoo (folk practice) distinct on screen.
