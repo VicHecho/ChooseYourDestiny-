@@ -35,3 +35,5 @@ Quiet stretches get depth, not filler. Rotate per plant/episode:
 Juniper leads: gin and juniper (Prohibition, New Orleans), cedar-in-the-graveyard beliefs (Ozark/Southern, red cedar = a juniper), Mesoamerican junipers and incense-smoke parallels (copal)
 - Voodoo Tales = Mary Alicia Owen, *Voodoo Tales, as Told Among the Negroes of the Southwest* (Putnam, 1893); London edition titled *Old Rabbit, the Voodoo, and Other Sorcerers*. Public domain. RULE (Vic): use it only when the plant itself appears in the book.
   - Juniper/cedar: NOT in the book (full text checked 2026-12-05). No Owen segment for juniper.
+- Hyatt, Harry Middleton. *Hoodoo-Conjuration-Witchcraft-Rootwork* (5 vols, 1970-78). Copyrighted: paraphrase, short credited quotes only. Same rule as Owen: only when the plant appears. Juniper/cedar: check the index (Vic's copy or the hoodoo doc files).
+- Length (proposed): keep 7 episodes, run about 2-3 min each (under 3 min fits Shorts/Reels/TikTok).
