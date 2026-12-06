@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Utah Juniper · Ep 1 of 7: Meet the Tree
-Draft v2, 2026-12-06 (cone colour and resin line corrected) · target under 3:00 (~380 words at ~150 wpm) · awaiting Vic's OK
+Draft v3, 2026-12-06 ("seven groups") · target under 3:00 (~380 words at ~150 wpm) · awaiting Vic's OK
 
 [COLD OPEN, 0:00]
 Across the high desert, from the Great Basin of Nevada to the canyon country of New Mexico, one tree holds the hillsides together. Gray, twisted and slow, it grows where almost nothing else will. This is the Utah juniper. Most people out there just call it cedar.
@@ -14,7 +14,7 @@ And those berries aren't berries. They're cones, like a pine cone whose scales s
 Utah juniper has look-alikes. Rocky Mountain juniper grows in the same country, but its twig tips are thin and droop, while Utah juniper's are stout and point out or up, and its cones are bigger. And one-seed juniper's leaves weep a little white resin. Utah juniper's don't.
 
 [ITS NAMES, 1:25]
-Long before any botanist arrived, this tree had names. To the Hopi it is hohu. To the Hualapai, joq. To the Ute, wah up'. Seven nations in our sources turned to it for healing: Havasupai, Hopi, Diné, Paiute, Northern Paiute, Shoshone and Washo. Over the next six episodes, you'll hear from every one of them.
+Long before any botanist arrived, this tree had names. To the Hopi it is hohu. To the Hualapai, joq. To the Ute, wah up'. Seven groups in our sources turned to it for healing: Havasupai, Hopi, Diné, Paiute, Northern Paiute, Shoshone and Washo. Over the next six episodes, you'll hear from every one of them.
 
 [DEPTH: ELIJAH, 1:55]
 In the King James Bible, the prophet Elijah runs into the wilderness, worn down to nothing. And "as he lay and slept under a juniper tree, behold, then an angel touched him, and said unto him, Arise and eat." The Hebrew word there is rotem, a desert broom, not a true juniper. But the picture holds: a small, tough desert tree that shelters whoever comes to rest beneath it.
