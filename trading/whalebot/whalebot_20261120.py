@@ -158,8 +158,14 @@ class RPC:
             raise
 
     def _tx(self, sig):
-        return self.call("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1,
-                                                  "commitment": "confirmed"}])
+        opts = {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1, "commitment": "confirmed"}
+        try:
+            return self.call("getTransaction", [sig, opts])
+        except RPCError as e:
+            if e.code != -32602:      # invalid params: this RPC doesn't accept version 1 yet, fall back to 0
+                raise
+            opts["maxSupportedTransactionVersion"] = 0
+            return self.call("getTransaction", [sig, opts])
 
     def history(self, address, filters, order="asc", limit=100, token=None):
         """One page of Helius getTransactionsForAddress (full, jsonParsed). Returns (items, next_token)."""
@@ -167,7 +173,13 @@ class RPC:
                 "maxSupportedTransactionVersion": 1, "commitment": "confirmed", "filters": filters}
         if token:
             opts["paginationToken"] = token
-        res = self.call("getTransactionsForAddress", [address, opts]) or {}
+        try:
+            res = self.call("getTransactionsForAddress", [address, opts]) or {}
+        except RPCError as e:
+            if e.code != -32602:      # invalid params: fall back to version 0
+                raise
+            opts["maxSupportedTransactionVersion"] = 0
+            res = self.call("getTransactionsForAddress", [address, opts]) or {}
         return res.get("data") or [], res.get("paginationToken")
 
 
@@ -177,7 +189,7 @@ class RPC:
 def account_keys(tx):
     msg = ((tx or {}).get("transaction") or {}).get("message") or {}
     keys = [k["pubkey"] if isinstance(k, dict) else k for k in msg.get("accountKeys", [])]
-    meta = tx.get("meta") or {}
+    meta = (tx or {}).get("meta") or {}
     loaded = meta.get("loadedAddresses") or {}
     if len(keys) < len(meta.get("preBalances") or []):
         keys += list(loaded.get("writable") or []) + list(loaded.get("readonly") or [])
