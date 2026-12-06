@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Earthy Provisions · Ep 1 · Utah Juniper 20261206</title>
+<meta name="viewport" content="width=1080">
+<style>
+/* ===== Earthy Provisions · Windows 95 workstation × PC-98 dashboard · 1080×1920 ===== */
+:root{--face:#c0c0c0;--hi:#fff;--lo:#808080;--dk:#000;--navy:#000080;--sky:#1084d0;--ink:#101010;--tq:#3fd0c0;--gold:#ffd86b;--amber:#ff9a3c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#004f4f;font-family:Tahoma,"Microsoft Sans Serif","Liberation Sans",Arial,sans-serif;color:var(--ink)}
+canvas{image-rendering:pixelated;display:block}
+#bg{position:absolute;inset:0;width:1080px;height:1920px}
+.w{position:absolute;background:var(--face);border:3px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -3px -3px 0 var(--lo),inset 3px 3px 0 #dfdfdf,6px 6px 0 rgba(0,0,0,.35)}
+.t{height:44px;background:linear-gradient(90deg,var(--navy),var(--sky));color:#fff;font-weight:bold;font-size:24px;display:flex;align-items:center;padding:0 6px 0 10px;white-space:nowrap;overflow:hidden}
+.t.off{background:linear-gradient(90deg,#808080,#b5b5b5);color:#d4d4d4}
+.t .ic{width:22px;height:22px;margin-right:10px;flex:none;background:var(--tq);border:2px solid #fff;transform:rotate(45deg) scale(.75)}
+.t .bx{margin-left:auto;display:flex;gap:4px}.t .bx i{width:30px;height:28px;background:var(--face);border:2px solid;border-color:#fff #000 #000 #fff;font-style:normal;color:#000;font-size:20px;line-height:22px;text-align:center}
+.sunk{background:#fff;border:3px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 2px 2px 0 #000}
+.menu{display:flex;gap:26px;padding:6px 14px;font-size:22px}.menu u{text-decoration:underline}
+#hdr{left:16px;right:16px;top:16px;height:166px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 10px 0}
+.fld{font-size:19px;padding:4px 8px;white-space:nowrap;overflow:hidden}.fld b{color:#555;font-weight:normal;margin-right:8px}
+#viewer{left:16px;right:16px;top:194px;height:734px}
+.frame{margin:10px;padding:10px;background:linear-gradient(#5b1b12,#8a2a1b);border:6px double #d7a35a}
+#stone{width:944px;height:590px;margin:0 auto}
+.vstat{display:flex;gap:6px;padding:0 10px}.vstat div{font-size:18px;padding:4px 8px;flex:1}
+#props{left:16px;top:942px;width:552px;height:498px}
+#propBody{margin:10px;height:422px;padding:12px 14px;overflow:hidden}
+.pr{display:flex;font-size:23px;padding:7px 0;border-bottom:1px dotted #999}.pr b{width:205px;flex:none;color:#333}
+#cmds{left:582px;right:16px;top:942px;height:232px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.cb{height:46px;background:var(--face);border:3px solid;border-color:#fff #000 #000 #fff;font-weight:bold;font-size:22px;text-align:center;line-height:40px;letter-spacing:1px}
+.cb.on{background:#008a7a;color:#fff;border-color:#000 #fff #fff #000;box-shadow:0 0 0 3px #ffe66b}
+#loc{left:582px;right:16px;top:1186px;height:254px}
+#locC{width:452px;height:164px;margin:8px auto 0}
+#locR{font-size:17px;padding:3px 10px;font-family:"Liberation Mono",monospace}
+#dlg{position:absolute;left:16px;right:16px;top:1454px;height:356px;background:#06061a;border:4px solid #d7a35a;box-shadow:0 0 0 4px #000,0 0 0 8px #8a2a1b,6px 6px 0 8px rgba(0,0,0,.35)}
+#spk{position:absolute;left:24px;top:16px;font-size:28px;font-weight:bold;color:var(--amber);letter-spacing:1px}
+#line{position:absolute;left:24px;right:24px;top:62px;font-size:37px;line-height:1.3;color:#f2f2f2;font-family:"Liberation Mono",monospace}
+#big{position:absolute;left:24px;right:24px;top:70px;font-size:84px;font-weight:bold;line-height:1.05;color:var(--tq);display:none;letter-spacing:2px}
+#srcl{position:absolute;left:24px;right:24px;bottom:14px;font-size:16px;color:#8c8ca8;letter-spacing:.5px;font-family:"Liberation Mono",monospace}
+#cur{position:absolute;right:26px;bottom:40px;color:var(--amber);font-size:30px}
+#task{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;gap:8px;padding:0 8px;background:var(--face);border-top:3px solid #fff}
+.tbn{height:66px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:22px;font-weight:bold;border:3px solid;border-color:#fff #000 #000 #fff;white-space:nowrap}
+.tbn.dn{border-color:#000 #fff #fff #000;background:#d4d4d4}
+.st i{width:26px;height:24px;background:conic-gradient(#f00 0 25%,#0a0 0 50%,#00f 0 75%,#ff0 0)}
+#clk{margin-left:auto;font-weight:normal}
+.ov{position:absolute;inset:0;display:none}.ov.on{display:block}
+.dim{position:absolute;inset:0;background:repeating-conic-gradient(rgba(0,0,0,.55) 0 25%,transparent 0 50%) 0 0/4px 4px}
+#load{left:180px;right:180px;top:420px;height:210px}
+#loadTxt{font-size:24px;padding:16px 18px 8px}
+.bar{height:40px;margin:0 18px;padding:4px;display:flex;gap:4px}.bar b{width:22px;background:var(--navy)}
+#err{left:90px;right:90px;top:640px;height:380px}
+.eb{display:flex;gap:26px;padding:30px 28px}.x{flex:none;width:96px;height:96px;border-radius:50%;background:#e00;border:4px solid #800;color:#fff;font:bold 70px/86px Arial;text-align:center}
+#bumpTxt{font-size:48px;font-weight:bold;line-height:1.2;padding-top:4px}
+.btns{display:flex;justify-content:center;gap:20px}.btns span{width:190px;height:62px;border:3px solid;border-color:#fff #000 #000 #fff;font-size:26px;text-align:center;line-height:56px}
+.btns span.f{outline:2px dotted #000;outline-offset:-10px}
+#shop{left:70px;right:70px;top:250px;height:1040px}
+.sb{display:flex;gap:20px;padding:20px}
+#ringC{width:384px;height:384px;flex:none}
+.sb .info{flex:1}
+.sb h2{font-size:40px;color:var(--navy);line-height:1.1;margin-bottom:10px}
+.lst .pr{font-size:24px}.lst .pr b{width:150px}
+.price{font-size:64px;font-weight:bold;color:#006000;margin:14px 0}
+.cart{display:inline-block;padding:14px 26px;font-size:28px;font-weight:bold;border:3px solid;border-color:#fff #000 #000 #fff}
+.shopNote{margin:0 20px;padding:14px;font-size:24px;line-height:1.35}
+#shut{left:180px;right:180px;top:560px;height:420px}
+.rad{padding:10px 30px;font-size:28px}.rad div{margin:12px 0}.rad i{display:inline-block;width:24px;height:24px;border-radius:50%;border:3px solid #555;background:#fff;margin-right:14px;vertical-align:-3px}.rad i.on{background:radial-gradient(#000 0 30%,#fff 34%)}
+#black{position:absolute;inset:0;background:#000;display:none;padding:250px 90px 0}
+#doodle{width:520px;display:block;margin:0 0 70px -10px;filter:drop-shadow(0 0 10px rgba(255,154,60,.45))}
+#bsMsg{color:var(--amber);font:bold 60px/1.2 "Liberation Sans",Arial;margin-bottom:34px}
+#bsSub{color:#d8d8d8;font:38px/1.4 "Liberation Sans",Arial;margin-bottom:50px}
+#bsPct{color:#fff;font:42px "Liberation Sans",Arial;margin-bottom:70px}
+.bsRow{display:flex;gap:34px;align-items:flex-start}
+#qr{width:230px;height:230px;flex:none;image-rendering:pixelated;border:8px solid #fff}
+.bsInfo{color:#c8c8c8;font:24px/1.55 "Liberation Mono",monospace}.bsInfo p{margin-bottom:16px}.bsInfo b{color:var(--tq);font-weight:normal}.bsInfo em{color:var(--amber);font-style:normal}
+</style></head><body>
+<canvas id="bg" width="270" height="480"></canvas>
+<div class="w" id="hdr"><div class="t"><i class="ic"></i><span id="hdrT"></span><span class="bx"><i>_</i><i>□</i><i>×</i></span></div>
+ <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>L</u>ore</span><span><u>C</u>ultures</span><span><u>H</u>elp</span></div>
+ <div class="fields" id="fields"></div></div>
+<div class="w" id="viewer"><div class="t"><i class="ic"></i><span id="vT"></span><span class="bx"><i>_</i><i>□</i><i>×</i></span></div>
+ <div class="frame" style="position:relative"><canvas id="stone" width="160" height="100"></canvas><img id="cut" alt="" style="position:absolute;left:50%;top:20px;transform:translateX(-50%);width:944px;height:590px;object-fit:contain;background:#f0c98a"></div>
+ <div class="vstat" id="vstat"></div></div>
+<div class="w" id="props"><div class="t" id="propT"><i class="ic"></i><span id="propTT">Properties</span><span class="bx"><i>?</i><i>×</i></span></div><div class="sunk" id="propBody"></div></div>
+<div class="w" id="cmds"><div class="t off"><i class="ic"></i>COMMAND<span class="bx"><i>×</i></span></div><div class="cg" id="cg"></div></div>
+<div class="w" id="loc"><div class="t off"><i class="ic"></i>LOCATOR.EXE<span class="bx"><i>×</i></span></div><canvas id="locC" class="sunk" width="226" height="82"></canvas><div id="locR"></div></div>
+<div id="dlg"><div id="spk"></div><div id="big"></div><div id="line"></div><div id="cur">▼</div><div id="srcl"></div></div>
+<div id="task"><div class="tbn st"><i></i>Start</div><div class="tbn dn" id="tb1"></div><div class="tbn">LOCATOR.EXE</div><div class="tbn" id="clk"></div></div>
+<div class="ov" id="oLoad"><div class="w" id="load"><div class="t"><i class="ic"></i>Opening file…</div><div id="loadTxt"></div><div class="bar sunk" id="lbar"></div></div></div>
+<div class="ov" id="oErr"><div class="dim"></div><div class="w" id="err"><div class="t"><i class="ic"></i>Provisions<span class="bx"><i>×</i></span></div><div class="eb"><div class="x">×</div><div id="bumpTxt"></div></div><div class="btns"><span class="f">OK</span><span>Details &gt;&gt;</span></div></div></div>
+<div class="ov" id="oShop"><div class="dim"></div><div class="w" id="shop"><div class="t"><i class="ic"></i><span id="shopT">SHOP.EXE</span><span class="bx"><i>_</i><i>□</i><i>×</i></span></div><div id="shopBody"></div></div></div>
+<div class="ov" id="oShut"><div class="dim"></div><div class="w" id="shut"><div class="t"><i class="ic"></i>Shut Down Windows<span class="bx"><i>×</i></span></div>
+ <div class="rad"><div style="margin-bottom:18px">Are you sure you want to:</div><div><i class="on"></i>Shut down the computer?</div><div><i></i>Restart the computer?</div><div><i></i>Restart in MS-DOS mode?</div></div><div class="btns"><span class="f">Yes</span><span>No</span></div></div></div>
+<div id="black"><img id="doodle" src="vic-doodle-20261204.png" alt=""><div id="bsMsg"></div><div id="bsSub"></div><div id="bsPct"></div>
+ <div class="bsRow"><img id="qr" src="cyd-qr-20261204.png" alt="QR code: chooseyourdestiny.us"><div class="bsInfo" id="bsInfo"></div></div></div>
+<script>
+/* ==== EPISODE CONFIG (edit this block for each new episode) ==== */
+window.EPV={"palette": ["#1b2a24", "#4a6b55", "#9db39a"], "matrix": ["#3d2f22", "#5a4632"], "show": "EARTHY PROVISIONS", "ep": 1, "name": "UTAH JUNIPER", "file": "UTAH_JUNIPER.TXT", "kind": "HERBS", "titleLine": "C:\\PROVISIONS> open utah_juniper.txt", "fields": [["SPECIMEN", "UJ-001"], ["FAMILY", "Cupressaceae"], ["GENUS", "Juniperus"], ["SPECIES", "osteosperma"], ["OLD NAME", "J. utahensis"], ["SAYS", "“cedar”"]], "vstat": ["utah_juniper.txt", "Sargent 1905 · coloured", "zoom 100%"], "cmds": ["VIEW", "MAP", "CULTURES", "LORE", "SHOP", "SOURCES"], "imgs": {"branch": "uj-branch-20261206.webp", "cones": "uj-cones-20261206.webp"}, "pages": [{"cmd": "VIEW", "ptitle": "The tree", "img": "branch", "rows": [["Range", "Great Basin, Colorado Plateau"], ["Height", "3–6 m, rarely 9"], ["Form", "gray, twisted, slow"], ["Local name", "cedar"]], "view": "sw", "pts": []}, {"cmd": "VIEW", "ptitle": "The name", "img": "branch", "rows": [["Old name", "J. utahensis"], ["Today", "J. osteosperma"], ["osteo", "bone"], ["sperma", "seed"], ["Seed", "hard as a pebble"]], "view": "sw", "pts": []}, {"cmd": "VIEW", "ptitle": "The cones", "img": "cones", "rows": [["“Berries”", "fleshy seed cones"], ["Colour", "bluish brown"], ["Bloom", "whitish, waxy"], ["Seeds", "usually one"], ["Spread by", "birds"]], "view": "sw", "pts": []}, {"cmd": "LORE", "ptitle": "Tell it apart", "img": "branch", "rows": [["Rocky Mtn.", "thin, drooping tips"], ["Utah", "stout tips, out or up"], ["Utah", "bigger cones"], ["One-seed", "white resin on leaves"], ["Utah", "no white resin"]], "view": "sw", "pts": []}, {"cmd": "CULTURES", "ptitle": "Its names", "img": "branch", "rows": [["Hopi", "hohu"], ["Hualapai", "joq"], ["Ute", "wah up’"], ["Healing", "7 groups in our sources"], ["Next", "one by one, Ep 2–7"]], "view": "sw", "pts": ["hopi", "huala", "ute"]}, {"cmd": "LORE", "ptitle": "Scripture", "img": "branch", "rows": [["Book", "1 Kings 19:4–5 (KJV)"], ["Who", "Elijah"], ["Hebrew", "rotem"], ["rotem", "a desert broom"], ["Picture", "shelter in the desert"]], "view": "sw", "pts": []}, {"cmd": "MAP", "ptitle": "Next: Smoke", "img": "branch", "rows": [["Ep 2", "Smoke"], ["Paiute", "Nevada"], ["Shoshone", "Nevada"], ["Washo", "Nevada · Tahoe"], ["Record", "USDA, 1941"]], "view": "sw", "pts": ["paiute", "shosh", "washo"]}], "chunks": [[1, "Botanists first called it Juniperus utahensis, the juniper of Utah.", 12.0], [1, "Today its name is Juniperus osteosperma.", 17.22], [1, "Osteo means bone, sperma means seed: bone seed.", 20.58], [1, "Crack one of its berries and you'll see why.", 24.42], [1, "Inside sits a seed hard as a pebble.", 28.06], [2, "And those berries aren't berries.", 31.14], [2, "They're cones, like a pine cone whose scales swelled soft and sealed shut.", 34.01], [2, "Bluish brown under a whitish waxy bloom, each usually holding one seed.", 39.72], [2, "Birds eat them and drop the seeds far away, planting the next generation wherever they fly.", 45.21], [3, "Utah juniper has look-alikes.", 52.09], [3, "Rocky Mountain juniper grows in the same country, but its twig tips are thin and droop, while Utah juniper's are stout and point out or up, and its cones are bigger.", 54.69], [3, "And one-seed juniper's leaves weep a little white resin.", 66.67], [3, "Utah juniper's don't.", 71.13], [4, "Long before any botanist arrived, this tree had names.", 73.18], [4, "To the Hopi it is hohu.", 77.5], [4, "To the Hualapai, joq.", 79.69], [4, "To the Ute, wah up'.", 81.74], [4, "Seven groups in our sources turned to it for healing:", 83.72], [4, "Havasupai, Hopi, Diné, Paiute, Northern Paiute, Shoshone and Washo.", 87.97], [4, "Over the next six episodes, you'll hear from every one of them.", 93.19], [5, "In the King James Bible, the prophet Elijah runs into the wilderness, worn down to nothing.", 98.14], [5, "And \"as he lay and slept under a juniper tree, behold, then an angel touched him, and said unto him, Arise and eat.\" The Hebrew word there is rotem, a desert broom, not a true juniper.", 105.01], [5, "But the picture holds: a small, tough desert tree that shelters whoever comes to rest beneath it.", 118.3]], "places": {"hopi": [35.83, -110.38, "HOPI"], "huala": [35.53, -113.42, "HUALAPAI"], "ute": [40.3, -109.9, "UTE"], "paiute": [38.95, -118.8, "PAIUTE"], "shosh": [39.25, -114.9, "SHOSHONE"], "washo": [38.95, -119.75, "WASHO"]}, "views": {"sw": [-121, -104, 33, 42.5], "world": [-130, 80, 5, 55]}, "src": "SOURCES · MOERMAN 2009 · TRAIN, HENRICHS & ARCHER, USDA 1941 · SARGENT 1905 (ART) · KJV 1 KINGS 19", "bump": ["UTAH JUNIPER.", "ONE OF THE EARTH’S PROVISIONS."], "promos": [{"t": "WALLPAPER.EXE · chooseyourdestiny.us", "kind": "walls", "img": ["wp-spec-20261206.jpg", "wp-desk-20261206.jpg", "wp-spec-phone-20261206.jpg"], "h": "Free Utah juniper wallpapers", "sub": "Still and animated · desktop and phone"}], "shop0": {"title": "“Choose Your Destiny” Engraved Crystal Rings", "price": "$12.99", "rows": [["Item", "engraved crystal ring"], ["Stones", "lapis lazuli & more"], ["Also", "Shiva’s Eye · $12.99"], ["Where", "chooseyourdestiny.us"]], "note": "Carry your stone with you. Each ring is engraved with Choose Your Destiny."}, "endMsg": "Your mind ran into something old and needs to restart.", "endSub": "We’re just collecting the sources. Next time: Episode 2, Smoke.", "endInfo": "<p>Open the files yourself at <em>chooseyourdestiny.us</em></p><p>If you call a support person, give them this info:</p><p><b>Sources:</b> Moerman, Native American Medicinal Plants (2009) · Train, Henrichs &amp; Archer, USDA (1941) · KJV 1 Kings 19 · Art after Sargent (1905)</p><p><b>Stop code:</b> BONE_SEED_STILL_GROWING</p>", "TL": [[0, 12, "title"], [12, 126.19, "myth"], [126.19, 129.19, "bump"], [129.19, 132.19, "promo1"], [132.19, 142.19, "end"]], "total": 142.19};
+window.LINES={b1:126.49,b2:128.49};
+</script>
+<script>
+(function(){
+const V=window.EPV,$=id=>document.getElementById(id);
+let TL=V.TL;
+window.setTL=tl=>{TL=tl};
+const typed=(s,t0,t)=>t<t0?'':s.slice(0,Math.floor((t-t0)*26));
+const B4=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function hash(x,y){let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)}
+function noise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,s=t=>t*t*(3-2*t);
+ const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*s(xf)+(c-a)*s(yf)+(a-b-c+d)*s(xf)*s(yf)}
+function fbm(x,y){return noise(x,y)*.55+noise(x*2.1,y*2.1)*.3+noise(x*4.3,y*4.3)*.15}
+(function(){const c=$('bg').getContext('2d'),W=270,H=480,img=c.createImageData(W,H);const cols=[[0,60,60],[0,88,88],[0,110,108],[8,128,124]];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=(1-y/H)*0.6+fbm(x/40,y/40)*0.5;let k=Math.min(3,Math.floor(v*4+B4[y%4][x%4]/16-0.5));k=Math.max(0,k);let [r,g,b]=cols[k];if(x%27===0||y%27===0){r+=10;g+=14;b+=14}const i=(y*W+x)*4;img.data[i]=r;img.data[i+1]=g;img.data[i+2]=b;img.data[i+3]=255}
+ c.putImageData(img,0,0)})();
+Object.values(V.imgs).forEach(s=>{const im=new Image();im.src=s});$('hdrT').textContent=V.show+' · EP '+V.ep+' · '+V.name+'  —  '+V.kind;$('vT').textContent=V.file+' - Image Viewer';$('tb1').textContent=V.file;
+$('fields').innerHTML=V.fields.map(f=>'<div class="fld sunk"><b>'+f[0]+'</b>'+f[1]+'</div>').join('');
+$('vstat').innerHTML=V.vstat.map(s=>'<div class="sunk">'+s+'</div>').join('');
+$('cg').innerHTML=V.cmds.map(c=>'<div class="cb" data-c="'+c+'">'+c+'</div>').join('');
+$('srcl').textContent=V.src;$('bsMsg').textContent=V.endMsg;$('bsSub').textContent=V.endSub;$('bsInfo').innerHTML=V.endInfo;$('black').style.background=V.endBg||'#000';
+if(V.shop)$('shopBody').innerHTML='<div class="sb"><canvas id="ringC" class="sunk" width="96" height="96"></canvas><div class="info"><h2>'+V.shop.title+'</h2><div class="price">'+V.shop.price+'</div><div class="lst">'+V.shop.rows.map(r=>'<div class="pr"><b>'+r[0]+'</b>'+r[1]+'</div>').join('')+'</div><div style="margin-top:20px"><span class="cart">Add to Cart ▸</span></div></div></div><div class="shopNote sunk">'+V.shop.note+'</div>';
+const sc=$('stone').getContext('2d'),SW=160,SH=100,simg=sc.createImageData(SW,SH);
+const pal=V.palette.map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16))),mat=V.matrix.map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
+const shape=[];for(let i=0;i<14;i++)shape.push(0.78+0.22*hash(i,3));
+function inside(x,y){const dx=(x-80)/62,dy=(y-50)/40;const a=(Math.atan2(dy,dx)+Math.PI*2)%(Math.PI*2);const f=a/(Math.PI*2)*14,i=Math.floor(f),u=f-i;const r=shape[i%14]*(1-u)+shape[(i+1)%14]*u;return Math.hypot(dx,dy)/r}
+const base=new Float32Array(SW*SH),vein=new Float32Array(SW*SH),edge=new Float32Array(SW*SH);
+for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const k=y*SW+x;edge[k]=inside(x,y);base[k]=fbm(x/22,y/18);vein[k]=Math.abs(fbm(x/13+7,y/11+3)-0.5)}
+function drawStone(t,reveal){const ci=$('cut');ci.style.clipPath='inset(0 0 '+Math.max(0,100-reveal/(SH-1)*100)+'% 0)';return;const hx=50+Math.sin(t*0.6)*18,hy=30+Math.cos(t*0.5)*6;
+ for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const k=y*SW+x,i=k*4;let r=6,g=6,b=24;const e=edge[k];
+  if(y<=reveal&&e<1){if(e>0.93){r=g=b=0}else if(vein[k]<0.035&&e<0.9){[r,g,b]=mat[vein[k]<0.015?0:1]}else{
+   const light=(1-e)*0.55+base[k]*0.45+Math.max(0,0.5-Math.hypot(x-hx,(y-hy)*1.4)/40)*0.9;
+   const lv=Math.min(pal.length-1,Math.max(0,Math.floor(light*(pal.length-1)+B4[y%4][x%4]/16-0.4)));[r,g,b]=pal[lv];
+   if(hash(x,y+Math.floor(t*3))>0.9985){r=g=b=255}}}
+  else if(y<=reveal){const v=12+((x+y)%2)*6;r=v;g=v;b=v+14}
+  if(y===reveal&&reveal<SH-1){r=255;g=255;b=255}
+  simg.data[i]=r;simg.data[i+1]=g;simg.data[i+2]=b;simg.data[i+3]=255}
+ sc.putImageData(simg,0,0)}
+function drawRing(t){const c=$('ringC').getContext('2d'),N=96,im=c.createImageData(N,N);const gold=[[74,52,8],[138,109,29],[214,170,58],[255,216,107],[255,244,200]],laps=[[8,14,60],[18,40,140],[38,70,190],[110,150,255]];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;let col=[192,192,192];const dx=(x-48)/34,dy=(y-58)/26,r=Math.hypot(dx,dy);
+  if(r>0.72&&r<1){const l=0.5+0.5*(-dx*0.6-dy*0.8)+Math.sin(t*2+x*0.15)*0.1;col=gold[Math.max(0,Math.min(4,Math.floor(l*4+B4[y%4][x%4]/16-0.3)))]}
+  const sx=(x-48)/17,sy=(y-30)/14,s=Math.hypot(sx,sy);if(s<1){if(s>0.92)col=[40,30,6];else{const l=1-s+(-sx-sy)*0.25;col=laps[Math.max(0,Math.min(3,Math.floor(l*3+B4[y%4][x%4]/16-0.2)))];if(hash(x,y)>0.93)col=[255,216,107]}}
+  im.data[i]=col[0];im.data[i+1]=col[1];im.data[i+2]=col[2];im.data[i+3]=255}
+ c.putImageData(im,0,0)}
+function drawLoc(view,pts,t,active){const c=$('locC').getContext('2d'),W=226,H=82,[lo0,lo1,la0,la1]=V.views[view];c.fillStyle='#05170f';c.fillRect(0,0,W,H);
+ const X=lo=>(lo-lo0)/(lo1-lo0)*W,Y=la=>H-(la-la0)/(la1-la0)*H;c.fillStyle='#0f3b26';
+ const step=view==='world'?15:1;for(let lo=Math.ceil(lo0/step)*step;lo<=lo1;lo+=step)c.fillRect(Math.round(X(lo)),0,1,H);for(let la=Math.ceil(la0/step)*step;la<=la1;la+=step)c.fillRect(0,Math.round(Y(la)),W,1);
+ const sw=(t*40)%W;c.fillStyle='rgba(60,255,150,.18)';c.fillRect(Math.round(sw),0,3,H);
+ c.font='7px monospace';pts.forEach(p=>{const [la,lo,nm]=V.places[p];const x=Math.round(X(lo)),y=Math.round(Y(la));const on=p===active;c.fillStyle=on?'#ffe66b':'#7dffc4';c.fillRect(x-1,y-1,3,3);
+  if(on&&Math.floor(t*4)%2){c.fillRect(x-6,y,4,1);c.fillRect(x+3,y,4,1);c.fillRect(x,y-6,1,4);c.fillRect(x,y+3,1,4)}c.fillText(nm,Math.min(x+4,W-c.measureText(nm).width-2),Math.max(8,y-3))});
+ const a=active&&V.places[active];$('locR').textContent=a?(a[2]+'  '+Math.abs(a[0]).toFixed(2)+'°'+(a[0]>=0?'N':'S')+' '+Math.abs(a[1]).toFixed(2)+'°'+(a[1]>=0?'E':'W')):(view==='world'?'WORLD VIEW · lat/long grid 15°':'GREAT BASIN · PLATEAU · grid 1°')}
+function setCmd(c){document.querySelectorAll('.cb').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
+function props(p){$('propTT').textContent=V.name.charAt(0)+V.name.slice(1).toLowerCase()+' Properties · '+p.ptitle;$('propBody').innerHTML=p.rows.map(r=>'<div class="pr"><b>'+r[0]+'</b>'+r[1]+'</div>').join('')}
+let lastK=-1;
+window.setT=function(t){
+ const seg=TL.find(x=>t>=x[0]&&t<x[1])||TL[TL.length-1],scene=seg[2],L=window.LINES||{},sp=(t-seg[0])/Math.max(.1,seg[1]-seg[0]);
+ ['oLoad','oErr','oShop','oShut'].forEach(id=>$(id).classList.remove('on'));$('black').style.display='none';
+ $('clk').textContent='6:'+String(Math.floor(t)%60).padStart(2,'0')+' PM';
+ const k=Math.floor(t*12),redraw=k!==lastK;lastK=k;
+ if(scene==='title'){const rev=Math.floor(Math.min(1,sp/0.75)*(SH-1));if(redraw){drawStone(t,rev);drawLoc('sw',[],t,null)}
+  $('cut').src=V.imgs[V.pages[0].img];props(V.pages[0]);setCmd('VIEW');$('oLoad').classList.add('on');const pc=Math.min(100,Math.round(sp/0.75*100));$('loadTxt').textContent='Opening '+V.file+' … '+pc+'%';$('lbar').innerHTML='<b></b>'.repeat(Math.round(pc/100*24));
+  $('spk').textContent=V.show;$('big').style.display='block';$('big').innerHTML='EP '+V.ep+' · '+V.name;$('line').style.top='190px';$('line').textContent=typed(V.titleLine,L.t1||0.4,t);return}
+ $('big').style.display='none';$('line').style.top='62px';
+ const ms=L.ms||[seg[0]+0.4];let si=0;for(let i=0;i<ms.length;i++)if(t>=ms[i]-0.3)si=i;
+ const CT=(L.ms&&L.ms.length===V.chunks.length)?L.ms:V.chunks.map(c=>c[2]);let ci=0;CT.forEach((x,i)=>{if(t>=x-0.2)ci=i});const C=V.chunks[ci],pi=scene==='myth'?C[0]:V.pages.length-1,P=V.pages[pi];if($('cut').getAttribute('src')!==V.imgs[P.img])$('cut').src=V.imgs[P.img];
+ if(redraw){drawStone(t,SH);drawLoc(P.view,P.pts,t,P.pts[P.pts.length-1]||null)}
+ props(P);
+ if(scene==='myth'){setCmd(P.cmd);$('spk').textContent='UTAH JUNIPER · '+P.ptitle.toUpperCase();$('line').textContent=typed(C[1],CT[ci],t)}
+ if(scene==='bump'){$('oErr').classList.add('on');setCmd('LORE');const b1=L.b1||seg[0]+0.3,b2=L.b2||1e9;$('bumpTxt').textContent=typed(V.bump[0],b1,t)+(V.bump[1]&&t>=b2-0.1?' '+typed(V.bump[1],b2,t):'');$('spk').textContent='SYSTEM';$('line').textContent='A fatal truth has occurred.'}
+ if(/^promo/.test(scene)){const k=+scene.slice(5)-1,Q=V.promos[k];$('oShop').classList.add('on');setCmd('SHOP');$('shopT').textContent=Q.t;
+  if($('shopBody').dataset.k!==String(k)){$('shopBody').dataset.k=k;
+   const m='<div style="height:760px;position:relative;background:#001c1c;overflow:hidden">'+Q.img.map((s,i)=>'<img class="pw" src="'+s+'" style="position:absolute;'+(i<2?'width:600px;left:'+(30+i*200)+'px;top:'+(60+i*260)+'px':'height:600px;right:40px;top:90px')+';border:6px solid #fff;box-shadow:10px 10px 0 rgba(0,0,0,.45)">').join('')+'</div>';
+   $('shopBody').innerHTML=m+'<div class="shopNote sunk" style="margin-top:16px"><b style="font-size:40px;color:#000080">'+Q.h+'</b><br>'+Q.sub+'</div>'}
+  document.querySelectorAll('.pw').forEach((e,i)=>{const d=Math.max(0,Math.min(1,(sp-i*0.18)/0.3));e.style.transform='translateX('+((1-d)*900)+'px)';e.style.opacity=d});
+  $('spk').textContent='FREE AT CHOOSE YOUR DESTINY';$('line').textContent=Q.h+' · chooseyourdestiny.us';return}
+ if(false){$('oShop').classList.add('on');setCmd('SHOP');if(redraw)drawRing(t);$('spk').textContent='SHOP';$('line').textContent='Crystals & engraved rings · '+V.shop.price}
+ if(scene==='end'){setCmd('SOURCES');if(sp<0.3){$('oShut').classList.add('on');$('spk').textContent='SYSTEM';$('line').textContent='Saving your session…'}else{$('black').style.display='block';$('bsPct').textContent=Math.min(100,Math.round((sp-0.3)/0.6*100))+'% complete'}}
+};
+window.CAP_TOP={main:'792px',low:'1660px'};
+window.CAP_CSS=`#zcap .b{display:inline-block;max-width:900px;padding:14px 24px;background:#ffffe1;border:3px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.45);text-align:center;font:bold 42px/1.25 Tahoma,"Liberation Sans",Arial,sans-serif;color:#000}
+#zcap .b:empty{display:none}
+#zcap .e{font:52px/1 'Noto Color Emoji';margin-right:14px;vertical-align:-6px}`;
+if(!/video=1/.test(location.search)){const t0=performance.now();(function loop(){setT((performance.now()-t0)/1000%V.total);requestAnimationFrame(loop)})()}else setT(0);
+})();
+</script>
+</body></html>
