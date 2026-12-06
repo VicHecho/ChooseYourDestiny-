@@ -28,7 +28,7 @@ Our first file: a gray, twisted tree that holds the desert hillsides together. A
 (Cursor double-clicks: UTAH_JUNIPER.TXT)
 This is Earthy Provisions.
 
-[QUICK PROMOS, 2:35]  (about 10 seconds, three quick cards)
+[QUICK PROMOS, 2:35]  (3 promos, 10 seconds total combined: about 3.3 s per card; the site line rides over card 3)
 (Card 1: the spinning book) Our book, Hack The Matrix.
 (Card 2: PROVISIONS.EXE desktop) The Earthy Provisions interactive experience.
 (Card 3: wallpapers sliding in) And free wallpapers.
