@@ -154,55 +154,69 @@ const SPEC=[
   fields:[['SPECIMEN','TQ-001'],['CLASS','phosphate'],['SYSTEM','triclinic'],['MOHS','5–6'],['S.G.','2.6–2.9'],['R.I.','1.61–1.65']],
   palette:['#06231f','#0d4a43','#14706a','#1aa89a','#3fd0c0','#8ff0e0','#e8fffb'],matrix:['#2a1a10','#5a4026'],
   tabs:[
-   {t:'General',text:'Copper, aluminium and water, locked into stone. Blue from the copper, green where iron slips in.',rows:[['Formula','CuAl₆(PO₄)₄(OH)₈·4H₂O'],['Colour','blue (copper), green (iron)'],['Lustre','waxy to subvitreous'],['Streak','white to greenish'],['Birthstone','December'],['Name','“Turkish stone”']],pts:[]},
-   {t:'Site',text:'Cerrillos Hills, New Mexico. Ancestral Puebloans mined turquoise here for centuries, one of the largest ancient mines in North America.',rows:[['Region','Cerrillos Hills, NM'],['Coords','35.44°N 106.12°W'],['Worked by','Ancestral Puebloans'],['Era','from c. 900 CE'],['Notable','Mt. Chalchihuitl mine']],pts:['cer'],view:'sw'},
-   {t:'Cultures',text:'Diné: Tsoodził, the sacred mountain of the south, is adorned with turquoise. Zuni artists set it in needlepoint inlay.',rows:[['Diné','Tsoodził · south · turquoise'],['Tsoodził','Mount Taylor, NM'],['Zuni','needlepoint inlay'],['Pueblo','Cerrillos mines']],pts:['cer','tsoo','zuni'],view:'sw'},
-   {t:'World',text:'The Mexica built mosaic masks of it. In Persia, the mines of Nishapur have run for 2,000 years. Europe named it for its road: the “Turkish stone”.',rows:[['Mexica (Aztec)','mosaic masks'],['Persia','Nishapur mines'],['Age','2,000+ years'],['Name','Fr. “turquoise”']],pts:['cer','tenoch','nish'],view:'world'},
-   {t:'Kemet',text:'In Kemet, miners cut turquoise from the Sinai at Serabit el-Khadim, where a temple honored Hathor, Lady of Turquoise.',rows:[['Culture','Kemet (Ancient Egypt)'],['Mines','Serabit el-Khadim, Sinai'],['Patron','Hathor, Lady of Turquoise'],['Use','jewelry, amulets, inlay']],pts:['serabit'],view:'world'}],
+   {ep:'tq',t:'General',text:'Copper, aluminium and water, locked into stone. Blue from the copper, green where iron slips in.',rows:[['Formula','CuAl₆(PO₄)₄(OH)₈·4H₂O'],['Colour','blue (copper), green (iron)'],['Lustre','waxy to subvitreous'],['Streak','white to greenish'],['Birthstone','December'],['Name','“Turkish stone”']],pts:[]},
+   {ep:'tq',t:'Site',text:'Cerrillos Hills, New Mexico. Ancestral Puebloans mined turquoise here for centuries, one of the largest ancient mines in North America.',rows:[['Region','Cerrillos Hills, NM'],['Coords','35.44°N 106.12°W'],['Worked by','Ancestral Puebloans'],['Era','from c. 900 CE'],['Notable','Mt. Chalchihuitl mine']],pts:['cer'],view:'sw'},
+   {ep:'tq',t:'Cultures',text:'Diné: Tsoodził, the sacred mountain of the south, is adorned with turquoise. Zuni artists set it in needlepoint inlay.',rows:[['Diné','Tsoodził · south · turquoise'],['Tsoodził','Mount Taylor, NM'],['Zuni','needlepoint inlay'],['Pueblo','Cerrillos mines']],pts:['cer','tsoo','zuni'],view:'sw'},
+   {ep:'tq',t:'World',text:'The Mexica built mosaic masks of it. In Persia, the mines of Nishapur have run for 2,000 years. Europe named it for its road: the “Turkish stone”.',rows:[['Mexica (Aztec)','mosaic masks'],['Persia','Nishapur mines'],['Age','2,000+ years'],['Name','Fr. “turquoise”']],pts:['cer','tenoch','nish'],view:'world'},
+   {t:'Kemet',ep:'e0',text:'In Kemet, miners cut turquoise from the Sinai at Serabit el-Khadim, where a temple honored Hathor, Lady of Turquoise.',rows:[['Culture','Kemet (Ancient Egypt)'],['Mines','Serabit el-Khadim, Sinai'],['Patron','Hathor, Lady of Turquoise'],['Use','jewelry, amulets, inlay']],pts:['serabit'],view:'world'}],
   src:'Pogue, The Turquois (1915) · Kunz, Gems and Precious Stones of North America (1890)'},
  {id:'juniper',kind:'Herb',file:'UTAH_JUNIPER.TXT',name:'Utah Juniper',ep:1,code:'UJ-001',status:'Ep 1 of 7',
   fields:[['SPECIMEN','UJ-001'],['FAMILY','Cupressaceae'],['GENUS','Juniperus'],['SPECIES','osteosperma'],['OLD NAME','J. utahensis'],['SAYS','“cedar”']],
   palette:['#1b2a24','#2f4a3c','#4a6b55','#6f8f74','#9db39a'],cone:['#5a7fa8','#a9c3dc'],
   tabs:[
-   {t:'General',text:'Juniperus osteosperma: “bone seed,” for the hard seed inside each cone. Its older name was J. utahensis. Out west, most people just call it cedar.',rows:[['Name','osteo = bone · sperma = seed'],['Old name','Juniperus utahensis'],['Local name','cedar'],['“Berries”','fleshy seed cones'],['Seeds','usually one per cone'],['Range','Great Basin, Colorado Plateau']],pts:[]},
-   {t:'Tell apart',text:'Rocky Mountain juniper has thin, drooping twig tips. Utah juniper’s are stout and point out or up, and its cones are bigger. One-seed juniper has a resin gland on its leaves; Utah juniper does not.',rows:[['vs Rocky Mtn.','stout tips, bigger cones'],['vs One-seed','no leaf resin gland'],['Cones','blue-gray, waxy bloom']],pts:[]},
-   {t:'Great Basin',text:'In Nevada, Paiute, Shoshone and Washo burned its branches to clear a home after illness, and breathed the smoke for headaches and colds.',rows:[['Paiute','teas for cramps, colds, fevers; smoke for headaches'],['Northern Paiute','roasted-berry steam for pains'],['Shoshone','washes for measles and smallpox'],['Washo','smoke for headaches; branches burned after illness'],['Record','Train, Henrichs & Archer 1941 · Fowler 1989']],pts:['paiute','npaiute','shosh','washo'],view:'sw'},
-   {t:'Plateau',text:'On the Colorado Plateau, Hopi women drank a branch tea during confinement after birth. Diné ate the seeds for headaches and washed hair with it. Havasupai used green branches for colds.',rows:[['Hopi · hohu','branch tea after childbirth'],['Diné','seeds for headaches; hair wash'],['Havasupai','green branches for colds'],['Hualapai','joq'],['Ute','wah up’'],['Record','Vestal 1940 · Whiting 1939 · Hocking 1956 · Weber & Seaman 1985']],pts:['hopi','dine','havasu'],view:'sw'},
-   {t:'Kemet',text:'Egypt’s embalmers used juniper. In a 26th-dynasty embalming workshop at Saqqara, chemists found juniper or cypress oil and tar in 60% of the jars tested. The “cedar oil” Herodotus described was likely juniper.',rows:[['Culture','Kemet (Ancient Egypt)'],['Site','Saqqara embalming workshop'],['Era','26th Dynasty'],['Use','embalming oils and tar'],['Trees','Mediterranean junipers, cousins'],['Record','Rageot et al., Nature 2023']],pts:['saqqara'],view:'world'},
-   {t:'Mississippian',text:'At Cahokia, builders raised circles of red cedar posts, a juniper cousin, that lined up with sunrise at the solstices and equinoxes. Archaeologists call it Woodhenge.',rows:[['Culture','Mississippian'],['Site','Cahokia, Illinois'],['Tree','red cedar, J. virginiana'],['First circle','24 posts, more added by 12s'],['Use','solar calendar']],pts:['cahokia'],view:'world'},
-   {t:'Scripture',text:'“As he lay and slept under a juniper tree, behold, then an angel touched him, and said unto him, Arise and eat.” 1 Kings 19:5. The Hebrew word is rotem, a desert broom, not a true juniper.',rows:[['Book','1 Kings 19:4–5 (KJV)'],['Who','Elijah, in the wilderness'],['Hebrew','rotem, a desert broom']],pts:[]}],
+   {t:'General',ep:'j1',text:'Juniperus osteosperma: “bone seed,” for the hard seed inside each cone. Its older name was J. utahensis. Out west, most people just call it cedar.',rows:[['Name','osteo = bone · sperma = seed'],['Old name','Juniperus utahensis'],['Local name','cedar'],['“Berries”','fleshy seed cones'],['Seeds','usually one per cone'],['Range','Great Basin, Colorado Plateau']],pts:[]},
+   {t:'Tell apart',ep:'j1',text:'Rocky Mountain juniper has thin, drooping twig tips. Utah juniper’s are stout and point out or up, and its cones are bigger. One-seed juniper has a resin gland on its leaves; Utah juniper does not.',rows:[['vs Rocky Mtn.','stout tips, bigger cones'],['vs One-seed','no leaf resin gland'],['Cones','blue-gray, waxy bloom']],pts:[]},
+   {t:'Great Basin',ep:'j2',text:'In Nevada, Paiute, Shoshone and Washo burned its branches to clear a home after illness, and breathed the smoke for headaches and colds.',rows:[['Paiute','teas for cramps, colds, fevers; smoke for headaches'],['Northern Paiute','roasted-berry steam for pains'],['Shoshone','washes for measles and smallpox'],['Washo','smoke for headaches; branches burned after illness'],['Record','Train, Henrichs & Archer 1941 · Fowler 1989']],pts:['paiute','npaiute','shosh','washo'],view:'sw'},
+   {t:'Plateau',ep:'j4',text:'On the Colorado Plateau, Hopi women drank a branch tea during confinement after birth. Diné ate the seeds for headaches and washed hair with it. Havasupai used green branches for colds.',rows:[['Hopi · hohu','branch tea after childbirth'],['Diné','seeds for headaches; hair wash'],['Havasupai','green branches for colds'],['Hualapai','joq'],['Ute','wah up’'],['Record','Vestal 1940 · Whiting 1939 · Hocking 1956 · Weber & Seaman 1985']],pts:['hopi','dine','havasu'],view:'sw'},
+   {t:'Kemet',ep:'j5',text:'Egypt’s embalmers used juniper. In a 26th-dynasty embalming workshop at Saqqara, chemists found juniper or cypress oil and tar in 60% of the jars tested. The “cedar oil” Herodotus described was likely juniper.',rows:[['Culture','Kemet (Ancient Egypt)'],['Site','Saqqara embalming workshop'],['Era','26th Dynasty'],['Use','embalming oils and tar'],['Trees','Mediterranean junipers, cousins'],['Record','Rageot et al., Nature 2023']],pts:['saqqara'],view:'world'},
+   {t:'Mississippian',ep:'j6',text:'At Cahokia, builders raised circles of red cedar posts, a juniper cousin, that lined up with sunrise at the solstices and equinoxes. Archaeologists call it Woodhenge.',rows:[['Culture','Mississippian'],['Site','Cahokia, Illinois'],['Tree','red cedar, J. virginiana'],['First circle','24 posts, more added by 12s'],['Use','solar calendar']],pts:['cahokia'],view:'world'},
+   {t:'Scripture',ep:'j1',text:'“As he lay and slept under a juniper tree, behold, then an angel touched him, and said unto him, Arise and eat.” 1 Kings 19:5. The Hebrew word is rotem, a desert broom, not a true juniper.',rows:[['Book','1 Kings 19:4–5 (KJV)'],['Who','Elijah, in the wilderness'],['Hebrew','rotem, a desert broom']],pts:[]}],
   src:'Moerman, Native American Medicinal Plants (2009) · Train, Henrichs & Archer, USDA (1941) · Rageot et al., Nature (2023) · Cahokia Mounds State Historic Site · KJV 1 Kings 19'},
 ];
 const PLACES={cer:[35.44,-106.12,'CERRILLOS'],tsoo:[35.24,-107.61,'TSOODZIŁ'],zuni:[35.07,-108.85,'ZUNI'],tenoch:[19.43,-99.13,'TENOCHTITLAN'],nish:[36.21,58.80,'NISHAPUR'],serabit:[29.04,33.46,'SERABIT'],saqqara:[29.87,31.22,'SAQQARA'],cahokia:[38.66,-90.06,'CAHOKIA'],
  paiute:[38.95,-118.80,'PAIUTE'],npaiute:[40.05,-119.60,'N. PAIUTE'],shosh:[39.25,-114.90,'SHOSHONE'],washo:[38.95,-119.75,'WASHO'],
  hopi:[35.83,-110.38,'HOPI'],dine:[35.68,-109.05,'DINÉ'],havasu:[36.24,-112.69,'HAVASUPAI']};
 const VIEWS={sw:[-122,-102,31,43],world:[-130,80,0,60],all:[-170,180,-50,70]};
+/* Cultures: shown A-Z. Each row goes live when the episode that mentions it airs (EPISODES[].air). */
 const NATIONS=[
- {n:'Kemet (Ancient Egypt)',spec:'turquoise',use:'Sinai turquoise mines; Hathor, Lady of Turquoise',place:'serabit'},
- {n:'Kemet (Ancient Egypt)',spec:'juniper',use:'juniper oils and tar in embalming',place:'saqqara'},
- {n:'Mississippian (Cahokia)',spec:'juniper',use:'red cedar posts of Woodhenge, a sun calendar',place:'cahokia'},
- {n:'Paiute',spec:'juniper',use:'teas for cramps and colds; smoke for headaches',place:'paiute'},
- {n:'Northern Paiute',spec:'juniper',use:'roasted-berry steam for pains',place:'npaiute'},
- {n:'Shoshone',spec:'juniper',use:'washes for measles and smallpox',place:'shosh'},
- {n:'Washo',spec:'juniper',use:'branches burned to clear a home after illness',place:'washo'},
- {n:'Hopi',spec:'juniper',use:'branch tea after childbirth',place:'hopi'},
- {n:'Diné (Navajo)',spec:'juniper',use:'seeds for headaches; hair wash',place:'dine'},
- {n:'Havasupai',spec:'juniper',use:'green branches for colds',place:'havasu'},
- {n:'Diné (Navajo)',spec:'turquoise',use:'Tsoodził, sacred mountain of the south, adorned with turquoise',place:'tsoo'},
- {n:'Zuni',spec:'turquoise',use:'needlepoint and inlay jewelry',place:'zuni'},
- {n:'Ancestral Puebloans',spec:'turquoise',use:'mined the Cerrillos Hills from c. 900 CE',place:'cer'},
- {n:'Mexica (Aztec)',spec:'turquoise',use:'mosaic masks and shields',place:'tenoch'},
- {n:'Persia',spec:'turquoise',use:'the Nishapur mines, 2,000+ years',place:'nish'}];
+ {n:'Ancestral Puebloans',spec:'turquoise',use:'mined the Cerrillos Hills from c. 900 CE',place:'cer',ep:'tq'},
+ {n:'Ancient Israel',spec:'juniper',use:'Elijah rests under the rotem (KJV “juniper”)',place:'',ep:'j1'},
+ {n:'Diné (Navajo)',spec:'turquoise',use:'Tsoodził, sacred mountain of the south, adorned with turquoise',place:'tsoo',ep:'tq'},
+ {n:'Diné (Navajo)',spec:'juniper',use:'seeds for headaches; hair wash',place:'dine',ep:'j4'},
+ {n:'Havasupai',spec:'juniper',use:'green branches for colds',place:'havasu',ep:'j4'},
+ {n:'Hopi',spec:'juniper',use:'calls it hohu',place:'hopi',ep:'j1'},
+ {n:'Hopi',spec:'juniper',use:'branch tea after childbirth',place:'hopi',ep:'j4'},
+ {n:'Hualapai',spec:'juniper',use:'calls it joq',place:'',ep:'j1'},
+ {n:'Kemet (Ancient Egypt)',spec:'turquoise',use:'Sinai turquoise mines; Hathor, Lady of Turquoise',place:'serabit',ep:'e0'},
+ {n:'Kemet (Ancient Egypt)',spec:'juniper',use:'juniper oils and tar in embalming',place:'saqqara',ep:'j5'},
+ {n:'Mexica (Aztec)',spec:'turquoise',use:'mosaic masks and shields',place:'tenoch',ep:'tq'},
+ {n:'Mississippian (Cahokia)',spec:'',use:'the mound builders, named in Ep 0',place:'cahokia',ep:'e0'},
+ {n:'Mississippian (Cahokia)',spec:'juniper',use:'red cedar posts of Woodhenge, a sun calendar',place:'cahokia',ep:'j6'},
+ {n:'Northern Paiute',spec:'juniper',use:'roasted-berry steam for pains',place:'npaiute',ep:'j3'},
+ {n:'Olmec',spec:'',use:'jade and serpentine; stones coming soon',place:'',ep:'e0'},
+ {n:'Paiute',spec:'juniper',use:'branches burned after illness; smoke for headaches',place:'paiute',ep:'j2'},
+ {n:'Paiute',spec:'juniper',use:'teas for cramps, colds and fevers',place:'paiute',ep:'j3'},
+ {n:'Persia',spec:'turquoise',use:'the Nishapur mines, 2,000+ years',place:'nish',ep:'tq'},
+ {n:'Shoshone',spec:'juniper',use:'washes for measles and smallpox',place:'shosh',ep:'j3'},
+ {n:'Ute',spec:'juniper',use:'calls it wah up’',place:'',ep:'j1'},
+ {n:'Washo',spec:'juniper',use:'smoke for headaches; branches burned after illness',place:'washo',ep:'j2'},
+ {n:'Zuni',spec:'turquoise',use:'needlepoint and inlay jewelry',place:'zuni',ep:'tq'}];
 const EPISODES=[
- {f:'EP00_WELCOME.AVI',show:'Welcome to the Provisions',s:'',st:'Script in review'},
- {f:'EP01_UTAH_JUNIPER.AVI',show:'Utah Juniper 1/7 · Meet the Tree',s:'juniper',st:'Script in review'},
- {f:'EP02_UTAH_JUNIPER.AVI',show:'Utah Juniper 2/7 · Smoke',s:'juniper',st:'In research'},
- {f:'EP03_UTAH_JUNIPER.AVI',show:'Utah Juniper 3/7 · Great Basin Medicine',s:'juniper',st:'In research'},
- {f:'EP04_UTAH_JUNIPER.AVI',show:'Utah Juniper 4/7 · Colorado Plateau',s:'juniper',st:'In research'},
- {f:'EP05_UTAH_JUNIPER.AVI',show:'Utah Juniper 5/7 · Daily Life',s:'juniper',st:'In research'},
- {f:'EP06_UTAH_JUNIPER.AVI',show:'Utah Juniper 6/7 · Astrology',s:'juniper',st:'In research'},
- {f:'EP07_UTAH_JUNIPER.AVI',show:'Utah Juniper 7/7 · Medical Astrology',s:'juniper',st:'In research'},
- {f:'PILOT_TURQUOISE.AVI',show:'Turquoise (pilot)',s:'turquoise',st:'Pilot'}];
+ {id:'e0',f:'EP00_WELCOME.AVI',show:'Welcome to the Provisions',s:'',air:''},
+ {id:'j1',f:'EP01_UTAH_JUNIPER.AVI',show:'Utah Juniper 1/7 · Meet the Tree',s:'juniper',air:''},
+ {id:'j2',f:'EP02_UTAH_JUNIPER.AVI',show:'Utah Juniper 2/7 · Smoke',s:'juniper',air:''},
+ {id:'j3',f:'EP03_UTAH_JUNIPER.AVI',show:'Utah Juniper 3/7 · Great Basin Medicine',s:'juniper',air:''},
+ {id:'j4',f:'EP04_UTAH_JUNIPER.AVI',show:'Utah Juniper 4/7 · Colorado Plateau',s:'juniper',air:''},
+ {id:'j5',f:'EP05_UTAH_JUNIPER.AVI',show:'Utah Juniper 5/7 · Daily Life',s:'juniper',air:''},
+ {id:'j6',f:'EP06_UTAH_JUNIPER.AVI',show:'Utah Juniper 6/7 · Astrology',s:'juniper',air:''},
+ {id:'j7',f:'EP07_UTAH_JUNIPER.AVI',show:'Utah Juniper 7/7 · Medical Astrology',s:'juniper',air:''},
+ {id:'tq',f:'PILOT_TURQUOISE.AVI',show:'Turquoise (pilot)',s:'turquoise',air:''}];
+/* ?through=j3 previews everything up to that episode (for Vic's checks); the public sees only aired episodes */
+const PREVIEW='';/* site build: '' · review build: set to the last episode to preview */
+const ORDER=EPISODES.map(e=>e.id),THRU=new URLSearchParams(location.search).get('through')||PREVIEW;
+const TODAY=new Date().toISOString().slice(0,10);
+function aired(id){if(!id)return true;const e=EPISODES.find(x=>x.id===id);if(!e)return false;if(THRU&&ORDER.indexOf(id)<=ORDER.indexOf(THRU))return true;return !!e.air&&e.air<=TODAY}
+const epLabel=id=>{const e=EPISODES.find(x=>x.id===id);return e?(e.id==='tq'?'the Turquoise pilot':'EP '+e.f.slice(2,4)):''};
 const SHOP=[
  {t:'“Choose Your Destiny” Engraved Crystal Rings',p:'$12.99',u:'https://chooseyourdestiny.us/products/choose-your-destiny-engraved-lapis-lazuli-crystal-rings',img:'https://cdn.shopify.com/s/files/1/0664/8178/2959/files/Screenshot_2025-09-01_at_5.38.27_PM.png?v=1756840014'},
  {t:'Shiva’s Eye',p:'$12.99',u:'https://chooseyourdestiny.us/products/shivas-eye',img:'https://cdn.shopify.com/s/files/1/0664/8178/2959/files/il_fullxfull.4275807404_d2lh.jpg?v=1756697028'}];
@@ -291,36 +305,37 @@ const OPEN={
   {w:470,h:260,x:110,y:20,menu:'<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span>',stat:[SPEC.length+' object(s)','Stones'],init:bindRows})},
  herbs(){win('herbs','C:\\PROVISIONS\\HERBS','<table class="list sunk" role="grid"><thead><tr><th>Name</th><th>Specimen</th><th>Episodes</th><th>Status</th></tr></thead><tbody>'+SPEC.filter(s=>s.kind==='Herb').map(s=>'<tr class="row" tabindex="0" data-s="'+s.id+'"><td>🌿 '+s.file+'</td><td>'+s.code+'</td><td>EP 1–7</td><td class="dim">'+s.status+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Double-click a file to open its Properties. One plant may take several episodes. Slow and meticulous, on purpose.</p>',
   {w:470,h:260,x:150,y:60,menu:'<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span>',stat:[SPEC.filter(s=>s.kind==='Herb').length+' object(s)','Herbs'],init:bindRows})},
- cultures(){win('cultures','C:\\PROVISIONS\\CULTURES','<table class="list sunk"><thead><tr><th>Culture</th><th>Use</th><th>File</th></tr></thead><tbody>'+NATIONS.map(n=>'<tr class="row" tabindex="0" data-s="'+n.spec+'" data-p="'+n.place+'"><td>🏺 '+esc(n.n)+'</td><td>'+esc(n.use)+'</td><td class="dim">'+n.spec.toUpperCase()+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Where possible, every use names the group it comes from.</p>',
-  {w:600,h:320,x:180,y:90,stat:[NATIONS.length+' entries','Kemet · Mississippian · Olmec first, where the record allows'],init:bindRows})},
+ cultures(){const rows=NATIONS.slice().sort((x,y)=>x.n.localeCompare(y.n)||ORDER.indexOf(x.ep)-ORDER.indexOf(y.ep));const live=rows.filter(n=>aired(n.ep)).length;
+  win('cultures','C:\\PROVISIONS\\CULTURES','<table class="list sunk"><thead><tr><th>Culture</th><th>Use</th><th>File</th></tr></thead><tbody>'+rows.map(n=>aired(n.ep)?'<tr class="row" tabindex="0" data-s="'+n.spec+'" data-p="'+n.place+'"><td>🏺 '+esc(n.n)+'</td><td>'+esc(n.use)+'</td><td class="dim">'+(n.spec||'·').toUpperCase()+'</td></tr>':'<tr style="color:#808080"><td>🔒 '+esc(n.n)+'</td><td>unlocks with '+epLabel(n.ep)+'</td><td>·</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">A to Z. Each entry goes live when its episode airs. Where possible, every use names the group it comes from.</p>',
+  {w:620,h:340,x:180,y:90,stat:[live+' of '+rows.length+' live','Kemet · Mississippian · Olmec first, where the record allows'],init:bindRows})},
  locator(pts,view){pts=pts||Object.keys(PLACES);view=view||'all';
   win('locator','LOCATOR.EXE','<canvas id="locC" class="sunk" width="320" height="160"></canvas><div class="chips">'+Object.entries(PLACES).map(([k,p])=>'<button class="btn" data-k="'+k+'">'+p[2]+'</button>').join('')+'</div><div id="locR" style="margin-top:6px;font-family:Courier New,monospace"></div>',
   {w:420,h:340,x:Math.max(20,innerWidth-460),y:40,init:w=>{drawMap(w.querySelector('#locC'),view,pts);w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const p=PLACES[b.dataset.k];drawMap(w.querySelector('#locC'),Math.abs(p[1])<120&&p[1]<-100?'sw':'world',[b.dataset.k]);w.querySelector('#locR').textContent='> '+p[2]+'  '+Math.abs(p[0]).toFixed(2)+'°'+(p[0]>=0?'N':'S')+' '+Math.abs(p[1]).toFixed(2)+'°'+(p[1]>=0?'E':'W')})},
    update:w=>drawMap(w.querySelector('#locC'),view,pts)})},
  find(){win('find','Find: All Files','<label for="q">Named:</label> <input id="q" class="sunk" style="width:60%;padding:3px" placeholder="stone, herb, culture or place"><div id="res" class="sunk" style="margin-top:8px;min-height:140px"></div>',
   {w:420,h:300,x:220,y:120,init:w=>{const q=w.querySelector('#q'),r=w.querySelector('#res');const run=()=>{const s=q.value.trim().toLowerCase();const hits=[];
-   SPEC.forEach(x=>{if(!s||(x.name+x.tabs.map(t=>t.text+t.rows.flat().join(' ')).join(' ')).toLowerCase().includes(s))hits.push([(x.kind==='Herb'?'🌿 ':'💎 ')+x.file,x.id])});
-   NATIONS.forEach(n=>{if(s&&(n.n+n.use).toLowerCase().includes(s))hits.push(['🏺 '+n.n,n.spec])});
+   SPEC.forEach(x=>{if(!s||(x.name+x.tabs.filter(t=>aired(t.ep)).map(t=>t.text+t.rows.flat().join(' ')).join(' ')).toLowerCase().includes(s))hits.push([(x.kind==='Herb'?'🌿 ':'💎 ')+x.file,x.id])});
+   NATIONS.forEach(n=>{if(aired(n.ep)&&s&&(n.n+n.use).toLowerCase().includes(s))hits.push(['🏺 '+n.n,n.spec])});
    r.innerHTML=hits.length?'<table class="list">'+hits.map(h=>'<tr class="row" tabindex="0" data-s="'+h[1]+'"><td>'+esc(h[0])+'</td></tr>').join('')+'</table>':'<div class="empty">There are no items to show in this view.</div>';bindRows(r)};q.oninput=run;run();q.focus()}})},
- episodes(){win('episodes','C:\\PROVISIONS\\EPISODES','<table class="list sunk"><thead><tr><th>File</th><th>Show</th><th>Status</th></tr></thead><tbody>'+EPISODES.map(e=>'<tr class="row" tabindex="0" data-s="'+e.s+'"><td>📼 '+e.f+'</td><td>Earthy Provisions · '+esc(e.show)+'</td><td class="dim">'+e.st+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Episodes play here once they air. Until then, open a file to read its properties.</p>',{w:560,h:340,x:260,y:120,stat:[EPISODES.length+' object(s)','Each episode under 3:00'],init:bindRows})},
+ episodes(){win('episodes','C:\\PROVISIONS\\EPISODES','<table class="list sunk"><thead><tr><th>File</th><th>Show</th><th>Status</th></tr></thead><tbody>'+EPISODES.map(e=>'<tr class="row" tabindex="0" data-s="'+e.s+'"><td>📼 '+e.f+'</td><td>Earthy Provisions · '+esc(e.show)+'</td><td class="dim">'+(aired(e.id)?(e.air?'Aired '+e.air:'Preview'):'Coming soon')+'</td></tr>').join('')+'</tbody></table><p style="margin-top:8px;color:#444">Episodes play here once they air. Until then, open a file to read its properties.</p>',{w:560,h:340,x:260,y:120,stat:[EPISODES.length+' object(s)','Each episode under 3:00'],init:bindRows})},
  shop(){win('shop','SHOP.EXE · chooseyourdestiny.us','<div class="shopgrid">'+SHOP.map(p=>'<div class="item sunk"><img src="'+p.img+'" alt="'+esc(p.t)+'" loading="lazy" onerror="this.classList.add(\'noimg\');this.removeAttribute(\'src\')"><b>'+esc(p.t)+'</b><span class="pr2">'+p.p+'</span><a href="'+p.u+'" target="_blank" rel="noopener">Open in store ▸</a></div>').join('')+'</div>',{w:460,h:380,x:300,y:60,stat:['Carry your stone with you','Secure: chooseyourdestiny.us']})},
  readme(){win('readme','README.TXT - Notepad','<div class="note sunk">EARTHY PROVISIONS\n=================\nA show about the stones and plants of\nthe Earth, and how our distant cousins\nand other groups interacted with them\nin the recent past.\n\nYou will find an extensive range of\ngroups and cultures in these files.\nKemet, Mississippian and Olmec first,\nwherever the record allows.\n\nRULES OF THIS MACHINE\n- Where possible, every use names the\n  group it comes from.\n- History and lore only. Never health advice.\n- Every fact shows its source.\n\nHOW TO USE\nDouble-click a folder: Stones, Herbs,\nCultures. Open a file to read its\nProperties. LOCATOR.EXE plots where\nit comes from. Start > Shut Down when your\nmind needs a restart.\n\nchooseyourdestiny.us</div>',{w:400,h:400,x:70,y:70,menu:'<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span>'})},
  bin(){win('bin','Recycle Bin','<table class="list sunk"><thead><tr><th>Name</th><th>Why it was deleted</th></tr></thead><tbody>'+BIN.map(b=>'<tr><td>🗑 '+b[0]+'</td><td style="white-space:normal">'+esc(b[1])+'</td></tr>').join('')+'</tbody></table>',{w:560,h:270,x:200,y:200,stat:[BIN.length+' object(s)','Myths and bad habits we threw out']})}
 };
-function bindRows(root){root.querySelectorAll('tr.row').forEach(r=>{const go=()=>openSpec(r.dataset.s,r.dataset.p);r.ondblclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()};if(matchMedia('(hover:none)').matches)r.onclick=go})}
+function bindRows(root){root.querySelectorAll('tr.row').forEach(r=>{const go=()=>{if(r.dataset.s)openSpec(r.dataset.s,r.dataset.p)};r.ondblclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()};if(matchMedia('(hover:none)').matches)r.onclick=go})}
 function openSpec(id,place){const S=SPEC.find(s=>s.id===id);if(!S)return;let tab=0,page=0;
  const w=win('spec-'+id,S.file+' Properties','<div class="viewer"><div><div class="frame"><canvas class="stoneC" width="160" height="100"></canvas></div><div class="fields">'+S.fields.map(f=>'<div class="fld sunk"><b>'+f[0]+'</b>'+f[1]+'</div>').join('')+'</div></div>'+
-  '<div style="display:flex;flex-direction:column;min-height:0"><div class="tabs" role="tablist">'+S.tabs.map((t,i)=>'<button class="tab" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+t.t+'</button>').join('')+'</div><div class="panel" role="tabpanel"></div></div></div>'+
+  '<div style="display:flex;flex-direction:column;min-height:0"><div class="tabs" role="tablist">'+S.tabs.map((t,i)=>'<button class="tab" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+(aired(t.ep)?'':'🔒 ')+t.t+'</button>').join('')+'</div><div class="panel" role="tabpanel"></div></div></div>'+
   '<div class="dlg" tabindex="0" aria-live="polite"><div class="who">EARTHY PROVISIONS · '+(S.kind==='Herb'?S.name.toUpperCase()+' · EP 1–7':'EP '+S.ep)+'</div><div class="txt"></div><div class="src">SOURCES · '+esc(S.src)+'</div><span class="cur">▼</span></div>',
   {w:820,h:560,x:90,y:24,stat:[S.file.toLowerCase(),'160×100 · 16 col','EP '+S.ep],init:w=>{
    (S.kind==='Herb'?drawHerb:drawStone)(w.querySelector('.stoneC'),S,S.ep*7);
    const panel=w.querySelector('.panel'),txt=w.querySelector('.txt');let typer;
-   const show=i=>{tab=i;const T=S.tabs[i];w.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panel.innerHTML=T.rows.map(r=>'<div class="pr"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+(T.pts.length?'<p style="margin-top:8px"><button class="btn" data-loc>Plot in LOCATOR.EXE</button></p>':'');
+   const show=i=>{tab=i;const T=S.tabs[i];if(!aired(T.ep)){w.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panel.innerHTML='<div class="empty">🔒 This tab unlocks with '+epLabel(T.ep)+'.</div>';clearInterval(typer);txt.textContent='Coming up in '+epLabel(T.ep)+'. Watch for it.';return}w.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panel.innerHTML=T.rows.map(r=>'<div class="pr"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+(T.pts.length?'<p style="margin-top:8px"><button class="btn" data-loc>Plot in LOCATOR.EXE</button></p>':'');
     const lb=panel.querySelector('[data-loc]');if(lb)lb.onclick=()=>OPEN.locator(T.pts,T.view);
     clearInterval(typer);const s=T.text;if(matchMedia('(prefers-reduced-motion: reduce)').matches){txt.textContent=s;return}let n=0;txt.textContent='';typer=setInterval(()=>{txt.textContent=s.slice(0,n+=2);if(n>=s.length)clearInterval(typer)},18)};
    w.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.i));
    const dlg=w.querySelector('.dlg');const nx=()=>show((tab+1)%S.tabs.length);dlg.onclick=nx;dlg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){nx();e.preventDefault()}};
-   let start=0;if(place){const i=S.tabs.findIndex(t=>t.pts.includes(place)&&['Cultures','Great Basin','Plateau','Kemet','Mississippian'].includes(t.t));if(i>=0)start=i}show(start)}})}
+   let start=Math.max(0,S.tabs.findIndex(t=>aired(t.ep)));if(place){const i=S.tabs.findIndex(t=>t.pts.includes(place)&&['Cultures','Great Basin','Plateau','Kemet','Mississippian'].includes(t.t)&&aired(t.ep));if(i>=0)start=i}show(start)}})}
 
 /* ===== start menu, clock, shut down ===== */
 const st=$('#start'),bs=$('#bStart');
