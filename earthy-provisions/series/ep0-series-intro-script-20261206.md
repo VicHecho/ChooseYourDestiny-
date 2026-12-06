@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Ep 0: Welcome to the Provisions
-Draft v2, 2026-12-06 · target under 3:00 (~390 words) · awaiting Vic's OK
+Draft v3, 2026-12-06 · target under 3:00 (~390 words) · awaiting Vic's OK
 
 [BOOT-UP, 0:00]
 (Windows 95 startup chime. A desktop loads. Icons: Stones. Herbs. Nations. One double-click.)
@@ -8,8 +8,8 @@ Welcome to Earthy Provisions. Every stone and every plant on this desktop has a 
 [WHAT THIS IS, 0:20]
 Earthy Provisions is a series about the stones and plants of the Earth, and how our distant cousins and other groups interacted with them in the recent past. Not a quick fact and a pretty picture. Each plant gets its own run of episodes, sometimes seven, sometimes more, until the story is told right.
 
-[WHOSE KNOWLEDGE, 0:40]
-Here in the Americas, nations knew these plants for thousands of years before any book wrote them down. So every use you hear gets credited to the nation it came from, and to the record it was written in. Where we can, you'll hear each nation's own word for the plant. And when the old government reports kept a people's exact words, we'll read them to you as written.
+[WHOSE KNOWLEDGE, 0:40]  (placeholder: Vic will rewrite this section)
+Every use you hear gets credited to the group it came from, and to the record it was written in. Where we can, you'll hear each group's own word for the plant. And when the old government reports kept people's exact words, we'll read them to you as written.
 
 [WHAT EACH PLANT GETS, 1:05]
 Every plant gets the same deep treatment:
