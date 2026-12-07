@@ -1,5 +1,10 @@
 # YouTube upload budget plan (Vic's rule, 2026-12-06)
 
+## Update Dec 6, 9 PM: channel now has Advanced features (Vic verified his ID)
+- YouTube gives Advanced channels a "higher daily limit" but publishes no number. The ~10/24 h we hit was the Standard limit.
+- The HTM 2-a-day rule stays (it's a content choice). The budget rule below stays as a safety net: if a refusal ever comes back, drop HTM first, never the shows.
+- Advanced also unlocks: videos over 15 minutes (needed for the 1-hour and 8-hour subliminals), custom thumbnails, clickable links in long-form descriptions, pinned comments.
+
 ## Why
 On Dec 6 at 12:30 PM, YouTube refused Earthy Provisions Ep 1: "The user has exceeded the number of videos they may upload."
 That was the 11th upload in 24 hours. The channel's limit is roughly **10 uploads per rolling 24 hours**. Verifying the channel (youtube.com/verify) should raise it.
