@@ -10,7 +10,7 @@ Recording script for Vic · release Tue Dec 8, 2026, 11:30 PM ET (8 hr, 16:9 lon
 
 ## Deeper roots (tying in The Zodiac and Earthy Provisions)
 - **Decan:** 16°57′ falls in Sagittarius's 2nd decan, ruled by the **Moon** (as on The Zodiac site, Dec 2–11). It's a new moon inside the Moon's own decan. Golden Dawn tarot: **9 of Wands**, "Lord of Great Strength" (the one who's been through it and is still standing at the door).
-- **Lunar mansion:** in the traditional 28-mansion system (Agrippa, 1533) the Moon here sits in the 19th mansion, **Al-Shaulah, "the sting"** (about 12°51′–25°43′ Sagittarius). Agrippa lists it for driving people out of their places. In plain terms: expulsion and removal, which fits closing the old door and putting out what doesn't belong.
+- **Lunar mansion:** in Agrippa's 28 mansions (equal 12°51′ steps from 0° Aries), 16°57′ Sagittarius falls in the **20th mansion** (about 4°17′–17°09′ Sagittarius, just inside its end). Agrippa gives the 20th for **hunting**, and its image is a **seal of tin** (Jupiter's metal, Zodiac Ep 2) showing **Sagittary, half man and half horse**. The archer on the hunt, in the sign's own metal.
 - **Body (medical astrology):** Sagittarius rules the **hips and thighs**, the legs that carry you through the door.
 - **Day:** it releases on a **Tuesday**, Mars's day: courage and action, the arm that draws the bow.
 - **Optional prelude:** a short suffumigation line (clear the room before sleep), echoing Earthy Provisions Ep 2, which aired today.
@@ -40,7 +40,7 @@ Clip ideas between bumps: a door of light in a dark field, an arrow leaving a bo
 11. I've been through it all · I'm still standing
 12. my legs carry me through
 13. I walk through it
-14. I draw the bow
+14. I draw the bow · I'm on the hunt
 15. I aim my arrow
 16. I trust where it lands
 17. my faith is bigger than my fear
@@ -76,7 +76,7 @@ Clip ideas between bumps: a door of light in a dark field, an arrow leaving a bo
 ## VOICE GUIDE (freestyle in your own words, roughly matching the bumps)
 Record about 5–8 minutes. Say each line in your own words and come back to the ones that feel right.
 
-**Opening: clear the room, close the old door (the sting)**
+**Opening: clear the room, close the old door**
 - I clear this room. What doesn't belong here is put out.
 - Tonight the old door closes. I thank this year for what it taught me.
 - I don't owe the old room anything. I leave the weight behind.
@@ -88,8 +88,8 @@ Record about 5–8 minutes. Say each line in your own words and come back to the
 - My legs carry me through. I walk through it now. I'm ready.
 - I'm allowed to want more. I'm allowed to go further.
 
-**The arrow (Sagittarius, on Mars's day)**
-- I draw the bow with courage.
+**The arrow and the hunt (20th mansion, Mars's day)**
+- I draw the bow with courage. I'm on the hunt for the life I want.
 - I aim my arrow at the life I want, and I trust where it lands.
 - My faith is bigger than my fear.
 - The horizon is calling me. I say yes to the open road.
