@@ -63,20 +63,20 @@ for sg in segs:
         for at, a, _ in sg['cues']: put(a, sg['vstart'] + at)
     else: put(sg['audio'], sg['vstart'])
 
-# music bed: soft drone at the HTM portal tones (111 + 222 Hz) with slow movement; a touch louder during the exercise
-tt = np.arange(len(vo)) / SR
-bed = (0.5 * np.sin(2 * np.pi * 111 * tt) + 0.3 * np.sin(2 * np.pi * 222 * tt + 0.5) + 0.15 * np.sin(2 * np.pi * 333.3 * tt)) \
-      * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * tt)) * 0.05
+# music: original synthesized track (htm_music_20261206.py), quieter in the exercise; ducked under the voice
+sys.path.insert(0, HERE)
+from htm_music_20261206 import make_music
 ex = next(s for s in segs if s['kind'] == 'exercise')
-lift = np.where((tt > ex['t0']) & (tt < ex['t0'] + ex['dur']), 1.6, 1.0)
-cs = np.concatenate([[0], np.cumsum(lift)]); idx = np.arange(len(lift)); lo = np.clip(idx - SR // 2, 0, len(lift)); hi = np.clip(idx + SR // 2, 0, len(lift))
-env = (cs[hi] - cs[lo]) / np.maximum(1, hi - lo)
-fade = np.clip(np.minimum(tt / 3, (TOTAL - tt) / 4), 0, 1)
-mix = vo + bed * env * fade
+mus = make_music(TOTAL, ex['t0'] + PAD0, ex['t0'] + ex['dur'] - PAD1)
+vo = vo[:len(mus)] if len(vo) >= len(mus) else np.pad(vo, (0, len(mus) - len(vo)))
+e = np.abs(vo); cs = np.concatenate([[0], np.cumsum(e)]); w2 = int(0.25 * SR); idx = np.arange(len(e))
+env = (cs[np.minimum(idx + w2, len(e))] - cs[np.maximum(idx - w2, 0)]) / (2 * w2)
+duck = 1 - 0.55 * np.clip(env / 0.02, 0, 1)
+mix = np.stack([vo, vo], 1) * 1.0 + mus * (0.45 * duck)[:, None]
 mix = mix / max(1e-6, np.abs(mix).max()) * 0.9
 mw = os.path.join(tmp, 'mix.wav')
 with wave.open(mw, 'w') as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 
 # ---------- captions (2–5 word chunks, timed by characters) ----------
 CAPS = []
