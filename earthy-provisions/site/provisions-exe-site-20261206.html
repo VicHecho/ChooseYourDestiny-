@@ -167,7 +167,8 @@ const SPEC=[
   tabs:[
    {t:'General',ep:'j1',text:'Juniperus osteosperma: “bone seed,” for the hard seed inside each cone. Its older name was J. utahensis. Out west, most people just call it cedar.',rows:[['Name','osteo = bone · sperma = seed'],['Old name','Juniperus utahensis'],['Local name','cedar'],['“Berries”','fleshy seed cones'],['Seeds','usually one per cone'],['Range','Great Basin, Colorado Plateau']],pts:[]},
    {t:'Tell apart',ep:'j1',text:'Rocky Mountain juniper has thin, drooping twig tips. Utah juniper’s are stout and point out or up, and its cones are bigger. One-seed juniper’s leaves weep a little white resin; Utah juniper’s do not.',rows:[['vs Rocky Mtn.','stout tips, bigger cones'],['vs One-seed','no white resin on leaves'],['Cones','bluish brown, whitish bloom']],pts:[]},
-   {t:'Great Basin',ep:'j2',text:'In Nevada, Paiute, Shoshone and Washo burned its branches to clear a home after illness, and breathed the smoke for headaches and colds.',rows:[['Paiute','teas for cramps, colds, fevers; smoke for headaches'],['Northern Paiute','roasted-berry steam for pains'],['Shoshone','washes for measles and smallpox'],['Washo','smoke for headaches; branches burned after illness'],['Record','Train, Henrichs & Archer 1941 · Fowler 1989']],pts:['paiute','npaiute','shosh','washo'],view:'sw'},
+   {t:'Suffumigation',ep:'j2',text:'Suffumigation: purifying and protecting a space with an herb. Smoke from burning juniper or incense is one end of it; a pot of cinnamon simmering on a Southern stove is the other. Much of this was passed down by word of mouth; a 1941 USDA record confirms that in a number of Nevada settlements, juniper branches were burned in the home as a fumigant after illness, and once only the berries.',rows:[['Nevada','branches burned as a fumigant after illness'],['Once','the berries only'],['Utah','boughs hung in epidemics; needles burned to purify'],['Pipe Spring','Paiute: dried needles burned like incense'],['Record','Train, Henrichs & Archer 1941 · USU Extension · NPS']],pts:['paiute','shosh','washo','pipe'],view:'sw'},
+   {t:'Great Basin',ep:'j3',text:'In Nevada, Paiute, Shoshone and Washo healers made teas, washes and steam from juniper, and burning-twig fumes were breathed for headaches and colds.',rows:[['Paiute','teas for cramps, colds, fevers'],['Northern Paiute','roasted-berry steam for pains'],['Shoshone','washes for measles and smallpox'],['Washo','burning-twig fumes for headaches and colds'],['Record','Train, Henrichs & Archer 1941 · Fowler 1989']],pts:['paiute','npaiute','shosh','washo'],view:'sw'},
    {t:'Plateau',ep:'j4',text:'On the Colorado Plateau, Hopi women drank a branch tea during confinement after birth. Diné ate the seeds for headaches and washed hair with it. Havasupai used green branches for colds.',rows:[['Hopi · hohu','branch tea after childbirth'],['Diné','seeds for headaches; hair wash'],['Havasupai','green branches for colds'],['Hualapai','joq'],['Ute','wah up’'],['Record','Vestal 1940 · Whiting 1939 · Hocking 1956 · Weber & Seaman 1985']],pts:['hopi','dine','havasu'],view:'sw'},
    {t:'Kemet',ep:'j5',text:'Egypt’s embalmers used juniper. In a 26th-dynasty embalming workshop at Saqqara, chemists found juniper or cypress oil and tar in 60% of the jars tested. The “cedar oil” Herodotus described was likely juniper.',rows:[['Culture','Kemet (Ancient Egypt)'],['Site','Saqqara embalming workshop'],['Era','26th Dynasty'],['Use','embalming oils and tar'],['Trees','Mediterranean junipers, cousins'],['Record','Rageot et al., Nature 2023']],pts:['saqqara'],view:'world'},
    {t:'Mississippian',ep:'j6',text:'At Cahokia, builders raised circles of red cedar posts, a juniper cousin, that lined up with sunrise at the solstices and equinoxes. Archaeologists call it Woodhenge.',rows:[['Culture','Mississippian'],['Site','Cahokia, Illinois'],['Tree','red cedar, J. virginiana'],['First circle','24 posts, more added by 12s'],['Use','solar calendar']],pts:['cahokia'],view:'world'},
@@ -177,14 +178,17 @@ const SPEC=[
 ];
 const PLACES={cer:[35.44,-106.12,'CERRILLOS'],tsoo:[35.24,-107.61,'TSOODZIŁ'],zuni:[35.07,-108.85,'ZUNI'],tenoch:[19.43,-99.13,'TENOCHTITLAN'],nish:[36.21,58.80,'NISHAPUR'],serabit:[29.04,33.46,'SERABIT'],saqqara:[29.87,31.22,'SAQQARA'],cahokia:[38.66,-90.06,'CAHOKIA'],
  paiute:[38.95,-118.80,'PAIUTE'],npaiute:[40.05,-119.60,'N. PAIUTE'],shosh:[39.25,-114.90,'SHOSHONE'],washo:[38.95,-119.75,'WASHO'],
- hopi:[35.83,-110.38,'HOPI'],dine:[35.68,-109.05,'DINÉ'],havasu:[36.24,-112.69,'HAVASUPAI']};
+ hopi:[35.83,-110.38,'HOPI'],pipe:[36.86,-112.74,'PIPE SPRING'],gitxsan:[55.25,-127.60,'GITXSAN'],tibet:[29.65,91.10,'TIBET'],dine:[35.68,-109.05,'DINÉ'],havasu:[36.24,-112.69,'HAVASUPAI']};
 const VIEWS={sw:[-122,-102,31,43],world:[-130,80,0,60],all:[-170,180,-50,70]};
 /* Cultures: shown A-Z. Each row goes live when the episode that mentions it airs (EPISODES[].air). */
 const NATIONS=[
+ {n:'American South',spec:'cinnamon & more',use:'herbs simmered on the stove to clear and bless a home',place:'',ep:'j2'},
  {n:'Ancestral Puebloans',spec:'turquoise',use:'mined the Cerrillos Hills from c. 900 CE',place:'cer',ep:'tq'},
  {n:'Ancient Israel',spec:'juniper',use:'Elijah rests under the rotem (KJV “juniper”)',place:'',ep:'j1'},
  {n:'Diné (Navajo)',spec:'turquoise',use:'Tsoodził, sacred mountain of the south, adorned with turquoise',place:'tsoo',ep:'tq'},
  {n:'Diné (Navajo)',spec:'juniper',use:'seeds for headaches; hair wash',place:'dine',ep:'j4'},
+ {n:'Europe',spec:'juniper',use:'burned in homes during plague outbreaks',place:'',ep:'j2'},
+ {n:'Gitxsan',spec:'common juniper',use:'burned to cleanse a house after sickness',place:'gitxsan',ep:'j2'},
  {n:'Havasupai',spec:'juniper',use:'green branches for colds',place:'havasu',ep:'j4'},
  {n:'Hopi',spec:'juniper',use:'calls it hohu',place:'hopi',ep:'j1'},
  {n:'Hopi',spec:'juniper',use:'branch tea after childbirth',place:'hopi',ep:'j4'},
@@ -196,17 +200,20 @@ const NATIONS=[
  {n:'Mississippian (Cahokia)',spec:'juniper',use:'red cedar posts of Woodhenge, a sun calendar',place:'cahokia',ep:'j6'},
  {n:'Northern Paiute',spec:'juniper',use:'roasted-berry steam for pains',place:'npaiute',ep:'j3'},
  {n:'Olmec',spec:'',use:'jade and serpentine; stones coming soon',place:'',ep:'e0'},
- {n:'Paiute',spec:'juniper',use:'branches burned after illness; smoke for headaches',place:'paiute',ep:'j2'},
+ {n:'Paiute',spec:'juniper',use:'branches burned in the home after illness (suffumigation)',place:'paiute',ep:'j2'},
+ {n:'Paiute (Pipe Spring)',spec:'juniper',use:'dried needles burned like incense in ceremonies',place:'pipe',ep:'j2'},
  {n:'Paiute',spec:'juniper',use:'teas for cramps, colds and fevers',place:'paiute',ep:'j3'},
  {n:'Persia',spec:'turquoise',use:'the Nishapur mines, 2,000+ years',place:'nish',ep:'tq'},
  {n:'Shoshone',spec:'juniper',use:'washes for measles and smallpox',place:'shosh',ep:'j3'},
+ {n:'Tibet',spec:'juniper',use:'sang: the juniper offering on passes and at monastery doors',place:'tibet',ep:'j2'},
  {n:'Ute',spec:'juniper',use:'calls it wah up’',place:'',ep:'j1'},
- {n:'Washo',spec:'juniper',use:'smoke for headaches; branches burned after illness',place:'washo',ep:'j2'},
+ {n:'Washo',spec:'juniper',use:'branches burned as a fumigant after illness',place:'washo',ep:'j2'},
+ {n:'Washo',spec:'juniper',use:'burning-twig fumes for headaches and colds',place:'washo',ep:'j3'},
  {n:'Zuni',spec:'turquoise',use:'needlepoint and inlay jewelry',place:'zuni',ep:'tq'}];
 const EPISODES=[
  {id:'e0',f:'EP00_WELCOME.AVI',show:'Welcome to the Provisions',s:'',air:''},
  {id:'j1',f:'EP01_UTAH_JUNIPER.AVI',show:'Utah Juniper 1/7 · Meet the Tree',s:'juniper',air:''},
- {id:'j2',f:'EP02_UTAH_JUNIPER.AVI',show:'Utah Juniper 2/7 · Smoke',s:'juniper',air:''},
+ {id:'j2',f:'EP02_UTAH_JUNIPER.AVI',show:'Utah Juniper 2/7 · Suffumigation',s:'juniper',air:''},
  {id:'j3',f:'EP03_UTAH_JUNIPER.AVI',show:'Utah Juniper 3/7 · Great Basin Medicine',s:'juniper',air:''},
  {id:'j4',f:'EP04_UTAH_JUNIPER.AVI',show:'Utah Juniper 4/7 · Colorado Plateau',s:'juniper',air:''},
  {id:'j5',f:'EP05_UTAH_JUNIPER.AVI',show:'Utah Juniper 5/7 · Daily Life',s:'juniper',air:''},
