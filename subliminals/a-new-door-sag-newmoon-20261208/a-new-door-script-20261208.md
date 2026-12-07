@@ -8,6 +8,13 @@ Recording script for Vic · release Tue Dec 8, 2026, 11:30 PM ET (8 hr, 16:9 lon
 - Mercury opposes Uranus the same day: sudden insights and unexpected messages.
 - Theme: the arrow, the horizon, faith, truth, freedom, the open road. Close one chapter and step through the next door.
 
+## Deeper roots (tying in The Zodiac and Earthy Provisions)
+- **Decan:** 16°57′ falls in Sagittarius's 2nd decan, ruled by the **Moon** (as on The Zodiac site, Dec 2–11). It's a new moon inside the Moon's own decan. Golden Dawn tarot: **9 of Wands**, "Lord of Great Strength" (the one who's been through it and is still standing at the door).
+- **Lunar mansion:** in the traditional 28-mansion system (Agrippa, 1533) the Moon here sits in the 19th mansion, **Al-Shaulah, "the sting"** (about 12°51′–25°43′ Sagittarius). Agrippa lists it for driving people out of their places. In plain terms: expulsion and removal, which fits closing the old door and putting out what doesn't belong.
+- **Body (medical astrology):** Sagittarius rules the **hips and thighs**, the legs that carry you through the door.
+- **Day:** it releases on a **Tuesday**, Mars's day: courage and action, the arm that draws the bow.
+- **Optional prelude:** a short suffumigation line (clear the room before sleep), echoing Earthy Provisions Ep 2, which aired today.
+
 ## Suggested frequency
 **417 Hz**, traditionally tied to "undoing situations and facilitating change" in the modern solfeggio set. It fits a door closing behind you and another opening.
 Alternate: 852 Hz (intuition and returning to spiritual order), if you want it more inward for the Jupiter retrograde.
@@ -23,58 +30,66 @@ Clip ideas between bumps: a door of light in a dark field, an arrow leaving a bo
 1. A NEW DOOR
 2. NEW MOON · SAGITTARIUS
 3. the last cycle of the year begins tonight
-4. close the door behind you
-5. you don't owe the old room anything
-6. what you outgrew can't follow you here
-7. there is a door in front of you
-8. it was always unlocked
-9. I walk through it
-10. I aim my arrow
-11. I trust where it lands
-12. my faith is bigger than my fear
-13. the horizon is calling my name
-14. I say yes to the open road
-15. truth sets me free
-16. I tell myself the truth
-17. I am lucky
-18. luck finds me without trying
-19. doors open when I arrive
-20. new people · new places · new chances
-21. I am guided
-22. my guides walk ahead of me
-23. the answer comes suddenly
-24. I hear it clearly
-25. I look inward before I leap
-26. what I learned this year stays with me
-27. I keep the wisdom · I drop the weight
-28. I am expanding
-29. there is room for me
-30. there is more for me
-31. I was made for bigger rooms
-32. everything I need is already on its way
-33. I plant this seed in the dark
-34. it grows while I sleep
-35. rest now
-36. the door stays open
-37. walk through it in your dreams
-38. A NEW DOOR
+4. clear the room · open the window
+5. close the door behind you
+6. you don't owe the old room anything
+7. what you outgrew can't follow you here
+8. what doesn't belong is put out
+9. there is a door in front of you
+10. it was always unlocked
+11. I've been through it all · I'm still standing
+12. my legs carry me through
+13. I walk through it
+14. I draw the bow
+15. I aim my arrow
+16. I trust where it lands
+17. my faith is bigger than my fear
+18. the horizon is calling my name
+19. I say yes to the open road
+20. truth sets me free
+21. I tell myself the truth
+22. I am lucky
+23. luck finds me without trying
+24. doors open when I arrive
+25. new people · new places · new chances
+26. I am guided
+27. my guides walk ahead of me
+28. the answer comes suddenly
+29. I hear it clearly
+30. I look inward before I leap
+31. what I learned this year stays with me
+32. I keep the wisdom · I drop the weight
+33. I am expanding
+34. there is room for me
+35. there is more for me
+36. I was made for bigger rooms
+37. everything I need is already on its way
+38. the Moon plants this seed in the dark
+39. it grows while I sleep
+40. rest now
+41. the door stays open
+42. walk through it in your dreams
+43. A NEW DOOR
 
 ---
 
 ## VOICE GUIDE (freestyle in your own words, roughly matching the bumps)
 Record about 5–8 minutes. Say each line in your own words and come back to the ones that feel right.
 
-**Opening: close the old door**
+**Opening: clear the room, close the old door (the sting)**
+- I clear this room. What doesn't belong here is put out.
 - Tonight the old door closes. I thank this year for what it taught me.
 - I don't owe the old room anything. I leave the weight behind.
 - Whatever I outgrew can't follow me through.
 
-**The threshold**
+**The threshold (9 of Wands)**
 - There's a door in front of me, and it was always unlocked.
-- I walk through it now. I'm ready.
+- I've been through it all, and I'm still standing. That's my strength.
+- My legs carry me through. I walk through it now. I'm ready.
 - I'm allowed to want more. I'm allowed to go further.
 
-**The arrow (Sagittarius)**
+**The arrow (Sagittarius, on Mars's day)**
+- I draw the bow with courage.
 - I aim my arrow at the life I want, and I trust where it lands.
 - My faith is bigger than my fear.
 - The horizon is calling me. I say yes to the open road.
@@ -101,7 +116,7 @@ Record about 5–8 minutes. Say each line in your own words and come back to the
 - Everything I need is already on its way.
 
 **Seed and sleep (close)**
-- I plant this seed in the dark of the moon. It grows while I sleep.
+- The Moon plants this seed in the dark, in her own decan. It grows while I sleep.
 - I rest now. The door stays open.
 - I'll walk through it in my dreams.
 
