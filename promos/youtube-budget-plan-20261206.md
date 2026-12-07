@@ -4,7 +4,14 @@
 On Dec 6 at 12:30 PM, YouTube refused Earthy Provisions Ep 1: "The user has exceeded the number of videos they may upload."
 That was the 11th upload in 24 hours. The channel's limit is roughly **10 uploads per rolling 24 hours**. Verifying the channel (youtube.com/verify) should raise it.
 
-## Normal day = 6 uploads (fits)
+## HTM on YouTube (Vic, Dec 6 evening): 2 a day
+- **1 Short:** the day's Briefing.
+- **1 long horizontal video:** Choose_bot's 16:9 compilation of all four day shorts (Briefing, Vault, Expansion, Glitch) with chapters, posted by 9 PM ET on its day as a regular YouTube video.
+- Vault, Expansion and Glitch go to Instagram, TikTok, Threads and Facebook only.
+
+## Normal day = 4 YouTube uploads (HTM Short + HTM long + Earthy Provisions + The Zodiac)
+
+## Earlier plan (Dec 6 morning, superseded by the 2-a-day rule above): 6 uploads
 | Slot (ET) | Upload |
 |---|---|
 | HTM day videos (via Choose_bot handoff) | Briefing, Vault, Expansion, Glitch = 4 |
