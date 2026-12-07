@@ -1,4 +1,4 @@
-import os, sys, json, time, math, importlib, tempfile, subprocess
+import csv, os, sys, json, time, math, importlib, tempfile, subprocess
 import mock_20261120 as M
 
 S, srv, BASE = M.start()
@@ -269,6 +269,40 @@ check(any("bot-speed trading" in p["text"] for p in sent()[n2:]), "hyperactive w
 tg.send("<bad> text")
 check(sent()[-1].get("parse_mode") is None, "plain-text fallback")
 print("Part C bot ok")
+# conservative P&L: DexScreener lags so paper looks better than the whale; conservative line must not
+check(abs(bot.state["closed"][0]["pnl_cons"] - bot.state["closed"][0]["pnl"]) < 1e-4, "cons ≈ normal when paper was worse than whale")
+H = "HHHHmint11111111111111111111111111111111pump"
+S.dex[H] = [M.pair(H, "HUSH", 4.5e-5, created_ms=int(time.time() * 1000) - 3600_000)]   # stale, cheaper than whale
+W._dex_cache.clear()
+bot.cfg["paper_size_sol"] = 0.5
+C.swap(time.time(), WHALE, H, "buy", 40000, 5e-5)
+bot.next_poll = 0; bot.step()
+ph = [p for p in bot.state["open"] if p["mint"] == H][0]
+check(abs(ph["entry"] - 4.5e-5) < 1e-12 and abs(ph["entry_cons"] / 5e-5 - 1) < 1e-3, f"cons entry {ph['entry']} {ph['entry_cons']}")
+S.dex[H] = [M.pair(H, "HUSH", 7e-5, created_ms=int(time.time() * 1000) - 3600_000)]     # stale, higher than whale's exit
+W._dex_cache.clear()
+C.swap(time.time(), WHALE, H, "sell", 40000, 6e-5)
+bot.next_poll = 0; bot.step()
+ch = [p for p in bot.state["closed"] if p["mint"] == H][0]
+net = 0.5 * 0.99 - 0.0005
+check(abs(ch["pnl"] - (net / 4.5e-5 * 7e-5 * 0.99 - 0.0005 - 0.5)) < 1e-9, f"normal pnl {ch['pnl']}")
+check(abs(ch["pnl_cons"] - (net / 5e-5 * 6e-5 * 0.99 - 0.0005 - 0.5)) < 1e-3, f"cons pnl {ch['pnl_cons']}")
+check(ch["pnl_cons"] < ch["pnl"], "cons below normal")
+check("conservative" in sent()[-1]["text"], f"close msg shows cons {sent()[-1]['text']}")
+# legacy trade (no stored conservative fields) gets an estimate that is never better than the stored one
+leg = dict(ch); [leg.pop(k) for k in ("pnl_cons", "entry_cons", "tokens_cons", "proceeds_cons")]
+est = W.cons_pnl(leg, bot.cfg)
+check(est < leg["pnl"] and abs(est - ch["pnl_cons"]) < 0.01, f"legacy estimate {est} vs {ch['pnl_cons']}")
+upd("/pnl"); upd("/astro")
+n3 = len(sent()); bot.step()
+txt = sent()[n3]["text"]
+check("conservative:" in txt and "Conservative:" in txt and "Judge go-live" in txt, f"pnl cons text {txt}")
+check("conservative P&L" in sent()[n3 + 1]["text"], "astro uses cons")
+path = W.export_paper_csv(bot.state, bot.cfg, out_dir=tmp)
+rows = list(csv.DictReader(open(path)))
+check(len(rows) == len(bot.state["closed"]) and rows[-1]["symbol"] == "HUSH" and rows[-1]["cons_exact"] == "True", "export csv")
+check("TESTTOKEN" not in open(path).read(), "no token in export")
+print("Part C2 conservative ok")
 
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]
