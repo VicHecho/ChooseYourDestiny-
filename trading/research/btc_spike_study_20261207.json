@@ -1,0 +1,1978 @@
+{
+ "days": 4159,
+ "first": "2015-07-20",
+ "last": "2026-12-07",
+ "cut": "2025-01-01",
+ "counts": {
+  "spikes": 57,
+  "dumps": 44,
+  "big": 83
+ },
+ "spikes_disc": {
+  "n": 56,
+  "res": [
+   {
+    "k": "Moon opposite Jupiter (separating)",
+    "n": 56,
+    "hit": 5,
+    "exp": 1.4,
+    "ratio": 3.63,
+    "p": 0.019
+   },
+   {
+    "k": "Month: 07",
+    "n": 56,
+    "hit": 9,
+    "exp": 4.7,
+    "ratio": 1.91,
+    "p": 0.02
+   },
+   {
+    "k": "Moon phase: New Moon",
+    "n": 56,
+    "hit": 11,
+    "exp": 6.9,
+    "ratio": 1.59,
+    "p": 0.042
+   },
+   {
+    "k": "Moon opposite Venus (applying)",
+    "n": 56,
+    "hit": 3,
+    "exp": 1,
+    "ratio": 3.03,
+    "p": 0.059
+   },
+   {
+    "k": "Moon in Gemini",
+    "n": 56,
+    "hit": 9,
+    "exp": 4.7,
+    "ratio": 1.92,
+    "p": 0.059
+   },
+   {
+    "k": "Moon opposite Mars (applying)",
+    "n": 56,
+    "hit": 3,
+    "exp": 1,
+    "ratio": 3.08,
+    "p": 0.063
+   },
+   {
+    "k": "Month: 10",
+    "n": 56,
+    "hit": 8,
+    "exp": 5,
+    "ratio": 1.59,
+    "p": 0.082
+   },
+   {
+    "k": "Moon trine Venus (applying)",
+    "n": 56,
+    "hit": 4,
+    "exp": 1.9,
+    "ratio": 2.09,
+    "p": 0.134
+   },
+   {
+    "k": "Q4 (Oct–Dec)",
+    "n": 56,
+    "hit": 18,
+    "exp": 14.9,
+    "ratio": 1.21,
+    "p": 0.134
+   },
+   {
+    "k": "Sun in Cancer",
+    "n": 56,
+    "hit": 7,
+    "exp": 4.6,
+    "ratio": 1.51,
+    "p": 0.135
+   },
+   {
+    "k": "Sun in Libra",
+    "n": 56,
+    "hit": 7,
+    "exp": 4.9,
+    "ratio": 1.42,
+    "p": 0.175
+   },
+   {
+    "k": "Mars retrograde",
+    "n": 56,
+    "hit": 7,
+    "exp": 4.8,
+    "ratio": 1.45,
+    "p": 0.185
+   },
+   {
+    "k": "Month: 02",
+    "n": 56,
+    "hit": 6,
+    "exp": 4.1,
+    "ratio": 1.45,
+    "p": 0.199
+   },
+   {
+    "k": "Moon in Cancer",
+    "n": 56,
+    "hit": 7,
+    "exp": 4.7,
+    "ratio": 1.49,
+    "p": 0.215
+   },
+   {
+    "k": "Moon in Scorpio",
+    "n": 56,
+    "hit": 7,
+    "exp": 4.7,
+    "ratio": 1.49,
+    "p": 0.224
+   },
+   {
+    "k": "Sun in Pisces",
+    "n": 56,
+    "hit": 6,
+    "exp": 4.4,
+    "ratio": 1.37,
+    "p": 0.226
+   },
+   {
+    "k": "Moon square Jupiter (separating)",
+    "n": 56,
+    "hit": 5,
+    "exp": 3.2,
+    "ratio": 1.56,
+    "p": 0.231
+   },
+   {
+    "k": "Moon square Jupiter (applying)",
+    "n": 56,
+    "hit": 3,
+    "exp": 1.8,
+    "ratio": 1.65,
+    "p": 0.269
+   },
+   {
+    "k": "Month: 03",
+    "n": 56,
+    "hit": 6,
+    "exp": 4.5,
+    "ratio": 1.33,
+    "p": 0.271
+   },
+   {
+    "k": "Sun in Gemini",
+    "n": 56,
+    "hit": 6,
+    "exp": 4.6,
+    "ratio": 1.32,
+    "p": 0.28
+   },
+   {
+    "k": "Moon trine Jupiter (applying)",
+    "n": 56,
+    "hit": 3,
+    "exp": 1.9,
+    "ratio": 1.57,
+    "p": 0.288
+   },
+   {
+    "k": "Moon square Venus (separating)",
+    "n": 56,
+    "hit": 4,
+    "exp": 2.8,
+    "ratio": 1.42,
+    "p": 0.306
+   },
+   {
+    "k": "Moon square Mars (applying)",
+    "n": 56,
+    "hit": 3,
+    "exp": 2,
+    "ratio": 1.49,
+    "p": 0.311
+   },
+   {
+    "k": "Sun in Sagittarius",
+    "n": 56,
+    "hit": 6,
+    "exp": 4.8,
+    "ratio": 1.26,
+    "p": 0.323
+   },
+   {
+    "k": "Moon conjunct Jupiter (applying)",
+    "n": 56,
+    "hit": 2,
+    "exp": 1.1,
+    "ratio": 1.76,
+    "p": 0.325
+   },
+   {
+    "k": "Moon square Mars (separating)",
+    "n": 56,
+    "hit": 4,
+    "exp": 2.9,
+    "ratio": 1.36,
+    "p": 0.358
+   },
+   {
+    "k": "Moon in Sagittarius",
+    "n": 56,
+    "hit": 6,
+    "exp": 4.8,
+    "ratio": 1.26,
+    "p": 0.373
+   },
+   {
+    "k": "Moon in Libra",
+    "n": 56,
+    "hit": 6,
+    "exp": 4.7,
+    "ratio": 1.27,
+    "p": 0.375
+   },
+   {
+    "k": "Moon phase: Full Moon",
+    "n": 56,
+    "hit": 8,
+    "exp": 6.8,
+    "ratio": 1.17,
+    "p": 0.376
+   },
+   {
+    "k": "Moon opposite Mars (separating)",
+    "n": 56,
+    "hit": 2,
+    "exp": 1.5,
+    "ratio": 1.36,
+    "p": 0.429
+   },
+   {
+    "k": "Moon conjunct Jupiter (separating)",
+    "n": 56,
+    "hit": 2,
+    "exp": 1.5,
+    "ratio": 1.36,
+    "p": 0.436
+   },
+   {
+    "k": "Sun in Taurus",
+    "n": 56,
+    "hit": 5,
+    "exp": 4.5,
+    "ratio": 1.11,
+    "p": 0.47
+   },
+   {
+    "k": "Mercury retrograde",
+    "n": 56,
+    "hit": 11,
+    "exp": 10.8,
+    "ratio": 1.02,
+    "p": 0.486
+   },
+   {
+    "k": "Moon in Taurus",
+    "n": 56,
+    "hit": 5,
+    "exp": 4.6,
+    "ratio": 1.08,
+    "p": 0.525
+   },
+   {
+    "k": "Moon phase: Waxing Gibbous",
+    "n": 56,
+    "hit": 7,
+    "exp": 6.9,
+    "ratio": 1.01,
+    "p": 0.558
+   },
+   {
+    "k": "Moon trine Mars (separating)",
+    "n": 56,
+    "hit": 3,
+    "exp": 3,
+    "ratio": 1,
+    "p": 0.57
+   },
+   {
+    "k": "Moon sextile Mars (separating)",
+    "n": 56,
+    "hit": 3,
+    "exp": 3,
+    "ratio": 1,
+    "p": 0.574
+   },
+   {
+    "k": "Moon sextile Mars (applying)",
+    "n": 56,
+    "hit": 2,
+    "exp": 1.9,
+    "ratio": 1.03,
+    "p": 0.574
+   },
+   {
+    "k": "Sun in Scorpio",
+    "n": 56,
+    "hit": 5,
+    "exp": 4.9,
+    "ratio": 1.03,
+    "p": 0.578
+   },
+   {
+    "k": "Month: 11",
+    "n": 56,
+    "hit": 5,
+    "exp": 4.9,
+    "ratio": 1.03,
+    "p": 0.588
+   },
+   {
+    "k": "Moon phase: Waning Gibbous",
+    "n": 56,
+    "hit": 7,
+    "exp": 7,
+    "ratio": 1,
+    "p": 0.595
+   },
+   {
+    "k": "Moon phase: Waning Crescent",
+    "n": 56,
+    "hit": 7,
+    "exp": 7,
+    "ratio": 1,
+    "p": 0.596
+   },
+   {
+    "k": "Month: 12",
+    "n": 56,
+    "hit": 5,
+    "exp": 5,
+    "ratio": 0.99,
+    "p": 0.596
+   },
+   {
+    "k": "Moon phase: Last Quarter",
+    "n": 56,
+    "hit": 7,
+    "exp": 7.1,
+    "ratio": 0.99,
+    "p": 0.6
+   },
+   {
+    "k": "Moon opposite Jupiter (applying)",
+    "n": 56,
+    "hit": 1,
+    "exp": 1,
+    "ratio": 0.96,
+    "p": 0.631
+   },
+   {
+    "k": "Moon in Aries",
+    "n": 56,
+    "hit": 4,
+    "exp": 4.6,
+    "ratio": 0.87,
+    "p": 0.637
+   },
+   {
+    "k": "Sun in Aquarius",
+    "n": 56,
+    "hit": 4,
+    "exp": 4.3,
+    "ratio": 0.93,
+    "p": 0.7
+   },
+   {
+    "k": "Month: 04",
+    "n": 56,
+    "hit": 4,
+    "exp": 4.4,
+    "ratio": 0.91,
+    "p": 0.708
+   },
+   {
+    "k": "Sun in Aries",
+    "n": 56,
+    "hit": 4,
+    "exp": 4.5,
+    "ratio": 0.9,
+    "p": 0.716
+   },
+   {
+    "k": "Month: 06",
+    "n": 56,
+    "hit": 4,
+    "exp": 4.4,
+    "ratio": 0.91,
+    "p": 0.727
+   },
+   {
+    "k": "Month: 05",
+    "n": 56,
+    "hit": 4,
+    "exp": 4.5,
+    "ratio": 0.88,
+    "p": 0.737
+   },
+   {
+    "k": "Moon phase: First Quarter",
+    "n": 56,
+    "hit": 6,
+    "exp": 7.2,
+    "ratio": 0.83,
+    "p": 0.766
+   },
+   {
+    "k": "Moon in Pisces",
+    "n": 56,
+    "hit": 3,
+    "exp": 4.6,
+    "ratio": 0.65,
+    "p": 0.795
+   },
+   {
+    "k": "Moon opposite Venus (separating)",
+    "n": 56,
+    "hit": 1,
+    "exp": 1.5,
+    "ratio": 0.66,
+    "p": 0.797
+   },
+   {
+    "k": "Moon conjunct Venus (separating)",
+    "n": 56,
+    "hit": 1,
+    "exp": 1.5,
+    "ratio": 0.69,
+    "p": 0.81
+   },
+   {
+    "k": "Moon conjunct Mars (separating)",
+    "n": 56,
+    "hit": 1,
+    "exp": 1.7,
+    "ratio": 0.6,
+    "p": 0.818
+   },
+   {
+    "k": "Moon in Virgo",
+    "n": 56,
+    "hit": 3,
+    "exp": 4.7,
+    "ratio": 0.64,
+    "p": 0.82
+   },
+   {
+    "k": "Moon sextile Venus (separating)",
+    "n": 56,
+    "hit": 2,
+    "exp": 3,
+    "ratio": 0.66,
+    "p": 0.83
+   },
+   {
+    "k": "Moon trine Mars (applying)",
+    "n": 56,
+    "hit": 1,
+    "exp": 2,
+    "ratio": 0.49,
+    "p": 0.855
+   },
+   {
+    "k": "Moon sextile Jupiter (applying)",
+    "n": 56,
+    "hit": 1,
+    "exp": 1.9,
+    "ratio": 0.52,
+    "p": 0.873
+   },
+   {
+    "k": "Moon sextile Venus (applying)",
+    "n": 56,
+    "hit": 1,
+    "exp": 2,
+    "ratio": 0.5,
+    "p": 0.885
+   },
+   {
+    "k": "Moon square Venus (applying)",
+    "n": 56,
+    "hit": 1,
+    "exp": 2.1,
+    "ratio": 0.47,
+    "p": 0.892
+   },
+   {
+    "k": "Moon in Aquarius",
+    "n": 56,
+    "hit": 2,
+    "exp": 4.6,
+    "ratio": 0.43,
+    "p": 0.899
+   },
+   {
+    "k": "Sun in Leo",
+    "n": 56,
+    "hit": 3,
+    "exp": 5.1,
+    "ratio": 0.59,
+    "p": 0.911
+   },
+   {
+    "k": "Moon in Leo",
+    "n": 56,
+    "hit": 2,
+    "exp": 4.6,
+    "ratio": 0.44,
+    "p": 0.917
+   },
+   {
+    "k": "Moon in Capricorn",
+    "n": 56,
+    "hit": 2,
+    "exp": 4.7,
+    "ratio": 0.43,
+    "p": 0.919
+   },
+   {
+    "k": "Sun in Capricorn",
+    "n": 56,
+    "hit": 2,
+    "exp": 4.5,
+    "ratio": 0.45,
+    "p": 0.953
+   },
+   {
+    "k": "Month: 09",
+    "n": 56,
+    "hit": 2,
+    "exp": 4.9,
+    "ratio": 0.41,
+    "p": 0.961
+   },
+   {
+    "k": "Month: 01",
+    "n": 56,
+    "hit": 2,
+    "exp": 4.5,
+    "ratio": 0.44,
+    "p": 0.964
+   },
+   {
+    "k": "Moon trine Venus (separating)",
+    "n": 56,
+    "hit": 1,
+    "exp": 3,
+    "ratio": 0.33,
+    "p": 0.967
+   },
+   {
+    "k": "Month: 08",
+    "n": 56,
+    "hit": 1,
+    "exp": 5,
+    "ratio": 0.2,
+    "p": 0.988
+   },
+   {
+    "k": "Sun in Virgo",
+    "n": 56,
+    "hit": 1,
+    "exp": 5,
+    "ratio": 0.2,
+    "p": 0.989
+   },
+   {
+    "k": "Moon phase: Waxing Crescent",
+    "n": 56,
+    "hit": 3,
+    "exp": 7,
+    "ratio": 0.43,
+    "p": 0.996
+   },
+   {
+    "k": "Venus retrograde",
+    "n": 56,
+    "hit": 1,
+    "exp": 4.1,
+    "ratio": 0.24,
+    "p": 0.997
+   },
+   {
+    "k": "Moon trine Jupiter (separating)",
+    "n": 56,
+    "hit": 0,
+    "exp": 3.1,
+    "ratio": 0,
+    "p": 1
+   },
+   {
+    "k": "Moon sextile Jupiter (separating)",
+    "n": 56,
+    "hit": 0,
+    "exp": 3.1,
+    "ratio": 0,
+    "p": 1
+   }
+  ]
+ },
+ "spikes_hold": {
+  "n": 1,
+  "res": []
+ },
+ "dumps_disc": {
+  "n": 40,
+  "res": [
+   {
+    "k": "Month: 01",
+    "n": 40,
+    "hit": 6,
+    "exp": 3.2,
+    "ratio": 1.86,
+    "p": 0.061
+   },
+   {
+    "k": "Sun in Gemini",
+    "n": 40,
+    "hit": 6,
+    "exp": 3.3,
+    "ratio": 1.84,
+    "p": 0.075
+   },
+   {
+    "k": "Month: 11",
+    "n": 40,
+    "hit": 6,
+    "exp": 3.5,
+    "ratio": 1.73,
+    "p": 0.104
+   },
+   {
+    "k": "Moon phase: First Quarter",
+    "n": 40,
+    "hit": 8,
+    "exp": 5.1,
+    "ratio": 1.56,
+    "p": 0.118
+   },
+   {
+    "k": "Moon phase: Full Moon",
+    "n": 40,
+    "hit": 8,
+    "exp": 4.9,
+    "ratio": 1.64,
+    "p": 0.12
+   },
+   {
+    "k": "Moon square Venus (separating)",
+    "n": 40,
+    "hit": 4,
+    "exp": 2,
+    "ratio": 1.98,
+    "p": 0.144
+   },
+   {
+    "k": "Moon square Jupiter (separating)",
+    "n": 40,
+    "hit": 4,
+    "exp": 2.3,
+    "ratio": 1.75,
+    "p": 0.156
+   },
+   {
+    "k": "Month: 06",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.1,
+    "ratio": 1.6,
+    "p": 0.172
+   },
+   {
+    "k": "Sun in Capricorn",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.2,
+    "ratio": 1.56,
+    "p": 0.209
+   },
+   {
+    "k": "Moon in Virgo",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.4,
+    "ratio": 1.48,
+    "p": 0.217
+   },
+   {
+    "k": "Moon in Taurus",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.3,
+    "ratio": 1.51,
+    "p": 0.225
+   },
+   {
+    "k": "Moon in Pisces",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.3,
+    "ratio": 1.53,
+    "p": 0.227
+   },
+   {
+    "k": "Month: 07",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.4,
+    "ratio": 1.48,
+    "p": 0.233
+   },
+   {
+    "k": "Moon in Gemini",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.3,
+    "ratio": 1.49,
+    "p": 0.239
+   },
+   {
+    "k": "Moon opposite Mars (separating)",
+    "n": 40,
+    "hit": 2,
+    "exp": 1.1,
+    "ratio": 1.9,
+    "p": 0.266
+   },
+   {
+    "k": "Mercury retrograde",
+    "n": 40,
+    "hit": 10,
+    "exp": 7.7,
+    "ratio": 1.3,
+    "p": 0.267
+   },
+   {
+    "k": "Sun in Scorpio",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.5,
+    "ratio": 1.44,
+    "p": 0.275
+   },
+   {
+    "k": "Sun in Leo",
+    "n": 40,
+    "hit": 5,
+    "exp": 3.6,
+    "ratio": 1.38,
+    "p": 0.308
+   },
+   {
+    "k": "Moon conjunct Mars (separating)",
+    "n": 40,
+    "hit": 2,
+    "exp": 1.2,
+    "ratio": 1.69,
+    "p": 0.324
+   },
+   {
+    "k": "Venus retrograde",
+    "n": 40,
+    "hit": 4,
+    "exp": 2.9,
+    "ratio": 1.36,
+    "p": 0.346
+   },
+   {
+    "k": "Moon square Mars (separating)",
+    "n": 40,
+    "hit": 3,
+    "exp": 2.1,
+    "ratio": 1.43,
+    "p": 0.362
+   },
+   {
+    "k": "Moon sextile Jupiter (separating)",
+    "n": 40,
+    "hit": 3,
+    "exp": 2.2,
+    "ratio": 1.35,
+    "p": 0.383
+   },
+   {
+    "k": "Moon square Jupiter (applying)",
+    "n": 40,
+    "hit": 2,
+    "exp": 1.3,
+    "ratio": 1.54,
+    "p": 0.385
+   },
+   {
+    "k": "Moon in Leo",
+    "n": 40,
+    "hit": 4,
+    "exp": 3.3,
+    "ratio": 1.22,
+    "p": 0.386
+   },
+   {
+    "k": "Moon sextile Jupiter (applying)",
+    "n": 40,
+    "hit": 2,
+    "exp": 1.4,
+    "ratio": 1.45,
+    "p": 0.402
+   },
+   {
+    "k": "Moon trine Jupiter (applying)",
+    "n": 40,
+    "hit": 2,
+    "exp": 1.4,
+    "ratio": 1.46,
+    "p": 0.403
+   },
+   {
+    "k": "Sun in Pisces",
+    "n": 40,
+    "hit": 4,
+    "exp": 3.1,
+    "ratio": 1.28,
+    "p": 0.405
+   },
+   {
+    "k": "Moon square Mars (applying)",
+    "n": 40,
+    "hit": 2,
+    "exp": 1.4,
+    "ratio": 1.39,
+    "p": 0.418
+   },
+   {
+    "k": "Moon in Scorpio",
+    "n": 40,
+    "hit": 4,
+    "exp": 3.4,
+    "ratio": 1.19,
+    "p": 0.423
+   },
+   {
+    "k": "Month: 03",
+    "n": 40,
+    "hit": 4,
+    "exp": 3.2,
+    "ratio": 1.24,
+    "p": 0.443
+   },
+   {
+    "k": "Moon phase: Waxing Crescent",
+    "n": 40,
+    "hit": 5,
+    "exp": 5,
+    "ratio": 1,
+    "p": 0.544
+   },
+   {
+    "k": "Moon phase: Last Quarter",
+    "n": 40,
+    "hit": 5,
+    "exp": 5,
+    "ratio": 0.99,
+    "p": 0.553
+   },
+   {
+    "k": "Moon sextile Venus (separating)",
+    "n": 40,
+    "hit": 2,
+    "exp": 2.2,
+    "ratio": 0.92,
+    "p": 0.621
+   },
+   {
+    "k": "Moon trine Mars (separating)",
+    "n": 40,
+    "hit": 2,
+    "exp": 2.1,
+    "ratio": 0.93,
+    "p": 0.624
+   },
+   {
+    "k": "Moon in Capricorn",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.3,
+    "ratio": 0.9,
+    "p": 0.634
+   },
+   {
+    "k": "Moon in Cancer",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.3,
+    "ratio": 0.9,
+    "p": 0.64
+   },
+   {
+    "k": "Moon conjunct Jupiter (separating)",
+    "n": 40,
+    "hit": 1,
+    "exp": 1.1,
+    "ratio": 0.95,
+    "p": 0.653
+   },
+   {
+    "k": "Sun in Aries",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.2,
+    "ratio": 0.94,
+    "p": 0.671
+   },
+   {
+    "k": "Month: 05",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.2,
+    "ratio": 0.93,
+    "p": 0.704
+   },
+   {
+    "k": "Mars retrograde",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.5,
+    "ratio": 0.87,
+    "p": 0.718
+   },
+   {
+    "k": "Month: 09",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.5,
+    "ratio": 0.86,
+    "p": 0.74
+   },
+   {
+    "k": "Sun in Sagittarius",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.4,
+    "ratio": 0.88,
+    "p": 0.74
+   },
+   {
+    "k": "Moon trine Venus (applying)",
+    "n": 40,
+    "hit": 1,
+    "exp": 1.4,
+    "ratio": 0.73,
+    "p": 0.748
+   },
+   {
+    "k": "Moon square Venus (applying)",
+    "n": 40,
+    "hit": 1,
+    "exp": 1.5,
+    "ratio": 0.66,
+    "p": 0.749
+   },
+   {
+    "k": "Moon sextile Mars (applying)",
+    "n": 40,
+    "hit": 1,
+    "exp": 1.4,
+    "ratio": 0.72,
+    "p": 0.753
+   },
+   {
+    "k": "Moon sextile Venus (applying)",
+    "n": 40,
+    "hit": 1,
+    "exp": 1.4,
+    "ratio": 0.7,
+    "p": 0.764
+   },
+   {
+    "k": "Moon phase: Waning Gibbous",
+    "n": 40,
+    "hit": 4,
+    "exp": 5,
+    "ratio": 0.8,
+    "p": 0.764
+   },
+   {
+    "k": "Sun in Virgo",
+    "n": 40,
+    "hit": 3,
+    "exp": 3.6,
+    "ratio": 0.84,
+    "p": 0.766
+   },
+   {
+    "k": "Moon phase: Waning Crescent",
+    "n": 40,
+    "hit": 4,
+    "exp": 5,
+    "ratio": 0.8,
+    "p": 0.782
+   },
+   {
+    "k": "Moon trine Mars (applying)",
+    "n": 40,
+    "hit": 1,
+    "exp": 1.4,
+    "ratio": 0.69,
+    "p": 0.783
+   },
+   {
+    "k": "Month: 02",
+    "n": 40,
+    "hit": 2,
+    "exp": 3,
+    "ratio": 0.68,
+    "p": 0.833
+   },
+   {
+    "k": "Moon in Aries",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.3,
+    "ratio": 0.61,
+    "p": 0.838
+   },
+   {
+    "k": "Moon in Aquarius",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.3,
+    "ratio": 0.6,
+    "p": 0.84
+   },
+   {
+    "k": "Sun in Aquarius",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.1,
+    "ratio": 0.65,
+    "p": 0.845
+   },
+   {
+    "k": "Month: 04",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.1,
+    "ratio": 0.64,
+    "p": 0.861
+   },
+   {
+    "k": "Sun in Taurus",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.2,
+    "ratio": 0.62,
+    "p": 0.861
+   },
+   {
+    "k": "Moon trine Venus (separating)",
+    "n": 40,
+    "hit": 1,
+    "exp": 2.2,
+    "ratio": 0.46,
+    "p": 0.867
+   },
+   {
+    "k": "Sun in Cancer",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.3,
+    "ratio": 0.6,
+    "p": 0.875
+   },
+   {
+    "k": "Month: 12",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.6,
+    "ratio": 0.56,
+    "p": 0.887
+   },
+   {
+    "k": "Moon sextile Mars (separating)",
+    "n": 40,
+    "hit": 1,
+    "exp": 2.1,
+    "ratio": 0.47,
+    "p": 0.897
+   },
+   {
+    "k": "Month: 08",
+    "n": 40,
+    "hit": 2,
+    "exp": 3.6,
+    "ratio": 0.56,
+    "p": 0.9
+   },
+   {
+    "k": "Q4 (Oct–Dec)",
+    "n": 40,
+    "hit": 8,
+    "exp": 10.7,
+    "ratio": 0.75,
+    "p": 0.902
+   },
+   {
+    "k": "Moon phase: Waxing Gibbous",
+    "n": 40,
+    "hit": 3,
+    "exp": 4.9,
+    "ratio": 0.61,
+    "p": 0.924
+   },
+   {
+    "k": "Moon phase: New Moon",
+    "n": 40,
+    "hit": 3,
+    "exp": 4.9,
+    "ratio": 0.61,
+    "p": 0.932
+   },
+   {
+    "k": "Moon in Libra",
+    "n": 40,
+    "hit": 1,
+    "exp": 3.4,
+    "ratio": 0.3,
+    "p": 0.968
+   },
+   {
+    "k": "Moon in Sagittarius",
+    "n": 40,
+    "hit": 1,
+    "exp": 3.4,
+    "ratio": 0.29,
+    "p": 0.98
+   },
+   {
+    "k": "Moon trine Jupiter (separating)",
+    "n": 40,
+    "hit": 0,
+    "exp": 2.2,
+    "ratio": 0,
+    "p": 1
+   },
+   {
+    "k": "Moon opposite Venus (separating)",
+    "n": 40,
+    "hit": 0,
+    "exp": 1.1,
+    "ratio": 0,
+    "p": 1
+   },
+   {
+    "k": "Moon conjunct Venus (separating)",
+    "n": 40,
+    "hit": 0,
+    "exp": 1,
+    "ratio": 0,
+    "p": 1
+   },
+   {
+    "k": "Sun in Libra",
+    "n": 40,
+    "hit": 0,
+    "exp": 3.5,
+    "ratio": 0,
+    "p": 1
+   },
+   {
+    "k": "Moon opposite Jupiter (separating)",
+    "n": 40,
+    "hit": 0,
+    "exp": 1,
+    "ratio": 0,
+    "p": 1
+   },
+   {
+    "k": "Month: 10",
+    "n": 40,
+    "hit": 0,
+    "exp": 3.6,
+    "ratio": 0,
+    "p": 1
+   }
+  ]
+ },
+ "dumps_hold": {
+  "n": 4,
+  "res": []
+ },
+ "big_disc": {
+  "n": 78,
+  "res": [
+   {
+    "k": "Month: 07",
+    "n": 78,
+    "hit": 12,
+    "exp": 6.6,
+    "ratio": 1.83,
+    "p": 0.008
+   },
+   {
+    "k": "Moon in Gemini",
+    "n": 78,
+    "hit": 13,
+    "exp": 6.5,
+    "ratio": 1.99,
+    "p": 0.028
+   },
+   {
+    "k": "Moon phase: New Moon",
+    "n": 78,
+    "hit": 14,
+    "exp": 9.6,
+    "ratio": 1.45,
+    "p": 0.037
+   },
+   {
+    "k": "Moon opposite Jupiter (separating)",
+    "n": 78,
+    "hit": 5,
+    "exp": 1.9,
+    "ratio": 2.6,
+    "p": 0.039
+   },
+   {
+    "k": "Moon opposite Mars (applying)",
+    "n": 78,
+    "hit": 4,
+    "exp": 1.4,
+    "ratio": 2.95,
+    "p": 0.063
+   },
+   {
+    "k": "Moon phase: Full Moon",
+    "n": 78,
+    "hit": 13,
+    "exp": 9.5,
+    "ratio": 1.36,
+    "p": 0.102
+   },
+   {
+    "k": "Moon trine Jupiter (applying)",
+    "n": 78,
+    "hit": 5,
+    "exp": 2.7,
+    "ratio": 1.88,
+    "p": 0.118
+   },
+   {
+    "k": "Sun in Gemini",
+    "n": 78,
+    "hit": 9,
+    "exp": 6.3,
+    "ratio": 1.42,
+    "p": 0.119
+   },
+   {
+    "k": "Moon square Mars (separating)",
+    "n": 78,
+    "hit": 7,
+    "exp": 4.1,
+    "ratio": 1.71,
+    "p": 0.12
+   },
+   {
+    "k": "Moon square Jupiter (applying)",
+    "n": 78,
+    "hit": 5,
+    "exp": 2.5,
+    "ratio": 1.98,
+    "p": 0.123
+   },
+   {
+    "k": "Moon in Cancer",
+    "n": 78,
+    "hit": 10,
+    "exp": 6.5,
+    "ratio": 1.53,
+    "p": 0.138
+   },
+   {
+    "k": "Moon square Jupiter (separating)",
+    "n": 78,
+    "hit": 7,
+    "exp": 4.5,
+    "ratio": 1.57,
+    "p": 0.147
+   },
+   {
+    "k": "Moon conjunct Mars (applying)",
+    "n": 78,
+    "hit": 3,
+    "exp": 1.3,
+    "ratio": 2.29,
+    "p": 0.148
+   },
+   {
+    "k": "Mars retrograde",
+    "n": 78,
+    "hit": 9,
+    "exp": 6.7,
+    "ratio": 1.34,
+    "p": 0.184
+   },
+   {
+    "k": "Moon opposite Jupiter (applying)",
+    "n": 78,
+    "hit": 3,
+    "exp": 1.4,
+    "ratio": 2.08,
+    "p": 0.185
+   },
+   {
+    "k": "Month: 03",
+    "n": 78,
+    "hit": 8,
+    "exp": 6.3,
+    "ratio": 1.27,
+    "p": 0.191
+   },
+   {
+    "k": "Moon in Taurus",
+    "n": 78,
+    "hit": 9,
+    "exp": 6.4,
+    "ratio": 1.4,
+    "p": 0.213
+   },
+   {
+    "k": "Moon trine Venus (applying)",
+    "n": 78,
+    "hit": 4,
+    "exp": 2.7,
+    "ratio": 1.5,
+    "p": 0.263
+   },
+   {
+    "k": "Sun in Sagittarius",
+    "n": 78,
+    "hit": 8,
+    "exp": 6.6,
+    "ratio": 1.2,
+    "p": 0.267
+   },
+   {
+    "k": "Month: 11",
+    "n": 78,
+    "hit": 8,
+    "exp": 6.8,
+    "ratio": 1.18,
+    "p": 0.308
+   },
+   {
+    "k": "Moon opposite Mars (separating)",
+    "n": 78,
+    "hit": 3,
+    "exp": 2.1,
+    "ratio": 1.46,
+    "p": 0.341
+   },
+   {
+    "k": "Moon conjunct Jupiter (separating)",
+    "n": 78,
+    "hit": 3,
+    "exp": 2.1,
+    "ratio": 1.46,
+    "p": 0.342
+   },
+   {
+    "k": "Q4 (Oct–Dec)",
+    "n": 78,
+    "hit": 22,
+    "exp": 20.8,
+    "ratio": 1.06,
+    "p": 0.365
+   },
+   {
+    "k": "Month: 10",
+    "n": 78,
+    "hit": 8,
+    "exp": 7,
+    "ratio": 1.14,
+    "p": 0.367
+   },
+   {
+    "k": "Moon square Venus (separating)",
+    "n": 78,
+    "hit": 5,
+    "exp": 3.9,
+    "ratio": 1.27,
+    "p": 0.372
+   },
+   {
+    "k": "Sun in Aries",
+    "n": 78,
+    "hit": 7,
+    "exp": 6.2,
+    "ratio": 1.13,
+    "p": 0.392
+   },
+   {
+    "k": "Moon opposite Venus (applying)",
+    "n": 78,
+    "hit": 2,
+    "exp": 1.4,
+    "ratio": 1.45,
+    "p": 0.397
+   },
+   {
+    "k": "Month: 05",
+    "n": 78,
+    "hit": 7,
+    "exp": 6.3,
+    "ratio": 1.11,
+    "p": 0.422
+   },
+   {
+    "k": "Moon trine Mars (separating)",
+    "n": 78,
+    "hit": 5,
+    "exp": 4.2,
+    "ratio": 1.2,
+    "p": 0.429
+   },
+   {
+    "k": "Mercury retrograde",
+    "n": 78,
+    "hit": 16,
+    "exp": 15,
+    "ratio": 1.07,
+    "p": 0.431
+   },
+   {
+    "k": "Moon conjunct Jupiter (applying)",
+    "n": 78,
+    "hit": 2,
+    "exp": 1.6,
+    "ratio": 1.26,
+    "p": 0.473
+   },
+   {
+    "k": "Moon in Sagittarius",
+    "n": 78,
+    "hit": 7,
+    "exp": 6.6,
+    "ratio": 1.06,
+    "p": 0.483
+   },
+   {
+    "k": "Sun in Cancer",
+    "n": 78,
+    "hit": 7,
+    "exp": 6.5,
+    "ratio": 1.08,
+    "p": 0.511
+   },
+   {
+    "k": "Moon sextile Mars (applying)",
+    "n": 78,
+    "hit": 3,
+    "exp": 2.7,
+    "ratio": 1.11,
+    "p": 0.518
+   },
+   {
+    "k": "Moon square Mars (applying)",
+    "n": 78,
+    "hit": 3,
+    "exp": 2.8,
+    "ratio": 1.07,
+    "p": 0.528
+   },
+   {
+    "k": "Moon phase: Waning Crescent",
+    "n": 78,
+    "hit": 10,
+    "exp": 9.8,
+    "ratio": 1.02,
+    "p": 0.532
+   },
+   {
+    "k": "Moon phase: Last Quarter",
+    "n": 78,
+    "hit": 10,
+    "exp": 9.8,
+    "ratio": 1.02,
+    "p": 0.541
+   },
+   {
+    "k": "Sun in Scorpio",
+    "n": 78,
+    "hit": 7,
+    "exp": 6.8,
+    "ratio": 1.03,
+    "p": 0.558
+   },
+   {
+    "k": "Moon phase: First Quarter",
+    "n": 78,
+    "hit": 10,
+    "exp": 10,
+    "ratio": 1,
+    "p": 0.563
+   },
+   {
+    "k": "Sun in Libra",
+    "n": 78,
+    "hit": 7,
+    "exp": 6.8,
+    "ratio": 1.02,
+    "p": 0.59
+   },
+   {
+    "k": "Moon in Pisces",
+    "n": 78,
+    "hit": 6,
+    "exp": 6.4,
+    "ratio": 0.94,
+    "p": 0.596
+   },
+   {
+    "k": "Moon in Aries",
+    "n": 78,
+    "hit": 6,
+    "exp": 6.4,
+    "ratio": 0.93,
+    "p": 0.607
+   },
+   {
+    "k": "Moon sextile Venus (separating)",
+    "n": 78,
+    "hit": 4,
+    "exp": 4.2,
+    "ratio": 0.95,
+    "p": 0.626
+   },
+   {
+    "k": "Sun in Leo",
+    "n": 78,
+    "hit": 7,
+    "exp": 7.1,
+    "ratio": 0.99,
+    "p": 0.635
+   },
+   {
+    "k": "Moon in Scorpio",
+    "n": 78,
+    "hit": 6,
+    "exp": 6.6,
+    "ratio": 0.92,
+    "p": 0.64
+   },
+   {
+    "k": "Month: 06",
+    "n": 78,
+    "hit": 6,
+    "exp": 6.1,
+    "ratio": 0.98,
+    "p": 0.65
+   },
+   {
+    "k": "Sun in Pisces",
+    "n": 78,
+    "hit": 6,
+    "exp": 6.1,
+    "ratio": 0.98,
+    "p": 0.664
+   },
+   {
+    "k": "Month: 01",
+    "n": 78,
+    "hit": 6,
+    "exp": 6.3,
+    "ratio": 0.95,
+    "p": 0.688
+   },
+   {
+    "k": "Sun in Taurus",
+    "n": 78,
+    "hit": 6,
+    "exp": 6.3,
+    "ratio": 0.95,
+    "p": 0.697
+   },
+   {
+    "k": "Moon conjunct Venus (applying)",
+    "n": 78,
+    "hit": 1,
+    "exp": 1.3,
+    "ratio": 0.78,
+    "p": 0.73
+   },
+   {
+    "k": "Moon in Libra",
+    "n": 78,
+    "hit": 5,
+    "exp": 6.6,
+    "ratio": 0.76,
+    "p": 0.777
+   },
+   {
+    "k": "Month: 02",
+    "n": 78,
+    "hit": 5,
+    "exp": 5.8,
+    "ratio": 0.87,
+    "p": 0.779
+   },
+   {
+    "k": "Moon in Virgo",
+    "n": 78,
+    "hit": 5,
+    "exp": 6.6,
+    "ratio": 0.76,
+    "p": 0.781
+   },
+   {
+    "k": "Venus retrograde",
+    "n": 78,
+    "hit": 5,
+    "exp": 5.7,
+    "ratio": 0.87,
+    "p": 0.786
+   },
+   {
+    "k": "Moon sextile Venus (applying)",
+    "n": 78,
+    "hit": 2,
+    "exp": 2.8,
+    "ratio": 0.71,
+    "p": 0.79
+   },
+   {
+    "k": "Moon square Venus (applying)",
+    "n": 78,
+    "hit": 2,
+    "exp": 3,
+    "ratio": 0.68,
+    "p": 0.798
+   },
+   {
+    "k": "Sun in Aquarius",
+    "n": 78,
+    "hit": 5,
+    "exp": 6,
+    "ratio": 0.84,
+    "p": 0.799
+   },
+   {
+    "k": "Moon phase: Waxing Gibbous",
+    "n": 78,
+    "hit": 8,
+    "exp": 9.6,
+    "ratio": 0.83,
+    "p": 0.809
+   },
+   {
+    "k": "Moon sextile Mars (separating)",
+    "n": 78,
+    "hit": 3,
+    "exp": 4.2,
+    "ratio": 0.72,
+    "p": 0.81
+   },
+   {
+    "k": "Month: 12",
+    "n": 78,
+    "hit": 6,
+    "exp": 7,
+    "ratio": 0.86,
+    "p": 0.813
+   },
+   {
+    "k": "Month: 04",
+    "n": 78,
+    "hit": 5,
+    "exp": 6.1,
+    "ratio": 0.82,
+    "p": 0.831
+   },
+   {
+    "k": "Sun in Capricorn",
+    "n": 78,
+    "hit": 5,
+    "exp": 6.3,
+    "ratio": 0.8,
+    "p": 0.836
+   },
+   {
+    "k": "Moon in Aquarius",
+    "n": 78,
+    "hit": 4,
+    "exp": 6.5,
+    "ratio": 0.62,
+    "p": 0.873
+   },
+   {
+    "k": "Moon conjunct Venus (separating)",
+    "n": 78,
+    "hit": 1,
+    "exp": 2,
+    "ratio": 0.49,
+    "p": 0.885
+   },
+   {
+    "k": "Moon in Capricorn",
+    "n": 78,
+    "hit": 4,
+    "exp": 6.5,
+    "ratio": 0.61,
+    "p": 0.888
+   },
+   {
+    "k": "Moon opposite Venus (separating)",
+    "n": 78,
+    "hit": 1,
+    "exp": 2.1,
+    "ratio": 0.47,
+    "p": 0.889
+   },
+   {
+    "k": "Month: 09",
+    "n": 78,
+    "hit": 5,
+    "exp": 6.8,
+    "ratio": 0.74,
+    "p": 0.905
+   },
+   {
+    "k": "Moon conjunct Mars (separating)",
+    "n": 78,
+    "hit": 1,
+    "exp": 2.3,
+    "ratio": 0.43,
+    "p": 0.91
+   },
+   {
+    "k": "Moon phase: Waxing Crescent",
+    "n": 78,
+    "hit": 7,
+    "exp": 9.8,
+    "ratio": 0.72,
+    "p": 0.927
+   },
+   {
+    "k": "Moon sextile Jupiter (applying)",
+    "n": 78,
+    "hit": 1,
+    "exp": 2.7,
+    "ratio": 0.37,
+    "p": 0.938
+   },
+   {
+    "k": "Moon sextile Jupiter (separating)",
+    "n": 78,
+    "hit": 2,
+    "exp": 4.3,
+    "ratio": 0.46,
+    "p": 0.944
+   },
+   {
+    "k": "Moon trine Mars (applying)",
+    "n": 78,
+    "hit": 1,
+    "exp": 2.8,
+    "ratio": 0.35,
+    "p": 0.946
+   },
+   {
+    "k": "Moon in Leo",
+    "n": 78,
+    "hit": 3,
+    "exp": 6.4,
+    "ratio": 0.47,
+    "p": 0.969
+   },
+   {
+    "k": "Moon phase: Waning Gibbous",
+    "n": 78,
+    "hit": 6,
+    "exp": 9.8,
+    "ratio": 0.61,
+    "p": 0.975
+   },
+   {
+    "k": "Sun in Virgo",
+    "n": 78,
+    "hit": 4,
+    "exp": 7,
+    "ratio": 0.57,
+    "p": 0.98
+   },
+   {
+    "k": "Moon trine Venus (separating)",
+    "n": 78,
+    "hit": 1,
+    "exp": 4.2,
+    "ratio": 0.24,
+    "p": 0.989
+   },
+   {
+    "k": "Month: 08",
+    "n": 78,
+    "hit": 2,
+    "exp": 7,
+    "ratio": 0.29,
+    "p": 0.998
+   },
+   {
+    "k": "Moon trine Jupiter (separating)",
+    "n": 78,
+    "hit": 0,
+    "exp": 4.3,
+    "ratio": 0,
+    "p": 1
+   }
+  ]
+ },
+ "big_hold": {
+  "n": 5,
+  "res": [
+   {
+    "k": "Q4 (Oct–Dec)",
+    "n": 5,
+    "hit": 2,
+    "exp": 1.1,
+    "ratio": 1.83,
+    "p": 0.245
+   },
+   {
+    "k": "Mercury retrograde",
+    "n": 5,
+    "hit": 1,
+    "exp": 1,
+    "ratio": 1.05,
+    "p": 0.695
+   }
+  ]
+ },
+ "regime": {
+  "up": {
+   "days": 2353,
+   "avg7": 2.32,
+   "pctUp": 57.7,
+   "spikeOnsets": 33,
+   "dumpOnsets": 24
+  },
+  "down": {
+   "days": 1750,
+   "avg7": 0.05,
+   "pctUp": 49.4,
+   "spikeOnsets": 24,
+   "dumpOnsets": 19
+  },
+  "disc": {
+   "up": {
+    "days": 2011,
+    "avg7": 2.67,
+    "pctUp": 59.1,
+    "spikeOnsets": 32,
+    "dumpOnsets": 24
+   },
+   "down": {
+    "days": 1393,
+    "avg7": 0.38,
+    "pctUp": 50.6,
+    "spikeOnsets": 24,
+    "dumpOnsets": 15
+   }
+  },
+  "hold": {
+   "up": {
+    "days": 342,
+    "avg7": 0.29,
+    "pctUp": 49.4,
+    "spikeOnsets": 1,
+    "dumpOnsets": 0
+   },
+   "down": {
+    "days": 357,
+    "avg7": -1.22,
+    "pctUp": 44.8,
+    "spikeOnsets": 0,
+    "dumpOnsets": 4
+   }
+  }
+ },
+ "now": {
+  "date": "2026-12-07",
+  "close": 47633.8,
+  "sma50": 68359,
+  "ret30": -37.1,
+  "high": 124720,
+  "highDate": "2025-10-06"
+ },
+ "spikeDates": [
+  "2015-10-23 +18%",
+  "2015-11-23 +17%",
+  "2015-12-01 +16%",
+  "2016-05-21 +17%",
+  "2016-06-05 +18%",
+  "2016-12-16 +17%",
+  "2017-03-24 +16%",
+  "2017-04-26 +18%",
+  "2017-05-12 +17%",
+  "2017-05-27 +21%",
+  "2017-07-13 +23%",
+  "2017-07-29 +20%",
+  "2017-09-21 +16%",
+  "2017-10-05 +26%",
+  "2017-10-24 +17%",
+  "2017-11-10 +17%",
+  "2017-12-29 +16%",
+  "2018-02-05 +28%",
+  "2018-02-24 +18%",
+  "2018-04-05 +17%",
+  "2018-07-10 +16%",
+  "2018-12-13 +25%",
+  "2019-03-26 +25%",
+  "2019-05-04 +25%",
+  "2019-06-09 +18%",
+  "2019-07-01 +16%",
+  "2019-07-28 +15%",
+  "2019-10-19 +16%",
+  "2020-03-12 +27%",
+  "2020-03-29 +15%",
+  "2020-04-22 +23%",
+  "2020-07-20 +21%",
+  "2020-10-17 +15%",
+  "2020-10-29 +16%",
+  "2020-11-10 +15%",
+  "2020-12-09 +15%",
+  "2021-01-27 +24%",
+  "2021-03-04 +20%",
+  "2021-04-24 +16%",
+  "2021-06-07 +21%",
+  "2021-07-19 +21%",
+  "2021-08-02 +18%",
+  "2021-09-27 +17%",
+  "2021-10-13 +15%",
+  "2022-02-02 +20%",
+  "2022-02-21 +17%",
+  "2022-07-12 +21%",
+  "2023-01-06 +18%",
+  "2023-03-09 +23%",
+  "2023-06-14 +19%",
+  "2023-10-16 +16%",
+  "2023-11-28 +17%",
+  "2024-02-05 +17%",
+  "2024-02-21 +21%",
+  "2024-07-12 +15%",
+  "2024-11-03 +17%",
+  "2026-08-13 +15%"
+ ]
+}
