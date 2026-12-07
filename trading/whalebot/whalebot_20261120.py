@@ -944,6 +944,48 @@ def fmt_age(sec):
     return f"{sec / 86400:.0f} d"
 
 
+def cons_pnl(p, cfg):
+    """Conservative paper P&L: never buy cheaper or sell higher than the whale's own fills.
+    Exact for trades opened by this version; estimated for older trades from their stored prices."""
+    if "pnl_cons" in p:
+        return p["pnl_cons"]
+    we, wr = p.get("whale_entry"), p.get("whale_ret")
+    if not we or wr is None or not p.get("tokens_start") or not p.get("entry"):
+        return p["pnl"]
+    fee = cfg.get("bot_fee_pct", 1.0) / 100
+    tokens_c = p["tokens_start"] * p["entry"] / max(p["entry"], we)
+    exit_c = min(p["proceeds"] / p["tokens_start"], (1 + wr) * we * (1 - fee))
+    return tokens_c * exit_c - p["size"]
+
+
+PAPER_FIELDS = ["pid", "label", "wallet", "symbol", "mint", "opened_utc", "closed_utc", "delay_s", "size_sol",
+                "entry", "whale_entry", "entry_vs_whale", "pnl_sol", "pnl_pct", "pnl_cons_sol", "cons_exact",
+                "whale_ret", "moon_phase", "moon_sign", "hour_ruler", "day_ruler", "moon_mars", "moon_jupiter",
+                "moon_venus"]
+
+
+def export_paper_csv(state, cfg, out_dir=None):
+    """Write closed paper trades to whale_reports/paper_closed_<YYYYMMDD>.csv (no keys, no tokens)."""
+    out_dir = out_dir or REPORT_DIR
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"paper_closed_{time.strftime('%Y%m%d', time.gmtime())}.csv")
+    iso = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t)) if t else ""
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(PAPER_FIELDS)
+        for p in state.get("closed", []):
+            a = p.get("astro") or {}
+            we = p.get("whale_entry")
+            w.writerow([p.get("pid"), p.get("label"), p.get("wallet"), p.get("symbol"), p.get("mint"),
+                        iso(p.get("opened")), iso(p.get("closed")), round(p.get("delay_s") or 0, 1), p.get("size"),
+                        p.get("entry"), we, f"{p['entry'] / we - 1:+.4f}" if we and p.get("entry") else "",
+                        round(p["pnl"], 6), f"{p['pnl'] / p['size']:+.4f}", round(cons_pnl(p, cfg), 6),
+                        "pnl_cons" in p, "" if p.get("whale_ret") is None else f"{p['whale_ret']:+.4f}",
+                        a.get("moon_phase"), a.get("moon_sign"), a.get("hour_ruler"), a.get("day_ruler"),
+                        a.get("moon_mars"), a.get("moon_jupiter"), a.get("moon_venus")])
+    return path
+
+
 class Bot:
     def __init__(self, rpc, tg, state_path=STATE_FILE, log=print):
         self.rpc, self.tg, self.path, self.log = rpc, tg, state_path, log
@@ -955,8 +997,12 @@ class Bot:
 
     # ---------- state ----------
     def _load(self):
-        if os.path.exists(self.path):
-            with open(self.path) as f:
+        return Bot._load_file(self.path)
+
+    @staticmethod
+    def _load_file(path):
+        if os.path.exists(path):
+            with open(path) as f:
                 st = json.load(f)
         else:
             st = {}
@@ -1104,11 +1150,15 @@ class Bot:
         size, fee, prio = self.cfg["paper_size_sol"], self.cfg["bot_fee_pct"] / 100, self.cfg["priority_fee_sol"]
         tokens = (size * (1 - fee) - prio) / px
         whale_px = pend["whale_sol"] / pend["whale_tokens"] if pend["whale_tokens"] else None
+        # Conservative fill: you buy after the whale, so you can't pay less than the whale's own price
+        # (DexScreener's "last price" can lag the whale's buy and look cheaper than it really was).
+        cons_px = max(px, whale_px) if whale_px else px
         now = time.time()
         pos = {"pid": pid, "wallet": pend["wallet"], "label": pend["label"], "mint": pend["mint"],
                "symbol": pend["symbol"], "size": size, "tokens": tokens, "tokens_start": tokens, "entry": px,
                "whale_entry": whale_px, "opened": now, "delay_s": now - pend["time"], "proceeds": 0.0,
-               "whale_exit_value": 0.0, "whale_frac_sold": 0.0, "astro": self.tags(pend["time"])}
+               "whale_exit_value": 0.0, "whale_frac_sold": 0.0, "astro": self.tags(pend["time"]),
+               "entry_cons": cons_px, "tokens_cons": (size * (1 - fee) - prio) / cons_px, "proceeds_cons": 0.0}
         self.state["open"].append(pos)
         gap = f" · {px / whale_px - 1:+.1%} vs whale's price" if whale_px else ""
         return f"📝 Paper-copied {size:g} SOL at {px:.3g} SOL/token, {pos['delay_s']:.0f} s after the whale{gap}"
@@ -1131,6 +1181,10 @@ class Bot:
             p["tokens"] -= q
             got = q * px * (1 - fee) - prio
             p["proceeds"] += got
+            if "tokens_cons" in p:
+                # Conservative fill: you sell after the whale, so you can't get more than the whale's own price.
+                cons_px = min(px, whale_px) if whale_px else px
+                p["proceeds_cons"] += q * (p["tokens_cons"] / p["tokens_start"]) * cons_px * (1 - fee) - prio
             if whale_px and p.get("whale_entry"):
                 p["whale_exit_value"] += (1 - p["whale_frac_sold"]) * frac * whale_px / p["whale_entry"]
                 p["whale_frac_sold"] += (1 - p["whale_frac_sold"]) * frac
@@ -1139,12 +1193,14 @@ class Bot:
                 p["pnl"] = p["proceeds"] - p["size"]
                 p["closed"] = time.time()
                 p["whale_ret"] = (p["whale_exit_value"] / p["whale_frac_sold"] - 1) if p["whale_frac_sold"] else None
+                if "proceeds_cons" in p:
+                    p["pnl_cons"] = p["proceeds_cons"] - p["size"]
                 self.state["open"].remove(p)
                 self.state["closed"].append(p)
                 wr = f" · whale made {p['whale_ret']:+.0%}" if p.get("whale_ret") is not None else ""
                 icon = "✅" if p["pnl"] > 0 else "🔻"
                 self.tg.send(f"{icon} {esc(p['label'])} sold ${esc(p['symbol'])}. Paper copy closed: "
-                             f"<b>{p['pnl']:+.3f} SOL ({p['pnl'] / p['size']:+.0%})</b>{wr} · held {fmt_age(p['closed'] - p['opened'])}")
+                             f"<b>{p['pnl']:+.3f} SOL ({p['pnl'] / p['size']:+.0%})</b> · conservative {cons_pnl(p, self.cfg):+.3f} SOL{wr} · held {fmt_age(p['closed'] - p['opened'])}")
             else:
                 self.tg.send(f"💸 {esc(p['label'])} sold {frac:.0%} of ${esc(p['symbol'])}. Paper copy sold the same share for {got:.3f} SOL")
 
@@ -1294,9 +1350,20 @@ class Bot:
             mine = sum(p["pnl"] / p["size"] for p in ps) / len(ps)
             lines.append(f"• <b>{esc(label)}</b>: {wins}/{len(ps)} wins · {sum(p['pnl'] for p in ps):+.3f} SOL · "
                          f"your avg {mine:+.0%}{whale}")
+            cs = [cons_pnl(p, self.cfg) for p in ps]
+            cw = sum(1 for c in cs if c > 0)
+            lines.append(f"   ↳ conservative: {cw}/{len(ps)} wins ({cw / len(ps):.0%}) · {sum(cs):+.3f} SOL · "
+                         f"avg {sum(c / p['size'] for c, p in zip(cs, ps)) / len(ps):+.0%}")
         tot = sum(p["pnl"] for p in cl)
         wins = sum(1 for p in cl if p["pnl"] > 0)
         lines.append(f"\nAll: {wins}/{len(cl)} wins ({wins / len(cl):.0%}) · <b>{tot:+.3f} SOL</b>")
+        cs = [cons_pnl(p, self.cfg) for p in cl]
+        cw = sum(1 for c in cs if c > 0)
+        lines.append(f"Conservative: {cw}/{len(cl)} wins ({cw / len(cl):.0%}) · <b>{sum(cs):+.3f} SOL</b>")
+        lines.append("<i>Judge go-live on the conservative line: it never lets your paper copy buy cheaper or sell "
+                     "higher than the whale did.</i>")
+        if any("pnl_cons" not in p for p in cl):
+            lines.append("<i>Trades closed before Dec 7 use an estimated conservative number.</i>")
         if len(cl) < 30:
             lines.append(f"<i>{len(cl)} trades is too few to judge. Aim for 30+ per whale.</i>")
         return "\n".join(lines)
@@ -1305,7 +1372,7 @@ class Bot:
         cl = self.state["closed"]
         if not cl:
             return "No closed paper trades yet."
-        lines = ["<b>Paper results by sky conditions</b> (closed trades)"]
+        lines = ["<b>Paper results by sky conditions</b> (closed trades, conservative P&L)"]
         for key, title in (("moon_phase", "Moon phase"), ("hour_ruler", "Planetary hour"),
                            ("moon_mars", "Moon–Mars"), ("moon_jupiter", "Moon–Jupiter")):
             groups = {}
@@ -1314,8 +1381,9 @@ class Bot:
                 groups.setdefault(v, []).append(p)
             lines.append(f"\n<b>{title}</b>")
             for v, ps in sorted(groups.items(), key=lambda kv: -len(kv[1])):
-                wins = sum(1 for p in ps if p["pnl"] > 0)
-                lines.append(f"• {esc(v)}: {len(ps)} trades · {wins / len(ps):.0%} wins · {sum(p['pnl'] for p in ps):+.3f} SOL")
+                cs = [cons_pnl(p, self.cfg) for p in ps]
+                wins = sum(1 for c in cs if c > 0)
+                lines.append(f"• {esc(v)}: {len(ps)} trades · {wins / len(ps):.0%} wins · {sum(cs):+.3f} SOL")
         lines.append("\n<i>Groups under 20 trades are mostly noise. Treat this as a list of ideas to test, not results.</i>")
         return "\n".join(lines)
 
@@ -1337,7 +1405,14 @@ def main(argv=None):
     c.add_argument("--telegram", action="store_true", help="also post the report to Telegram")
     sub.add_parser("run", help="start the Telegram bot")
     sub.add_parser("chatid", help="show the chat ID of whoever messaged your bot")
+    sub.add_parser("export", help="write closed paper trades to whale_reports/paper_closed_<date>.csv")
     a = ap.parse_args(argv)
+    if a.cmd == "export":
+        st = Bot._load_file(STATE_FILE)
+        cfg = dict(DEFAULTS)
+        cfg.update(st.get("settings", {}))
+        print(export_paper_csv(st, cfg))
+        return
     rpc_url = os.environ.get("SOLANA_RPC_URL")
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if a.cmd == "chatid":
