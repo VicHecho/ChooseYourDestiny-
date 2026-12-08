@@ -27,3 +27,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 338 | tera-mangala/tm-338-963hz-ice-bell.mp3 | 963Hz Ice Bell | 0:56 | -20.3 LUFS | strongest near 967 Hz; 963.0 Hz is 2.7 dB lower | |
 | 334 | tera-mangala/tm-334-963hz-glass6-bell.mp3 | 963Hz Glass6 Bell | 0:56 | -28.1 LUFS | labeled tone is the loudest | |
 | 253 | tera-mangala/tm-253-639hz-vibraphone.mp3 | 639Hz Vibraphone | 0:54 | -11.2 LUFS | labeled tone is the loudest | |
+| 206 | tera-mangala/tm-206-528hz-rev-strings.mp3 | 528Hz Rev Strings | 1:03 | -12.4 LUFS | labeled tone is the loudest | |
+| 167 | tera-mangala/tm-167-417hz-plate-bell.mp3 | 417Hz Plate Bell | 0:59 | -18.0 LUFS | labeled tone is the loudest | |
+| 306 | tera-mangala/tm-306-852hz-glass1-bell.mp3 | 852Hz Glass1 Bell | 0:58 | -25.3 LUFS | labeled tone is the loudest | |
+| 245 | tera-mangala/tm-245-639hz-soft-xylophone.mp3 | 639Hz Soft XYlophone | 0:57 | -26.2 LUFS | labeled tone is the loudest | |
