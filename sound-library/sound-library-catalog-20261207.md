@@ -34,3 +34,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 344 | tera-mangala/tm-344-963hz-night-bell.mp3 | 963Hz Night Bell | 1:08 | -18.5 LUFS | labeled tone is the loudest | |
 | 267 | tera-mangala/tm-267-741hz-lithophone.mp3 | 741Hz Lithophone | 1:05 | -20.5 LUFS | labeled tone is the loudest | |
 | 187 | tera-mangala/tm-187-528hz-echo-bell.mp3 | 528Hz Echo Bell | 1:04 | -21.5 LUFS | labeled tone is the loudest | |
+| 238 | tera-mangala/tm-238-639hz-orchestral-marimba.mp3 | 639Hz Orchestral Marimba | 1:10 | -18.3 LUFS | labeled tone is the loudest | |
+| 318 | tera-mangala/tm-318-852hz-plate2-bell.mp3 | 852Hz Plate2 Bell | 1:09 | -18.0 LUFS | labeled tone is the loudest | |
+| 262 | tera-mangala/tm-262-741hz-glock-bell.mp3 | 741Hz Glock Bell | 1:09 | -27.2 LUFS | labeled tone is the loudest | |
+| 200 | tera-mangala/tm-200-528hz-perc-bell.mp3 | 528Hz Perc Bell | 1:09 | -14.5 LUFS | labeled tone is the loudest | |
