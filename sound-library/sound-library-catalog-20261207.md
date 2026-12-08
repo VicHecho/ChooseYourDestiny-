@@ -12,3 +12,5 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 335 | tera-mangala/tm-335-963hz-glass7-bell.mp3 | 963 Hz Glass Bell | 0:21 | -27.5 LUFS | strongest at ~952 Hz; 963 Hz is 11 dB lower; partials ~1.92 kHz and ~2.54 kHz | accent hit; crown/Source themes |
 | 308 | tera-mangala/tm-308-852hz-glass3-bell.mp3 | 852Hz Glass3 Bell | 0:23 | -23.7 LUFS | labeled tone is the loudest | |
 | 297 | tera-mangala/tm-297-852hz-bottle1-bell.mp3 | 852Hz Bottle1 Bell | 0:22 | -30.2 LUFS | strongest near 871 Hz; 852 Hz is 7.0 dB lower | |
+| 217 | tera-mangala/tm-217-528hz-wood-bell.mp3 | 528Hz Wood Bell | 0:26 | -20.7 LUFS | labeled tone is the loudest | |
+| 317 | tera-mangala/tm-317-852hz-plate1-bell.mp3 | 852Hz Plate1 Bell | 0:24 | -27.0 LUFS | labeled tone is the loudest | |
