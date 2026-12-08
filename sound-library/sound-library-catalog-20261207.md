@@ -38,3 +38,6 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 318 | tera-mangala/tm-318-852hz-plate2-bell.mp3 | 852Hz Plate2 Bell | 1:09 | -18.0 LUFS | labeled tone is the loudest | |
 | 262 | tera-mangala/tm-262-741hz-glock-bell.mp3 | 741Hz Glock Bell | 1:09 | -27.2 LUFS | labeled tone is the loudest | |
 | 200 | tera-mangala/tm-200-528hz-perc-bell.mp3 | 528Hz Perc Bell | 1:09 | -14.5 LUFS | labeled tone is the loudest | |
+| 173 | tera-mangala/tm-173-417hz-spectral-bell.mp3 | 417Hz Spectral Bell | 1:14 | -18.9 LUFS | labeled tone is the loudest | |
+| 169 | tera-mangala/tm-169-417hz-poky-bell.mp3 | 417Hz Poky Bell | 1:14 | -18.3 LUFS | labeled tone is the loudest | |
+| 7 | tera-mangala/tm-007-69-3hz-dark-spector.mp3 | 69.3Hz Dark Spector | 1:13 | -19.1 LUFS | strongest near 75 Hz; 69.3 Hz is 3.9 dB lower | |
