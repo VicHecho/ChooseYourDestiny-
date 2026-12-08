@@ -1,0 +1,251 @@
+{
+ "height": 519,
+ "glyphs": {
+  "&": {
+   "file": "amp.png",
+   "width": 168,
+   "clean": true,
+   "source": "boost_memory_concentration__articulation.psd",
+   "ink_height": 320,
+   "scale_fix": 1.0
+  },
+  "+": {
+   "file": "plus.png",
+   "width": 185,
+   "clean": true,
+   "source": "head_north_feet_south_to_draw_ki.psd",
+   "ink_height": 229,
+   "scale_fix": 1.0
+  },
+  "0": {
+   "file": "0.png",
+   "width": 138,
+   "clean": true,
+   "source": "youve_done_this_1000s_of_times.psd",
+   "ink_height": 210,
+   "scale_fix": 1.503
+  },
+  "1": {
+   "file": "1.png",
+   "width": 92,
+   "clean": true,
+   "source": "youve_done_this_1000s_of_times.psd",
+   "ink_height": 206,
+   "scale_fix": 1.56
+  },
+  "a": {
+   "file": "a.png",
+   "width": 146,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 431,
+   "scale_fix": 0.718
+  },
+  "b": {
+   "file": "b.png",
+   "width": 144,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 428,
+   "scale_fix": 0.74
+  },
+  "c": {
+   "file": "c.png",
+   "width": 141,
+   "clean": true,
+   "source": "earth_and_sky_kills_malefic.psd",
+   "ink_height": 315,
+   "scale_fix": 1.007
+  },
+  "d": {
+   "file": "d.png",
+   "width": 145,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 312,
+   "scale_fix": 1.014
+  },
+  "e": {
+   "file": "e.png",
+   "width": 125,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 431,
+   "scale_fix": 0.728
+  },
+  "f": {
+   "file": "f.png",
+   "width": 128,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 304,
+   "scale_fix": 1.032
+  },
+  "g": {
+   "file": "g.png",
+   "width": 141,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 448,
+   "scale_fix": 0.721
+  },
+  "h": {
+   "file": "h.png",
+   "width": 147,
+   "clean": true,
+   "source": "buddhi_mudra.psd",
+   "ink_height": 312,
+   "scale_fix": 1.003
+  },
+  "i": {
+   "file": "i.png",
+   "width": 66,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 448,
+   "scale_fix": 0.728
+  },
+  "j": {
+   "file": "j.png",
+   "width": 87,
+   "clean": false,
+   "source": "its_all_a_projection_so_whats_next.psd",
+   "cleaned": true,
+   "ink_height": 334,
+   "scale_fix": 1.007
+  },
+  "k": {
+   "file": "k.png",
+   "width": 152,
+   "clean": true,
+   "source": "head_north_feet_south_to_draw_ki.psd",
+   "ink_height": 327,
+   "scale_fix": 0.99
+  },
+  "l": {
+   "file": "l.png",
+   "width": 125,
+   "clean": true,
+   "source": "earth_and_sky_kills_malefic.psd",
+   "ink_height": 318,
+   "scale_fix": 1.007
+  },
+  "m": {
+   "file": "m.png",
+   "width": 195,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 344,
+   "scale_fix": 1.003
+  },
+  "n": {
+   "file": "n.png",
+   "width": 160,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 443,
+   "scale_fix": 0.723
+  },
+  "o": {
+   "file": "o.png",
+   "width": 148,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 334,
+   "scale_fix": 0.963
+  },
+  "p": {
+   "file": "p.png",
+   "width": 241,
+   "clean": true,
+   "source": "earth_and_sky_kills_malefic.psd",
+   "ink_height": 329,
+   "scale_fix": 1.577
+  },
+  "r": {
+   "file": "r.png",
+   "width": 145,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 337,
+   "scale_fix": 1.0
+  },
+  "s": {
+   "file": "s.png",
+   "width": 142,
+   "clean": true,
+   "source": "earth_and_sky_kills_malefic.psd",
+   "ink_height": 354,
+   "scale_fix": 1.0
+  },
+  "t": {
+   "file": "t.png",
+   "width": 151,
+   "clean": true,
+   "source": "into_your_heart_from_the_earth.psd",
+   "ink_height": 344,
+   "scale_fix": 1.036
+  },
+  "u": {
+   "file": "u.png",
+   "width": 155,
+   "clean": true,
+   "source": "buddhi_mudra.psd",
+   "ink_height": 353,
+   "scale_fix": 0.983
+  },
+  "v": {
+   "file": "v.png",
+   "width": 172,
+   "clean": true,
+   "source": "ngwaz_the_divine_masculine.psd",
+   "ink_height": 209,
+   "scale_fix": 1.64
+  },
+  "w": {
+   "file": "w.png",
+   "width": 217,
+   "clean": true,
+   "source": "begin_again_better_more_refined.psd",
+   "ink_height": 348,
+   "scale_fix": 0.993
+  },
+  "x": {
+   "file": "x.png",
+   "width": 172,
+   "clean": false,
+   "source": "its_all_a_projection_so_whats_next.psd",
+   "cleaned": true,
+   "ink_height": 358,
+   "scale_fix": 0.957
+  },
+  "y": {
+   "file": "y.png",
+   "width": 153,
+   "clean": false,
+   "source": "boost_memory_concentration__articulation.psd",
+   "cleaned": true,
+   "ink_height": 483,
+   "scale_fix": 0.757
+  },
+  "z": {
+   "file": "z.png",
+   "width": 126,
+   "clean": false,
+   "source": "ngwaz_the_divine_masculine.psd",
+   "cleaned": true,
+   "ink_height": 238,
+   "scale_fix": 1.479
+  },
+  "q": {
+   "file": "q.png",
+   "width": 153,
+   "clean": true,
+   "source": "almost-liquid.png (upscaled x1.54)",
+   "ink_height": 182,
+   "scale_fix": 2.633
+  }
+ },
+ "note": "glyphs top-aligned (cap tops), canvas height = tallest drip",
+ "cap_height": 287
+}
