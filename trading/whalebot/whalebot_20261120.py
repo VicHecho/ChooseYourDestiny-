@@ -51,6 +51,7 @@ LAMPORTS = 1_000_000_000
 
 TG_BASE = os.environ.get("WHALEBOT_TG_BASE", "https://api.telegram.org")
 DEX_BASE = os.environ.get("WHALEBOT_DEX_BASE", "https://api.dexscreener.com")
+CB_BASE = os.environ.get("WHALEBOT_CB_BASE", "https://api.exchange.coinbase.com")
 STATE_FILE = os.environ.get("WHALEBOT_STATE", "whalebot_state.json")
 REPORT_DIR = os.environ.get("WHALEBOT_REPORTS", "whale_reports")
 
@@ -322,6 +323,34 @@ def dex_info(mints, max_age=60):
                 _dex_cache[m] = out[m]
         time.sleep(0.25)
     return out
+
+
+_btc_cache = {"t": 0.0, "v": None}
+
+
+def btc_mood(max_age=3600):
+    """Bitcoin market mood: 'up' if BTC is above its 50-day average, 'down' if below (None if unavailable).
+    Over 2015-2026, BTC's next 7 days averaged +2.3% when above vs about 0% when below
+    (trading/research/BTC_SPIKE_STUDY_20261207.md)."""
+    now = time.time()
+    if now - _btc_cache["t"] < max_age:
+        return _btc_cache["v"]
+    v = None
+    try:
+        res = http(f"{CB_BASE}/products/BTC-USD/candles?granularity=86400", timeout=20, tries=2)
+        closes = [float(c[4]) for c in sorted(res or [], key=lambda c: c[0])][-50:]   # [time, low, high, open, close, vol]
+        if len(closes) == 50:
+            sma = sum(closes) / 50
+            v = {"btc_mood": "up" if closes[-1] > sma else "down", "btc_vs_sma": closes[-1] / sma - 1,
+                 "btc": closes[-1]}
+    except (HTTPFail, ValueError, TypeError, IndexError):
+        v = None
+    _btc_cache.update(t=now, v=v)
+    return v
+
+
+def mood_label(m):
+    return {"up": "BTC uptrend (above 50-day avg)", "down": "BTC downtrend (below 50-day avg)"}.get(m, "BTC mood unknown")
 
 
 def sol_usd():
@@ -961,7 +990,7 @@ def cons_pnl(p, cfg):
 PAPER_FIELDS = ["pid", "label", "wallet", "symbol", "mint", "opened_utc", "closed_utc", "delay_s", "size_sol",
                 "entry", "whale_entry", "entry_vs_whale", "pnl_sol", "pnl_pct", "pnl_cons_sol", "cons_exact",
                 "whale_ret", "moon_phase", "moon_sign", "hour_ruler", "day_ruler", "moon_mars", "moon_jupiter",
-                "moon_venus"]
+                "moon_venus", "btc_mood"]
 
 
 def export_paper_csv(state, cfg, out_dir=None):
@@ -982,7 +1011,7 @@ def export_paper_csv(state, cfg, out_dir=None):
                         round(p["pnl"], 6), f"{p['pnl'] / p['size']:+.4f}", round(cons_pnl(p, cfg), 6),
                         "pnl_cons" in p, "" if p.get("whale_ret") is None else f"{p['whale_ret']:+.4f}",
                         a.get("moon_phase"), a.get("moon_sign"), a.get("hour_ruler"), a.get("day_ruler"),
-                        a.get("moon_mars"), a.get("moon_jupiter"), a.get("moon_venus")])
+                        a.get("moon_mars"), a.get("moon_jupiter"), a.get("moon_venus"), a.get("btc_mood")])
     return path
 
 
@@ -1084,7 +1113,10 @@ class Bot:
                     self.on_sell(w, t)
 
     def tags(self, ts=None):
-        return astro_tags(ts or time.time(), self.cfg["astro_lat"], self.cfg["astro_lon"], self.cfg["astro_tz"])
+        t = astro_tags(ts or time.time(), self.cfg["astro_lat"], self.cfg["astro_lon"], self.cfg["astro_tz"])
+        m = btc_mood()
+        t["btc_mood"] = m["btc_mood"] if m else ""
+        return t
 
     def record(self, label):
         cl = [p for p in self.state["closed"] if p["label"] == label]
@@ -1113,6 +1145,8 @@ class Bot:
                  f"<i>{self.record(w['label'])}</i>",
                  f"🔮 {tg['moon_phase']} · Moon in {tg['moon_sign']} · {tg['hour_ruler']} hour"
                  + (f" · Moon–Mars {tg['moon_mars']}" if tg["moon_mars"] else "")]
+        if tg.get("btc_mood"):
+            lines.append(("📈 " if tg["btc_mood"] == "up" else "📉 ") + mood_label(tg["btc_mood"]))
         if flags:
             lines.append("⚠️ " + "; ".join(flags))
         self.state["counter"] += 1
@@ -1360,6 +1394,18 @@ class Bot:
         cs = [cons_pnl(p, self.cfg) for p in cl]
         cw = sum(1 for c in cs if c > 0)
         lines.append(f"Conservative: {cw}/{len(cl)} wins ({cw / len(cl):.0%}) · <b>{sum(cs):+.3f} SOL</b>")
+        mood = {}
+        for p in cl:
+            mood.setdefault((p.get("astro") or {}).get("btc_mood") or "unknown", []).append(p)
+        if set(mood) != {"unknown"}:
+            lines.append("\n<b>By Bitcoin mood</b> (conservative)")
+            for m in ("up", "down", "unknown"):
+                ps = mood.get(m)
+                if not ps:
+                    continue
+                cs = [cons_pnl(p, self.cfg) for p in ps]
+                lines.append(f"• {mood_label(m)}: {len(ps)} trades · {sum(1 for c in cs if c > 0) / len(ps):.0%} wins · "
+                             f"{sum(cs):+.3f} SOL")
         lines.append("<i>Judge go-live on the conservative line: it never lets your paper copy buy cheaper or sell "
                      "higher than the whale did.</i>")
         if any("pnl_cons" not in p for p in cl):
@@ -1374,7 +1420,7 @@ class Bot:
             return "No closed paper trades yet."
         lines = ["<b>Paper results by sky conditions</b> (closed trades, conservative P&L)"]
         for key, title in (("moon_phase", "Moon phase"), ("hour_ruler", "Planetary hour"),
-                           ("moon_mars", "Moon–Mars"), ("moon_jupiter", "Moon–Jupiter")):
+                           ("moon_mars", "Moon–Mars"), ("moon_jupiter", "Moon–Jupiter"), ("btc_mood", "Bitcoin mood")):
             groups = {}
             for p in cl:
                 v = (p.get("astro") or {}).get(key) or "none"

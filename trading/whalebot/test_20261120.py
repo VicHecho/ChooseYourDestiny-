@@ -4,6 +4,7 @@ import mock_20261120 as M
 S, srv, BASE = M.start()
 os.environ["WHALEBOT_TG_BASE"] = BASE + "/tg"
 os.environ["WHALEBOT_DEX_BASE"] = BASE + "/dex"
+os.environ["WHALEBOT_CB_BASE"] = BASE + "/cb"
 tmp = tempfile.mkdtemp()
 os.environ["WHALEBOT_REPORTS"] = os.path.join(tmp, "reports")
 W = importlib.import_module("whalebot_20261120")
@@ -302,6 +303,31 @@ path = W.export_paper_csv(bot.state, bot.cfg, out_dir=tmp)
 rows = list(csv.DictReader(open(path)))
 check(len(rows) == len(bot.state["closed"]) and rows[-1]["symbol"] == "HUSH" and rows[-1]["cons_exact"] == "True", "export csv")
 check("TESTTOKEN" not in open(path).read(), "no token in export")
+# Bitcoin mood: no candles -> unknown; rising candles -> uptrend tag on new trades
+check(W.btc_mood() is None, "btc mood unavailable without data")
+day0 = int(time.time()) - 60 * 86400
+S.btc = [[day0 + i * 86400, 0, 0, 0, 100 + i, 1] for i in range(60)][::-1]
+W._btc_cache.update(t=0.0, v=None)
+bm = W.btc_mood()
+check(bm and bm["btc_mood"] == "up" and bm["btc"] == 159, f"btc mood up {bm}")
+J = "JJJJmint11111111111111111111111111111111pump"
+S.dex[J] = [M.pair(J, "JAY", 5e-5, created_ms=int(time.time() * 1000) - 3600_000)]
+W._dex_cache.clear()
+C.swap(time.time(), WHALE, J, "buy", 40000, 5e-5)
+bot.next_poll = 0; bot.step()
+check("BTC uptrend" in sent()[-1]["text"], f"alert shows mood {sent()[-1]['text']}")
+check([p for p in bot.state["open"] if p["mint"] == J][0]["astro"]["btc_mood"] == "up", "trade tagged up")
+S.dex[J] = [M.pair(J, "JAY", 6e-5, created_ms=int(time.time() * 1000) - 3600_000)]
+W._dex_cache.clear()
+C.swap(time.time(), WHALE, J, "sell", 40000, 6e-5)
+bot.next_poll = 0; bot.step()
+upd("/pnl"); upd("/astro")
+n4 = len(sent()); bot.step()
+check("By Bitcoin mood" in sent()[n4]["text"] and "BTC uptrend (above 50-day avg): 1 trades" in sent()[n4]["text"], f"pnl mood {sent()[n4]['text']}")
+check("Bitcoin mood" in sent()[n4 + 1]["text"], "astro mood group")
+S.btc = [[day0 + i * 86400, 0, 0, 0, 200 - i, 1] for i in range(60)][::-1]
+W._btc_cache.update(t=0.0, v=None)
+check(W.btc_mood()["btc_mood"] == "down", "btc mood down")
 print("Part C2 conservative ok")
 
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
