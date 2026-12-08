@@ -80,3 +80,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 229 | tera-mangala/tm-229-639hz-glockenspiel.mp3 | 639Hz Glockenspiel | 2:11 | -24.6 LUFS | labeled tone is the loudest | |
 | 203 | tera-mangala/tm-203-528hz-pluck-bell.mp3 | 528Hz Pluck Bell | 2:10 | -28.5 LUFS | labeled tone is the loudest | |
 | 290 | tera-mangala/tm-290-741hz-wisp-pad.mp3 | 741Hz Wisp Pad | 2:09 | -14.5 LUFS | strongest near 747 Hz; 741.0 Hz is 2.2 dB lower | |
+| 25 | tera-mangala/tm-025-69-3hz-sine-chime.mp3 | 69.3Hz Sine Chime | 2:18 | -19.8 LUFS | labeled tone is the loudest | |
+| 221 | tera-mangala/tm-221-639hz-bright-bell.mp3 | 639Hz Bright Bell | 2:15 | -14.1 LUFS | labeled tone is the loudest | |
+| 128 | tera-mangala/tm-128-396hz-light-bells.mp3 | 396Hz Light Bells | 2:15 | -16.0 LUFS | labeled tone is the loudest | |
+| 160 | tera-mangala/tm-160-417hz-fm-bellish.mp3 | 417Hz Fm Bellish | 2:14 | -16.0 LUFS | labeled tone is the loudest | |
