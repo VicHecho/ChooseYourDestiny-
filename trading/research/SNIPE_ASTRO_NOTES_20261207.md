@@ -21,3 +21,23 @@ Biggest burst: Sun 2026-12-07 09:18–09:59 UTC (Sunday, Sun and Venus hours, Ne
 
 ## To collect
 Each new `/check` with snipes: add an entry. A pattern counts only once it repeats across several wallets and different weeks.
+
+## Entry 2: wallet ApEGuisw…dqq3, Nov 12 – Dec 7 2026 (from `/check`)
+64 snipes (launch lag ≤60 s) vs 395 ordinary buys. Snipes won 39/64 and made +235 SOL; ordinary buys won 196/395 and made only +35 SOL. Most of this wallet's profit is snipes a copier can't match.
+
+Spread over a full lunar month, its snipes happened in every moon phase, so no phase "attracted" them. By result:
+
+| Moon phase at snipe | Snipes | Wins | P&L (SOL) |
+|---|---|---|---|
+| First Quarter | 11 | 7 | +59.7 |
+| Last Quarter | 11 | 8 | +63.7 |
+| Waxing Gibbous | 7 | 4 | +63.1 |
+| Full Moon | 3 | 3 | +19.9 |
+| Waxing Crescent | 5 | 3 | +9.2 |
+| Waning Gibbous | 4 | 3 | +7.7 |
+| Waning Crescent | 9 | 4 | +7.6 |
+| New Moon | 14 | 7 | +4.5 |
+
+Other tags: Moon separating square Jupiter in 11 snipes vs 0% of ordinary buys; Moon applying square Mars in 6 snipes vs 0% of ordinary buys. Moon in Scorpio 12 snipes vs 2% of ordinary buys. Mercury and Venus were direct for 62 of 64.
+
+**Cross-check with entry 1:** both wallets sniped the same launches on the morning of Dec 7 (tokens "1", "One", "STC"), so the shared "New Moon in Scorpio, Moon separating square Jupiter" tag is one event seen twice, not two confirmations. Over ApEG's whole month, New Moon snipes were its *weakest* (+4.5 SOL from 14), while the quarter moons and Waxing Gibbous carried the profit. Watch list: snipes at the quarter moons vs the New Moon.
