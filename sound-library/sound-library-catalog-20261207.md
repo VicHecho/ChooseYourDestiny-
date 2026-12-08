@@ -59,3 +59,6 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 12 | tera-mangala/tm-012-69-3hz-fm-music-box.mp3 | 69.3Hz FM Music Box | 1:40 | -16.8 LUFS | strongest near 78 Hz; 69.3 Hz is 3.7 dB lower | |
 | 122 | tera-mangala/tm-122-396hz-handbells.mp3 | 396Hz Handbells | 1:38 | -18.3 LUFS | labeled tone is the loudest | |
 | 353 | tera-mangala/tm-353-963hz-sine-bell.mp3 | 963Hz Sine Bell | 1:36 | -16.7 LUFS | labeled tone is the loudest | |
+| 137 | tera-mangala/tm-137-396hz-tubular-bells2.mp3 | 396Hz Tubular Bells2 | 1:45 | -16.3 LUFS | strongest near 362 Hz; 396.0 Hz is 34.5 dB lower | |
+| 343 | tera-mangala/tm-343-963hz-mystery-bell.mp3 | 963Hz Mystery Bell | 1:44 | -23.5 LUFS | strongest near 959 Hz; 963.0 Hz is 0.8 dB lower | |
+| 140 | tera-mangala/tm-140-396hz-windchimes1.mp3 | 396Hz Windchimes1 | 1:44 | -24.5 LUFS | labeled tone is the loudest | |
