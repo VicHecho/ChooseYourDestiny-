@@ -1,0 +1,52 @@
+
+== 50-day rule, fee 0.5% per side: 198 switches, invested 57% of days
+Full 2015–2026       trend x352.0 · +68%/yr · worst drop -63% · Sharpe 1.32
+                     hold  x195.1 · +60%/yr · worst drop -84% · Sharpe 1.04
+2015–2022            trend x97.8 · +87%/yr · worst drop -63% · Sharpe 1.43
+                     hold  x67.7 · +78%/yr · worst drop -84% · Sharpe 1.15
+2023–2026 (recent)   trend x3.6 · +38%/yr · worst drop -32% · Sharpe 1.13
+                     hold  x2.9 · +31%/yr · worst drop -66% · Sharpe 0.80
+
+== 50-day rule, fee 0.1% per side: 198 switches, invested 57% of days
+Full 2015–2026       trend x779.0 · +81%/yr · worst drop -59% · Sharpe 1.47
+                     hold  x195.1 · +60%/yr · worst drop -84% · Sharpe 1.04
+2015–2022            trend x155.8 · +99%/yr · worst drop -59% · Sharpe 1.55
+                     hold  x67.7 · +78%/yr · worst drop -84% · Sharpe 1.15
+2023–2026 (recent)   trend x5.0 · +51%/yr · worst drop -27% · Sharpe 1.38
+                     hold  x2.9 · +31%/yr · worst drop -66% · Sharpe 0.80
+
+== 200-day rule, fee 0.5% per side: 72 switches, invested 61% of days
+Full 2016–2026       trend x112.0 · +55%/yr · worst drop -72% · Sharpe 1.09
+                     hold  x123.9 · +56%/yr · worst drop -84% · Sharpe 1.00
+2015–2022            trend x42.9 · +72%/yr · worst drop -72% · Sharpe 1.22
+                     hold  x43.0 · +72%/yr · worst drop -84% · Sharpe 1.10
+2023–2026 (recent)   trend x2.6 · +28%/yr · worst drop -34% · Sharpe 0.84
+                     hold  x2.9 · +31%/yr · worst drop -66% · Sharpe 0.80
+
+== 200-day rule, fee 0.1% per side: 72 switches, invested 61% of days
+Full 2016–2026       trend x148.9 · +59%/yr · worst drop -71% · Sharpe 1.14
+                     hold  x123.9 · +56%/yr · worst drop -84% · Sharpe 1.00
+2015–2022            trend x49.8 · +76%/yr · worst drop -71% · Sharpe 1.25
+                     hold  x43.0 · +72%/yr · worst drop -84% · Sharpe 1.10
+2023–2026 (recent)   trend x3.0 · +32%/yr · worst drop -32% · Sharpe 0.93
+                     hold  x2.9 · +31%/yr · worst drop -66% · Sharpe 0.80
+
+== Weekly $100: invest always (DCA) vs only in corrections (20%+ below 1-year high), 0.5% fee
+Full 2016–2026       always      put in $54,200 → worth $427,369 (x7.89), $0 still waiting in cash
+Full 2016–2026       corrections put in $54,200 → worth $402,516 (x7.43), $0 still waiting in cash
+2016–2022            always      put in $33,700 → worth $141,911 (x4.21), $0 still waiting in cash
+2016–2022            corrections put in $33,700 → worth $133,444 (x3.96), $0 still waiting in cash
+2023–2026 (recent)   always      put in $20,600 → worth $18,696 (x0.91), $0 still waiting in cash
+2023–2026 (recent)   corrections put in $20,600 → worth $18,280 (x0.89), $0 still waiting in cash
+
+Today 2026-12-07: BTC $47,634 · 50-day avg $68,359 · 200-day avg $70,528 · -51% from 1-year high
+
+== Robustness: other averages, 0.5% fee (full period / recent 2023-2026)
+ 20-day: full +36%/yr worst -77% | recent +4%/yr worst -46% (hold +31%/yr, -66%) | 432 switches
+ 30-day: full +45%/yr worst -67% | recent +9%/yr worst -47% (hold +31%/yr, -66%) | 332 switches
+ 40-day: full +62%/yr worst -71% | recent +36%/yr worst -33% (hold +31%/yr, -66%) | 260 switches
+ 50-day: full +68%/yr worst -63% | recent +38%/yr worst -32% (hold +31%/yr, -66%) | 198 switches
+ 60-day: full +62%/yr worst -64% | recent +36%/yr worst -41% (hold +31%/yr, -66%) | 180 switches
+ 80-day: full +55%/yr worst -59% | recent +24%/yr worst -44% (hold +31%/yr, -66%) | 166 switches
+100-day: full +60%/yr worst -68% | recent +26%/yr worst -40% (hold +31%/yr, -66%) | 148 switches
+150-day: full +67%/yr worst -64% | recent +28%/yr worst -31% (hold +31%/yr, -66%) | 76 switches
