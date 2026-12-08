@@ -48,3 +48,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 266 | tera-mangala/tm-266-741hz-light-bell.mp3 | 741Hz Light Bell | 1:25 | -14.6 LUFS | labeled tone is the loudest | |
 | 36 | tera-mangala/tm-036-174hz-beauty-bells.mp3 | 174Hz Beauty Bells | 1:23 | -18.0 LUFS | labeled tone is the loudest | |
 | 269 | tera-mangala/tm-269-741hz-music-box.mp3 | 741Hz Music Box | 1:23 | -23.8 LUFS | labeled tone is the loudest | |
+| 136 | tera-mangala/tm-136-396hz-tubular-bells-1.mp3 | 396Hz Tubular Bells 1 | 1:29 | -17.3 LUFS | labeled tone is the loudest | |
+| 148 | tera-mangala/tm-148-417hz-cellphone-bell.mp3 | 417Hz Cellphone Bell | 1:26 | -18.1 LUFS | labeled tone is the loudest | |
+| 356 | tera-mangala/tm-356-963hz-spector-bell.mp3 | 963Hz Spector Bell | 1:26 | -20.9 LUFS | labeled tone is the loudest | |
+| 310 | tera-mangala/tm-310-852hz-glass5-bell.mp3 | 852Hz Glass5 Bell | 1:26 | -30.1 LUFS | labeled tone is the loudest | |
