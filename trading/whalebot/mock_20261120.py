@@ -96,6 +96,7 @@ class State:
         self.tg_queue = []
         self.rpc_calls = {}
         self.fail_once = set()
+        self.btc = []          # Coinbase daily candles [time, low, high, open, close, vol]
 
 
 def make_handler(S):
@@ -118,6 +119,8 @@ def make_handler(S):
                 for a in addrs:
                     out += S.dex.get(a, [])
                 return self._json(out)
+            if self.path.startswith("/cb/products/BTC-USD/candles"):
+                return self._json(S.btc)
             self._json({"error": "nope"}, 404)
 
         def do_POST(self):
