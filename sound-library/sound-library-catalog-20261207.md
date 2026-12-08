@@ -73,3 +73,6 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 178 | tera-mangala/tm-178-417hz-tinkle-bell.mp3 | 417Hz Tinkle Bell | 1:55 | -22.8 LUFS | labeled tone is the loudest | |
 | 30 | tera-mangala/tm-030-69-3hz-unsteady-ice.mp3 | 69.3Hz Unsteady Ice | 1:55 | -21.9 LUFS | labeled tone is the loudest | |
 | 115 | tera-mangala/tm-115-396hz-dual-bell.mp3 | 396Hz Dual Bell | 1:55 | -16.2 LUFS | labeled tone is the loudest | |
+| 159 | tera-mangala/tm-159-417hz-flutter-bell.mp3 | 417Hz Flutter Bell | 2:09 | -13.0 LUFS | labeled tone is the loudest | |
+| 319 | tera-mangala/tm-319-852hz-plucky-pad.mp3 | 852Hz Plucky Pad | 2:09 | -19.5 LUFS | labeled tone is the loudest | |
+| 15 | tera-mangala/tm-015-69-3hz-hard-horns.mp3 | 69.3Hz Hard Horns | 2:02 | -12.6 LUFS | labeled tone is the loudest | |
