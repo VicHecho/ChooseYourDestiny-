@@ -55,3 +55,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 284 | tera-mangala/tm-284-741hz-thin-bell.mp3 | 741Hz Thin Bell | 1:34 | -15.4 LUFS | labeled tone is the loudest | |
 | 95 | tera-mangala/tm-095-285hz-orpheus-bell.mp3 | 285Hz Orpheus Bell | 1:33 | -15.9 LUFS | labeled tone is the loudest | |
 | 272 | tera-mangala/tm-272-741hz-osc-pad.mp3 | 741Hz Osc Pad | 1:33 | -10.4 LUFS | labeled tone is the loudest | |
+| 234 | tera-mangala/tm-234-639hz-lofi-pad.mp3 | 639Hz Lofi Pad | 1:44 | -8.9 LUFS | labeled tone is the loudest | |
+| 12 | tera-mangala/tm-012-69-3hz-fm-music-box.mp3 | 69.3Hz FM Music Box | 1:40 | -16.8 LUFS | strongest near 78 Hz; 69.3 Hz is 3.7 dB lower | |
+| 122 | tera-mangala/tm-122-396hz-handbells.mp3 | 396Hz Handbells | 1:38 | -18.3 LUFS | labeled tone is the loudest | |
+| 353 | tera-mangala/tm-353-963hz-sine-bell.mp3 | 963Hz Sine Bell | 1:36 | -16.7 LUFS | labeled tone is the loudest | |
