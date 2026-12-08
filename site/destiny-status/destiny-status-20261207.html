@@ -4,39 +4,41 @@
 <title>Destiny Status Maker</title>
 <meta name="claude:search" content="A maker for a personal RPG-style status card: upload a photo or use a generated avatar, set a name, level, tarot arcana, zodiac sign, elemental affinities, five stats and eight skills, and download the finished card. It looks like a glowing video-game character screen on a midnight background, in Wired, Hack or Zodiac styles. Also called a character sheet, profile card or stat screen generator.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Special+Elite&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful game-menu confidence, MyDestinySpace "Wired" house style
    IDEA: an RPG character status screen you fill in like a save file
    PICTURE: the live card itself, large, top of the page
    COLOUR and TYPE: midnight ground, mint and ice-blue light, one hot coral accent; Chakra Petch + Inter
    LAYOUT: card first, controls in grouped panels below/right; stacks on phones */
-:root{color-scheme:light dark;--bg:light-dark(#eef4f7,#01020c);--panel:light-dark(#ffffff,#0a1024);--line:light-dark(#c9d6de,#1c2a4a);--ink:light-dark(#0b1020,#e8f3ff);--soft:light-dark(#4a5a70,#9fb4d0);--mint:#7dffc4;--ice:#9fd4ff;--hot:#ff5c7a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#030a3a;--panel:rgba(6,16,110,.42);--line:rgba(159,212,255,.28);--ink:#f2f4ff;--soft:#b6c8ee;--mint:#9fd4ff;--ice:#cfe8ff;--hot:#e8202a;--blue:#1238ff;--serif:"Cormorant Garamond",Georgia,serif;--type:"Special Elite","Courier New",monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0}
+html{background:#030a3a}
+body{margin:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,#06106e 0%,#030a3a 70%,#01020c 100%) fixed #030a3a;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,4,40,.16) 0 1px,transparent 1px 3px)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;color:#f2f4ff;text-shadow:-2px 0 rgba(232,32,42,.5),2px 0 rgba(42,91,255,.65),0 0 22px rgba(18,56,255,.55)}
 button,input,select{font:inherit;font-size:16px}
-:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+::selection{background:#1238ff;color:#f2f4ff}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-header{padding:22px max(5vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
-header h1{font-size:clamp(30px,5vw,46px)}header p{margin:0;color:var(--soft);max-width:60ch}
+header{padding:30px max(5vw,16px) 14px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(40px,6vw,68px)}header h1 small{display:block;font:400 13px/1.4 var(--type);letter-spacing:.28em;text-transform:uppercase;color:var(--mint);text-shadow:0 0 12px rgba(159,212,255,.7);margin-bottom:8px}header p{margin:0;color:var(--soft);max-width:60ch;font-family:var(--type);font-size:14px;letter-spacing:.02em}
 .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;padding:8px max(5vw,16px) 40px;max-width:1400px;margin:0 auto}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .stage{position:sticky;top:12px;align-self:start}
 @media(max-width:900px){.stage{position:static}}
-.cardbox{background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px -20px rgba(0,0,0,.6)}
+.cardbox{position:relative;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #9fd4ff,0 0 40px rgba(18,56,255,.55),0 30px 60px -30px #000}.cardbox::before{content:"STATUS.EXE";position:absolute;left:0;right:0;top:0;z-index:1;height:0;overflow:hidden}
 canvas#card{display:block;width:100%;height:auto;aspect-ratio:3/2}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
-.btn.main{background:var(--mint);color:#02130c;border-color:transparent}
-.btn.hot{background:var(--hot);color:#fff;border-color:transparent}
-.note{font-size:13px;color:var(--soft);margin-top:8px}
+.btn{min-height:46px;padding:0 20px;border-radius:0;border:0;background:transparent;color:var(--mint);cursor:pointer;font-family:var(--type);font-size:14px;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 0 0 1px #9fd4ff;transition:box-shadow .16s,transform .16s,background .16s}.btn:hover{box-shadow:inset 0 0 0 1px #cfe8ff,0 0 22px rgba(159,212,255,.55);transform:translateY(-1px)}
+.btn.main{background:#9fd4ff;color:#030a3a;box-shadow:0 0 0 1px #9fd4ff,0 0 18px rgba(18,56,255,.6)}
+.btn.hot{color:#ffd6d9;box-shadow:inset 0 0 0 1px #e8202a,0 0 16px rgba(232,32,42,.35)}
+.note{font-family:var(--type);font-size:13px;color:var(--soft);margin-top:10px}
 </style>
-<header><h1>Destiny Status</h1><p>Build your character screen for your MyDestinySpace profile. Everything stays in your browser until you download it.</p></header>
+<header><h1><small>MyDestinySpace · Beta</small>Destiny Status</h1><p>Build your character screen for your MyDestinySpace profile. Everything stays in your browser until you download it.</p></header>
 <main class="wrap">
 <section class="stage" aria-label="Your card">
   <div class="cardbox"><canvas id="card" width="1440" height="960"></canvas></div>
@@ -51,26 +53,26 @@ canvas#card{display:block;width:100%;height:auto;aspect-ratio:3/2}
 
 <style>
 .ctl{display:grid;gap:16px}
-fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0;background:var(--panel)}
-legend{font-family:"Chakra Petch",sans-serif;font-weight:700;padding:0 6px;color:var(--soft)}
+fieldset{position:relative;border:1px solid var(--line);border-radius:0;padding:46px 16px 16px;margin:0;background:linear-gradient(180deg,rgba(6,16,110,.55),rgba(3,10,58,.55));box-shadow:0 0 24px rgba(18,56,255,.18)}
+legend{position:absolute;left:0;right:0;top:0;padding:8px 14px;background:linear-gradient(90deg,rgba(18,56,255,.55),rgba(18,56,255,.08));border-bottom:1px solid var(--line);font:400 13px/1.2 var(--type);letter-spacing:.2em;text-transform:uppercase;color:#cfe8ff}legend::before{content:"▸ ";color:#9fd4ff}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px}
-label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
-input[type=text],input[type=date],input[type=number],select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
-input[type=range]{width:100%;accent-color:var(--mint);min-height:32px}
+label{display:grid;gap:5px;font-family:var(--type);font-size:13px;letter-spacing:.04em;color:var(--soft)}
+input[type=text],input[type=date],input[type=number],select{min-height:44px;border-radius:0;border:0;box-shadow:inset 0 0 0 1px rgba(159,212,255,.45);background:rgba(1,2,12,.55);color:var(--ink);padding:0 12px;width:100%;font-family:Inter,system-ui,sans-serif}input:focus,select:focus{box-shadow:inset 0 0 0 1px #cfe8ff,0 0 16px rgba(159,212,255,.45);outline:none}
+input[type=range]{width:100%;accent-color:#9fd4ff;min-height:32px}
 .stat{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.4em;align-items:center;gap:8px;font-size:14px}
-.stat b{font-family:"Chakra Petch";color:var(--ink)}.stat output{text-align:right;font-variant-numeric:tabular-nums}
+.stat b{font-family:var(--type);letter-spacing:.08em;color:#cfe8ff}.stat output{text-align:right;font-variant-numeric:tabular-nums}
 .els{display:grid;gap:8px}
 .el{display:grid;grid-template-columns:6em minmax(0,1fr);align-items:center;gap:8px;font-size:14px}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
-.seg button{min-height:36px;min-width:44px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--soft);cursor:pointer;font-size:13px;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--ice);color:#04101f;border-color:transparent}
+.seg button{min-height:38px;min-width:44px;padding:0 10px;border-radius:0;border:0;box-shadow:inset 0 0 0 1px var(--line);background:rgba(1,2,12,.45);color:var(--soft);cursor:pointer;font-family:var(--type);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.seg button[aria-pressed=true]{background:#9fd4ff;color:#030a3a;box-shadow:0 0 14px rgba(159,212,255,.55)}
 .themes{display:flex;flex-wrap:wrap;gap:8px}
-.drop{border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center;font-size:14px;color:var(--soft)}
-.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.drop{border:1px dashed rgba(159,212,255,.5);border-radius:0;font-family:var(--type);background:rgba(1,2,12,.35);padding:12px;text-align:center;font-size:14px;color:var(--soft)}
+.hint{font-size:13px;color:#8fa4d6;margin:8px 0 0}
 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.code{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
-.code b{display:block;font-family:"Chakra Petch";font-size:22px;color:var(--ink)}.code span{font-size:13px;color:var(--soft)}
-.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--mint))}
+.code{border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:0;padding:10px 12px;background:rgba(1,2,12,.45)}
+.code b{display:block;font-family:var(--serif);font-size:24px;color:#f2f4ff;text-shadow:0 0 12px rgba(18,56,255,.8)}.code span{font-size:13px;color:var(--soft)}
+.meter{height:14px;border-radius:0;background:rgba(1,2,12,.6);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#1238ff,#9fd4ff);box-shadow:0 0 14px #1238ff}
 .cmp{margin-top:12px}.cmp h2{font-size:28px}.cmp ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 </style>
 <form class="ctl" id="f" autocomplete="off">
@@ -128,7 +130,7 @@ const ELS=[["Fire","▲"],["Water","▼"],["Air","△"],["Earth","▽"],["Spirit
 const AFF=["—","STR","WK","NUL","RFL","ABS"];
 const OPP={Fire:"Water",Water:"Fire",Air:"Earth",Earth:"Air"};
 const SKILLPOOL=["Third Eye Open","Grounding Pulse","Lucid Step","Mirror Ward","Ancestral Call","Solar Charge","Moon Tide","Quiet Mind","Sigil Strike","Aura Mend","Clear Sight","Root Shield","Storm Word","Heart Flame","Star Thread","Shadow Walk","Breath of Life","Golden Hour","Psychic Ping","Destiny Roll"];
-const THEMES={Wired:{bg1:"#03081c",bg2:"#0b1a3c",a:"#7dffc4",b:"#9fd4ff",c:"#ff5c7a",ink:"#e8f3ff",dim:"#5e7aa6"},Hack:{bg1:"#010402",bg2:"#03140a",a:"#39ff88",b:"#9dffc8",c:"#e8ff5a",ink:"#d8ffe8",dim:"#2f7a4c"},Zodiac:{bg1:"#0a071c",bg2:"#2b1f5c",a:"#ffc94d",b:"#9d7bff",c:"#ff6a3d",ink:"#f4f2fa",dim:"#6d5fa8"}};
+const THEMES={Wired:{bg1:"#030a3a",bg2:"#06106e",a:"#9fd4ff",b:"#cfe8ff",c:"#ff4655",ink:"#f2f4ff",dim:"#7088c8",bar:"#1238ff",wired:1},Hack:{bg1:"#010402",bg2:"#03140a",a:"#39ff88",b:"#9dffc8",c:"#e8ff5a",ink:"#d8ffe8",dim:"#2f7a4c"},Zodiac:{bg1:"#0a071c",bg2:"#2b1f5c",a:"#ffc94d",b:"#9d7bff",c:"#ff6a3d",ink:"#f4f2fa",dim:"#6d5fa8"}};
 const KEY="destiny-status-v1";
 const PY={a:1,j:1,s:1,b:2,k:2,t:2,c:3,l:3,u:3,d:4,m:4,v:4,e:5,n:5,w:5,f:6,o:6,x:6,g:7,p:7,y:7,h:8,q:8,z:8,i:9,r:9};
 const NUMW={1:"the leader",2:"the peacemaker",3:"the voice",4:"the builder",5:"the free spirit",6:"the nurturer",7:"the seeker",8:"the powerhouse",9:"the old soul",11:"the illuminator",22:"the master builder",33:"the master teacher"};
@@ -204,6 +206,8 @@ function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0)
 function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 function txt(t,x,y,size,col,{w=700,al="left",f="Chakra Petch",max=0}={}){g.font=`${w} ${size}px "${f}",sans-serif`;g.fillStyle=col;g.textAlign=al;let s=size;
   if(max){while(g.measureText(t).width>max&&s>10){s-=2;g.font=`${w} ${s}px "${f}",sans-serif`}}g.fillText(t,x,y)}
+function fringe(t,x,y,size,o={}){const f=o.f||"Chakra Petch",w=o.w||700;g.font=`${w} ${size}px "${f}",serif`;let s=size;if(o.max){while(g.measureText(t).width>o.max&&s>12){s-=2;g.font=`${w} ${s}px "${f}",serif`}}g.textAlign="left";
+  g.fillStyle="rgba(232,32,42,.55)";g.fillText(t,x-2,y);g.fillStyle="rgba(42,91,255,.75)";g.fillText(t,x+2,y);g.shadowColor="rgba(18,56,255,.8)";g.shadowBlur=22;g.fillStyle="#f2f4ff";g.fillText(t,x,y);g.shadowBlur=0}
 function aura(T,x,y,w,h,bare){const seed=hash(S.name||"x");const el=ELS[S.els.findIndex(v=>v==1)]?.[0]||SIGNS[S.sign][2];
   const hue={Fire:12,Water:205,Air:170,Earth:95,Spirit:280}[el]??200;
   const rg=g.createRadialGradient(x+w/2,y+h*.42,20,x+w/2,y+h*.45,w*.7);rg.addColorStop(0,`hsla(${hue},95%,65%,.9)`);rg.addColorStop(.45,`hsla(${(hue+40)%360},80%,40%,.45)`);rg.addColorStop(1,"rgba(0,0,0,0)");
@@ -215,7 +219,7 @@ function aura(T,x,y,w,h,bare){const seed=hash(S.name||"x");const el=ELS[S.els.fi
   g.beginPath();g.moveTo(x+w/2-190,y+h);g.quadraticCurveTo(x+w/2-170,y+h*.64,x+w/2,y+h*.62);g.quadraticCurveTo(x+w/2+170,y+h*.64,x+w/2+190,y+h);g.fill();
   txt(SIGNS[S.sign][1],x+w/2,y+h*.45+34,96,T.a,{al:"center",f:"serif",w:400})}
 function draw(){const T=THEMES[S.theme]||THEMES.Wired;
-  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,T.bg1);bg.addColorStop(1,T.bg2);g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,T.bg1);bg.addColorStop(1,T.bg2);g.fillStyle=bg;g.fillRect(0,0,W,H);if(T.wired){const rg=g.createRadialGradient(W*.32,0,40,W*.32,0,W*.75);rg.addColorStop(0,"rgba(18,56,255,.45)");rg.addColorStop(1,"rgba(18,56,255,0)");g.fillStyle=rg;g.fillRect(0,0,W,H)}
   g.globalAlpha=.13;g.strokeStyle=T.b;g.lineWidth=1;for(let x=0;x<W;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}g.globalAlpha=1;
   /* portrait */
   const px=900,py=70,pw=480,ph=820;g.save();rr(px,py,pw,ph,28);g.clip();g.fillStyle="#000";g.fillRect(px,py,pw,ph);
@@ -225,13 +229,13 @@ function draw(){const T=THEMES[S.theme]||THEMES.Wired;
     const sc=Math.max(pw/im.width,ph/im.height)*S.zoom/100,dw=im.width*sc,dh=im.height*sc;g.drawImage(im,px+(pw-dw)/2+S.px*pw/200,py+(ph-dh)/2+S.py*ph/200,dw,dh)}
   else aura(T,px,py,pw,ph);
   const fade=g.createLinearGradient(0,py+ph*.62,0,py+ph);fade.addColorStop(0,"rgba(0,0,0,0)");fade.addColorStop(.45,"rgba(0,0,0,.75)");fade.addColorStop(1,"rgba(0,0,0,.95)");g.fillStyle=fade;g.fillRect(px,py,pw,ph);g.restore();
-  g.strokeStyle=T.a;g.lineWidth=4;rr(px,py,pw,ph,28);g.stroke();
+  g.strokeStyle=T.a;g.lineWidth=4;if(T.wired){g.shadowColor="#1238ff";g.shadowBlur=30}rr(px,py,pw,ph,28);g.stroke();g.shadowBlur=0;
   txt(`${ROMAN[S.arc]}`,px+pw/2,py+ph-92,44,T.c,{al:"center"});txt(ARC[S.arc].toUpperCase(),px+pw/2,py+ph-40,40,T.ink,{al:"center",max:pw-40});
   /* header */
-  txt("DESTINY STATUS",60,96,40,T.b);txt("chooseyourdestiny.us",840,96,22,T.dim,{al:"right",w:500,f:"Inter"});
-  g.fillStyle=T.a;g.fillRect(60,114,780,4);
+  if(T.wired){fringe("Destiny Status",60,100,56,{f:"Cormorant Garamond",w:600});txt("CHOOSEYOURDESTINY.US",840,96,20,T.dim,{al:"right",w:400,f:"Special Elite"})}else{txt("DESTINY STATUS",60,96,40,T.b);txt("chooseyourdestiny.us",840,96,22,T.dim,{al:"right",w:500,f:"Inter"})}
+  if(T.wired){const lg=g.createLinearGradient(60,0,840,0);lg.addColorStop(0,"#9fd4ff");lg.addColorStop(1,"rgba(18,56,255,0)");g.fillStyle=lg;g.shadowColor="#1238ff";g.shadowBlur=14;g.fillRect(60,118,780,3);g.shadowBlur=0}else{g.fillStyle=T.a;g.fillRect(60,114,780,4)}
   /* identity */
-  txt(`LV ${String(S.lv).padStart(2,"0")}`,60,190,44,T.c);txt((S.name||"Seeker").toUpperCase(),230,190,60,T.ink,{max:610});
+  txt(`LV ${String(S.lv).padStart(2,"0")}`,60,190,44,T.c);if(T.wired)fringe((S.name||"Seeker"),230,192,72,{f:"Cormorant Garamond",w:600,max:610});else txt((S.name||"Seeker").toUpperCase(),230,190,60,T.ink,{max:610});
   const C=codes(S);txt(`${SIGNS[S.sign][1]}  ${SIGNS[S.sign][0].toUpperCase()}${C.cz?`  ·  ${C.cz.el.toUpperCase()} ${C.cz.animal.toUpperCase()}`:""}`,60,240,28,T.b,{f:"Inter",w:600,max:600});
   const strip=[C.lp?`LIFE PATH ${C.lp}`:null,C.nm?`NAME ${C.nm.exp}`:null,C.nm?`SOUL ${C.nm.soul}`:null,C.angel?`ANGEL ${C.angel}`:null,`${PG[C.ruler]} ${C.metal.toUpperCase()}`].filter(Boolean).join("   ·   ");
   txt(strip,60,408,22,T.c,{max:780});
@@ -243,12 +247,14 @@ function draw(){const T=THEMES[S.theme]||THEMES.Wired;
   /* stats */
   STATS.forEach((s,i)=>{const y=440+i*52;txt(s[0],60,y+26,30,T.b);txt(String(S.stats[i]).padStart(2,"0"),180,y+26,30,T.ink,{al:"right"});
     rr(200,y,640,28,14);g.fillStyle="rgba(255,255,255,.08)";g.fill();const w=Math.max(28,640*S.stats[i]/99);
-    const sg=g.createLinearGradient(200,0,200+w,0);sg.addColorStop(0,T.b);sg.addColorStop(1,T.a);rr(200,y,w,28,14);g.fillStyle=sg;g.fill()});
+    const sg=g.createLinearGradient(200,0,200+w,0);sg.addColorStop(0,T.bar||T.b);sg.addColorStop(1,T.a);if(T.wired){g.shadowColor='#1238ff';g.shadowBlur=16}rr(200,y,w,28,14);g.fillStyle=sg;g.fill();g.shadowBlur=0});
   /* skills */
   txt("SKILLS",60,740,26,T.dim);g.fillStyle=T.dim;g.fillRect(170,731,670,2);
   for(let i=0;i<8;i++){const col=i<4?0:1,row=i%4,x=60+col*400,y=786+row*48;const t=(S.skills[i]||"").trim();
     g.fillStyle=t?T.a:T.dim;g.beginPath();g.moveTo(x,y-18);g.lineTo(x+12,y-9);g.lineTo(x,y);g.fill();
     txt(t?t.toUpperCase():"— — —",x+26,y,30,t?T.ink:T.dim,{max:360})}
+  if(T.wired){g.fillStyle="rgba(0,4,40,.18)";for(let y=0;y<H;y+=3)g.fillRect(0,y,W,1);
+    g.strokeStyle="#9fd4ff";g.lineWidth=3;g.shadowColor="#1238ff";g.shadowBlur=12;[[18,18,1,1],[W-18,18,-1,1],[18,H-18,1,-1],[W-18,H-18,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+34*sy);g.lineTo(x,y);g.lineTo(x+34*sx,y);g.stroke()});g.shadowBlur=0}
 }
 $("dl").addEventListener("click",async()=>{draw();const blob=await new Promise(r=>cv.toBlob(r,"image/png"));const fn=`destiny-status-${(S.name||"seeker").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.png`;
   try{const d=window.claude&&await window.claude.use("downloads");if(d){await d.save({filename:fn,data:blob});$("dlnote").textContent="Saved.";return}}catch(e){if(e&&e.code&&e.code!="unavailable"){$("dlnote").textContent="Download cancelled.";return}}
