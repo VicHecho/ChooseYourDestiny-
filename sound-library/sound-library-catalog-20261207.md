@@ -24,3 +24,6 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 3 | tera-mangala/tm-003-69-3hz-bellicato.mp3 | 69.3Hz Bellicato | 0:48 | -20.4 LUFS | strongest near 80 Hz; 69.3 Hz is 1.5 dB lower | |
 | 235 | tera-mangala/tm-235-639hz-marimba.mp3 | 639Hz Marimba | 0:48 | -22.5 LUFS | labeled tone is the loudest | |
 | 277 | tera-mangala/tm-277-741hz-steeldrum1.mp3 | 741Hz Steeldrum1 | 0:47 | -21.6 LUFS | labeled tone is the loudest | |
+| 338 | tera-mangala/tm-338-963hz-ice-bell.mp3 | 963Hz Ice Bell | 0:56 | -20.3 LUFS | strongest near 967 Hz; 963.0 Hz is 2.7 dB lower | |
+| 334 | tera-mangala/tm-334-963hz-glass6-bell.mp3 | 963Hz Glass6 Bell | 0:56 | -28.1 LUFS | labeled tone is the loudest | |
+| 253 | tera-mangala/tm-253-639hz-vibraphone.mp3 | 639Hz Vibraphone | 0:54 | -11.2 LUFS | labeled tone is the loudest | |
