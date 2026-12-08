@@ -329,6 +329,20 @@ S.btc = [[day0 + i * 86400, 0, 0, 0, 200 - i, 1] for i in range(60)][::-1]
 W._btc_cache.update(t=0.0, v=None)
 check(W.btc_mood()["btc_mood"] == "down", "btc mood down")
 print("Part C2 conservative ok")
+# copy simulator ignores junk fills far from the whale's own price
+class FakeMarket:
+    def __init__(self, buy_px, sell_px): self.b, self.s = buy_px, sell_px
+    def window(self, mint, t0, t1, sig): return []
+    def first(self, w, t, side): return {"price": self.b if side == "buy" else self.s, "time": t}
+pos = {"mint": "X", "buys": [{"time": 1000, "sig": "b", "sol": 1.0, "tokens": 10000.0}],
+       "sells": [{"time": 1100, "sig": "s", "sol": 1.2, "tokens": 10000.0, "pre": 10000.0}]}
+ok_sim = W.simulate_copy(pos, FakeMarket(1.1e-4, 1.15e-4), 30, 0.5, 1.0, 0.0005, 0.0)
+check(ok_sim["filled"] and abs(ok_sim["entry"] - 1.1e-4) < 1e-12, f"normal fill {ok_sim}")
+junk_in = W.simulate_copy(pos, FakeMarket(1e-7, 1.15e-4), 30, 0.5, 1.0, 0.0005, 0.0)
+check(not junk_in["filled"] and junk_in.get("glitch"), f"junk entry skipped {junk_in}")
+junk_out = W.simulate_copy(pos, FakeMarket(1.1e-4, 0.5), 30, 0.5, 1.0, 0.0005, 0.0)
+check(junk_out["filled"] and junk_out["ret"] < 0.2 and junk_out["fallback_sells"] == 1, f"junk exit replaced {junk_out}")
+print("Part C3 glitch guard ok")
 
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]
