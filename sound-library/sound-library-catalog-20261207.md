@@ -66,3 +66,6 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 307 | tera-mangala/tm-307-852hz-glass2-bell.mp3 | 852Hz Glass2 Bell | 1:49 | -37.6 LUFS | labeled tone is the loudest | |
 | 205 | tera-mangala/tm-205-528hz-reply-bell.mp3 | 528Hz Reply Bell | 1:47 | -26.1 LUFS | labeled tone is the loudest | |
 | 141 | tera-mangala/tm-141-396hz-windchimes2.mp3 | 396Hz Windchimes2 | 1:47 | -21.1 LUFS | strongest near 385 Hz; 396.0 Hz is 0.1 dB lower | |
+| 154 | tera-mangala/tm-154-417hz-easy-bell.mp3 | 417Hz Easy Bell | 1:54 | -19.4 LUFS | labeled tone is the loudest | |
+| 168 | tera-mangala/tm-168-417hz-plucked-bell.mp3 | 417Hz Plucked Bell | 1:53 | -22.0 LUFS | labeled tone is the loudest | |
+| 121 | tera-mangala/tm-121-396hz-hand-cymbals.mp3 | 396Hz Hand Cymbals | 1:53 | -15.6 LUFS | labeled tone is the loudest | |
