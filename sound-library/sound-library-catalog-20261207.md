@@ -31,3 +31,6 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 167 | tera-mangala/tm-167-417hz-plate-bell.mp3 | 417Hz Plate Bell | 0:59 | -18.0 LUFS | labeled tone is the loudest | |
 | 306 | tera-mangala/tm-306-852hz-glass1-bell.mp3 | 852Hz Glass1 Bell | 0:58 | -25.3 LUFS | labeled tone is the loudest | |
 | 245 | tera-mangala/tm-245-639hz-soft-xylophone.mp3 | 639Hz Soft XYlophone | 0:57 | -26.2 LUFS | labeled tone is the loudest | |
+| 344 | tera-mangala/tm-344-963hz-night-bell.mp3 | 963Hz Night Bell | 1:08 | -18.5 LUFS | labeled tone is the loudest | |
+| 267 | tera-mangala/tm-267-741hz-lithophone.mp3 | 741Hz Lithophone | 1:05 | -20.5 LUFS | labeled tone is the loudest | |
+| 187 | tera-mangala/tm-187-528hz-echo-bell.mp3 | 528Hz Echo Bell | 1:04 | -21.5 LUFS | labeled tone is the loudest | |
