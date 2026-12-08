@@ -69,3 +69,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 154 | tera-mangala/tm-154-417hz-easy-bell.mp3 | 417Hz Easy Bell | 1:54 | -19.4 LUFS | labeled tone is the loudest | |
 | 168 | tera-mangala/tm-168-417hz-plucked-bell.mp3 | 417Hz Plucked Bell | 1:53 | -22.0 LUFS | labeled tone is the loudest | |
 | 121 | tera-mangala/tm-121-396hz-hand-cymbals.mp3 | 396Hz Hand Cymbals | 1:53 | -15.6 LUFS | labeled tone is the loudest | |
+| 185 | tera-mangala/tm-185-528hz-bowed-piano.mp3 | 528Hz Bowed Piano | 1:56 | -13.5 LUFS | labeled tone is the loudest | |
+| 178 | tera-mangala/tm-178-417hz-tinkle-bell.mp3 | 417Hz Tinkle Bell | 1:55 | -22.8 LUFS | labeled tone is the loudest | |
+| 30 | tera-mangala/tm-030-69-3hz-unsteady-ice.mp3 | 69.3Hz Unsteady Ice | 1:55 | -21.9 LUFS | labeled tone is the loudest | |
+| 115 | tera-mangala/tm-115-396hz-dual-bell.mp3 | 396Hz Dual Bell | 1:55 | -16.2 LUFS | labeled tone is the loudest | |
