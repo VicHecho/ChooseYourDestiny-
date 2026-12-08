@@ -24,7 +24,7 @@ def measure(p, hz):
 for up in sys.argv[1:]:
     dur, t = tags(up)
     title = t.get('title', os.path.basename(up)); track = t.get('track', '0').split('/')[0]
-    hz = int(re.search(r'(\d+)\s*Hz', title).group(1))
+    hz = float(re.search(r'([\d.]+)\s*Hz', title).group(1))
     name = f"tm-{int(track):03d}-" + re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-') + '.mp3'
     dst = os.path.join(ROOT, 'tera-mangala', name)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
