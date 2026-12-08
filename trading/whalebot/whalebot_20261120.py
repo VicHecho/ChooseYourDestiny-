@@ -540,6 +540,9 @@ def sell_clusters(p, gap=120):
     return res
 
 
+GLITCH_X = 5.0   # a copy fill more than 5x away from the whale's own fill price is treated as a data glitch
+
+
 def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_extra=300):
     """Copy the whale's FIRST buy with `size` SOL, mirror each sell cluster proportionally, `delay` s late."""
     b0 = p["buys"][0]
@@ -548,6 +551,11 @@ def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_e
     entry = market.first(w, t0 + delay, "buy")
     if entry is None:
         return {"filled": False}
+    # Price-glitch guard: a fill far from the whale's own price is almost always a junk/dust trade
+    # (one such fill once showed a 0.5 SOL copy "making" +419 SOL). Skip those instead of trusting them.
+    wp = b0["sol"] / b0["tokens"] if b0.get("tokens") else None
+    if wp and not (wp / GLITCH_X <= entry["price"] <= wp * GLITCH_X):
+        return {"filled": False, "glitch": True}
     fee = fee_pct / 100.0
     tokens = (size * (1 - fee) - prio) / entry["price"]
     proceeds, used_fallback = 0.0, 0
@@ -557,6 +565,8 @@ def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_e
         ws = market.window(p["mint"], ts, ts + delay + window_extra, sig)
         ex = market.first(ws, ts + delay, "sell")
         px = ex["price"] if ex else (whale_px * 0.95 if whale_px else None)
+        if ex and whale_px and not (whale_px / GLITCH_X <= px <= whale_px * GLITCH_X):
+            px, ex = whale_px * 0.95, None          # glitchy exit price: fall back to just under the whale's own
         if px is None:
             continue
         if not ex:
@@ -632,7 +642,8 @@ def audit(rpc, wallet, days=30, max_tx=3000, delays=(5, 30, 60), size=0.5, fee_p
         filled = [s for s in sims[d] if s.get("filled")]
         copy[d] = {"filled": len(filled), "tried": len(sims[d]), "pnl": sum(s["pnl"] for s in filled),
                    "wins": sum(1 for s in filled if s["pnl"] > 0),
-                   "fallbacks": sum(s.get("fallback_sells", 0) for s in filled)}
+                   "fallbacks": sum(s.get("fallback_sells", 0) for s in filled),
+                   "glitches": sum(1 for s in sims[d] if s.get("glitch"))}
     res = {
         "wallet": wallet, "days": days, "transactions": ntx, "mode": mode, "skipped": skipped, "tokens": len(pos),
         "normal": len(normal), "closed": len(closed), "tracker_wins": tracker_wins, "honest_wins": honest_wins,
@@ -702,7 +713,8 @@ def report_text(r, html_mode=True):
     for d in r["delays"]:
         cp = r["copy"][d]
         wr = f"{cp['wins'] / cp['filled']:.0%}" if cp["filled"] else "—"
-        lines.append(f"• {d} s behind: {cp['pnl']:+.2f} SOL · win rate {wr} · {cp['filled']}/{cp['tried']} trades filled")
+        lines.append(f"• {d} s behind: {cp['pnl']:+.2f} SOL · win rate {wr} · {cp['filled']}/{cp['tried']} trades filled"
+                     + (f" · {cp['glitches']} skipped (price glitch)" if cp.get("glitches") else ""))
     icon, text = r["verdict"]
     lines += ["", f"{icon} {b(text)}",
               f"\nData: Solana RPC ({r['mode']}), DexScreener prices now. {r['rpc_calls']} RPC calls, {r['seconds']:.0f} s."]
