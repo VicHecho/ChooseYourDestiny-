@@ -17,6 +17,6 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 296 | tera-mangala/tm-296-852hz-bottle1-bell.mp3 | 852Hz Bottle1 Bell | 0:33 | -23.7 LUFS | labeled tone is the loudest | |
 | 254 | tera-mangala/tm-254-639hz-xylophone.mp3 | 639Hz Xylophone | 0:32 | -30.2 LUFS | labeled tone is the loudest | |
 | 231 | tera-mangala/tm-231-639hz-kalimba.mp3 | 639Hz Kalimba | 0:28 | -29.6 LUFS | labeled tone is the loudest | |
-| 278 | tera-mangala/tm-278-741hz-steeldrum2.mp3 | 741Hz Steeldrum2 | 0:41 | -21.8 LUFS | strongest near 735 Hz; 741 Hz is 2.799999952316284 dB lower | |
+| 278 | tera-mangala/tm-278-741hz-steeldrum2.mp3 | 741Hz Steeldrum2 | 0:41 | -21.8 LUFS | strongest near 735 Hz; 741 Hz is 2.8 dB lower | |
 | 309 | tera-mangala/tm-309-852hz-glass4-bell.mp3 | 852Hz Glass4 Bell | 0:41 | -25.4 LUFS | labeled tone is the loudest | |
 | 237 | tera-mangala/tm-237-639hz-orch-xylophone.mp3 | 639Hz Orch Xylophone | 0:36 | -30.0 LUFS | labeled tone is the loudest | |

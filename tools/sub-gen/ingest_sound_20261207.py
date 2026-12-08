@@ -30,7 +30,7 @@ for up in sys.argv[1:]:
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     subprocess.run(['cp', up, dst], check=True)
     pk, rel = measure(dst, hz); L = lufs(dst)
-    note = 'labeled tone is the loudest' if abs(pk - hz) <= 3 else f'strongest near {pk} Hz; {hz} Hz is {abs(rel)} dB lower'
+    note = 'labeled tone is the loudest' if abs(pk - hz) <= 3 else f'strongest near {pk} Hz; {hz} Hz is {abs(float(rel)):.1f} dB lower'
     row = f"| {int(track)} | tera-mangala/{name} | {title} | {int(dur // 60)}:{int(dur % 60):02d} | {L} LUFS | {note} | |"
     s = open(CAT).read()
     if name not in s:
