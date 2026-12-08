@@ -41,3 +41,22 @@ Spread over a full lunar month, its snipes happened in every moon phase, so no p
 Other tags: Moon separating square Jupiter in 11 snipes vs 0% of ordinary buys; Moon applying square Mars in 6 snipes vs 0% of ordinary buys. Moon in Scorpio 12 snipes vs 2% of ordinary buys. Mercury and Venus were direct for 62 of 64.
 
 **Cross-check with entry 1:** both wallets sniped the same launches on the morning of Dec 7 (tokens "1", "One", "STC"), so the shared "New Moon in Scorpio, Moon separating square Jupiter" tag is one event seen twice, not two confirmations. Over ApEG's whole month, New Moon snipes were its *weakest* (+4.5 SOL from 14), while the quarter moons and Waxing Gibbous carried the profit. Watch list: snipes at the quarter moons vs the New Moon.
+
+## Entry 3: the "skipped" trades (price glitches in ApEG's `/check`, Dec 1–4 2026)
+Nine trades where the old copy simulator filled at a junk price and reported fake profits (+8.5 to +419 SOL on a 0.5 SOL copy). The whale itself lost money on 5 of the 9. PR #5 makes `/check` skip fills like these.
+
+| Time (UTC) | Fake copy | Whale | Moon | Hour / day | Other |
+|---|---|---|---|---|---|
+| Dec 1 15:59 | +30.2 | −0.86 | Last Quarter, Virgo | Saturn hr, Mars day | |
+| Dec 1 17:55 | +419.4 | −0.69 | Last Quarter, Virgo | Mars hr, Mars day | |
+| Dec 3 05:18 | +53.7 | +0.33 | Waning Crescent, Libra | Mars hr, Mercury day | |
+| Dec 3 15:02 | +8.5 | +0.07 | Waning Crescent, Libra | Venus hr, Jupiter day | |
+| Dec 3 15:13 | +46.2 | −0.73 | Waning Crescent, Libra | Mercury hr, Jupiter day | |
+| Dec 3 15:17 | +100.2 | −0.60 | Waning Crescent, Libra | Mercury hr, Jupiter day | |
+| Dec 4 14:19 | +23.2 | +0.03 | Waning Crescent, Libra | Moon hr, Venus day | Moon sextile Jupiter (applying) |
+| Dec 4 17:26 | +135.2 | +0.38 | Waning Crescent, Libra | Sun hr, Venus day | Moon sextile Jupiter (applying) |
+| Dec 4 17:45 | +147.2 | −0.33 | Waning Crescent, Libra | Venus hr, Venus day | Moon sextile Jupiter (applying) |
+
+No Moon–Mars or Moon–Venus aspects; Mercury and Venus direct for all nine. Days: Jupiter 3, Venus 3, Mars 2, Mercury 1.
+
+**Caution:** the copy simulation only covers the wallet's most recent 100 trades (Dec 1–7), and the Moon was in Virgo/Libra and waning for most of that stretch, so these tags mostly reflect the window, not the glitches. The glitches are bad price data (tiny or broken trades on thin tokens), not market moves. Logged per Vic for completeness; not a trading signal.
