@@ -47,7 +47,7 @@ def sc_hook(t, dur):
     ctext(d, H * .16, 'CHOOSE YOUR DESTINY', S_PIX, ICE, a)
     ctext(d, H * .22, 'BUILD YOUR', S_MID, INK, ease((t - .2) / .4))
     ctext(d, H * .22 + (80 if V else 70), 'DESTINY STATUS', S_TITLE, MINT, ease((t - .4) / .4))
-    c = card('vic-wired', int(W * (.92 if V else .55))); s = .92 + .08 * ease((t - .6) / .8)
+    c = card('cyd-wired', int(W * (.92 if V else .55))); s = .92 + .08 * ease((t - .6) / .8)
     c2 = c.resize((int(c.width * s), int(c.height * s)))
     glow_paste(im, c2, (W - c2.width) / 2, H * (.42 if V else .36) + (1 - ease((t - .6) / .8)) * 80, ease((t - .6) / .6))
     if V: ctext(d, H * .82, 'your avatar · your stats · your arcana', S_SM, ICE, ease((t - 1.4) / .5))
@@ -56,7 +56,7 @@ def sc_hook(t, dur):
 def sc_styles(t, dur):
     im = base(t); d = ImageDraw.Draw(im)
     ctext(d, H * .08, 'PICK YOUR LOOK', S_MID, INK)
-    names = ['vic-wired', 'vic-hack', 'guy-zodiac', 'aura-wired']; labels = ['WIRED', 'HACK', 'ZODIAC', 'AURA AVATAR']
+    names = ['cyd-wired', 'cyd-hack', 'friend-zodiac', 'aura-wired']; labels = ['WIRED', 'HACK', 'ZODIAC', 'AURA AVATAR']
     seg = dur / len(names); i = min(len(names) - 1, int(t / seg)); lt = t - i * seg
     c = card(names[i], int(W * (.92 if V else .5))); x = (W - c.width) / 2 + (1 - ease(lt / .35)) * W * .4
     glow_paste(im, c, x, H * (.22 if V else .2), 1, [MINT, (57, 255, 136), (255, 201, 77), ICE][i])
@@ -82,7 +82,7 @@ def sc_compat(t, dur):
     im = base(t); d = ImageDraw.Draw(im)
     ctext(d, H * .07, 'CHECK YOUR COMPATIBILITY', S_MID if not V else F(BOLD, 52), INK)
     w = int(W * (.8 if V else .4))
-    a = card('vic-wired', w); b = card('guy-zodiac', w)
+    a = card('cyd-wired', w); b = card('friend-zodiac', w)
     if V:
         glow_paste(im, a, (W - w) / 2 - (1 - ease(t / .5)) * W, H * .13); glow_paste(im, b, (W - w) / 2 + (1 - ease((t - .2) / .5)) * W, H * .13 + a.height + 40, 1, (255, 201, 77))
         my = H * .13 + a.height * 2 + 100
