@@ -2,7 +2,7 @@
 a 64-px art tile of sign glyph, ruler glyph, element mark, sign number and degree, stars and a horizon dot line,
 scaled up with nearest-neighbour so it stays crisp.
 Phone 1170x2532 (art 390x844 x3), desktop 2560x1440 (art 640x360 x4).
-Out: shopify/wallpapers/zodiac-20261208/cyd-wp-zodiac-<sign>-phone.png / -desktop.png
+Out: shopify/wallpapers/zodiac-20261208/cyd-wp-zodiac-<sign>[-light]-phone.png / -desktop.png (dark and bright versions)
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -75,9 +75,21 @@ def plaque(im, s, scale):
     d.text((x0 + 12, y0 + 6), label, font=PIX, fill=LT)
     return im
 
-for s in SIGNS:
-    ph = plaque(art(390, 844, s), s, 3).resize((1170, 2532), Image.NEAREST)
-    dk = plaque(art(640, 360, s), s, 4).resize((2560, 1440), Image.NEAREST)
-    ph.save(f'{OUT}/cyd-wp-zodiac-{s[0]}-phone.png', optimize=True)
-    dk.save(f'{OUT}/cyd-wp-zodiac-{s[0]}-desktop.png', optimize=True)
-    print('ok', s[0])
+def hx(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+def mix(a, b, t): return '#%02x%02x%02x' % tuple(round(x + (y - x) * t) for x, y in zip(hx(a), hx(b)))
+def bright(s):
+    """Bright version: pale tint of the sign colour as ground, deepened accents, near-black ink."""
+    name, g, el, rg, rn, rom, deg, BG, A, B, LT, DIM = s
+    return (name, g, el, rg, rn, rom, deg, mix(A, '#ffffff', .86), mix(A, '#000000', .38), mix(B, '#000000', .42),
+            mix(BG, '#000000', .2) if False else '#1d1626', mix(A, '#ffffff', .62))
+
+import sys
+VARIANTS = [('', lambda s: s), ('-light', bright)]
+for suf, fx in VARIANTS:
+    for s0 in SIGNS:
+        s = fx(s0)
+        ph = plaque(art(390, 844, s), s, 3).resize((1170, 2532), Image.NEAREST)
+        dk = plaque(art(640, 360, s), s, 4).resize((2560, 1440), Image.NEAREST)
+        ph.save(f'{OUT}/cyd-wp-zodiac-{s[0]}{suf}-phone.png', optimize=True)
+        dk.save(f'{OUT}/cyd-wp-zodiac-{s[0]}{suf}-desktop.png', optimize=True)
+        print('ok', s[0], suf)
