@@ -76,3 +76,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 159 | tera-mangala/tm-159-417hz-flutter-bell.mp3 | 417Hz Flutter Bell | 2:09 | -13.0 LUFS | labeled tone is the loudest | |
 | 319 | tera-mangala/tm-319-852hz-plucky-pad.mp3 | 852Hz Plucky Pad | 2:09 | -19.5 LUFS | labeled tone is the loudest | |
 | 15 | tera-mangala/tm-015-69-3hz-hard-horns.mp3 | 69.3Hz Hard Horns | 2:02 | -12.6 LUFS | labeled tone is the loudest | |
+| 5 | tera-mangala/tm-005-69-3hz-chimestar.mp3 | 69.3Hz Chimestar | 2:11 | -22.4 LUFS | strongest near 76 Hz; 69.3 Hz is 3.6 dB lower | |
+| 229 | tera-mangala/tm-229-639hz-glockenspiel.mp3 | 639Hz Glockenspiel | 2:11 | -24.6 LUFS | labeled tone is the loudest | |
+| 203 | tera-mangala/tm-203-528hz-pluck-bell.mp3 | 528Hz Pluck Bell | 2:10 | -28.5 LUFS | labeled tone is the loudest | |
+| 290 | tera-mangala/tm-290-741hz-wisp-pad.mp3 | 741Hz Wisp Pad | 2:09 | -14.5 LUFS | strongest near 747 Hz; 741.0 Hz is 2.2 dB lower | |
