@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Destiny Status Maker</title>
+<meta name="claude:search" content="A maker for a personal RPG-style status card: upload a photo or use a generated avatar, set a name, level, tarot arcana, zodiac sign, elemental affinities, five stats and eight skills, and download the finished card. It looks like a glowing video-game character screen on a midnight background, in Wired, Hack or Zodiac styles. Also called a character sheet, profile card or stat screen generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful game-menu confidence, MyDestinySpace "Wired" house style
+   IDEA: an RPG character status screen you fill in like a save file
+   PICTURE: the live card itself, large, top of the page
+   COLOUR and TYPE: midnight ground, mint and ice-blue light, one hot coral accent; Chakra Petch + Inter
+   LAYOUT: card first, controls in grouped panels below/right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#eef4f7,#01020c);--panel:light-dark(#ffffff,#0a1024);--line:light-dark(#c9d6de,#1c2a4a);--ink:light-dark(#0b1020,#e8f3ff);--soft:light-dark(#4a5a70,#9fb4d0);--mint:#7dffc4;--ice:#9fd4ff;--hot:#ff5c7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding:22px max(5vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,46px)}header p{margin:0;color:var(--soft);max-width:60ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;padding:8px max(5vw,16px) 40px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:12px;align-self:start}
+@media(max-width:900px){.stage{position:static}}
+.cardbox{background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px -20px rgba(0,0,0,.6)}
+canvas#card{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.main{background:var(--mint);color:#02130c;border-color:transparent}
+.btn.hot{background:var(--hot);color:#fff;border-color:transparent}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+</style>
+<header><h1>Destiny Status</h1><p>Build your character screen for your MyDestinySpace profile. Everything stays in your browser until you download it.</p></header>
+<main class="wrap">
+<section class="stage" aria-label="Your card">
+  <div class="cardbox"><canvas id="card" width="1440" height="960"></canvas></div>
+  <div class="acts">
+    <button class="btn main" id="dl">Download card (PNG)</button>
+    <button class="btn hot" id="roll">Roll my destiny</button>
+    <button class="btn" id="reset">Start over</button>
+  </div>
+  <p class="note" id="dlnote">Your photo never leaves your device.</p>
+  <img id="fallback" alt="Your finished card" hidden style="width:100%;margin-top:10px;border-radius:10px">
+</section>
+
+<style>
+.ctl{display:grid;gap:16px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0;background:var(--panel)}
+legend{font-family:"Chakra Petch",sans-serif;font-weight:700;padding:0 6px;color:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input[type=text],input[type=date],input[type=number],select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+input[type=range]{width:100%;accent-color:var(--mint);min-height:32px}
+.stat{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.4em;align-items:center;gap:8px;font-size:14px}
+.stat b{font-family:"Chakra Petch";color:var(--ink)}.stat output{text-align:right;font-variant-numeric:tabular-nums}
+.els{display:grid;gap:8px}
+.el{display:grid;grid-template-columns:6em minmax(0,1fr);align-items:center;gap:8px;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:36px;min-width:44px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--soft);cursor:pointer;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ice);color:#04101f;border-color:transparent}
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.drop{border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center;font-size:14px;color:var(--soft)}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+</style>
+<form class="ctl" id="f" autocomplete="off">
+  <fieldset><legend>Who you are</legend>
+    <div class="row">
+      <label>Name<input type="text" id="name" maxlength="18"></label>
+      <label>Level<input type="number" id="lv" min="1" max="99"></label>
+      <label>Birthday (sets your sign)<input type="date" id="bday"></label>
+      <label>Sign<select id="sign"></select></label>
+      <label>Arcana<select id="arc"></select></label>
+      <label>Destiny points<input type="number" id="xp" min="0" max="99999"></label>
+    </div>
+    <p class="hint">Picking a birthday suggests your sign's arcana and elements; you can change any of it.</p>
+  </fieldset>
+  <fieldset><legend>Avatar</legend>
+    <div class="drop" id="drop">Drop a photo here, or <label style="display:inline;color:var(--ink);text-decoration:underline;cursor:pointer">choose one<input type="file" id="file" accept="image/*" hidden></label>. No photo? You get a generated aura avatar.</div>
+    <div class="row" style="margin-top:10px">
+      <label>Zoom<input type="range" id="zoom" min="50" max="300" value="100"></label>
+      <label>Left / right<input type="range" id="px" min="-100" max="100" value="0"></label>
+      <label>Up / down<input type="range" id="py" min="-100" max="100" value="0"></label>
+    </div>
+    <button type="button" class="btn" id="nophoto" style="margin-top:8px">Use aura avatar</button>
+  </fieldset>
+  <fieldset><legend>Stats</legend><div id="stats" style="display:grid;gap:6px"></div></fieldset>
+  <fieldset><legend>Elements</legend><div class="els" id="els"></div>
+    <p class="hint">STR strong · WK weak · NUL no effect · RFL reflects · ABS absorbs</p></fieldset>
+  <fieldset><legend>Skills</legend><div class="row" id="skills"></div></fieldset>
+  <fieldset><legend>Style</legend><div class="themes seg" id="themes"></div></fieldset>
+</form>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SIGNS=[["Aries","♈\uFE0E","Fire","The Emperor"],["Taurus","♉\uFE0E","Earth","The Hierophant"],["Gemini","♊\uFE0E","Air","The Lovers"],["Cancer","♋\uFE0E","Water","The Chariot"],["Leo","♌\uFE0E","Fire","Strength"],["Virgo","♍\uFE0E","Earth","The Hermit"],["Libra","♎\uFE0E","Air","Justice"],["Scorpio","♏\uFE0E","Water","Death"],["Sagittarius","♐\uFE0E","Fire","Temperance"],["Capricorn","♑\uFE0E","Earth","The Devil"],["Aquarius","♒\uFE0E","Air","The Star"],["Pisces","♓\uFE0E","Water","The Moon"]];
+const STARTS=[[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22],[1,20],[2,19]];
+const ARC=["The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World"];
+const ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const STATS=[["VIT","Vitality"],["WIL","Will"],["INT","Intuition"],["CHA","Charm"],["LUK","Luck"]];
+const ELS=[["Fire","▲"],["Water","▼"],["Air","△"],["Earth","▽"],["Spirit","✦"]];
+const AFF=["—","STR","WK","NUL","RFL","ABS"];
+const OPP={Fire:"Water",Water:"Fire",Air:"Earth",Earth:"Air"};
+const SKILLPOOL=["Third Eye Open","Grounding Pulse","Lucid Step","Mirror Ward","Ancestral Call","Solar Charge","Moon Tide","Quiet Mind","Sigil Strike","Aura Mend","Clear Sight","Root Shield","Storm Word","Heart Flame","Star Thread","Shadow Walk","Breath of Life","Golden Hour","Psychic Ping","Destiny Roll"];
+const THEMES={Wired:{bg1:"#03081c",bg2:"#0b1a3c",a:"#7dffc4",b:"#9fd4ff",c:"#ff5c7a",ink:"#e8f3ff",dim:"#5e7aa6"},Hack:{bg1:"#010402",bg2:"#03140a",a:"#39ff88",b:"#9dffc8",c:"#e8ff5a",ink:"#d8ffe8",dim:"#2f7a4c"},Zodiac:{bg1:"#0a071c",bg2:"#2b1f5c",a:"#ffc94d",b:"#9d7bff",c:"#ff6a3d",ink:"#f4f2fa",dim:"#6d5fa8"}};
+const KEY="destiny-status-v1";
+const blank=()=>({name:"Seeker",lv:1,xp:0,bday:"",sign:8,arc:0,stats:[50,50,50,50,50],els:[0,0,0,0,0],skills:Array(8).fill(""),theme:"Wired",zoom:100,px:0,py:0});
+let S=blank();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stats)S=Object.assign(blank(),s)}catch(e){}
+let photo=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* build controls */
+$("sign").innerHTML=SIGNS.map((s,i)=>`<option value="${i}">${s[1]} ${s[0]}</option>`).join("");
+$("arc").innerHTML=ARC.map((a,i)=>`<option value="${i}">${ROMAN[i]} · ${a}</option>`).join("");
+$("stats").innerHTML=STATS.map((s,i)=>`<div class="stat"><b title="${s[1]}">${s[0]}</b><input type="range" min="1" max="99" id="st${i}" aria-label="${s[1]}"><output id="so${i}"></output></div>`).join("");
+$("els").innerHTML=ELS.map((e,i)=>`<div class="el"><span>${e[1]} ${e[0]}</span><div class="seg" role="group" aria-label="${e[0]}">${AFF.map((a,j)=>`<button type="button" data-e="${i}" data-a="${j}">${a}</button>`).join("")}</div></div>`).join("");
+$("skills").innerHTML=Array.from({length:8},(_,i)=>`<label>Skill ${i+1}<input type="text" id="sk${i}" maxlength="18" placeholder="${SKILLPOOL[i]}"></label>`).join("");
+$("themes").innerHTML=Object.keys(THEMES).map(t=>`<button type="button" data-t="${t}">${t}</button>`).join("");
+
+function fill(){
+  $("name").value=S.name;$("lv").value=S.lv;$("xp").value=S.xp;$("bday").value=S.bday;$("sign").value=S.sign;$("arc").value=S.arc;
+  $("zoom").value=S.zoom;$("px").value=S.px;$("py").value=S.py;
+  S.stats.forEach((v,i)=>{$("st"+i).value=v;$("so"+i).textContent=v});
+  S.skills.forEach((v,i)=>$("sk"+i).value=v);
+  document.querySelectorAll("#els button").forEach(b=>b.setAttribute("aria-pressed",S.els[+b.dataset.e]==+b.dataset.a));
+  document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==S.theme));
+}
+function signFromDate(v){const d=new Date(v+"T12:00");if(isNaN(d))return null;const m=d.getMonth()+1,day=d.getDate();
+  for(let i=0;i<12;i++){const[sm,sd]=STARTS[i],[nm,nd]=STARTS[(i+1)%12];if((m==sm&&day>=sd)||(m==nm&&day<nd))return i}return null}
+function applySign(i){S.sign=i;S.arc=ARC.indexOf(SIGNS[i][3]);const el=SIGNS[i][2];S.els=ELS.map(e=>e[0]==el?1:e[0]==OPP[el]?2:0)}
+
+$("f").addEventListener("input",e=>{const t=e.target,id=t.id;
+  if(id=="name")S.name=t.value;else if(id=="lv")S.lv=Math.max(1,Math.min(99,+t.value||1));else if(id=="xp")S.xp=Math.max(0,Math.min(99999,+t.value||0));
+  else if(id=="bday"){S.bday=t.value;const i=signFromDate(t.value);if(i!=null){applySign(i);fill()}}
+  else if(id=="sign"){applySign(+t.value);fill()}else if(id=="arc")S.arc=+t.value;
+  else if(/^st\d/.test(id)){S.stats[+id.slice(2)]=+t.value;$("so"+id.slice(2)).textContent=t.value}
+  else if(/^sk\d/.test(id))S.skills[+id.slice(2)]=t.value;
+  else if(id in{zoom:1,px:1,py:1})S[id]=+t.value;
+  save();draw()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("els").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.els[+b.dataset.e]=+b.dataset.a;fill();save();draw()});
+$("themes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.theme=b.dataset.t;fill();save();draw()});
+function loadFile(f){if(!f||!f.type.startsWith("image/"))return;const img=new Image();img.onload=()=>{photo=img;draw()};img.src=URL.createObjectURL(f)}
+$("file").addEventListener("change",e=>loadFile(e.target.files[0]));
+const dz=$("drop");dz.addEventListener("dragover",e=>{e.preventDefault()});dz.addEventListener("drop",e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
+$("nophoto").addEventListener("click",()=>{photo=null;draw()});
+const rnd=n=>Math.floor(Math.random()*n);
+$("roll").addEventListener("click",()=>{if(!S.bday)applySign(rnd(12));S.lv=1+rnd(99);S.xp=rnd(99999);S.stats=S.stats.map(()=>10+rnd(90));
+  const pool=[...SKILLPOOL].sort(()=>Math.random()-.5);S.skills=pool.slice(0,8);S.els=S.els.map((v,i)=>v||(Math.random()<.25?3+rnd(3):0));fill();save();draw()});
+$("reset").addEventListener("click",()=>{S=blank();photo=null;fill();save();draw()});
+
+/* card renderer */
+const cv=$("card"),g=cv.getContext("2d");const W=1440,H=960;
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function txt(t,x,y,size,col,{w=700,al="left",f="Chakra Petch",max=0}={}){g.font=`${w} ${size}px "${f}",sans-serif`;g.fillStyle=col;g.textAlign=al;let s=size;
+  if(max){while(g.measureText(t).width>max&&s>10){s-=2;g.font=`${w} ${s}px "${f}",sans-serif`}}g.fillText(t,x,y)}
+function aura(T,x,y,w,h){const seed=hash(S.name||"x");const el=ELS[S.els.findIndex(v=>v==1)]?.[0]||SIGNS[S.sign][2];
+  const hue={Fire:12,Water:205,Air:170,Earth:95,Spirit:280}[el]??200;
+  const rg=g.createRadialGradient(x+w/2,y+h*.42,20,x+w/2,y+h*.45,w*.7);rg.addColorStop(0,`hsla(${hue},95%,65%,.9)`);rg.addColorStop(.45,`hsla(${(hue+40)%360},80%,40%,.45)`);rg.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=rg;g.fillRect(x,y,w,h);
+  g.save();g.translate(x+w/2,y+h*.42);g.strokeStyle=T.b;g.globalAlpha=.55;g.lineWidth=2;
+  const n=5+seed%5;for(let i=0;i<n;i++){g.rotate(Math.PI*2/n);g.beginPath();g.ellipse(0,-90,22,90,0,0,Math.PI*2);g.stroke()}g.restore();
+  g.fillStyle="#02040c";g.beginPath();g.arc(x+w/2,y+h*.45,92,0,Math.PI*2);g.fill();
+  g.beginPath();g.moveTo(x+w/2-190,y+h);g.quadraticCurveTo(x+w/2-170,y+h*.64,x+w/2,y+h*.62);g.quadraticCurveTo(x+w/2+170,y+h*.64,x+w/2+190,y+h);g.fill();
+  txt(SIGNS[S.sign][1],x+w/2,y+h*.45+34,96,T.a,{al:"center",f:"serif",w:400})}
+function draw(){const T=THEMES[S.theme]||THEMES.Wired;
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,T.bg1);bg.addColorStop(1,T.bg2);g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.globalAlpha=.13;g.strokeStyle=T.b;g.lineWidth=1;for(let x=0;x<W;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}g.globalAlpha=1;
+  /* portrait */
+  const px=900,py=70,pw=480,ph=820;g.save();rr(px,py,pw,ph,28);g.clip();g.fillStyle="#000";g.fillRect(px,py,pw,ph);
+  if(photo){const sc=Math.max(pw/photo.width,ph/photo.height)*S.zoom/100;const dw=photo.width*sc,dh=photo.height*sc;
+    g.drawImage(photo,px+(pw-dw)/2+S.px*pw/200,py+(ph-dh)/2+S.py*ph/200,dw,dh)}else aura(T,px,py,pw,ph);
+  const fade=g.createLinearGradient(0,py+ph*.6,0,py+ph);fade.addColorStop(0,"rgba(0,0,0,0)");fade.addColorStop(1,"rgba(0,0,0,.85)");g.fillStyle=fade;g.fillRect(px,py,pw,ph);g.restore();
+  g.strokeStyle=T.a;g.lineWidth=4;rr(px,py,pw,ph,28);g.stroke();
+  txt(`${ROMAN[S.arc]}`,px+pw/2,py+ph-92,44,T.c,{al:"center"});txt(ARC[S.arc].toUpperCase(),px+pw/2,py+ph-40,40,T.ink,{al:"center",max:pw-40});
+  /* header */
+  txt("DESTINY STATUS",60,96,40,T.b);txt("chooseyourdestiny.us",840,96,22,T.dim,{al:"right",w:500,f:"Inter"});
+  g.fillStyle=T.a;g.fillRect(60,114,780,4);
+  /* identity */
+  txt(`LV ${String(S.lv).padStart(2,"0")}`,60,190,44,T.c);txt((S.name||"Seeker").toUpperCase(),230,190,60,T.ink,{max:610});
+  txt(`${SIGNS[S.sign][1]}  ${SIGNS[S.sign][0].toUpperCase()}`,60,240,28,T.b,{f:"Inter",w:600});
+  txt(`DP ${String(S.xp).padStart(5,"0")}`,840,240,28,T.dim,{al:"right"});
+  /* elements */
+  ELS.forEach((e,i)=>{const x=60+i*158,y=272;rr(x,y,146,96,14);g.fillStyle="rgba(255,255,255,.05)";g.fill();g.strokeStyle=T.dim;g.lineWidth=2;g.stroke();
+    txt(`${e[1]} ${e[0].toUpperCase()}`,x+73,y+36,20,T.ink,{al:"center",f:"Inter",w:600});const a=S.els[i];
+    txt(AFF[a],x+73,y+80,32,a==1?T.a:a==2?T.c:a>=3?T.b:T.dim,{al:"center"})});
+  /* stats */
+  STATS.forEach((s,i)=>{const y=420+i*56;txt(s[0],60,y+26,30,T.b);txt(String(S.stats[i]).padStart(2,"0"),180,y+26,30,T.ink,{al:"right"});
+    rr(200,y,640,28,14);g.fillStyle="rgba(255,255,255,.08)";g.fill();const w=Math.max(28,640*S.stats[i]/99);
+    const sg=g.createLinearGradient(200,0,200+w,0);sg.addColorStop(0,T.b);sg.addColorStop(1,T.a);rr(200,y,w,28,14);g.fillStyle=sg;g.fill()});
+  /* skills */
+  txt("SKILLS",60,740,26,T.dim);g.fillStyle=T.dim;g.fillRect(170,731,670,2);
+  for(let i=0;i<8;i++){const col=i<4?0:1,row=i%4,x=60+col*400,y=786+row*48;const t=(S.skills[i]||"").trim();
+    g.fillStyle=t?T.a:T.dim;g.beginPath();g.moveTo(x,y-18);g.lineTo(x+12,y-9);g.lineTo(x,y);g.fill();
+    txt(t?t.toUpperCase():"— — —",x+26,y,30,t?T.ink:T.dim,{max:360})}
+}
+$("dl").addEventListener("click",async()=>{draw();const blob=await new Promise(r=>cv.toBlob(r,"image/png"));const fn=`destiny-status-${(S.name||"seeker").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.png`;
+  try{const d=window.claude&&await window.claude.use("downloads");if(d){await d.save({filename:fn,data:blob});$("dlnote").textContent="Saved.";return}}catch(e){if(e&&e.code&&e.code!="unavailable"){$("dlnote").textContent="Download cancelled.";return}}
+  const im=$("fallback");im.src=URL.createObjectURL(blob);im.hidden=false;$("dlnote").textContent="Press and hold (or right-click) the image below to save it."});
+fill();(document.fonts?document.fonts.ready:Promise.resolve()).then(draw);draw();
+}
+</script>
+</body></html>
