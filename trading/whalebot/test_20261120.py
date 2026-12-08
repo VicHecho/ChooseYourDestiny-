@@ -343,6 +343,37 @@ check(not junk_in["filled"] and junk_in.get("glitch"), f"junk entry skipped {jun
 junk_out = W.simulate_copy(pos, FakeMarket(1.1e-4, 0.5), 30, 0.5, 1.0, 0.0005, 0.0)
 check(junk_out["filled"] and junk_out["ret"] < 0.2 and junk_out["fallback_sells"] == 1, f"junk exit replaced {junk_out}")
 print("Part C3 glitch guard ok")
+# daily trend signal: paper record follows BTC vs its 50-day average, completed candles only
+from datetime import datetime as _dt, timezone as _tz
+mid = int(_dt.now(_tz.utc).replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+def candles(closes):   # newest first like Coinbase; last element = today's partial candle (must be ignored)
+    rows = [[mid - (len(closes) - 1 - i) * 86400, 0, 0, 0, c, 1] for i, c in enumerate(closes)]
+    return rows[::-1]
+S.btc = candles([100.0] * 49 + [150.0, 999.0])       # completed close 150 > avg(=101) -> HOLD; partial 999 ignored
+S.sol = candles([10.0] * 50 + [77.0])
+snap = W.trend_snapshot(50)
+check(snap and snap["hold"] and snap["btc"] == 150.0 and snap["sol"] == 10.0, f"trend snapshot {snap}")
+bot.state.pop("trend", None)
+msg = bot.trend_update(snap)
+tr = bot.state["trend"]
+check("HOLD" in msg and "Signal changed today" in msg and tr["pos"] == 1 and abs(tr["eq_btc"] - 0.995) < 1e-12, f"first signal {msg} {tr}")
+snap2 = dict(snap, date="2099-01-01", btc=165.0, sol=12.0, avg=170.0, hold=False)
+msg2 = bot.trend_update(snap2)
+check("CASH" in msg2 and abs(tr["eq_btc"] - 0.995 * 1.1 * 0.995) < 1e-9 and abs(tr["hold_sol"] - 1.2) < 1e-9 and tr["switches"] == 2, f"second signal {tr}")
+snap3 = dict(snap2, date="2099-01-02", btc=120.0, sol=6.0)
+bot.trend_update(snap3)
+check(abs(tr["eq_btc"] - 0.995 * 1.1 * 0.995) < 1e-9 and abs(tr["hold_btc"] - 0.8) < 1e-9, f"cash ignores moves {tr}")
+# scheduled post once per local day after trend_hour
+bot.state["trend"]["last_post"] = None
+n5 = len(sent())
+late = _dt.now(W.ZoneInfo(bot.cfg["astro_tz"])).replace(hour=23, minute=0).timestamp()
+early = _dt.now(W.ZoneInfo(bot.cfg["astro_tz"])).replace(hour=1, minute=0).timestamp()
+bot.maybe_trend(early); check(len(sent()) == n5, "no post before trend_hour")
+bot.maybe_trend(late); bot.maybe_trend(late)
+check(len(sent()) == n5 + 1 and "Daily trend signal" in sent()[-1]["text"], "one post per day")
+upd("/trend"); n6 = len(sent()); bot.step()
+check("Trend signal" in sent()[n6]["text"] and "Paper since" in sent()[n6]["text"], f"/trend {sent()[n6]['text']}")
+print("Part C4 trend signal ok")
 
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]

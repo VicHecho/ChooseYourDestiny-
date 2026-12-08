@@ -65,6 +65,10 @@ DEFAULTS = {
     "min_liquidity_usd": 10000, # flag tokens below this
     "max_new_tx_per_poll": 15,  # skip the rest for hyperactive wallets (likely bots)
     "astro_lat": 40.7069, "astro_lon": -74.0113, "astro_tz": "America/New_York",
+    "trend_signal": True,       # post the daily BTC/SOL trend signal (paper only)
+    "trend_hour": 9,            # local hour (astro_tz) to post it
+    "trend_days": 50,           # BTC average length for the signal
+    "trend_fee_pct": 0.5,       # paper fee per switch (exchange spot fee)
 }
 
 
@@ -347,6 +351,29 @@ def btc_mood(max_age=3600):
         v = None
     _btc_cache.update(t=now, v=v)
     return v
+
+
+def cb_daily_closes(product, n=300):
+    """Completed daily closes [(utc_date, close)] oldest first, from Coinbase (today's partial candle dropped)."""
+    res = http(f"{CB_BASE}/products/{product}/candles?granularity=86400", timeout=20, tries=2)
+    today = datetime.now(timezone.utc).date()
+    out = []
+    for c in sorted(res or [], key=lambda c: c[0]):
+        d = datetime.fromtimestamp(c[0], timezone.utc).date()
+        if d < today:
+            out.append((d.isoformat(), float(c[4])))
+    return out[-n:]
+
+
+def trend_snapshot(days=50):
+    """BTC vs its `days`-day average from completed closes, plus the latest BTC and SOL closes."""
+    btc, sol = cb_daily_closes("BTC-USD"), cb_daily_closes("SOL-USD")
+    if len(btc) < days or not sol:
+        return None
+    closes = [c for _, c in btc]
+    avg = sum(closes[-days:]) / days
+    return {"date": btc[-1][0], "btc": closes[-1], "avg": avg, "sol": sol[-1][1], "sol_date": sol[-1][0],
+            "hold": closes[-1] > avg}
 
 
 def mood_label(m):
@@ -957,6 +984,7 @@ HELP = """<b>Whale paper-copy bot</b> (paper only, no real trades)
 /auto on|off  auto paper-copy every whale buy (now: {auto})
 /size &lt;SOL&gt;  paper size per copy (now: {size})
 /sells on|off  alerts when a whale sells
+/trend  daily BTC/SOL trend signal and its paper record
 /pause  /resume
 """
 
@@ -1091,6 +1119,7 @@ class Bot:
     def step(self, tg_timeout=0):
         for u in self.tg.updates(timeout=tg_timeout):
             self.handle_update(u)
+        self.maybe_trend()
         if not self.state["paused"] and time.time() >= self.next_poll:
             self.next_poll = time.time() + self.cfg["poll_seconds"]
             for w in list(self.state["wallets"]):
@@ -1099,6 +1128,66 @@ class Bot:
                 except (RPCError, HTTPFail) as e:
                     self.log(f"[warn] {w['label']}: {e}")
             self.save()
+
+    # ---------- daily trend signal (paper) ----------
+    def maybe_trend(self, now=None):
+        if not self.cfg.get("trend_signal"):
+            return
+        now = now or time.time()
+        zone = ZoneInfo(self.cfg["astro_tz"]) if ZoneInfo else timezone.utc
+        local = datetime.fromtimestamp(now, zone)
+        tr = self.state.setdefault("trend", {})
+        if local.hour < self.cfg["trend_hour"] or tr.get("last_post") == local.date().isoformat():
+            return
+        try:
+            snap = trend_snapshot(self.cfg["trend_days"])
+        except HTTPFail as e:
+            self.log(f"[warn] trend signal: {e}")
+            return
+        if not snap:
+            return
+        tr["last_post"] = local.date().isoformat()
+        self.tg.send(self.trend_update(snap))
+        self.save()
+
+    def trend_update(self, snap):
+        """Advance the paper record to the new completed close, then describe the signal."""
+        tr = self.state.setdefault("trend", {})
+        fee = self.cfg["trend_fee_pct"] / 100
+        if "start" not in tr:
+            tr.update(start=snap["date"], pos=0, eq_btc=1.0, eq_sol=1.0, hold_btc=1.0, hold_sol=1.0,
+                      btc=snap["btc"], sol=snap["sol"], switches=0, date=snap["date"])
+        elif snap["date"] != tr.get("date"):
+            rb, rs = snap["btc"] / tr["btc"], snap["sol"] / tr["sol"]
+            tr["hold_btc"] *= rb
+            tr["hold_sol"] *= rs
+            if tr["pos"]:
+                tr["eq_btc"] *= rb
+                tr["eq_sol"] *= rs
+            tr.update(btc=snap["btc"], sol=snap["sol"], date=snap["date"])
+        new_pos = 1 if snap["hold"] else 0
+        switched = new_pos != tr["pos"]
+        if switched:
+            tr["eq_btc"] *= 1 - fee
+            tr["eq_sol"] *= 1 - fee
+            tr["switches"] += 1
+            tr["pos"] = new_pos
+        gap = snap["btc"] / snap["avg"] - 1
+        lines = [("📈" if new_pos else "📉") + f" <b>Daily trend signal</b> ({snap['date']} close)",
+                 f"BTC ${snap['btc']:,.0f} vs {self.cfg['trend_days']}-day avg ${snap['avg']:,.0f} ({gap:+.1%})",
+                 f"Signal: <b>{'HOLD' if new_pos else 'CASH'}</b> for BTC and SOL (SOL ${snap['sol']:,.2f})"]
+        if switched:
+            lines.append("🔔 <b>Signal changed today.</b> Paper record switched" + (" into BTC and SOL." if new_pos else " to cash."))
+        lines.append(self.trend_record_line())
+        lines.append("<i>Paper only. Rule from trading/research/BTC_TREND_BACKTEST_20261208.md. Not financial advice.</i>")
+        return "\n".join(lines)
+
+    def trend_record_line(self):
+        tr = self.state.get("trend") or {}
+        if "start" not in tr:
+            return "No paper record yet (starts with the first daily signal)."
+        return (f"Paper since {tr['start']}: rule BTC {tr['eq_btc'] - 1:+.1%} · SOL {tr['eq_sol'] - 1:+.1%} | "
+                f"just holding BTC {tr['hold_btc'] - 1:+.1%} · SOL {tr['hold_sol'] - 1:+.1%} | {tr['switches']} switches")
 
     # ---------- watching wallets ----------
     def poll_wallet(self, w):
@@ -1341,6 +1430,17 @@ class Bot:
             for w in self.state["wallets"]:
                 w["last_sig"] = None   # skip what happened while paused
             return "▶️ Watching again (trades made while paused are skipped)."
+        if cmd == "/trend":
+            try:
+                snap = trend_snapshot(cfg["trend_days"])
+            except HTTPFail as e:
+                return f"Couldn't reach Coinbase for prices: {e}"
+            if not snap:
+                return "Not enough price data yet."
+            state = "HOLD" if snap["hold"] else "CASH"
+            return (f"📊 <b>Trend signal</b> ({snap['date']} close): <b>{state}</b> for BTC and SOL\n"
+                    f"BTC ${snap['btc']:,.0f} vs {cfg['trend_days']}-day avg ${snap['avg']:,.0f} · SOL ${snap['sol']:,.2f}\n"
+                    + self.trend_record_line() + f"\nDaily post at {cfg['trend_hour']}:00 ({cfg['astro_tz']}).")
         if cmd == "/check":
             if not args:
                 return "Usage: /check &lt;wallet&gt; [days]"
