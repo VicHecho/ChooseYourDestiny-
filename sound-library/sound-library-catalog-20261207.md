@@ -41,3 +41,7 @@ Note: real bells are inharmonic, so the labeled tone isn't the loudest one. For 
 | 173 | tera-mangala/tm-173-417hz-spectral-bell.mp3 | 417Hz Spectral Bell | 1:14 | -18.9 LUFS | labeled tone is the loudest | |
 | 169 | tera-mangala/tm-169-417hz-poky-bell.mp3 | 417Hz Poky Bell | 1:14 | -18.3 LUFS | labeled tone is the loudest | |
 | 7 | tera-mangala/tm-007-69-3hz-dark-spector.mp3 | 69.3Hz Dark Spector | 1:13 | -19.1 LUFS | strongest near 75 Hz; 69.3 Hz is 3.9 dB lower | |
+| 166 | tera-mangala/tm-166-417hz-magic-bell.mp3 | 417Hz Magic Bell | 1:21 | -24.4 LUFS | labeled tone is the loudest | |
+| 179 | tera-mangala/tm-179-417hz-unravelling-bell.mp3 | 417Hz Unravelling Bell | 1:18 | -27.1 LUFS | labeled tone is the loudest | |
+| 349 | tera-mangala/tm-349-963hz-quive-bell.mp3 | 963Hz Quive Bell | 1:18 | -28.5 LUFS | strongest near 958 Hz; 963.0 Hz is 6.8 dB lower | |
+| 158 | tera-mangala/tm-158-417hz-fluffy-bell.mp3 | 417Hz Fluffy Bell | 1:16 | -17.7 LUFS | strongest near 413 Hz; 417.0 Hz is 2.1 dB lower | |
