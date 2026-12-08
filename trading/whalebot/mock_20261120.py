@@ -97,6 +97,7 @@ class State:
         self.rpc_calls = {}
         self.fail_once = set()
         self.btc = []          # Coinbase daily candles [time, low, high, open, close, vol]
+        self.sol = []
 
 
 def make_handler(S):
@@ -121,6 +122,8 @@ def make_handler(S):
                 return self._json(out)
             if self.path.startswith("/cb/products/BTC-USD/candles"):
                 return self._json(S.btc)
+            if self.path.startswith("/cb/products/SOL-USD/candles"):
+                return self._json(S.sol)
             self._json({"error": "nope"}, 404)
 
         def do_POST(self):
