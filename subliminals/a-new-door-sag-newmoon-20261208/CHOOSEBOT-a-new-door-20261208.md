@@ -1,7 +1,7 @@
 # Choosebot: A New Door · 8-hour sleep subliminal · release Tue Dec 8, 2026, 11:30 PM ET
 
-Loop (3:30, 1920x1080, 24 fps, -22 LUFS, fades at the seam): `renders` branch → subliminals/a-new-door-loop-20261208.mp4
-Title card / thumbnail: main → subliminals/a-new-door-sag-newmoon-20261208/a-new-door-title-card-20261208.jpg
+Loop (v4: Shlop text + re-graded door clips; 3:30, 1920x1080, 24 fps, -22 LUFS, fades at the seam): `renders` branch → subliminals/a-new-door-loop-20261208.mp4
+Title card / thumbnail: main → subliminals/a-new-door-sag-newmoon-20261208/a-new-door-title-card-v4-20261208.jpg
 
 ## 1. Build the 8-hour file (no re-encode)
     ffmpeg -stream_loop 137 -i a-new-door-loop-20261208.mp4 -c copy -movflags +faststart sub10-a-new-door-8hr-20261208.mp4
@@ -10,7 +10,7 @@ Title card / thumbnail: main → subliminals/a-new-door-sag-newmoon-20261208/a-n
 ## 2. Upload to YouTube (long-form, 16:9)
 - Upload as soon as the file is built, scheduled PUBLIC for **Tue Dec 8, 2026, 11:30 PM ET**.
 - Title: **A New Door · New Moon in Sagittarius Sleep Subliminal · 417 Hz · 8 Hours**
-- Thumbnail: a-new-door-title-card-20261208.jpg
+- Thumbnail: a-new-door-title-card-v4-20261208.jpg
 - Made for kids: No. Category: People & Blogs. Not AI-altered realistic content.
 - Description:
 
