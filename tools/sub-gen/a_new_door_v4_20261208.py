@@ -64,9 +64,23 @@ def seg_still(img_path, dur, out, fin=0.45, fout=0.45):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', img_path, '-vf',
                     f'format=yuv420p,loop=-1:1,trim=duration={dur:.3f},fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}'] + ENC + [out], check=True)
 
+FAL = os.environ.get('FAL_DIR')  # v5: new fal.ai stills replace the old clips when set
+
+def seg_fal(path, dur, out, fin=0.6, fout=0.6):
+    n = int(round(dur * FPS))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf',
+                    f"scale=3840:2160,zoompan=z='1+0.00075*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1920x1080:fps={FPS},"
+                    f"eq=gamma=0.95:saturation=0.95,lutyuv=y=val*0.9,trim=duration={dur:.3f},fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}"] + ENC + [out], check=True)
+
 def seg_clip(f, a, dur, out, fin=0.6, fout=0.6):
+    if FAL:
+        seg_fal(sorted(p for p in os.listdir(FAL) if p.endswith('.jpg')) and os.path.join(FAL, sorted(x for x in os.listdir(FAL) if x.endswith('.jpg'))[CLIPS.index((f, a - 0.2 if False else a, None)) if False else _fal_i()]), dur, out, fin, fout); return
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{dur:.3f}', '-i', UP.format(f), '-an', '-vf',
                     GRADE + f',fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}'] + ENC + [out], check=True)
+
+_fi = [0]
+def _fal_i():
+    i = _fi[0]; _fi[0] += 1; return i
 
 # timeline: title 6 s, then bumps with a clip after roughly every third bump, tail fades to black
 r = random.Random(8)
