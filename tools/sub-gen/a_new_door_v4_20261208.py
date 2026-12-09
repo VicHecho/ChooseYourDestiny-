@@ -81,7 +81,16 @@ def seg_fal(path, dur, out, fin=0.6, fout=0.6):
                     f"scale=3840:2160,zoompan=z='1+0.14*on/{n}':x='{zx}':y='{zy}':d={n}:s=1920x1080:fps={FPS},"
                     f"eq=gamma=0.95:saturation=0.95,lutyuv=y=val*0.9,trim=duration={dur:.3f},fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}"] + ENC + [out], check=True)
 
+VID = os.environ.get('VID_DIR')  # v7: fal.ai image-to-video clips (Kling 2.1) made from the stills
+
+def seg_vid(path, dur, out, fin=0.6, fout=0.6):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '0.3', '-t', f'{dur:.3f}', '-i', path, '-an', '-vf',
+                    f"scale=1920:1080,fps={FPS},eq=gamma=0.95:saturation=0.95,lutyuv=y=val*0.9,"
+                    f"fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}"] + ENC + [out], check=True)
+
 def seg_clip(f, a, dur, out, fin=0.6, fout=0.6):
+    if VID:
+        vids = sorted(x for x in os.listdir(VID) if x.endswith('.mp4')); seg_vid(os.path.join(VID, vids[_fal_i()]), dur, out, fin, fout); return
     if FAL:
         seg_fal(sorted(p for p in os.listdir(FAL) if p.endswith('.jpg')) and os.path.join(FAL, sorted(x for x in os.listdir(FAL) if x.endswith('.jpg'))[CLIPS.index((f, a - 0.2 if False else a, None)) if False else _fal_i()]), dur, out, fin, fout); return
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{dur:.3f}', '-i', UP.format(f), '-an', '-vf',
