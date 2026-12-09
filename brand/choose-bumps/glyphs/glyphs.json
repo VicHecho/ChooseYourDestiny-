@@ -156,11 +156,12 @@
   },
   "p": {
    "file": "p.png",
-   "width": 241,
+   "width": 151,
    "clean": true,
    "source": "earth_and_sky_kills_malefic.psd",
-   "ink_height": 329,
-   "scale_fix": 1.577
+   "ink_height": 325,
+   "scale_fix": 0.988,
+   "note": "20261208: rescaled to capital height (was a lowercase-style descender, 1.6x too big, tail clipped); old file p-v1-oversized-20261208.png"
   },
   "r": {
    "file": "r.png",
