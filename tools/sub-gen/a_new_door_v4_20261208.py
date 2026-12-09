@@ -41,8 +41,12 @@ GRADE = ("scale=1920:1080,fps=24,eq=brightness=-0.05:saturation=0.72:gamma=0.82,
 def card(text, sizes=None):
     """Black card, big sword left + lily right, text lines centred between them."""
     cv = Image.new('RGBA', (W, H), (0, 0, 0, 255))
-    cv.alpha_composite(CB.deco('sword.png', (150, 150, 160)), (0, 3))
-    cv.alpha_composite(CB.deco('flower.png', (150, 150, 160)), (1239, 3))
+    for name, pos in (('sword.png', (0, 3)), ('flower.png', (1239, 3))):
+        dk = CB.deco(name, (200, 205, 225))
+        pad = 60; P = Image.new('RGBA', (dk.width + 2 * pad, dk.height + 2 * pad), (0, 0, 0, 0)); P.alpha_composite(dk, (pad, pad))
+        g = CB.tint(P, CB.hexrgb(GLOW), 0.9).filter(ImageFilter.GaussianBlur(12))
+        cv.alpha_composite(g, (pos[0] - pad, pos[1] - pad)); cv.alpha_composite(g, (pos[0] - pad, pos[1] - pad))
+        cv.alpha_composite(dk, pos)
     lines = [CB.line_img(t.strip()) for t in text.split('|')]
     lines = [L.crop((0, 0, L.width, L.getbbox()[3])) for L in lines]
     cap = CB.META['cap_height']; target = 132 if len(lines) == 1 else 104
@@ -60,16 +64,21 @@ def card(text, sizes=None):
         cv.alpha_composite(CB.tint(L, CB.hexrgb(INK)), (x, y)); y += L.height + gap
     return cv.convert('RGB')
 
-def seg_still(img_path, dur, out, fin=0.45, fout=0.45):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', img_path, '-vf',
-                    f'format=yuv420p,loop=-1:1,trim=duration={dur:.3f},fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}'] + ENC + [out], check=True)
+def seg_still(img_path, dur, out, fin=0.45, fout=0.45, zoom=0.035):
+    n = int(round(dur * FPS)) + 1
+    zp = (f"scale=3840:2160,zoompan=z='1+{zoom}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1920x1080:fps={FPS},"
+          if zoom else 'loop=-1:1,')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', img_path, '-vf',
+                    f'{zp}format=yuv420p,trim=duration={dur:.3f},fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}'] + ENC + [out], check=True)
 
 FAL = os.environ.get('FAL_DIR')  # v5: new fal.ai stills replace the old clips when set
 
 def seg_fal(path, dur, out, fin=0.6, fout=0.6):
-    n = int(round(dur * FPS))
+    n = int(round(dur * FPS)) + 1
+    k = _fi[0]; dx = (-1, 1, 0)[k % 3]; dy = (0, 0, -1)[k % 3]
+    zx = f"iw/2-(iw/zoom/2)+({dx})*on*3"; zy = f"ih/2-(ih/zoom/2)+({dy})*on*2"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf',
-                    f"scale=3840:2160,zoompan=z='1+0.00075*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1920x1080:fps={FPS},"
+                    f"scale=3840:2160,zoompan=z='1+0.14*on/{n}':x='{zx}':y='{zy}':d={n}:s=1920x1080:fps={FPS},"
                     f"eq=gamma=0.95:saturation=0.95,lutyuv=y=val*0.9,trim=duration={dur:.3f},fade=t=in:d={fin},fade=t=out:st={dur - fout:.3f}:d={fout}"] + ENC + [out], check=True)
 
 def seg_clip(f, a, dur, out, fin=0.6, fout=0.6):
@@ -106,7 +115,7 @@ while ci < len(CLIPS):  # any left over
     f, a, e = CLIPS[ci]; ci += 1; seg_clip(f, a + 0.2, clip_d, f'{WORK}/s{n:03d}.mp4'); add(f'{WORK}/s{n:03d}.mp4')
 Image.new('RGB', (W, H)).save(f'{WORK}/black.jpg')
 used = sum(float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout) for p in parts)
-seg_still(f'{WORK}/black.jpg', max(0.5, TOTAL - used), f'{WORK}/s{n:03d}.mp4', fin=0.01, fout=0.01); add(f'{WORK}/s{n:03d}.mp4')
+seg_still(f'{WORK}/black.jpg', max(0.5, TOTAL - used), f'{WORK}/s{n:03d}.mp4', fin=0.01, fout=0.01, zoom=0); add(f'{WORK}/s{n:03d}.mp4')
 open(f'{WORK}/list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{WORK}/list.txt', '-c', 'copy', f'{WORK}/video.mp4'], check=True)
 tmp = OUT[:-4] + '.part.mp4'
