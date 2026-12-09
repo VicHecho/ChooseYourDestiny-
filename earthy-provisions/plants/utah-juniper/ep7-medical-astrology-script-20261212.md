@@ -1,40 +1,38 @@
-# Earthy Provisions · Utah Juniper 7/7 · Medical Astrology · script v1 (2026-12-12)
-Target under 3:00 (~400 words). Awaiting Vic's OK. Drop title: "EP 7 · THE BODY".
-European tradition (Culpeper's juniper is the European Juniperus communis), labeled as such. History and lore only.
+# Earthy Provisions · Utah Juniper 7/7 · The Body · script v2 (2026-12-12)
+Reworked per Vic: about the herb, not about any one author. Target under 3:00 (~390 words). Awaiting Vic's OK. Drop title: "EP 7 · THE BODY".
+European tradition for the astrology part (Juniperus communis, the European juniper), labeled as such. History and lore.
 
 [TITLE, 0:00]
-Last file. In medical astrology, the stars, the plant and the body are one map. Here is where juniper sits on it.
+Last file. Juniper and the body: what it was used for, where it sits on the old map of the body, and what's still made from it today.
 
-[THE METHOD, 0:10]
-Culpeper didn't just pair plants with planets. He used the pairing to treat. First, find which planet caused the illness. Then fight it two ways. By antipathy: an herb of the opposite planet, so the Luminaries against Saturn, Mars against Venus. Or by sympathy: every planet cures its own diseases. And he names one example outright: the Sun and the Moon, by their herbs, cure the eyes.
+[THE OLD USES, 0:10]
+In European folk medicine, juniper berries were typically used for the stomach and the waterworks. They were chewed or steeped to warm digestion and ease wind and bloating, and taken to make the body pass water. The old herbals add a long list on top: a remedy against poisons and plague, against the bites of venomous creatures, for coughs and shortness of breath, cramps, and a safe delivery in childbirth.
 
-[THE SUN'S BODY, 0:35]
-So a solar shrub should work where the Sun rules. In the old Zodiac Man, the Sun rules the heart and the eyes and stands for vitality itself. And look at Culpeper's list for juniper. The berries, he says, strengthen the brain, help the memory, and fortify the sight by strengthening the optic nerves. Eyes and vital spirit: the Sun's territory.
+[OUTSIDE THE BODY, 0:40]
+Outside the body, the wood and its ashes did the work. A lye made from juniper ash went into baths for itch and scabs, and ash rubbed on the gums was an old cure for scurvy. Burned in a sickroom, juniper cleared the air, the same idea we met in Nevada and the Highlands.
 
-[THE LONG LIST, 1:00]
-Then the list keeps going. He calls the berries a counter-poison and a resister of pestilence, good against the bites of venomous beasts. They provoke urine, break the stone, warm the stomach and expel wind. They help coughs, shortness of breath, cramps and convulsions, and give women a safe and speedy delivery. A lye made from the ashes, he says, cures dropsy, and rubbed on the gums it is a quick remedy for scurvy. "Scarce to be paralleled," he wrote, and he meant it.
+[THE MEDICAL ASTROLOGY, 1:05]
+In medical astrology, every planet rules parts of the body, and a planet's herbs work where it rules. Juniper is a solar herb, and the Sun rules the heart, the eyes and vitality itself. So juniper was historically said to strengthen the brain and memory and sharpen the sight. It was also used for gout and sciatica, pain through the hips and thighs: the part of the body ruled by Sagittarius, the sign the Sun is in right now.
 
-[SAGITTARIUS, 1:35]
-And one line on that list lands right on this season. Juniper, Culpeper says, helps the gout and sciatica and strengthens the limbs. In the Zodiac Man, sciatica runs through the hips and thighs: the part of the body ruled by Sagittarius, the sign the Sun is in right now. The Archer's legs, and the Sun's shrub to strengthen them.
+[DERIVED, 1:40]
+And a lot is still made from juniper today. The berries flavor gin and sauerkraut. Juniper berry oil, steam-distilled from the berries, goes into perfumes and cosmetics. In Europe, juniper berry is still registered as a traditional herbal medicine for indigestion and bloating. And a dark tar oil from the wood of the prickly juniper, called oil of cade, was used for generations in ointments and soaps for eczema and psoriasis.
 
-[DEPTH: WHERE THE ROADS MEET, 2:00]
-Over seven files, the same tree kept showing up at the same doors. In Nevada, juniper fumes cleared a house after sickness; in the Highlands, juniper smoke sained it at the new year. On the Plateau, juniper met the newborn and the grave; in London, it was the Sun's own shrub. Different peoples, no contact, one tree trusted to clean, protect and strengthen.
+[DEPTH: WHERE THE ROADS MEET, 2:10]
+Over seven files, the same tree kept turning up at the same doors. Nevada fumes after sickness. Highland smoke at the new year. Plateau cradles and graves. The Sun's own shrub in the herbals. Different peoples, no contact, one tree trusted to clean, protect and strengthen.
 
-[CLOSE, 2:30]
+[CLOSE, 2:35]
 That's Utah juniper, one of the Earth's provisions. All seven files, together, are on our YouTube channel. Only at Choose Your Destiny dot U.S.
 
 ## On-screen labels
-- 0:00 caption: "European tradition · Juniperus communis · history and lore"
-- 0:10 chips: antipathy (opposite planet) · sympathy (same planet)
-- 0:35 Zodiac Man: ☉ heart · eyes highlighted
-- 1:35 Zodiac Man: ♐ hips · thighs highlighted · caption "sciatica · Culpeper"
-- 2:00 map montage: Nevada · Highlands · Plateau · London
+- 0:00 caption: "History and lore · European juniper (Juniperus communis)"
+- 1:05 Zodiac Man: ☉ heart · eyes highlighted; then ♐ hips · thighs highlighted
+- 1:40 chips: gin · sauerkraut · berry oil · EU traditional herbal medicine · oil of cade
+- 2:10 map montage: Nevada · Highlands · Plateau · Europe
 
 ## Notes for Vic
-- Per your Ep 4 call, no spoken disclaimer. Every cure is framed as Culpeper's claim ("he says", "he calls"). The 0:00 on-screen line keeps "history and lore" small; say the word and I'll drop it too.
-- Culpeper (1814 ed.) is public domain; one short quote ("scarce to be paralleled").
-- "Sun and Moon by their herbs cure the eyes" is Culpeper's own example in his instructions; the heart/vitality line is standard Zodiac Man lore.
-- The close points to the long-form YouTube compilation of all seven episodes (going up Dec 12 after this episode).
+- v2: no author narrates the episode. Uses are stated as "typically used for" / "historically", with authors only in the sources list.
+- The EU line is factual: the European Medicines Agency lists juniper berry as a traditional herbal medicine for indigestion and bloating (and minor urinary complaints). No doses, no advice.
+- Oil of cade is from Juniperus oxycedrus (prickly juniper), labeled as such on screen.
 
 ## Sources (first comment)
-Culpeper, The Complete Herbal (1814 ed.): Juniper Bush and "Instructions for the right use of the book" (public domain) · Lilly, Christian Astrology (1647) · Tobyn, Culpeper's Medicine (2013) · Art after C. S. Sargent (1905)
+Culpeper, The Complete Herbal (1814 ed., Juniper Bush and planetary rules; public domain) · European Medicines Agency, EU herbal monograph on juniper berry (Juniperus communis, galbulus) · German Commission E monograph (juniper berry) · Ellingwood, American Materia Medica (oil of juniper, oil of cade) · Lilly, Christian Astrology (1647) · Art after C. S. Sargent (1905)
