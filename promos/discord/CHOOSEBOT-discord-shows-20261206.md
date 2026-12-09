@@ -13,3 +13,6 @@ Rules:
 - One message per video, in the show's channel (or #announcements if there is no show channel).
 - Attach the video if it's under Discord's upload limit; otherwise post the YouTube link.
 - Never post keys, tokens or passwords.
+
+## Added 2026-12-09 (Vic): THE SKY goes to Discord too
+THE SKY (daily astrology carousel) also goes to Discord, the same day, after it is live on the other platforms. Claude writes the message in promos/discord/discord-feed-the-sky-<date>.md (slides attached, link to the blog post). Claude also publishes each day's SKY as an article in the website's News blog.
