@@ -172,5 +172,6 @@ if __name__ == '__main__':
     for i, s in enumerate(c['slides'], 1):
         im = KIND[s['kind']](s, c, i, total)
         im.save(os.path.join(out, f"{c['slug']}-{i:02d}.png"))
-        tall(im).save(os.path.join(out, '9x16', f"{c['slug']}-{i:02d}-9x16.png"))
+        t9 = tall(im); t9.save(os.path.join(out, '9x16', f"{c['slug']}-{i:02d}-9x16.png"))
+        t9.convert('RGB').save(os.path.join(out, '9x16', f"{c['slug']}-{i:02d}-9x16.jpg"), quality=92)  # TikTok photo mode takes JPEG only
     print('ok', total)
