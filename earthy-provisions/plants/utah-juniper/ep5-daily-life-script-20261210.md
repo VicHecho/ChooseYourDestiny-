@@ -11,7 +11,7 @@ Start with fire. At Betatakin, the cliff village in today's Navajo National Monu
 Then shelter. Many of the roof beams in Betatakin are juniper. Ancient pit houses were roofed with juniper bark and then earth. The Diné still build ceremonial hogans of juniper logs, and pioneers and cowboys later prized the rot-proof wood for fence posts and shingles. The same soft bark that wrapped a Havasupai baby became diaper pads, sandals, rope, bags, and coiled rings to hold up a pottery jar.
 
 [FOOD, 1:05]
-Then food. Hopi children at Hano heated the berries in an open pan as a treat and chewed the gum like candy. The Havasupai ate the berries fresh and in cakes, though they warned that too many upset the stomach. And in a Diné kitchen today, green juniper is burned and the ash is stirred into blue corn mush. In 2017 a Navajo chemistry student, Daniel Begay, tested that ash and found one gram holds about as much calcium as a glass of milk.
+Then food. Children at Hano, the Tewa village on the Hopi mesas, heated the berries in an open pan as a treat and chewed the gum like candy. The Havasupai ate the berries fresh and in cakes, though they warned that too many upset the stomach. And in a Diné kitchen today, green juniper is burned and the ash is stirred into blue corn mush. In 2017 a Navajo chemistry student, Daniel Begay, tested that ash and found one gram holds about as much calcium as a glass of milk.
 
 [GHOST BEADS, 1:40]
 Even the leftovers had a purpose. Small animals eat the berries and leave a hollow seed behind. Navajo artists string those seeds into ghost beads, worn to keep away bad dreams and evil spirits.
