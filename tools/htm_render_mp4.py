@@ -10,7 +10,8 @@ src, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 fps = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 html = open(src, encoding='utf-8').read()
 scenes = re.findall(r"window\.OM_SCENES = '(.*?)';</script>", html)
-dur = round(sum(x['dur'] for x in json.loads(scenes[-1])), 3)   # the last OM_SCENES is the real one
+raw = scenes[-1].replace("\\'", "'")          # unescape JS single-quote strings (apostrophes like "object's")
+dur = round(sum(x['dur'] for x in json.loads(raw)), 3)   # the last OM_SCENES is the real one
 n = int(round(dur * fps))
 
 # serve the file's folder over http (module scripts don't load from file://)
