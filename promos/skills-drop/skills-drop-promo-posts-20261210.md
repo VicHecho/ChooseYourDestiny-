@@ -1,6 +1,6 @@
 # Agent Skills drop · promo posts (20261210)
 
-Video: skills-drop-promo-20261210.mp4 (59 s, 1080x1920, music: Tera Mangala 528 Hz Rev Strings; confirm the licence before monetized use)
+Video: skills-drop-promo-v2-20261210.mp4 (59 s, 1080x1920). Music: original bed made with skills_drop_beat_20261210.py (melodic Cm–Ab–Eb–Bb pads, bell arps and lead, sparse half-time trap drums, 140 BPM); fully synthesized, so no licence issue. v1 with the Tera Mangala bed is kept.
 Cover: skills-drop-promo-cover-20261210.jpg
 Post only once the Agensi listings are approved and the /pages/skills page is published.
 Check before posting: the end card says to search "Choose Your Destiny" on Agensi. Change it if your Agensi seller name is different.
