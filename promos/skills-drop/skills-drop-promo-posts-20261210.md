@@ -5,7 +5,7 @@ Cover: skills-drop-promo-cover-20261210.jpg
 Post only once the Agensi listings are approved and the /pages/skills page is published.
 Check before posting: the end card says to search "Choose Your Destiny" on Agensi. Change it if your Agensi seller name is different.
 
-## Caption (IG Reels, TikTok, YouTube Shorts, FB Reels, Threads) · 471 chars
+## Caption (IG Reels, TikTok, YouTube Shorts, FB Reels, Threads) · 438 chars
 25 agent skills just dropped. 🔮 The exact workflows behind our shows, readings, merch and client sites, packaged for Claude and any SKILL.md agent. Daily astrology carousels, Shorts-to-long-form, 8-hour sleep subliminals, Printful embroidery, Roblox launches, client site kits and more. From $5, bundles from $12, every skill security-scanned on Agensi. Link in bio.
 #aiagents #claude #claudecode #creatortools #contentcreator #automation
 
