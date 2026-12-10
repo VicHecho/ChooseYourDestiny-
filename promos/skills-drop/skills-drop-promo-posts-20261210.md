@@ -1,0 +1,22 @@
+# Agent Skills drop · promo posts (20261210)
+
+Video: skills-drop-promo-20261210.mp4 (59 s, 1080x1920, music: Tera Mangala 528 Hz Rev Strings; confirm the licence before monetized use)
+Cover: skills-drop-promo-cover-20261210.jpg
+Post only once the Agensi listings are approved and the /pages/skills page is published.
+Check before posting: the end card says to search "Choose Your Destiny" on Agensi. Change it if your Agensi seller name is different.
+
+## Caption (IG Reels, TikTok, YouTube Shorts, FB Reels, Threads) · 471 chars
+25 agent skills just dropped. 🔮 The exact workflows behind our shows, readings, merch and client sites, packaged for Claude and any SKILL.md agent. Daily astrology carousels, Shorts-to-long-form, 8-hour sleep subliminals, Printful embroidery, Roblox launches, client site kits and more. From $5, bundles from $12, every skill security-scanned on Agensi. Link in bio.
+#aiagents #claude #claudecode #creatortools #contentcreator #automation
+
+## Facebook caption (no link)
+25 agent skills just dropped. The exact workflows behind our shows, readings, merch and client sites, packaged for Claude and any SKILL.md agent. From $5, bundles from $12. Link in the first comment.
+
+First comment (FB/IG): Get the skills: https://chooseyourdestiny.us/pages/skills
+
+## Titles
+- YouTube Short: 25 AI Agent Skills From a Real Creator Workflow · Choose Your Destiny
+- TikTok: 25 agent skills just dropped 🔮
+
+## Discord
+🔮 **Agent Skills are live.** 25 skills from the workflows we use every day: astrology carousels, long-form compiler, sleep subliminals, Printful embroidery, Roblox launch kits, client site kit and more. From $5, bundles from $12. https://chooseyourdestiny.us/pages/skills
