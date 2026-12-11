@@ -7,14 +7,14 @@ episode.json:
 {
   "ep": 1, "date": "2026-12-10",
   "headline": "GOAT ELECTED HONORARY MAYOR",          # lower-third, short
-  "hook":  {"file": "hook.mp4", "start": 0, "dur": 6, "credit": "@someone (licensed)"},
-  "clip":  {"file": "news.mp4", "start": 0, "credit": "Source: Station / licence", "volume": 0.0},
+  "art": "story-art.png", "art_credit": "",            # optional original art (fal.ai) behind the story card
+  # (optional, off by default) "hook"/"clip": only our own or licensed footage,
   "script": ["Sentence one.", "Sentence two.", "..."],   # own-words summary; one caption per item
   "voice": "am_michael", "speed": 1.05,
   "kokoro": "/path/to/kokoro-v1.0.onnx", "voices": "/path/to/voices-v1.0.bin",   # optional, else BSN_KOKORO_DIR
   "music": null                                          # optional licensed bed; default = built-in original theme
 }
-Missing hook/clip files render as labelled placeholders (dry runs only).
+Core format: opening -> anchor reads the story under a story card -> end card. No third-party clips.
 
 Structure: opening (silhouette -> reveal, original sting) -> hook clip -> anchor desk with the news clip above
 the host's head, mouth synced to the voice, captions, lower-third, ticker -> end card. 1080x1920, 30 fps, about -14 LUFS.
@@ -270,6 +270,34 @@ def placeholder(label, dur, w, h, work, name):
     return path
 
 
+def story_card(ep, work, dur):
+    """Original visual for the window above the host: optional art (fal.ai, our own) + headline card, slow push-in."""
+    cw, ch = 960, 540
+    art = ep.get('art')
+    if art and os.path.exists(art):
+        base = cover(Image.open(art).convert('RGB'), cw, ch)
+        base = Image.blend(base, Image.new('RGB', (cw, ch), (0, 0, 0)), 0.35)
+    else:
+        g = np.linspace(0, 1, ch)[:, None]; arr = (np.array([30, 12, 60]) * (1 - g) + np.array([120, 20, 40]) * g)[:, None, :].repeat(cw, 1)
+        base = Image.fromarray(arr.astype(np.uint8), 'RGB'); d0 = ImageDraw.Draw(base)
+        for i in range(0, cw + ch, 46): d0.line([(i, 0), (i - ch, ch)], fill=(255, 255, 255), width=2)
+        base = Image.blend(base, Image.fromarray(arr.astype(np.uint8), 'RGB'), 0.88)
+    d = ImageDraw.Draw(base)
+    d.rectangle([0, 0, cw, 64], fill=(0, 0, 0)); d.text((70, 32), ep.get('kicker', 'TONIGHT'), font=font(True, 34), fill=GOLD, anchor='lm')
+    d.text((cw - 70, 32), ep.get('date', ''), font=font(False, 28), fill=INK, anchor='rm')
+    f = font(True, 70); lines = wrap(ep.get('headline', '').upper(), f, cw - 80)
+    while len(lines) > 3 and f.size > 40: f = font(True, f.size - 6); lines = wrap(ep.get('headline', '').upper(), f, cw - 80)
+    y = 300 - len(lines) * f.size * 0.6
+    for ln in lines: outlined(d, (cw // 2, y), ln, f, INK, stroke=5); y += f.size * 1.2
+    if ep.get('art_credit'): d.text((cw - 16, ch - 14), ep['art_credit'], font=font(False, 22), fill=(220, 220, 220), anchor='rb')
+    big = base.resize((int(cw * 1.08), int(ch * 1.08)), Image.LANCZOS); p = os.path.join(work, 'card.png'); big.save(p)
+    out = os.path.join(work, 'card.mp4')
+    run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-i', p, '-vf',
+         f"zoompan=z='min(1+0.0006*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={cw}x{ch}:fps={FPS},format=yuv420p",
+         '-t', '%.2f' % (dur + 0.5)] + ENC + ['-an', out])
+    return out
+
+
 def hook_seg(ep, work):
     h = ep.get('hook') or {}; dur = float(h.get('dur', 6))
     src = h.get('file')
@@ -300,7 +328,7 @@ def anchor_seg(ep, work, statics):
         write_wav(os.path.join(work, 'anchor-mix.wav'), mix / (np.abs(mix).max() + 1e-9) * 0.9)
     mouth = mouth_track(v, n)
     c = ep.get('clip') or {}; src = c.get('file')
-    if not src or not os.path.exists(src): src = placeholder('NEWS CLIP GOES HERE', round(dur + 1), 960, 540, work, 'ph-clip.mp4'); start = 0
+    if not src or not os.path.exists(src): src = story_card(ep, work, dur); start = 0; c = {}
     else: start = float(c.get('start', 0))
     head = ep.get('headline', 'BRAIN SLUG NEWS').upper(); tick = ep.get('ticker', 'BRAIN SLUG NEWS · WEIRD NEWS DAILY · CHOOSEYOURDESTINY.US')
 
@@ -334,7 +362,8 @@ def main():
         if ep.get(k) and ep[k].get('file') and not os.path.isabs(ep[k]['file']): ep[k]['file'] = os.path.join(base, ep[k]['file'])
     work = tempfile.mkdtemp(prefix='bsn-')
     statics = build_static()
-    segs = [opening(work), hook_seg(ep, work)]
+    h = ep.get('hook') or {}
+    segs = [opening(work)] + ([hook_seg(ep, work)] if h.get('file') and os.path.exists(h['file']) else [])
     a, dur = anchor_seg(ep, work, statics); segs += [a, end_seg(work)]
     lst = os.path.join(work, 'list.txt'); open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
     joined = os.path.join(work, 'joined.mp4')

@@ -1,8 +1,7 @@
 {
-  "ep": 0, "date": "2026-12-10",
+  "ep": 0,
+  "date": "DEC 10, 2026",
   "headline": "Demo: Goat Runs Town, Approval Soars",
-  "hook": {"file": "", "dur": 5, "credit": "Hook clip credit goes here"},
-  "clip": {"file": "", "credit": "Clip: source credit goes here"},
   "script": [
     "Good evening. I'm your Brain Slug, and this is Brain Slug News.",
     "Tonight's top story is a demo, so nothing you hear is real.",
@@ -11,5 +10,7 @@
     "Critics call it a stunt. Supporters say he's the only candidate who never lied.",
     "That's the news. Stay weird, and choose your destiny."
   ],
-  "voice": "am_michael", "speed": 1.05
+  "voice": "am_michael",
+  "speed": 1.05,
+  "kicker": "TONIGHT"
 }
