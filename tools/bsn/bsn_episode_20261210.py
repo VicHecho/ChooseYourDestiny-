@@ -233,31 +233,43 @@ def pipe(out, n, draw, audio=None, extra_inputs=(), fc=None):
 
 
 def opening(work):
+    """Who's-that-slug intro: original Web Audio cue (brain-slug-news/audio/bsn-intro-cue-*.html) under the silhouette,
+    flash + host reveal on the unresolved chord, studio-audience chant "It's BRAIN! SLUG! NEWS!" with word pops."""
+    import soundfile as sf
+    AUD = os.path.join(REPO, 'brain-slug-news', 'audio')
+    cue, sr = sf.read(os.path.join(AUD, 'bsn-intro-cue-20261210.wav'))
+    chant, _ = sf.read(os.path.join(AUD, 'bsn-crowd-chant-20261210.wav'))
+    on = json.load(open(os.path.join(AUD, 'bsn-crowd-chant-20261210-onsets.json')))
+    REVEAL = 8.5115
+    mix = np.zeros((max(len(cue), int(REVEAL * sr) + len(chant)), 2)); mix[:len(cue)] += cue
+    i = int(REVEAL * sr); mix[i:i + len(chant)] += chant * 0.95; mix /= np.abs(mix).max() / 0.9
+    write_wav(os.path.join(work, 'sting.wav'), mix)
+    dur = len(mix) / SR; n = int(dur * FPS)
     burst = cover(Image.open(os.path.join(ART, 'opening-burst-bg.jpg')).convert('RGB'), W, H)
-    sil = Image.open(os.path.join(ART, 'layers-open-logo.png')) if os.path.exists(os.path.join(ART, 'layers-open-logo.png')) else None
-    if sil is None:
-        from psd_tools import PSDImage
-        p = PSDImage.open(os.path.join(ART, 'brainslugopening.psd'))
-        sil = [l for l in p.descendants() if l.name == 'brainslugnewlogo'][0].composite().convert('RGBA')
+    from psd_tools import PSDImage
+    p = PSDImage.open(os.path.join(ART, 'brainslugopening.psd'))
+    sil = [l for l in p.descendants() if l.name == 'brainslugnewlogo'][0].composite().convert('RGBA')
     sil = sil.resize((900, round(sil.height * 900 / sil.width)), Image.LANCZOS)
     word = Image.open(os.path.join(ART, 'bsn-logo-wordmark.png')).convert('RGBA'); word = word.resize((1000, round(word.height * 1000 / word.width)), Image.LANCZOS)
     host = host_frames()[0]; host = host.resize((760, round(host.height * 760 / host.width)), Image.LANCZOS)
-    write_wav(os.path.join(work, 'sting.wav'), sting())
-    n = int(3.6 * FPS); fb = font(True, 78)
+    fb = font(True, 78); pops = [(REVEAL + o, w.upper().replace("'S!", "'S")) for w, o in zip(on['words'], on['onsets'])]
 
     def draw(i):
         t = i / FPS; im = burst.copy(); d = ImageDraw.Draw(im)
-        if t < 2.2:
-            z = 0.92 + 0.08 * min(1, t / 2.2); s = sil.resize((round(sil.width * z), round(sil.height * z)))
+        if t < REVEAL:
+            bounce = 0.94 + 0.04 * abs(math.sin(t * math.pi * 156 / 60))      # bobs on the beat
+            s = sil.resize((round(sil.width * bounce), round(sil.height * bounce)))
             im.paste(s, ((W - s.width) // 2, 560 + (sil.height - s.height) // 2), s)
             outlined(d, (W // 2, 330), "WHO'S THAT SLUG?", fb, GOLD, stroke=9)
-        else:
-            if t < 2.35: return Image.new('RGB', (W, H), (255, 255, 255))
-            im.paste(host, ((W - host.width) // 2, 700), host)
-            plate = Image.new('RGBA', (word.width + 60, word.height + 50), (8, 10, 22, 215))
-            im.paste(plate, ((W - plate.width) // 2, 380 - 25), plate)
-            im.paste(word, ((W - word.width) // 2, 380), word)
-            outlined(d, (W // 2, 300), "IT'S", fb, INK, stroke=9)
+            return im
+        if t < REVEAL + 0.12: return Image.new('RGB', (W, H), (255, 255, 255))
+        im.paste(host, ((W - host.width) // 2, 760), host)
+        plate = Image.new('RGBA', (word.width + 60, word.height + 50), (8, 10, 22, 215))
+        im.paste(plate, ((W - plate.width) // 2, 560 - 25), plate); im.paste(word, ((W - word.width) // 2, 560), word)
+        cur = [w for ts, w in pops if t >= ts]
+        if cur:
+            k = len(cur) - 1; age = t - pops[k][0]; sc = 1.0 + 0.35 * max(0, 1 - age / 0.18)
+            outlined(d, (W // 2, 330), cur[-1], font(True, int(120 * sc)), GOLD if k % 2 else INK, stroke=11)
         return im
     out = os.path.join(work, 's1-open.mp4'); pipe(out, n, draw, audio=os.path.join(work, 'sting.wav')); return out
 
