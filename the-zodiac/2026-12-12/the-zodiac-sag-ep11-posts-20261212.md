@@ -19,7 +19,7 @@ Sixteen numbers, one sum. Welcome to The Zodiac. Sagittarius, episode eleven: Ju
 
 In 1533, Cornelius Agrippa printed a magic square for each planet. Jupiter's has four rows of four, the numbers one to sixteen. Every row, every column and both diagonals add up to thirty-four, and all sixteen together make one hundred thirty-six. Today is twelve twelve.
 
-Every line. Same sum.
+Every line. Every column. Both diagonals. The same sum.
 
 Explore every sign in our new interactive Zodiac experience.
 
