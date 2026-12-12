@@ -17,4 +17,4 @@ Posting still waits for Vic's approval of the day's sheet and captions.
 - Reel caption = the Instagram/Facebook carousel caption with "Swipe for today's sky" changed to "Today's sky in 30 seconds".
 - Media URLs: raw.githubusercontent.com/VicHecho/ChooseYourDestiny-/<commit SHA>/the-sky/<date>/...
 - Daily post count: +1 IG Reel, +1 FB Reel. TikTok stays at one post.
-- The Short's music must stay licensed for monetized use (Tera Mangala pack or an original bed).
+- MUSIC SOURCE (Vic, Dec 11): only our own show music, which is always approved. Use that date's The Zodiac theme (the-zodiac/<date>/*.m4a: sag-theme-remix-20261201.m4a in Sagittarius season, cap-theme-20261222.m4a from Dec 22). If that date has none, use the Earthy Provisions theme (earthy-provisions/drops/*/earthy-provisions-theme-loop-20261206.m4a). Lay it under the Short with ffmpeg (trim to length, 0.6 s fade in, 2 s fade out, loudnorm I=-16). No Choosebot playlist music, no stock packs.

@@ -31,7 +31,7 @@ Description: Neptune stations direct at 1°37′ Aries (~2:30 PM ET) and Jupiter
 
 ## Music (Vic, Dec 11): carousel + Reel
 - TikTok photo mode: post with tiktokData.autoAddMusic = true.
-- Instagram Reel + Facebook Reel (~10:30 AM ET, an hour after the carousel): the-sky-20261212-short.mp4 (has the music bed), cover 9x16 slide 1.
+- Instagram Reel + Facebook Reel (~10:30 AM ET, an hour after the carousel): the-sky-20261212-short.mp4 (music: The Zodiac Sagittarius theme, sag-theme-remix-20261201.m4a), cover 9x16 slide 1.
 
 ### Instagram/Facebook Reel caption
 Two planets stand still today ♃♆
