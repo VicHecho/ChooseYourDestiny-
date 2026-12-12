@@ -1,0 +1,60 @@
+{
+  "show": "Strange World (Choose Your Destiny)",
+  "version": "2026-12-11",
+  "notes": "Pilot cast for The Crossroads. Tags SW-Pxx are temporary: map each to Vic's CH-xx tag from the other chat (ch_tag). Looks retold in our own words; source credit on every card.",
+  "style_lock": "Stylized realistic 3D game character made for a machinima documentary, physically based materials, realistic adult proportions, grounded and dignified, no caricature, period-accurate rural American South in the late 1930s",
+  "source_credit": "Inspired by testimony collected by Harry M. Hyatt, Hoodoo-Conjuration-Witchcraft-Rootwork, Vol. 1. Retold in our own words.",
+  "models": {
+    "image": "fal-ai/nano-banana-2",
+    "edit": "fal-ai/nano-banana-2/edit",
+    "to3d": "tripo3d/h3.5/image-to-3d"
+  },
+  "characters": [
+    {
+      "id": "SW-P01",
+      "ch_tag": "CH-??",
+      "name": "The Man at the Crossroads",
+      "role": "The one who waits where two roads meet",
+      "era": "Rural South, late 1930s, midnight",
+      "first_seen": "Pilot: The Crossroads",
+      "look": "a very tall, lean man in a long black frock coat buttoned to the collar, dark trousers, worn black boots, a wide-brimmed black hat pulled low so the brim's shadow hides most of his face, long hands with pale fingernails, perfectly still posture",
+      "traits": ["Patient", "Unreadable", "Keeps his bargains"],
+      "voice": "Never speaks on screen. Felt, not heard.",
+      "aura": {"name": "Midnight indigo", "hex": "#3B2F8F", "status": "proposed"},
+      "portrait_scene": "standing at the center of a dirt crossroads at midnight beside a leaning wooden signpost, full moon behind him, ground fog around his boots",
+      "props": []
+    },
+    {
+      "id": "SW-P02",
+      "ch_tag": "CH-??",
+      "name": "The Seeker",
+      "role": "Goes to the crossroads to learn what can't be taught",
+      "era": "Rural South, late 1930s",
+      "first_seen": "Pilot: The Crossroads",
+      "look": "a young Black man in his early twenties, slim build, short cropped hair, collarless faded blue work shirt with sleeves rolled to the elbow, brown suspenders, patched canvas work trousers, scuffed brown work boots, determined but nervous expression",
+      "traits": ["Hungry to learn", "Brave on the outside", "Won't turn back"],
+      "voice": "Low, quick, Southern. Talks to steady himself.",
+      "aura": {"name": "Ember gold", "hex": "#E0A33A", "status": "proposed"},
+      "portrait_scene": "walking down a moonlit dirt road at night toward a distant crossroads, holding an old acoustic guitar by the neck, an iron lantern glowing at his side",
+      "props": [
+        {"id": "guitar-1930s", "look": "a worn 1930s parlor acoustic guitar, sunburst finish rubbed down to bare wood near the soundhole, six steel strings, shown flat-on from the front"}
+      ]
+    },
+    {
+      "id": "SW-P03",
+      "ch_tag": "CH-??",
+      "name": "The Informant",
+      "role": "The elder who tells the story",
+      "era": "Rural South, late 1930s, daytime porch",
+      "first_seen": "Pilot: The Crossroads (framing scenes)",
+      "look": "an elderly Black woman in her seventies, small and upright, silver hair wrapped in a faded indigo head wrap, round wire-rimmed spectacles, long-sleeved calico print dress, a plain white apron, a knitted shawl over her shoulders, black lace-up shoes, knowing half-smile",
+      "traits": ["Sharp memory", "Dry humor", "Tells it plain"],
+      "voice": "Slow and certain. Pauses before the important part.",
+      "aura": {"name": "Root green", "hex": "#4F8A4B", "status": "proposed"},
+      "portrait_scene": "seated in a wooden rocking chair on a weathered farmhouse porch in late-afternoon light, hands folded over a walking cane, looking just off camera as if mid-story",
+      "props": [
+        {"id": "rocking-chair", "look": "a weathered wooden ladder-back rocking chair with a woven cane seat, shown at three-quarter view"}
+      ]
+    }
+  ]
+}
