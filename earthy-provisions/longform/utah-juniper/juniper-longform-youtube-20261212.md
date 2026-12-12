@@ -3,8 +3,9 @@ Build: tools/earthy-gen/juniper_longform_20261209.py (16:9, 1920×1080). Runs af
   python3 tools/earthy-gen/juniper_longform_20261209.py <src> <work> earthy-provisions-juniper-full-20261212.mp4 1,2,3,4,5,6,7
   <src> = the 7 episode finals + voice wavs from the renders branch.
 Each episode is trimmed after "Utah juniper. One of the Earth's provisions." (no repeated wallpaper plug / end screen),
-with a Win95 chapter card between files, a live chapter list on the right, an intro and an outro card. Expected length ≈ 17–18 min.
-Test build with Eps 1–4: 9:10.
+with a Win95 chapter card between files, a live chapter list on the right, an intro and an outro card. Final build (Dec 12, 1:57 PM ET): 15:29, 1920×1080, 30 fps, loudness normalised to -14 LUFS. Ep 7 rendered this morning.
+Checked: every chapter cut, the panel/chapter highlight per file, card text fits the window (fixed overflow on the File 3 and outro cards), audio = video length.
+Files on the renders branch: earthy-provisions/longform/utah-juniper/earthy-provisions-juniper-full-20261212.mp4 + -thumb.jpg
 
 ## Title
 Utah Juniper: The Full Story · Medicine, Ceremony, Astrology & Lore · Earthy Provisions (All 7 Episodes)
@@ -15,13 +16,24 @@ One tree, seven files. The full Utah juniper series from Earthy Provisions: how 
 History and lore only, every use credited to the people and the records that kept it.
 
 Chapters:
-{CHAPTERS — pasted from the build's -chapters.txt}
+0:00 Intro
+0:06 1 · Meet the Tree
+1:56 2 · Suffumigation
+4:41 3 · Great Basin Medicine
+6:50 4 · Colorado Plateau
+9:10 5 · Daily Life
+11:27 6 · The Sun
+13:20 7 · The Body
+15:21 Outro
 
 New Earthy Provisions daily, plus The Zodiac, THE SKY and Hack The Matrix: https://chooseyourdestiny.us
 
 Sources: Train, Henrichs & Archer, Medicinal Uses of Plants by Indian Tribes of Nevada (USDA, 1941) · Moerman, Native American Medicinal Plants (2009) · Fowler, Park's Northern Paiute notes (1989) · McHenry, Grand Canyon Nature Notes (NPS, 1934) · Spier, Havasupai Ethnography (1928) · Vestal, Ramah Navaho (1952) · Utah State Univ. Extension · NPS Navajo National Monument & Canyonlands · NPR/KJZZ (2017) · Culpeper, The Complete Herbal · Cunningham, Encyclopedia of Magical Herbs · Stewart (1823) and McNeill, The Silver Bough · Lilly, Christian Astrology (1647) · Randolph, Ozark Superstitions (1947) · KJV · Art after C. S. Sargent (1905)
 
 #earthyprovisions #utahjuniper #juniper #ethnobotany #folklore #herbalism #astrology
+
+## Status
+Waiting for Vic's approval. Not scheduled.
 
 ## Settings
 Type: regular video (16:9, not a Short) · Audience: not made for kids · Category: Education · Altered content: No

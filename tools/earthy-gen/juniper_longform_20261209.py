@@ -73,10 +73,16 @@ def card(lines, sub, path):
     art = Image.open(ART).convert('RGBA'); art.thumbnail((620, 620))
     im.paste(art, (300, 230 + (620 - art.height) // 2), art)
     y = 300
+    room = 1660 - 40 - 960  # text column inside the window
+
+    def fit(path, size, text):
+        while size > 18 and d.textlength(text, font=F(path, size)) > room:
+            size -= 2
+        return F(path, size)
     for i, t in enumerate(lines):
-        f = F(DJB, 76 if i == 0 else 60)
+        f = fit(DJB, 76 if i == 0 else 60, t)
         d.text((960, y), t, font=f, fill=NAVY if i == 0 else DARK); y += 96
-    d.text((960, y + 30), sub, font=F(DJ, 34), fill=(40, 40, 40))
+    d.text((960, y + 30), sub, font=fit(DJ, 34, sub), fill=(40, 40, 40))
     d.rectangle([0, H - 56, W, H], fill=GREY); d.text((24, H - 46), 'Start   ·   EARTHY_PROVISIONS.EXE', font=F(DJB, 28), fill=DARK)
     im.save(path, quality=92)
 
@@ -89,6 +95,9 @@ def card_clip(img, dur, out, music_from=0.0):
 
 
 def ep_clip(ep, n, out):
+    if os.environ.get('REUSE') and os.path.exists(out):  # rebuild cards/join only
+        return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out],
+                                    capture_output=True, text=True).stdout)
     src = glob.glob(os.path.join(SRC, 'earthy-provisions-ep%d-final-*.mp4' % ep))[0]
     end = cut_point(ep)
     pan = os.path.join(WORK, 'panel%d.png' % ep); panel(ep, n).save(pan)
