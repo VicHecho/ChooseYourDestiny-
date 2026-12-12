@@ -27,3 +27,18 @@ Jupiter turns retrograde and Neptune turns direct today ♃♆ The Moon enters A
 ## YouTube Short
 Title: Jupiter Retrograde + Neptune Direct ♃♆ Dec 12 · Today's Sky
 Description: Neptune stations direct at 1°37′ Aries (~2:30 PM ET) and Jupiter stations retrograde at 27°01′ Leo (~7:30 PM ET). The Moon enters Aquarius at 11:10 AM: Agrippa's 24th mansion, "the Star of fortune." Full 8-hour sleep subliminal "A New Door": https://youtu.be/1hP7xodi0R4 · chooseyourdestiny.us
+
+
+## Music (Vic, Dec 11): carousel + Reel
+- TikTok photo mode: post with tiktokData.autoAddMusic = true.
+- Instagram Reel + Facebook Reel (~10:30 AM ET, an hour after the carousel): the-sky-20261212-short.mp4 (has the music bed), cover 9x16 slide 1.
+
+### Instagram/Facebook Reel caption
+Two planets stand still today ♃♆
+Neptune turns direct around 2:30 PM ET at 1° Aries, and around 7:30 PM Jupiter, Sagittarius's own ruler, turns retrograde at 27° Leo until April.
+☽ The Moon enters Aquarius at 11:10 AM and walks Agrippa's 24th mansion, "the Star of fortune"
+Today's sky in 30 seconds ✨
+#astrology #jupiterretrograde #neptune #aquarius #occult #chooseyourdestiny
+(Facebook: same text without hashtags; link https://chooseyourdestiny.us/blogs/news in the first comment.)
+
+See the-sky/POSTING-the-sky-20261211.md for the full recipe.
