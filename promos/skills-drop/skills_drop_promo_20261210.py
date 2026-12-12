@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = '/home/claude/chooseyourdestiny-'
 PS = R + '/tools/sky-gen/PressStart2P-Regular.ttf'; PX = R + '/tools/sky-gen/PixelifySans-wght.ttf'
 LOGO = R + '/earthy-provisions/pilot-turquoise-20261204/cyd-wordmark-glow-20261201.png'
-MUSIC = R + '/sound-library/tera-mangala/tm-206-528hz-rev-strings.mp3'
+MUSIC = os.environ.get('PROMO_MUSIC', R + '/sound-library/tera-mangala/tm-206-528hz-rev-strings.mp3')
 BG, PANEL, EDGE, GOLD, INK, ORANGE, VIOLET, DIM = '#0A071C', '#2B1F5C', '#3B2F7A', '#FFC94D', '#F4F2FA', '#FF6A3D', '#9D7BFF', '#A9B4C6'
 W, H = 1080, 1920
 WORK, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(WORK, exist_ok=True)
@@ -76,7 +76,7 @@ def endcard():
 
 C = [('Multi-Platform Scheduler', '$12'), ('Shorts to Long-Form', '$19'), ('Book to Daily Videos', '$19'), ('AI Documentary Pipeline', '$19'), ('Sleep Subliminal Producer', '$12'), ('Gameplay Clip Farm', '$12')]
 A = [('Daily Astrology Carousel', '$19'), ('Pixel Zodiac Series', '$12'), ('Honest Divination Readings', '$9'), ('Persona ID Card', '$9')]
-M = [('Printful Embroidery Separator', '$12'), ('Merch Mockup + Listing', '$9'), ('Wallpaper Pack Maker', '$9'), ('Handwriting to Font Kit', '$12'), ('Pinterest Daily Lookbook', '$9')]
+M = [('Printful Embroidery Separator', 'FREE'), ('Merch Mockup + Listing', '$9'), ('Wallpaper Pack Maker', '$9'), ('Handwriting to Font Kit', '$12'), ('Pinterest Daily Lookbook', '$9')]
 K = [('Freelance Client Launch Kit', '$29'), ('Event Flyer to Events Page', '$9'), ('Roblox New Game Launch', '$9'), ('Roblox Update Checklist', '$5'), ('Big File to Phone', '$5')]
 
 def seq(name, frames):  # frames: [(img, seconds)]
@@ -99,8 +99,8 @@ scenes = [seq('s1', [(hook(0), 1.2), (hook(1), 2.0), (hook(2), 1.8)]),
           stepped('s2', 2, 'CONTENT ENGINES', C, 8), stepped('s3', 3, 'ASTROLOGY & SPIRIT', A, 8),
           stepped('s4', 4, 'MERCH & DESIGN', M, 8), stepped('s5', 5, 'CLIENTS & ROBLOX', K, 9),
           seq('s6', [(sting(), 3)]),
-          seq('s7', [(offer(6, 'FROM $5', 'Single skills $5 to $29. Buy once, keep it.'), 3.25),
-                     (offer(7, 'BUNDLES', 'Save up to 33% on themed bundles from $12.'), 3.25),
+          seq('s7', [(offer(6, 'FROM $5', 'Skills from $5 to $29. Buy once, keep it.'), 3.25),
+                     (offer(7, 'ONE IS FREE', 'Try the Printful Embroidery Separator free on Agensi.'), 3.25),
                      (offer(8, 'SCANNED', 'Every skill is security-scanned and reviewed on Agensi.'), 3.25),
                      (offer(12, 'WORKS WITH', 'Claude, Claude Code, Codex, Cursor and more.'), 3.25)]),
           seq('s8', [(endcard(), 5)])]
