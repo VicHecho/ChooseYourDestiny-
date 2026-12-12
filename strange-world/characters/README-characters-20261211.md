@@ -13,23 +13,28 @@
 | SW-P02 | The Seeker | CH-?? |
 | SW-P03 | The Informant | CH-?? |
 
-## How it maps to the 3-layer system
-- Layer 1, base model: the `sheet` (front-facing, A-pose, gray background), then the 3D `.glb` made from it.
-- Layer 2, poses and shots: `portrait` now; more poses later from the same sheet with the edit model.
-- Layer 3, aura: the `aura` colour on each card (proposed, Vic approves).
+## The recipe (proven on Dvija's Belladonna, adopted Dec 11)
+1. **front**: one A-pose front view per character on #808080 grey, empty-handed, gaps between arms/torso and legs. STOP for Vic.
+2. **back**: made from the approved front with flux Kontext, same seed, "seen from directly behind". Never a side view. STOP for Vic.
+3. **model**: approved front + back into Trellis multi-image, one textured GLB, 2048 texture, aiming under 20k triangles. Reject if arms or legs are fused; then redo the front with wider gaps.
+4. **props**: one flat sheet per character, then one small GLB per prop (under 5k triangles) after approval.
+5. **portrait** (optional): an in-world shot for the character card.
 
-## The flow
-1. Choosebot: `looks` stage. 2 look options per character, 1 per prop. About $0.85.
-2. Vic picks option 1 or 2 per character.
-3. Choosebot: `build` stage with the picks: portrait, turnaround sheet, 3D model (Tripo H3.5, textured .glb). About $0.65 per character, $0.40 per prop.
-4. Claude: re-renders the cards with the real art, loads the .glb models into the vork Crossroads scene, test-renders, and hands the Mac mini the render command.
+Rough cost per character: front ~$0.08, back ~$0.04, model ~$0.02-0.05 (fal list prices, can change). Nothing runs without Vic's yes.
+
+## How it maps to the 3-layer system
+- Layer 1, base model: front + back views, then the GLB.
+- Layer 2, poses and shots: portrait now, more poses later from the approved front.
+- Layer 3, aura: the aura colour on each card (proposed, Vic approves).
 
 ## Models (fal)
-- Images: `fal-ai/nano-banana-2` (2K, png)
-- Same character in new shots: `fal-ai/nano-banana-2/edit` (sheet as reference)
-- 3D: `tripo3d/h3.5/image-to-3d` (textured + PBR). Rigging (skeleton for walking) is a later step: Tripo's rig or Blender.
+- Front: `fal-ai/nano-banana-2` (1K, fixed seed per character)
+- Back: `fal-ai/flux-pro/kontext` (same seed)
+- 3D: `fal-ai/trellis/multi` (texture_size 2048, mesh_simplify 0.98)
+- Portrait: `fal-ai/nano-banana-2/edit`
+- Every result is downloaded right away and listed in `<ID>/<ID>-urls-<date>.txt` as name|url.
 
 ## Rules
 - Dignified, realistic people. No caricature.
 - Hyatt material retold in our own words, credited on every card.
-- FAL_KEY lives only in Choosebot's environment. Never in a file, a commit or a chat.
+- FAL_KEY lives only where Vic set it up. Never in a file, a commit or a chat.

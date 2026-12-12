@@ -1,20 +1,17 @@
-# Choosebot job: Strange World character looks (fal) — 2026-12-11
+# Choosebot job: Strange World front views (fal) — 2026-12-11 (v2)
 
-Repo: VicHecho/ChooseYourDestiny- (pull first)
-Folder: strange-world/characters/
-
-Run once, from the repo root:
+SUPERSEDES the earlier "looks" version of this file. Do not run a "looks" or "build" stage: they no longer exist.
+Only run this after Vic says yes in chat.
 
 ```
-git pull -q --rebase
+cd ChooseYourDestiny- && git pull -q --rebase
 pip install -q fal-client
 cd strange-world/characters
-python3 fal_character_jobs_20261211.py looks --dry-run
-python3 fal_character_jobs_20261211.py looks --push
+python3 fal_character_jobs_20261211.py front --only SW-P01 SW-P02 SW-P03 --dry-run
+python3 fal_character_jobs_20261211.py front --only SW-P01 SW-P02 SW-P03 --push
 ```
 
-- Needs FAL_KEY set in your environment. Don't print it, write it to a file or commit it.
-- Makes 2 look options for each of SW-P01, SW-P02, SW-P03 and 1 sheet per prop (guitar, rocking chair). About $0.85 total.
-- Saves PNGs into strange-world/characters/<ID>/ and pushes them to GitHub.
-- Reply to Vic with: done/failed, and the list of saved files. If a model ID is rejected, report the exact error; don't swap models on your own.
-- Do NOT run the `build` stage. That waits for Vic's picks.
+- Needs FAL_KEY in your environment. Never print it, write it to a file or commit it.
+- 3 images at 1K, about $0.24 total. If the fal balance can't cover it, stop and tell Vic. Don't look for a workaround.
+- Then STOP. The back views wait for Vic to approve the fronts.
+- Reply to Vic: done/failed, the saved file names, and the exact error if a model ID is rejected (don't swap models yourself).

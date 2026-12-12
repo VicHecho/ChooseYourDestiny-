@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Strange World character jobs on fal.ai (run by Choosebot on the VPS).
+"""Strange World characters on fal.ai, using the recipe proven on Dvija's Belladonna.
+Choosebot runs this on the VPS. Every stage stops so Vic can approve before more is spent.
 
-Two stages, so Vic approves a look before anything else is spent:
+  front     one A-pose front view per character, #808080 grey     ~ $0.08 each
+  back      from the APPROVED front, flux Kontext, same seed       ~ $0.04 each
+  model     approved front + back -> Trellis multi -> one GLB      ~ $0.02-0.05 each
+  props     one flat prop sheet per character (no 3D yet)          ~ $0.08 each
+  portrait  in-world shot for the character card (optional)       ~ $0.08 each
 
-  1. looks  - two full-body reference options per character (+1 per prop)
-     python3 fal_character_jobs_20261211.py looks --push
+  python3 fal_character_jobs_20261211.py front --only SW-P01 SW-P02 SW-P03 --push
+  python3 fal_character_jobs_20261211.py back  --only SW-P01 --push
+  python3 fal_character_jobs_20261211.py model --only SW-P01 --push
+Add --dry-run to print the requests and spend nothing. --only is required (no accidental batch spend).
 
-  2. build  - from Vic's picks: in-world portrait, turnaround sheet, 3D model (.glb)
-     python3 fal_character_jobs_20261211.py build --pick SW-P01=1 SW-P02=2 SW-P03=1 --push
-
-Options: --only SW-P02 (one character)   --dry-run (print the requests, spend nothing)
-
-Needs: pip install fal-client   and FAL_KEY in the environment (never in a file or a commit).
-Outputs land in strange-world/characters/<ID>/ with a numeric date in every name,
-plus jobs-log-<date>.json listing every request and result URL.
-Rough cost: looks ~$0.85 for the pilot cast, build ~$0.65 per character, ~$0.40 per prop.
+Needs: pip install fal-client, and FAL_KEY in the environment (never in a file, commit or chat).
+Never makes a side view. Every result is downloaded at once (fal links expire) and listed in
+<ID>/<ID>-urls-<date>.txt as name|url. Prices are fal's list prices and can change.
 """
 import argparse, datetime, json, os, subprocess, sys, urllib.request
 from pathlib import Path
@@ -22,41 +23,38 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CAST = json.loads((HERE / "characters-20261211.json").read_text())
 DATE = datetime.datetime.now().strftime("%Y%m%d")
-STYLE = CAST["style_lock"]
 M = CAST["models"]
+GREY = "Background is flat solid #808080 grey with no ground shadow, no text, no watermark, no other people."
 
-def sheet_prompt(c):
-    return (f"{STYLE}. Full-body character reference of {c['name']}: {c['look']}. "
-            "Standing straight, facing the camera, relaxed A-pose with arms slightly away from the body "
-            "and feet a little apart. The whole figure is in frame from the top of the head (or hat) to the "
-            "shoes with empty margin all around, centered. Empty hands. Plain flat mid-gray background, "
-            "soft even studio light, no cast shadows, nothing on the ground, no text, no logo, no watermark.")
+def front_prompt(c):
+    return (f"{CAST['style_lock']}. Front view character model sheet of {c['name']}: {c['look']}. "
+            "Full body head to toe, feet flat on one line, centered, facing the camera straight on. "
+            "A-pose: arms straight and angled about 30 degrees out from the body with a clear gap between "
+            "arms and torso, legs slightly apart with a clear gap between them, hands open and relaxed, "
+            "relaxed face. Empty-handed, nothing held. Orthographic look: no perspective, no foreshortening, "
+            f"even front lighting, no strong shadows. {GREY}")
 
-def prop_prompt(p):
-    return (f"{STYLE}. Single prop reference: {p['look']}. Centered and whole in frame with margin, "
-            "plain flat mid-gray background, soft even studio light, no shadows, no hands, no text.")
+BACK_PROMPT = "same character, same outfit, same colours and materials, seen from directly behind"
+
+def props_prompt(c):
+    items = "; ".join(p["look"] for p in c["props"])
+    return (f"{CAST['style_lock']}. Prop sheet: each of these items on its own, laid out flat side by side "
+            f"with space between them, straight front view, orthographic: {items}. {GREY}")
 
 def portrait_prompt(c):
     return ("Keep this exact character from the reference image: same face, build, skin tone, hair and "
-            f"outfit. New shot: {c['portrait_scene']}. Night scenes: cold moonlight from upper left with "
-            "warm lantern glow; day scenes: soft late-afternoon light. Light haze, cinematic 35mm film "
-            "still, muted colors, framed from the knees up. No text, no logo.")
-
-def turnaround_prompt(c):
-    return ("Character turnaround sheet of the exact character in the reference image, same outfit, "
-            "proportions and colors: four full-body views side by side left to right, front, three-quarter "
-            "front, side profile, back. Same scale, all standing on one shared baseline, plain flat mid-gray "
-            "background, even studio light, no shadows, no text, no labels.")
+            f"outfit. New shot: {c['portrait_scene']}. Cinematic 35mm film still, muted colours, light haze, "
+            "framed from the knees up. No text.")
 
 def run(endpoint, args, dry):
-    print(f"\n-> {endpoint}\n   {json.dumps({k: (v[:110] + '...' if isinstance(v, str) and len(v) > 110 else v) for k, v in args.items()})}")
+    show = {k: (v[:90] + "..." if isinstance(v, str) and len(v) > 90 else v) for k, v in args.items()}
+    print(f"\n-> {endpoint}\n   {json.dumps(show)}")
     if dry:
-        return {"dry_run": True}
+        return None
     import fal_client
     return fal_client.subscribe(endpoint, arguments=args, with_logs=False)
 
 def urls_in(obj, path=""):
-    """Every (keypath, url) in a fal result, whatever its shape."""
     if isinstance(obj, dict):
         for k, v in obj.items():
             yield from urls_in(v, f"{path}-{k}" if path else k)
@@ -66,28 +64,19 @@ def urls_in(obj, path=""):
     elif isinstance(obj, str) and obj.startswith("http"):
         yield path, obj
 
-def save(result, folder, stem, only_ext=None):
+def save(result, folder, name, exts):
+    """Download the first result file with a wanted extension as <name>; log name|url."""
     folder.mkdir(parents=True, exist_ok=True)
-    saved = []
-    for key, url in urls_in(result):
-        ext = os.path.splitext(url.split("?")[0])[1].lower() or ".bin"
-        if only_ext and ext not in only_ext:
-            continue
-        name = f"{stem}-{key.replace('_', '').replace('url', '')}-{DATE}{ext}".replace("--", "-")
-        urllib.request.urlretrieve(url, folder / name)
-        saved.append(str((folder / name).relative_to(HERE)))
-        print(f"   saved {saved[-1]}")
-    return saved
-
-def image_args(prompt, ratio, n=1, refs=None):
-    a = {"prompt": prompt, "num_images": n, "aspect_ratio": ratio, "resolution": "2K", "output_format": "png"}
-    if refs:
-        a["image_urls"] = refs
-    return a
-
-def to3d_args(url):
-    return {"image_url": url, "texture": True, "pbr": True, "texture_quality": "standard",
-            "geometry_quality": "standard", "orientation": "default"}
+    for _, url in urls_in(result):
+        ext = os.path.splitext(url.split("?")[0])[1].lower()
+        if ext in exts:
+            dest = folder / f"{name}{ext}"
+            urllib.request.urlretrieve(url, dest)
+            with open(folder / f"{folder.name}-urls-{DATE}.txt", "a") as f:
+                f.write(f"{dest.name}|{url}\n")
+            print(f"   saved {dest.relative_to(HERE)}")
+            return dest
+    sys.exit(f"No {exts} file in the result: {json.dumps(result)[:400]}")
 
 def upload(path, dry):
     if dry:
@@ -95,69 +84,62 @@ def upload(path, dry):
     import fal_client
     return fal_client.upload_file(str(path))
 
-def latest(folder, pattern):
+def latest(folder, pattern, dry):
     hits = sorted(folder.glob(pattern))
-    if not hits:
-        sys.exit(f"Missing {folder.name}/{pattern} - run the looks stage first.")
-    return hits[-1]
+    if hits:
+        return hits[-1]
+    if dry:
+        return folder / pattern.replace("*", DATE)
+    sys.exit(f"Missing {folder.name}/{pattern}: run the earlier stage and get Vic's approval first.")
+
+IMG = {".png", ".jpg", ".jpeg", ".webp"}
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["looks", "build"])
-    ap.add_argument("--pick", nargs="*", default=[], help="e.g. SW-P01=1 SW-P02=2")
-    ap.add_argument("--only", nargs="*")
+    ap.add_argument("stage", choices=["front", "back", "model", "props", "portrait"])
+    ap.add_argument("--only", nargs="+", required=True)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--push", action="store_true")
     a = ap.parse_args()
     if not a.dry_run and not os.environ.get("FAL_KEY"):
         sys.exit("FAL_KEY is not set in the environment.")
-    picks = dict(p.split("=") for p in a.pick)
-    cast = [c for c in CAST["characters"] if not a.only or c["id"] in a.only]
-    log = {"date": DATE, "stage": a.stage, "jobs": []}
-
+    cast = [c for c in CAST["characters"] if c["id"] in a.only]
     for c in cast:
-        out = HERE / c["id"]
-        if a.stage == "looks":
-            r = run(M["image"], image_args(sheet_prompt(c), "1:1", n=2), a.dry_run)
-            log["jobs"].append({"id": c["id"], "kind": "sheet-options", "result": r,
-                                "files": [] if a.dry_run else save(r, out, f"{c['id']}-sheet-opt", {".png", ".jpg", ".webp"})})
-            for p in c["props"]:
-                r = run(M["image"], image_args(prop_prompt(p), "1:1"), a.dry_run)
-                log["jobs"].append({"id": p["id"], "kind": "prop-sheet", "result": r,
-                                    "files": [] if a.dry_run else save(r, out / "props", f"{p['id']}-sheet", {".png", ".jpg", ".webp"})})
-        else:
-            if c["id"] not in picks:
-                print(f"\n(skip {c['id']}: no --pick given)")
-                continue
-            sheet = latest(out, f"{c['id']}-sheet-opt-images{picks[c['id']]}-*.png") if not a.dry_run else out / "sheet.png"
-            ref = upload(sheet, a.dry_run)
-            jobs = [
-                ("portrait", M["edit"], image_args(portrait_prompt(c), "4:5", refs=[ref]), {".png", ".jpg", ".webp"}),
-                ("turnaround", M["edit"], image_args(turnaround_prompt(c), "16:9", refs=[ref]), {".png", ".jpg", ".webp"}),
-                ("model", M["to3d"], to3d_args(ref), None),
-            ]
-            for kind, ep, args, exts in jobs:
-                r = run(ep, args, a.dry_run)
-                log["jobs"].append({"id": c["id"], "kind": kind, "result": r,
-                                    "files": [] if a.dry_run else save(r, out, f"{c['id']}-{kind}", exts)})
-            for p in c["props"]:
-                psheet = latest(out / "props", f"{p['id']}-sheet-images1-*.png") if not a.dry_run else out / "props" / "p.png"
-                r = run(M["to3d"], to3d_args(upload(psheet, a.dry_run)), a.dry_run)
-                log["jobs"].append({"id": p["id"], "kind": "prop-model", "result": r,
-                                    "files": [] if a.dry_run else save(r, out / "props", f"{p['id']}-model")})
-
+        cid, out, seed = c["id"], HERE / c["id"], c["seed"]
+        if a.stage == "front":
+            r = run(M["front"], {"prompt": front_prompt(c), "num_images": 1, "aspect_ratio": "3:4",
+                                 "resolution": "1K", "output_format": "png", "seed": seed}, a.dry_run)
+            r and save(r, out, f"{cid}-front-{DATE}", IMG)
+        elif a.stage == "back":
+            front = latest(out, f"{cid}-front-*.png", a.dry_run)
+            r = run(M["back"], {"prompt": BACK_PROMPT, "image_url": upload(front, a.dry_run), "seed": seed,
+                                "output_format": "png"}, a.dry_run)
+            r and save(r, out, f"{cid}-back-{DATE}", IMG)
+        elif a.stage == "model":
+            front = latest(out, f"{cid}-front-*.png", a.dry_run)
+            back = latest(out, f"{cid}-back-*.png", a.dry_run)
+            r = run(M["to3d_multi"], {"image_urls": [upload(front, a.dry_run), upload(back, a.dry_run)],
+                                      "texture_size": 2048, "mesh_simplify": 0.98, "seed": seed}, a.dry_run)
+            r and save(r, out, f"{cid}-body-{DATE}", {".glb"})
+        elif a.stage == "props":
+            if not c["props"]:
+                print(f"\n({cid} has no props)"); continue
+            r = run(M["front"], {"prompt": props_prompt(c), "num_images": 1, "aspect_ratio": "16:9",
+                                 "resolution": "1K", "output_format": "png", "seed": seed}, a.dry_run)
+            r and save(r, out / "props", f"{cid}-props-{DATE}", IMG)
+        elif a.stage == "portrait":
+            front = latest(out, f"{cid}-front-*.png", a.dry_run)
+            r = run(M["portrait"], {"prompt": portrait_prompt(c), "image_urls": [upload(front, a.dry_run)],
+                                    "num_images": 1, "aspect_ratio": "4:5", "resolution": "1K",
+                                    "output_format": "png"}, a.dry_run)
+            r and save(r, out, f"{cid}-portrait-{DATE}", IMG)
     if a.dry_run:
-        print("\nDry run only: nothing was sent to fal.")
-        return
-    logf = HERE / f"jobs-log-{a.stage}-{DATE}.json"
-    logf.write_text(json.dumps(log, indent=2))
-    print(f"\nLog: {logf.name}")
+        print("\nDry run only: nothing was sent to fal."); return
     if a.push:
         repo = HERE.parents[1]
-        subprocess.run(["git", "-C", str(repo), "add", "-f", str(HERE)], check=True)
-        subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", f"Strange World characters: fal {a.stage} {DATE}"], check=True)
-        subprocess.run(["git", "-C", str(repo), "pull", "-q", "--rebase"], check=True)
-        subprocess.run(["git", "-C", str(repo), "push", "-q"], check=True)
+        for cmd in (["add", "-f", str(HERE)], ["commit", "-q", "-m", f"Strange World characters: fal {a.stage} {DATE}"],
+                    ["pull", "-q", "--rebase"], ["push", "-q"]):
+            subprocess.run(["git", "-C", str(repo)] + cmd, check=True)
         print("Pushed to GitHub.")
 
 if __name__ == "__main__":
