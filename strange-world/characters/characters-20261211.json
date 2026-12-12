@@ -13,6 +13,35 @@
   },
   "characters": [
     {
+      "id": "SW-H01",
+      "ch_tag": "HOST",
+      "name": "The Narrator",
+      "role": "Vic's Matrix guy: hosts and narrates every episode",
+      "era": "Present day, outside the story",
+      "first_seen": "Every episode (host segments)",
+      "look": "Vic's own likeness from his reference photo (photo kept off the public repo): locs gathered on top with closely shaved sides, beard, small oval black sunglasses, stud earring; long black crocodile-embossed leather trench coat with green lining, open at the front; black shirt, black waistcoat, green silk tie, slim black trousers, black leather shoes",
+      "traits": [
+        "Calm",
+        "Knows more than he says",
+        "Speaks to the viewer"
+      ],
+      "voice": "Vic's own narration.",
+      "aura": {
+        "name": "Matrix green",
+        "hex": "#2FA84F",
+        "status": "proposed"
+      },
+      "portrait_scene": "seated on a black tufted leather sofa in a dark study, an old book open in his hand, low warm key light, green rim light",
+      "props": [
+        {
+          "id": "old-book",
+          "look": "a worn antique hardcover book with a dark brown leather cover, shown closed, flat-on from the front"
+        }
+      ],
+      "seed": 110100,
+      "front_method": "fal-ai/nano-banana-2/edit with Vic's reference photo, 3:4, 1K, seed 110100"
+    },
+    {
       "id": "SW-P01",
       "ch_tag": "CH-??",
       "name": "The Man at the Crossroads",
