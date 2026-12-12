@@ -1,2 +1,4 @@
 SW-P02-front-20261212.png|https://v3b.fal.media/files/b/0ab6118e/Elv6D6bMGo0Aa8zfqMFxw_L8xKWk9U.png
 SW-P02-back-20261212.png|https://v3b.fal.media/files/b/0ab611cd/X4caU7c3ufANY94JSCWn3_59bdeb1e127b410d9533bfb1a7ced7ca.png
+SW-P02-body-20261212.glb|https://v3b.fal.media/files/b/0ab612b3/mJvXMxFQnoOEHn8LOVZjM_model.glb
+SW-P02-body-v2-20261212.glb|https://v3b.fal.media/files/b/0ab612bf/8TzTLFf9FixJM5rOPgUUN_model.glb

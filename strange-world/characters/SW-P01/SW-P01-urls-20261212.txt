@@ -1,2 +1,3 @@
 SW-P01-front-20261212.png|https://v3b.fal.media/files/b/0ab6118d/bbsa2ehaMuDgi6lkxFuAE_dnkSYBQF.png
 SW-P01-back-20261212.png|https://v3b.fal.media/files/b/0ab611bd/3--28y-PRsqub7_ah87fB_4a5a859ea8574365bc6caf4c615b3071.png
+SW-P01-body-20261212.glb|https://v3b.fal.media/files/b/0ab612c7/ws928lwhsn5no7JgZcJoV_model.glb

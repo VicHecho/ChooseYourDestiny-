@@ -3,3 +3,5 @@ SW-P03-back-20261212.png|https://v3b.fal.media/files/b/0ab611d2/xLCvxeBLTScM_kc6
 SW-P03-back-v2-20261212.png|https://v3b.fal.media/files/b/0ab611d8/EzwcHbTMXiAtUrL5-S9ML_6933d630cf38403eb98fd95e5c2f323b.png
 SW-P03-back-v3-20261212.png|https://v3b.fal.media/files/b/0ab611dd/VUiOLS5riux-8UM27HcL6_d8c3cb805eb34a169e42ba0b844cb049.png
 SW-P03-back-v4-20261212.png|(composite by Claude: v3 shawl above y=432, v2 dress back below, 24px blend; Kontext kept wrapping the apron around her back)
+SW-P03-body-20261212.glb|https://v3b.fal.media/files/b/0ab612cd/BCOnF8YQ0X93s8nJ0UioZ_model.glb
+SW-P03-body-seed2-20261212.glb|https://v3b.fal.media/files/b/0ab612e8/fiitksaqAQaFHW_qXIZB__model.glb
