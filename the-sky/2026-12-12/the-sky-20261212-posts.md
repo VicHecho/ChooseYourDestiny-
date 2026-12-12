@@ -8,7 +8,7 @@ Neptune turns direct around 2:30 PM ET at 1° Aries, and around 7:30 PM Jupiter,
 ☽ The Moon enters Aquarius at 11:10 AM and walks Agrippa's 24th mansion, "the Star of fortune"
 🦵 From the knees to the ankles
 Swipe for today's sky ➡️
-New today: the Earthy Provisions juniper finale, plus all 7 episodes on YouTube. Link in bio.
+Today at 12:30 PM: the Earthy Provisions juniper finale. Link in bio.
 #astrology #jupiterretrograde #neptune #aquarius #occult #chooseyourdestiny
 
 ## Facebook (no link in caption; link goes in the first comment)
@@ -42,3 +42,8 @@ Today's sky in 30 seconds ✨
 (Facebook: same text without hashtags; link https://chooseyourdestiny.us/blogs/news in the first comment.)
 
 See the-sky/POSTING-the-sky-20261211.md for the full recipe.
+
+
+## Scheduled (Vic approved Dec 11, 8:25 PM)
+- 9:30 AM: IG carousel, FB photo post, Threads carousel, TikTok photo mode (auto music), News blog article
+- 10:30 AM: IG Reel, FB Reel, YouTube Short (music: The Zodiac Sagittarius theme)
