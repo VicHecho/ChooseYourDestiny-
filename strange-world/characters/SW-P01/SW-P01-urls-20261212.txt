@@ -1,3 +1,11 @@
 SW-P01-front-20261212.png|https://v3b.fal.media/files/b/0ab6118d/bbsa2ehaMuDgi6lkxFuAE_dnkSYBQF.png
 SW-P01-back-20261212.png|https://v3b.fal.media/files/b/0ab611bd/3--28y-PRsqub7_ah87fB_4a5a859ea8574365bc6caf4c615b3071.png
 SW-P01-body-20261212.glb|https://v3b.fal.media/files/b/0ab612c7/ws928lwhsn5no7JgZcJoV_model.glb
+SW-P01-rigged-20261212.glb|https://v3b.fal.media/files/b/0ab6135e/b4oI3IQwmRvd2Lc_CuG-N_rigged_character.glb
+SW-P01-rigged-20261212.fbx|https://v3b.fal.media/files/b/0ab6135d/jJdihMsDU5ksRm1D9JdvC_rigged_character.fbx
+SW-P01-walk-20261212.glb|https://v3b.fal.media/files/b/0ab6135d/IFLTu7SDLiOgQdxqVgeTf_walking.glb
+SW-P01-walk-20261212.fbx|https://v3b.fal.media/files/b/0ab6135d/KbX7WCj_SNzRc9MMc4wAy_walking.fbx
+SW-P01-walk-armature-20261212.glb|https://v3b.fal.media/files/b/0ab6135d/aWYX6XNYrCT2Vx0RTUgTk_walking_armature.glb
+SW-P01-run-20261212.glb|https://v3b.fal.media/files/b/0ab6135d/RSJ-4ZljKWTWLpshM6skN_running.glb
+SW-P01-run-20261212.fbx|https://v3b.fal.media/files/b/0ab6135d/YYUOMxRZuOFkK9vbEqaxH_running.fbx
+SW-P01-run-armature-20261212.glb|https://v3b.fal.media/files/b/0ab6135d/tj8If1AIQuZsaXb85X8q4_running_armature.glb

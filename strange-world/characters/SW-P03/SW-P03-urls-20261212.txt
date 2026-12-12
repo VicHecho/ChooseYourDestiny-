@@ -5,3 +5,11 @@ SW-P03-back-v3-20261212.png|https://v3b.fal.media/files/b/0ab611dd/VUiOLS5riux-8
 SW-P03-back-v4-20261212.png|(composite by Claude: v3 shawl above y=432, v2 dress back below, 24px blend; Kontext kept wrapping the apron around her back)
 SW-P03-body-20261212.glb|https://v3b.fal.media/files/b/0ab612cd/BCOnF8YQ0X93s8nJ0UioZ_model.glb
 SW-P03-body-seed2-20261212.glb|https://v3b.fal.media/files/b/0ab612e8/fiitksaqAQaFHW_qXIZB__model.glb
+SW-P03-rigged-20261212.glb|https://v3b.fal.media/files/b/0ab61366/iIHjibeiwOnO-ZkWA_bCa_rigged_character.glb
+SW-P03-rigged-20261212.fbx|https://v3b.fal.media/files/b/0ab61366/Lt_1bDTHIS5HhXaQu1aJo_rigged_character.fbx
+SW-P03-walk-20261212.glb|https://v3b.fal.media/files/b/0ab61366/en-azwSJUn5pjyW_E5z8D_walking.glb
+SW-P03-walk-20261212.fbx|https://v3b.fal.media/files/b/0ab61366/JZpqfI86EJ9jFmd5--UY3_walking.fbx
+SW-P03-walk-armature-20261212.glb|https://v3b.fal.media/files/b/0ab61366/gBS9P-fmlwLaCP6PA76yT_walking_armature.glb
+SW-P03-run-20261212.glb|https://v3b.fal.media/files/b/0ab61366/d9CMpBMIjyTTvBi32zzG__running.glb
+SW-P03-run-20261212.fbx|https://v3b.fal.media/files/b/0ab61366/ByN0kmY-x1znVULBcw4dk_running.fbx
+SW-P03-run-armature-20261212.glb|https://v3b.fal.media/files/b/0ab61365/XSHslNyJCHbc93UpN_y9M_running_armature.glb
