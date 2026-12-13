@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sagittarius · The Zodiac · Ep 18 · Sound 20261219</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* VOICE  handheld-RPG codex of the Archer: playful, cosmic, scholarly underneath
+   IDEA   a 2D handheld game: world-map print + status, codex and dialog windows; same file renders the videos
+   PICTURE scrolling print of the sign's sprites; codex window with degree wheel, fire trine, spinning tetrahedron, tin tile, tone scope
+   COLOUR night #0A071C, deep #2B1F5C, Jupiter purple #9D7BFF, arrow gold #FFC94D, ember #FF6A3D, light #F4F2FA
+   TYPE   Press Start 2P labels, Pixelify Sans dialog. LAYOUT full-bleed print; windows dock top, middle, bottom */
+:root{--n:#0A071C;--d:#2B1F5C;--p:#9D7BFF;--g:#FFC94D;--e:#FF6A3D;--l:#F4F2FA;--m:#A7A3B8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--n);color:var(--l);overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.win{background:var(--n);border:4px solid var(--l);box-shadow:0 0 0 4px var(--n),0 0 0 8px var(--p),6px 6px 0 8px rgba(0,0,0,.55);padding:12px 14px}
+.lab{font:9px/1.9 "Press Start 2P",monospace}.lab b{color:var(--g);font-weight:400}.lab i{color:var(--e);font-style:normal}
+.ui{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:clamp(10px,2vw,22px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.mid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,220px);gap:16px;align-items:start;overflow:auto}
+.card h1{font:clamp(13px,1.8vw,20px)/1.3 "Press Start 2P",monospace;color:var(--p);margin:2px 0 8px}
+.row{display:flex;justify-content:space-between;gap:8px;font:8px/2.1 "Press Start 2P",monospace}
+.row span:last-child{color:var(--g);text-align:right}
+.bar{height:9px;border:2px solid var(--l);background:var(--d);margin:0 0 6px}.bar i{display:block;height:100%;background:var(--g)}
+.bar.e i{background:var(--e)}.bar.p i{background:var(--p)}
+.codex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vid .codex{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:1100px){.codex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.codex canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;background:#07051A;border:2px solid var(--d)}
+.cap{font:8px/1.7 "Press Start 2P",monospace;color:var(--m);margin-top:4px}.cap b{color:var(--g);font-weight:400}
+.tile{display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:1;border:4px solid var(--g);background:#14102e;padding:8px;font-family:"Press Start 2P",monospace}
+.tile .z{font-size:10px;color:var(--g)}.tile .sym{font-size:clamp(26px,4vw,44px);color:var(--l);align-self:center;justify-self:center}.tile .nm{font-size:8px;line-height:1.7;color:var(--m);text-align:center}
+.menu{list-style:none;margin:0;padding:0;font:9px/2.5 "Press Start 2P",monospace}
+.menu li{cursor:pointer;padding-left:20px;position:relative}
+.menu li[aria-selected=true]{color:var(--g)}
+.menu li[aria-selected=true]::before{content:"";position:absolute;left:2px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid var(--g);animation:bl .8s steps(2) infinite}
+.dlg{position:relative;font:clamp(15px,1.8vw,20px)/1.5 "Pixelify Sans",monospace;min-height:108px}
+.dlg .who{position:absolute;top:-18px;left:14px;background:var(--p);color:var(--n);font:9px "Press Start 2P",monospace;padding:6px 8px}
+.dlg .nx{position:absolute;right:14px;bottom:8px;color:var(--g);animation:bl .8s steps(2) infinite}
+.src{font:8px/1.8 "Press Start 2P",monospace;color:var(--m);margin-top:6px}
+.ctl{position:fixed;right:14px;bottom:clamp(150px,24vh,200px);display:flex;gap:8px;z-index:5}
+.ctl button{font:8px "Press Start 2P",monospace;background:var(--d);color:var(--l);border:3px solid var(--l);padding:10px 8px;min-height:44px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--g);color:var(--n)}
+button:focus-visible,.menu li:focus-visible{outline:3px solid var(--e);outline-offset:3px}
+@keyframes bl{50%{opacity:0}}
+@media (max-width:900px){.mid{grid-template-columns:minmax(0,1fr)}.ctl{bottom:auto;top:70px}}
+@media (prefers-reduced-motion:reduce){.menu li[aria-selected=true]::before,.dlg .nx{animation:none}}
+/* ---------- video mode: 1080x1920 ---------- */
+.vid .ui{padding:48px;gap:28px;grid-template-rows:auto minmax(0,1fr) auto}
+.vid .top{font-size:18px}.vid .lab{font-size:18px}
+.vid .win{border-width:8px;box-shadow:0 0 0 8px var(--n),0 0 0 16px var(--p),12px 12px 0 16px rgba(0,0,0,.55);padding:26px 30px}
+.vid .mid{grid-template-columns:1fr;align-content:center;overflow:hidden}
+.vid .card h1{font-size:44px}.vid .row{font-size:20px}.vid .bar{height:20px;border-width:4px}
+.vid .cap{font-size:18px}.vid .tile .z{font-size:22px}.vid .tile .nm{font-size:18px}.vid .tile .sym{font-size:110px}
+.vid .dlg{font-size:46px;line-height:1.35;min-height:330px}.vid .dlg .who{font-size:20px;top:-34px;padding:12px 16px}
+.vid .src{font-size:16px}.vid .ctl,.vid .menuwin{display:none}
+.vid .scene{display:none}.vid .scene.on{display:block}
+.big,.bump,.endc{display:none}
+.big{font:400 84px/1.2 "Press Start 2P",monospace;color:var(--p);text-align:center;text-shadow:8px 8px 0 var(--n)}
+.bump{font:700 88px/1.15 "Pixelify Sans",monospace;color:var(--g);text-align:center;text-shadow:6px 6px 0 var(--n)}
+
+.promo{text-align:center}
+.promo .ph{font:22px/1.6 "Press Start 2P",monospace;color:var(--e)}
+.promo .pt{font:52px/1.25 "Press Start 2P",monospace;color:var(--p);margin:18px 0 26px}
+.promo .pu{font:22px/1.7 "Press Start 2P",monospace;color:var(--g);margin-top:26px}
+.promo .pd{font:600 40px/1.35 "Pixelify Sans",monospace;color:var(--l);margin-top:18px}
+.g12{display:grid;grid-template-columns:repeat(4,150px);gap:18px;justify-content:center}
+.g12 span{height:150px;border:6px solid #3A3747;display:grid;place-items:center;font:56px "Press Start 2P",monospace;color:#3A3747;background:#0C0B10}
+.g12 span.on{border-color:var(--p);color:var(--p);background:#0A071C;box-shadow:0 0 0 6px var(--g)}
+.g12 span.nx{border-color:#A9B4C6;color:#A9B4C6}
+.phone{width:360px;height:740px;margin:0 auto;border:14px solid #F4F2FA;border-radius:36px;overflow:hidden;box-shadow:0 0 0 8px var(--p)}
+.phone img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.stage{perspective:1400px;height:760px;display:grid;place-items:center}
+.book{width:440px;height:612px;position:relative;transform-style:preserve-3d}
+.book .f,.book .b,.book .sp{position:absolute;top:0;left:0;height:100%;backface-visibility:hidden}
+.book .f{width:100%;background:url(htm-cover.jpg) center/cover;transform:translateZ(30px);box-shadow:0 0 40px rgba(18,56,255,.6)}
+.book .b{width:100%;background:#0A0A0A;transform:rotateY(180deg) translateZ(30px);border:6px solid #2B1F5C}
+.book .sp{width:60px;left:-30px;background:#111;transform:rotateY(-90deg);border:4px solid #2B1F5C}
+.endc .dec{color:var(--e)}
+.endc{font:22px/2 "Press Start 2P",monospace;text-align:center}.endc b{color:var(--g);font-weight:400}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Animated Sagittarius pixel print"></canvas>
+<div class="ctl"><button id="bPrint" aria-pressed="false">PRINT ONLY</button><button id="bPause" aria-pressed="false">PAUSE</button></div>
+<div class="ui" id="ui">
+ <div class="win top lab"><span>THE ZODIAC</span><span><b>♐&#xFE0E; SAGITTARIUS</b> · 240°–270°</span><span><i>LV 9</i> · FIRE · MUTABLE</span></div>
+ <div class="mid" id="mid">
+  <div class="win card scene" data-s="title">
+   <h1>SAGITTARIUS</h1>
+   <div class="row"><span>RULER</span><span>♃&#xFE0E; JUPITER · THU</span></div>
+   <div class="row"><span>PLANET TONE</span><span>183.58 HZ · F#</span></div>
+   <div class="row"><span>SIGN NOTE</span><span>G#</span></div>
+   <div class="row"><span>FIRE</span><span>TRINE △</span></div><div class="bar e"><i style="width:75%"></i></div>
+   <div class="row"><span>AIM</span><span>MAX</span></div><div class="bar"><i style="width:100%"></i></div>
+   <div class="row"><span>LUCK · ♃ SQUARE</span><span>4×4 = 34</span></div><div class="bar p"><i style="width:88%"></i></div>
+   <div class="row"><span>ITEM</span><span>OAK · ACORN</span></div>
+   <div class="row"><span>BODY</span><span>HIPS · THIGHS</span></div>
+  </div>
+  <div class="win scene" data-s="codex" id="codexwin">
+   <div class="lab"><b>CODEX</b> · THE ARCHER'S NUMBERS</div>
+   <div class="codex">
+    <div><canvas id="wheel" width="96" height="96"></canvas><div class="cap"><b>240°–270°</b> · DECANS ☿&#xFE0E; ☽&#xFE0E; ♄&#xFE0E; · FIRE TRINE</div></div>
+    <div><canvas id="tet" width="96" height="96"></canvas><div class="cap"><b>TETRAHEDRON</b> · FIRE · KEPLER: BETWEEN ♃&#xFE0E; AND ♂&#xFE0E;</div></div>
+    <div><div class="tile"><span class="z">50</span><span class="sym">Sn</span><span class="nm">TIN · 118.71<br>METAL OF JUPITER</span></div></div>
+    <div><canvas id="scope" width="96" height="96"></canvas><div class="cap"><b>183.58 HZ</b> ♃&#xFE0E; · DECANS 141.27 · 210.42 · 147.85</div></div>
+   </div>
+  </div>
+  <div class="win menuwin"><ul class="menu" id="menu" role="listbox" aria-label="Episodes"></ul></div>
+  <div class="win scene big" data-s="title" id="titleTxt"></div>
+  <div class="win scene bump" data-s="bump" id="bumpTxt"></div>
+  <div class="win scene promo" data-s="promo1"><div class="ph">NEW · INTERACTIVE</div><div class="pt">THE ZODIAC</div><div class="g12"><span class="">♈&#xFE0E;</span><span class="">♉&#xFE0E;</span><span class="">♊&#xFE0E;</span><span class="">♋&#xFE0E;</span><span class="">♌&#xFE0E;</span><span class="">♍&#xFE0E;</span><span class="">♎&#xFE0E;</span><span class="">♏&#xFE0E;</span><span class="on">♐&#xFE0E;</span><span class="nx">♑&#xFE0E;</span><span class="">♒&#xFE0E;</span><span class="">♓&#xFE0E;</span></div><div class="pd">Myth, stars, planets, codes and decans for every sign. Unlocks season by season.</div><div class="pu">CHOOSEYOURDESTINY.US/PAGES/ZODIAC</div></div>
+  <div class="win scene promo" data-s="promo2"><div class="ph">NEW · WALLPAPERS</div><div class="pt">SAGITTARIUS</div><div class="phone"><img src="wall-phone.png" alt="Sagittarius pixel wallpaper"></div><div class="pu">PHONE + DESKTOP · CHOOSEYOURDESTINY.US</div></div>
+  <div class="win scene promo" data-s="promo3"><div class="ph">THE BOOK</div><div class="pt" style="font-size:40px">HACK THE MATRIX 2026</div><div class="stage"><div class="book" id="book"><div class="f"></div><div class="b"></div><div class="sp"></div></div></div><div class="pu">THE METAPHYSICAL DAYPLANNER · CHOOSEYOURDESTINY.US</div></div>
+  <div class="win scene endc" data-s="end" id="endTxt"></div>
+ </div>
+ <div class="win dlg scene" data-s="title codex myth" id="dlg" tabindex="0" aria-live="polite"><span class="who" id="who">EP 1 · MYTH</span><div id="txt"></div><div class="src" id="src"></div><span class="nx">▼</span></div>
+</div>
+<script>
+/* ==== EPISODE CONFIG (edit this block for each new episode) ==== */
+window.EPV={
+ "titleHTML": "EP 18<br>SOUND",
+ "titleWho": "THE ZODIAC · SAGITTARIUS",
+ "titleLine": "The Zodiac. Sagittarius. Episode eighteen: Sound.",
+ "tag": "EP 18 · CODES",
+ "pages": [
+  "Cousto: Jupiter’s year, raised by octaves until it’s audible. 183.58 Hz ≈ F#.",
+  "That tone runs under every episode.",
+  "Paul Foster Case: a note for every sign. Sagittarius: G#.",
+  "Solfeggio isn’t tied to signs in old sources. Our New Moon in Sagittarius release: 396 Hz."
+ ],
+ "pageOf": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "src": "COUSTO, THE COSMIC OCTAVE · CASE, B.O.T.A. COLOR-SOUND SCALE",
+ "art": "scope",
+ "artData": {},
+ "bump": [
+  "LISTEN UNDER THE MUSIC.",
+  "JUPITER IS HUMMING."
+ ],
+ "endHTML": "<span class=dec>NOW · DECAN III · ♄&#xFE0E; SATURN · DEC 12–21</span><br><br>SOURCES<br>COUSTO · THE COSMIC OCTAVE<br>CASE · B.O.T.A. COLOR-SOUND<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>TOMORROW · LEGEND · BEETHOVEN</b>",
+ "promos": [
+  "promo2"
+ ]
+};
+</script>
+<script>
+{
+const Q=new URLSearchParams(location.search),VID=Q.has('video');
+if(VID)document.body.classList.add('vid');
+const C={'.':null,X:'#9D7BFF',D:'#2B1F5C',G:'#FFC94D',E:'#FF6A3D',L:'#F4F2FA',R:'#FF2E4D'};
+const S={
+glyph:["......XXXXXX","..........XX",".........X.X","........X..X",".......X...X","..X...X.....","...X.X......","....X.......","...X.X......","..X...X.....",".X..........","X..........."],
+bow:[".XX.........","X..X........","X...X.......","X....L...G..","X.....L..GG.","XGGGGGGGGGGG","X.....L..GG.","X....L...G..","X...X.......","X..X........",".XX........."],
+flame:["....E.....","....EE....","...EEE..E.","...EEEE.E.","..EEEEEEE.","..EEGGEEE.",".EEEGGGEEE",".EEGGGGGEE",".EEGGLGGEE","..EGGLLGE.","..EEGGGEE.","...EEEEE.."],
+jup:[".GGG......","G...G.....","....G..G..","...G...G..","..G....G..","GGGGGGGGGG",".......G..",".......G..",".......G..",".......G.."],
+leaf:["....GGG....","...GGDGG...",".GG.GDG.GG.","GGGGGDGGGGG",".GGGGDGGGG.","...GGDGG...",".GGGGDGGGG.","GGGGGDGGGGG",".GGGGDGGGG.","...GGDGG...","..GGGDGGG..","..GGGDGGG..","...GGDGG...",".....D.....",".....D....."],
+acorn:["...DD...",".EEEEEE.","EEEEEEEE","EDEDEDEE",".GGGGGG.",".GGGGGG.",".GGGLGG.","..GGGG..","...GG..."],
+centaur:["..........XX....","..........XX..G.","...........X...G","..........XXXXXG","...........X...G","...........X..G.","X..........X....",".XXXXXXXXXXX....","XXXXXXXXXXXX....","XXXXXXXXXXXX....","..XXXXXXXXXX....","..X.X....X.X....","..X.X....X.X....",".XX.XX..XX.XX..."],
+tet:["....X....","...X.X...","..X...X..",".X.....X.","XXXXXXXXX"],
+star:[".L.","LLL",".L."],
+antares:["..R..",".RRR.","RRLRR",".RRR.","..R.."]
+};
+const NUMS=['IX','9','4','34','240°','183.58','Sn50','G#'];
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+const PX=VID?4:3;let W=0,H=0,T=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!VID,last=0,scene='codex';
+function spr(ctx,n,x,y,alt,sc){sc=sc||1;const g=S[n];for(let r=0;r<g.length;r++)for(let c=0;c<g[r].length;c++){let k=g[r][c];if(alt&&n==='flame')k=k==='E'?'G':k==='G'?'E':k;const col=C[k];if(col){ctx.fillStyle=col;ctx.fillRect(Math.round(x+c*sc),Math.round(y+r*sc),sc,sc)}}}
+function size(){W=Math.ceil(cv.clientWidth/PX);H=Math.ceil(cv.clientHeight/PX);cv.width=W;cv.height=H;cx.imageSmoothingEnabled=false;draw()}
+const TILE=64,CELLS=[['glyph',4,6],['flame',36,4],['leaf',22,30],['centaur',44,34],['bow',6,44],['jup',28,52],['acorn',52,14],['tet',52,2],['star',18,20],['star',58,58],['num',40,26]];
+function print(dim){
+ cx.fillStyle='#0A071C';cx.fillRect(0,0,W,H);const off=(T*6)%TILE;
+ cx.font='8px "Press Start 2P", monospace';cx.textBaseline='top';cx.globalAlpha=dim?0.35:1;
+ for(let ty=-1;ty<=Math.ceil(H/TILE)+1;ty++)for(let tx=-1;tx<=Math.ceil(W/TILE)+1;tx++){
+  const ox=tx*TILE+off,oy=ty*TILE-off,seed=((tx*7+ty*13)%7+7)%7;
+  cx.fillStyle='#120D2E';for(let i=0;i<TILE;i+=2)cx.fillRect(ox+i,oy+TILE-1-i,2,1);
+  for(const [n,x,y] of CELLS){
+   if(n==='star'){if(((Math.floor(T*2)+seed+x)%4)===0)continue;spr(cx,'star',ox+x,oy+y);continue}
+   if(n==='num'){cx.fillStyle='#FF6A3D';cx.fillText(NUMS[(seed+tx+ty+80)%NUMS.length],ox+x,oy+y);continue}
+   spr(cx,n,ox+x,oy+y+(n==='centaur'?Math.round(Math.sin(T*3+seed)):0),n==='flame'&&Math.floor(T*4+seed)%2);
+  }}
+ cx.globalAlpha=1;
+}
+function mythScene(p){ // p 0..1: centaur draws, arrow flies to Antares
+ const sc=Math.max(2,Math.floor(Math.min(W,H)/22));const cxp=Math.round(W*0.06),cyp=Math.round(H*0.40);
+ spr(cx,'centaur',cxp,cyp+Math.round(Math.sin(T*2)),false,sc);
+ const tx=Math.round(W*0.78),ty=Math.round(H*0.16);spr(cx,'antares',tx,ty,false,sc);
+ if(Math.floor(T*3)%2){cx.fillStyle='#FF2E4D';cx.globalAlpha=.25;cx.fillRect(tx-sc*2,ty-sc*2,sc*9,sc*9);cx.globalAlpha=1}
+ const sx=cxp+15*sc,sy=cyp+3*sc,q=Math.min(1,Math.max(0,(p-0.35)/0.5));
+ const ax=sx+(tx+2*sc-sx)*q,ay=sy+(ty+2*sc-sy)*q;cx.fillStyle='#FFC94D';
+ const dl=Math.hypot(tx-sx,ty-sy),ux=(tx-sx)/dl,uy=(ty-sy)/dl;if(q<1){for(let i=0;i<10;i++){cx.fillStyle=i<2?'#F4F2FA':i>7?'#FF6A3D':'#FFC94D';cx.fillRect(Math.round(ax-ux*i*sc*0.7),Math.round(ay-uy*i*sc*0.7),Math.ceil(sc*0.7),Math.ceil(sc*0.7))}}
+}
+function tinScene(p){ // big periodic tile, Jupiter glyph, crackle sparks (the tin cry)
+ const sc=Math.max(2,Math.floor(Math.min(W,H)/22));const tw=22*sc/2,th=25*sc/2;const x0=Math.round(W*0.5-tw/2),y0=Math.round(H*0.27-th/2)+Math.round(Math.sin(T*2)*sc/2);
+ cx.fillStyle='#2B1F5C';cx.fillRect(x0-sc,y0-sc,tw+2*sc,th+2*sc);cx.fillStyle='#0A071C';cx.fillRect(x0,y0,tw,th);
+ cx.fillStyle='#9D7BFF';cx.fillRect(x0,y0,tw,sc);cx.fillRect(x0,y0+th-sc,tw,sc);cx.fillRect(x0,y0,sc,th);cx.fillRect(x0+tw-sc,y0,sc,th);
+ cx.textBaseline='top';cx.textAlign='left';cx.fillStyle='#FF6A3D';cx.font=(sc*2)+'px "Press Start 2P", monospace';cx.fillText('50',x0+sc*2,y0+sc*2);
+ cx.fillStyle='#F4F2FA';cx.font=(sc*6)+'px "Press Start 2P", monospace';cx.textAlign='center';cx.fillText('Sn',x0+tw/2,y0+th*0.32);
+ cx.fillStyle='#FFC94D';cx.font=Math.max(6,Math.round(sc*1.3))+'px "Press Start 2P", monospace';cx.fillText('TIN',x0+tw/2,y0+th*0.68);cx.fillText('118.71',x0+tw/2,y0+th*0.80);cx.textAlign='left';
+ spr(cx,'jup',Math.round(W*0.5-5*sc*0.7),Math.round(y0+th+sc*3),false,Math.max(2,Math.round(sc*0.7)));
+ if(p>0.45){for(let i=0;i<14;i++){const a=i*2.4+Math.floor(T*6),r=(tw*0.55)+((T*60+i*13)%(sc*10));if(Math.floor(T*8+i)%3===0)continue;cx.fillStyle=i%2?'#F4F2FA':'#FFC94D';cx.fillRect(Math.round(x0+tw/2+Math.cos(a)*r),Math.round(y0+th/2+Math.sin(a)*r*0.8),sc,sc)}}
+}
+/* ---- The Zodiac art scenes (shared). Each takes p 0..1 through the main scene; window._page is the text page. ---- */
+S.bust=["....XXXX....","...XXXXXX...","...XXXXXX...","...XXXXXX...","....XXXX....",".....XX.....","..XXXXXXXX..",".XXXXXXXXXX.","XXXXXXXXXXXX","XXXXXXXXXXXX"];
+S.figure=["...XX...","...XX...","..XXXX..",".XXXXXX.","X.XXXX.X","X.XXXX.X","..XXXX..","..HHHH..","..HH.HH.","..HH.HH.","..HH.HH.","..X...X.","..X...X.",".XX...XX"];
+C.H='#FFC94D';C.B='#3FD6C8';C.P='#9D5CFF';C.N='#7BD66B';C.S='#3B6BFF';
+const AD=()=>((window.EPV||{}).artData||{}),PG=()=>window._page||0;
+function zt(str,x,y,size,col,align){str=String(str).replace(/([\u2648-\u2653\u2609\u263D\u2643\u2644\u2642\u263F])/g,'$1\uFE0E');cx.fillStyle=col;cx.font=Math.round(size)+'px "Press Start 2P", monospace';cx.textAlign=align||'center';cx.textBaseline='top';cx.fillText(str,x,y);cx.textAlign='left'}
+function zsc(){return Math.max(2,Math.floor(Math.min(W,H)/22))}
+function zbox(x,y,w,h,edge,fill){cx.fillStyle=edge;cx.fillRect(x-2,y-2,w+4,h+4);cx.fillStyle=fill||'#0A071C';cx.fillRect(x,y,w,h)}
+function zline(x0,y0,x1,y1,c,w){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))|0;cx.fillStyle=c;for(let i=0;i<=n;i++)cx.fillRect(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),w||1,w||1)}
+function sparks(x,y,r,n,sc){for(let i=0;i<n;i++){if(Math.floor(T*6+i)%3===0)continue;const a=i*2.39+T*0.6,rr=r*(0.6+0.4*((i*37)%10)/10);cx.fillStyle=i%2?'#F4F2FA':'#FFC94D';cx.fillRect(Math.round(x+Math.cos(a)*rr),Math.round(y+Math.sin(a)*rr),sc,sc)}}
+
+function quotesScene(p){const d=AD(),k=Math.min(PG(),(d.names||['']).length-1),sc=zsc();
+ const q=["XX.XX","XX.XX",".X..X","X..X."];for(const [ox,flip] of [[W*0.14,0],[W*0.66,1]])for(let r=0;r<4;r++)for(let c=0;c<5;c++)if(q[flip?3-r:r][c]==='X'){cx.fillStyle='#FFC94D';cx.fillRect(Math.round(ox+c*sc*1.6),Math.round(H*0.10+r*sc*1.6+(flip?sc*2:0)),Math.ceil(sc*1.6),Math.ceil(sc*1.6))}
+ const by=Math.round(H*0.30);zbox(Math.round(W*0.10),by,Math.round(W*0.80),Math.round(sc*7),'#9D7BFF');
+ zt((d.names||[''])[k],W/2,by+sc*1.6,sc*1.25,'#F4F2FA');zt('☉ ♐ · '+((d.dates||[''])[k]),W/2,by+sc*4.2,sc*0.9,'#FFC94D');sparks(W/2,H*0.62,W*0.25,10,Math.max(2,sc/3))}
+
+function tetraScene(p){const sc=zsc(),cx0=W/2,cy0=H*0.30,R=W*0.30;const V=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],ay=T*0.8,ax=T*0.5;
+ const P=V.map(([x,y,z])=>{let X=x*Math.cos(ay)+z*Math.sin(ay),Z=-x*Math.sin(ay)+z*Math.cos(ay);let Y=y*Math.cos(ax)-Z*Math.sin(ax);Z=y*Math.sin(ax)+Z*Math.cos(ax);const s=R/(3.2-Z)*1.9;return[cx0+X*s,cy0+Y*s]});
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)zline(...P[i],...P[j],'#FF6A3D',Math.max(2,sc/4));P.forEach(q=>{cx.fillStyle='#FFC94D';cx.fillRect(q[0]-sc/2,q[1]-sc/2,sc,sc)});
+ for(let i=0;i<4;i++)spr(cx,'flame',Math.round(W*0.08+i*W*0.23),Math.round(H*0.56),Math.floor(T*4+i)%2,Math.max(2,Math.round(sc*0.45)));
+ const k=PG();zt(['FIRE · MUTABLE','PLATO: FIRE = 🜂 TETRAHEDRON','KEPLER 1596: ♂ ▲ ♃'][Math.min(k,2)].replace('🜂 ',''),W/2,H*0.49,sc*0.75,'#F4F2FA')}
+
+function legendScene(p){const d=AD(),sc=zsc(),fw=Math.round(W*0.56),fh=Math.round(H*0.36),x=Math.round(W/2-fw/2),y=Math.round(H*0.10);
+ zbox(x,y,fw,fh,'#FFC94D','#2B1F5C');cx.fillStyle='#0A071C';cx.fillRect(x+sc,y+sc,fw-2*sc,fh-2*sc);
+ spr(cx,'bust',Math.round(W/2-6*sc*0.9),Math.round(y+fh-10*sc*0.9-sc),false,Math.round(sc*0.9));sparks(W/2,y+fh*0.3,fw*0.45,8,Math.max(2,sc/3));
+ const py=y+fh+sc*2;zbox(Math.round(W*0.10),py,Math.round(W*0.80),sc*7,'#9D7BFF');
+ zt(d.name||'',W/2,py+sc*1.4,sc*1.25,'#F4F2FA');zt('☉ ♐ · '+(d.born||''),W/2,py+sc*3.6,sc*0.85,'#FFC94D');zt(d.sub||'',W/2,py+sc*5.2,sc*0.7,'#FF6A3D')}
+
+function chironScene(p){const sc=zsc();spr(cx,'centaur',Math.round(W*0.22),Math.round(H*0.20)+Math.round(Math.sin(T*2)),false,Math.round(sc*0.85));
+ for(let i=0;i<5;i++)spr(cx,i%2?'acorn':'leaf',Math.round(W*0.08+i*W*0.19),Math.round(H*0.60+Math.sin(T*1.5+i)*sc),false,Math.max(2,Math.round(sc*0.35)));
+ const k=PG();if(k>=1){cx.fillStyle='#FF2E4D';cx.globalAlpha=0.5+0.5*Math.sin(T*6);cx.fillRect(Math.round(W*0.22+5*sc),Math.round(H*0.20+7*sc),sc*2,sc*2);cx.globalAlpha=1}
+ if(k>=2)for(let i=0;i<9;i++){const a=i*0.7+T*0.4;spr(cx,'star',Math.round(W*0.5+Math.cos(a)*W*0.36),Math.round(H*0.30+Math.sin(a)*H*0.16),false,Math.max(2,Math.round(sc*0.6)))}
+ zt('CHIRON',W/2,H*0.53,sc*1.3,'#FFC94D')}
+
+function bodyScene(p){const sc=Math.round(zsc()*1.3),fx=Math.round(W/2-4*sc),fy=Math.round(H*0.10);const pulse=Math.floor(T*3)%2;
+ const g=S.figure;for(let r=0;r<g.length;r++)for(let c=0;c<g[r].length;c++){const k=g[r][c];if(k==='.')continue;cx.fillStyle=k==='H'?(pulse?'#FFC94D':'#FF6A3D'):'#9D7BFF';cx.fillRect(fx+c*sc,fy+r*sc,sc,sc)}
+ const s=zsc();zt('♈ HEAD',fx-s*2,fy+s,s*0.7,'#F4F2FA','right');zt('♐ HIPS · THIGHS',W/2,fy+14.5*sc,s*0.8,'#FFC94D');zt('♓ FEET',fx-s*2,fy+13*sc,s*0.7,'#F4F2FA','right')}
+
+function skyScene(p){const d=AD(),sc=zsc(),bx=W*0.06,by=H*0.06,bw=W*0.88,bh=H*0.48;zbox(Math.round(bx),Math.round(by),Math.round(bw),Math.round(bh),'#2B1F5C','#05031A');
+ const P=(d.stars||[]).map(s=>[bx+s[0]*bw,by+s[1]*bh,s[2]||'',s[3]||0]);const k=PG();
+ if(d.milky){for(let i=0;i<60;i++){const t=i/60,x=bx+bw*(0.15+0.7*t)+Math.sin(i*1.7)*bw*0.06,y=by+bh*(0.95-0.9*t)+Math.cos(i*2.3)*bh*0.05;cx.fillStyle=i%3?'#2B1F5C':'#3B2F7A';cx.fillRect(Math.round(x),Math.round(y),sc,sc)}}
+ (d.lines||[]).forEach(([a,b])=>{if(P[a]&&P[b])zline(P[a][0],P[a][1],P[b][0],P[b][1],'#3B2F7A',Math.max(1,sc/4))});
+ (d.neb||[]).forEach(n=>{const x=bx+n[0]*bw,y=by+n[1]*bh;const show=(n[3]===undefined)||k>=n[3];if(!show)return;for(let i=0;i<14;i++){const a=i*0.9+T*0.3,r=sc*(1+(i%4));cx.fillStyle=n[2];cx.globalAlpha=0.35;cx.fillRect(Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*r*0.7),sc,sc)}cx.globalAlpha=1;zt(n[4]||'',x,y+sc*3,sc*0.6,'#F4F2FA')});
+ if(d.gc&&k>=d.gc[2]){const x=bx+d.gc[0]*bw,y=by+d.gc[1]*bh,r=sc*(1+0.4*Math.sin(T*3));cx.fillStyle='#FFC94D';cx.globalAlpha=0.35;cx.fillRect(Math.round(x-r*1.5),Math.round(y-r*1.5),Math.round(r*3),Math.round(r*3));cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(Math.round(x-sc),Math.round(y-sc),sc*2,sc*2);zt('SGR A*',x,y+sc*3,sc*0.6,'#FFC94D')}
+ P.forEach((s,i)=>{const lit=s[3]===k||s[3]==='all';const tw=Math.floor(T*2+i)%5===0;cx.fillStyle=lit?'#FFC94D':(tw?'#9D7BFF':'#F4F2FA');const z=lit?sc*1.5:sc;cx.fillRect(Math.round(s[0]-z/2),Math.round(s[1]-z/2),Math.round(z),Math.round(z));if(lit&&s[2])zt(s[2],s[0],s[1]+sc*1.4,sc*0.6,'#FFC94D')});
+ if(d.title)zt(d.title,W/2,by+bh+sc*1.5,sc*0.8,'#F4F2FA')}
+
+function gemScene(p){const d=AD(),sc=zsc(),k=PG();let col;if(d.cycle){col=d.cycle[Math.floor(T*0.8)%d.cycle.length]}else col=(d.colors||['#FFC94D'])[Math.min(k,(d.colors||[1]).length-1)];
+ const cx0=W/2,cy0=H*0.26,w=W*0.30,h=H*0.16,top=[[cx0-w*0.6,cy0-h*0.35],[cx0-w*0.25,cy0-h*0.75],[cx0+w*0.25,cy0-h*0.75],[cx0+w*0.6,cy0-h*0.35]],bot=[cx0,cy0+h];
+ cx.fillStyle=col;for(let y=Math.round(cy0-h*0.75);y<cy0+h;y+=1){let half;if(y<cy0-h*0.35){const t=(y-(cy0-h*0.75))/(h*0.4);half=w*(0.25+0.35*t)}else{const t=(y-(cy0-h*0.35))/(h*1.35);half=w*0.6*(1-t)}cx.fillRect(Math.round(cx0-half),y,Math.round(half*2),1)}
+ zline(...top[0],...top[3],'#0A071C',2);[[0],[1],[2],[3]].forEach(([i])=>zline(...top[i],...bot,'#0A071C',1));zline(...top[1],cx0,cy0-h*0.35,'#0A071C',1);zline(...top[2],cx0,cy0-h*0.35,'#0A071C',1);
+ const sx=cx0-w+((T*60)%(w*2.4));cx.fillStyle='#FFFFFF';cx.globalAlpha=0.5;cx.fillRect(Math.round(sx),Math.round(cy0-h*0.7),sc,Math.round(h*1.5));cx.globalAlpha=1;sparks(cx0,cy0,w*0.9,10,Math.max(2,sc/3));
+ zt((d.labels||[''])[Math.min(k,(d.labels||[1]).length-1)],W/2,cy0+h+sc*3,sc*1.1,'#F4F2FA')}
+
+function decansScene(p){const d=AD(),sc=zsc(),k=PG(),cw=Math.round(W*0.27),ch=Math.round(H*0.36),gap=Math.round(W*0.035),x0=Math.round(W/2-(cw*3+gap*2)/2),y0=Math.round(H*0.10);
+ (d.cards||[]).forEach((c,i)=>{const on=(k===i+1)||(k===0);const x=x0+i*(cw+gap),bob=on&&k?Math.round(Math.sin(T*3)*sc/2):0;zbox(x,y0+bob,cw,ch,on?'#FFC94D':'#2B1F5C');
+  zt(c[0],x+cw/2,y0+bob+sc,sc*0.8,on?'#FFC94D':'#9D7BFF');zt(c[1],x+cw/2,y0+bob+ch*0.25,sc*2.2,'#F4F2FA');
+  const n=c[2];for(let j=0;j<n;j++){const cx1=x+cw*0.2+(j%5)*cw*0.15,cy1=y0+bob+ch*0.55+Math.floor(j/5)*sc*3;cx.fillStyle='#FF6A3D';cx.fillRect(Math.round(cx1),Math.round(cy1),Math.max(2,sc/3),sc*2)}
+  zt(c[3],x+cw/2,y0+bob+ch*0.43,sc*0.6,'#F4F2FA')})}
+
+function squareScene(p){const sc=zsc(),M=[[4,14,15,1],[9,7,6,12],[5,11,10,8],[16,2,3,13]],cell=Math.round(W*0.17),x0=Math.round(W/2-cell*2),y0=Math.round(H*0.08);
+ const lines=[];for(let i=0;i<4;i++){lines.push(M[i].map((_,j)=>[i,j]));lines.push(M.map((_,j)=>[j,i]))}lines.push([0,1,2,3].map(i=>[i,i]));lines.push([0,1,2,3].map(i=>[i,3-i]));
+ const L=lines[Math.floor(T*1.2)%lines.length],lit=new Set(L.map(a=>a.join()));
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){const on=lit.has(i+','+j);zbox(x0+j*cell+2,y0+i*cell+2,cell-4,cell-4,on?'#FFC94D':'#2B1F5C',on?'#2B1F5C':'#0A071C');zt(String(M[i][j]),x0+j*cell+cell/2,y0+i*cell+cell*0.33,sc*1.1,on?'#FFC94D':'#F4F2FA')}
+ zt('= 34',W/2,y0+cell*4+sc*1.5,sc*1.6,'#FFC94D');spr(cx,'jup',Math.round(W*0.06),Math.round(y0+cell*4+sc),false,Math.max(2,Math.round(sc*0.5)))}
+
+function herbsScene(p){const d=AD(),sc=zsc(),labs=d.labels||[],cw=W*0.42,chh=H*0.2;
+ labs.forEach((l,i)=>{const x=Math.round(W*0.06+(i%2)*(cw+W*0.04)),y=Math.round(H*0.06+Math.floor(i/2)*(chh+H*0.03)),on=Math.floor(T*0.7)%labs.length===i;zbox(x,y,Math.round(cw),Math.round(chh),on?'#FFC94D':'#2B1F5C');
+  spr(cx,l==='OAK'?'acorn':'leaf',Math.round(x+cw/2-5*sc*0.35),Math.round(y+sc*0.8+(on?Math.sin(T*4)*sc/3:0)),false,Math.max(2,Math.round(sc*0.35)));zt(l,x+cw/2,y+chh-sc*1.6,sc*0.65,on?'#FFC94D':'#F4F2FA')});
+ spr(cx,'jup',Math.round(W/2-5*sc*0.5),Math.round(H*0.53),false,Math.max(2,Math.round(sc*0.5)))}
+
+function planetScene(p){const sc=zsc(),cx0=W/2,cy0=H*0.27,R=Math.round(W*0.22);
+ for(let y=-R;y<=R;y++){const hw=Math.round(Math.sqrt(R*R-y*y)),band=Math.floor((y+R)/(R/4.5))%3;cx.fillStyle=band===0?'#FFC94D':band===1?'#FF6A3D':'#F4F2FA';cx.fillRect(Math.round(cx0-hw),Math.round(cy0+y),hw*2,1)}
+ const sx=((T*14)%(R*2.4))-R*1.2;if(Math.abs(sx)<R*0.8){cx.fillStyle='#FF2E4D';cx.fillRect(Math.round(cx0+sx-sc),Math.round(cy0+R*0.35),sc*2,Math.round(sc*1.3))}
+ const RR=W*0.42;for(let i=0;i<12;i++){const a=(-90+i*30)*Math.PI/180;cx.fillStyle=i===8?'#FFC94D':'#2B1F5C';cx.fillRect(Math.round(cx0+Math.cos(a)*RR-sc/2),Math.round(cy0+Math.sin(a)*RR*0.9-sc/2),sc,sc)}
+ const a=(-90+((T*8)%360))*Math.PI/180;spr(cx,'jup',Math.round(cx0+Math.cos(a)*RR-sc),Math.round(cy0+Math.sin(a)*RR*0.9-sc),false,Math.max(2,Math.round(sc*0.3)));
+ for(let i=0;i<4;i++){const m=T*(1.5-i*0.3)+i*1.6;cx.fillStyle='#F4F2FA';cx.fillRect(Math.round(cx0+Math.cos(m)*(R+sc*(2+i*1.4))),Math.round(cy0+Math.sin(m)*sc),Math.max(2,sc/2),Math.max(2,sc/2))}
+ zt('11.86 YEARS · 1 SIGN / YEAR',W/2,cy0+RR*0.9+sc*2,sc*0.7,'#F4F2FA')}
+
+function scopeScene(p){const sc=zsc(),bx=Math.round(W*0.06),by=Math.round(H*0.08),bw=Math.round(W*0.88),bh=Math.round(H*0.38);zbox(bx,by,bw,bh,'#2B1F5C','#05031A');
+ for(let x=bx;x<bx+bw;x+=sc*2)for(let y=by;y<by+bh;y+=sc*2){cx.fillStyle='#1A1240';cx.fillRect(x,y,1,1)}
+ let prev=null;for(let x=0;x<bw;x++){const y=by+bh/2-bh*0.32*Math.sin(x/bw*2*Math.PI*1.8358+T*2)-bh*0.06*Math.sin(x/bw*2*Math.PI*5+T*3);if(prev!==null)zline(bx+x-1,prev,bx+x,y,'#9D7BFF',Math.max(2,sc/4));prev=y}
+ zt('183.58 HZ · F#',W/2,by+bh+sc*1.5,sc*1.1,'#FFC94D');zt('♐ SIGN NOTE · G#',W/2,by+bh+sc*4,sc*0.8,'#F4F2FA');if(PG()>=3)zt('SOLFEGGIO · 396 HZ',W/2,by+bh+sc*6,sc*0.8,'#FF6A3D')}
+
+function wheelScene(p){const sc=zsc(),cx0=W/2,cy0=H*0.30,R1=W*0.34,R2=W*0.42;const reach=240+Math.min(30,p*45);
+ for(let d=0;d<360;d+=0.5){const a=(180-d)*Math.PI/180;const lit=d>=240&&d<reach;for(let r=R1;r<=R2;r+=1){cx.fillStyle=lit?(d<250?'#9D7BFF':d<260?'#F4F2FA':'#FFC94D'):(Math.abs(d%30)<0.6?'#F4F2FA':'#2B1F5C');cx.fillRect(Math.round(cx0+r*Math.cos(a)),Math.round(cy0-r*Math.sin(a)),1,1)}}
+ const g=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];for(let i=0;i<12;i++){const a=(180-(i*30+15))*Math.PI/180;zt(g[i],cx0+(R1-sc*2.2)*Math.cos(a),cy0-(R1-sc*2.2)*Math.sin(a)-sc*0.6,sc*1.1,i===8?'#FFC94D':i===9&&p>0.6?'#F4F2FA':'#3B2F7A')}
+ zt(Math.floor(reach)+'°',cx0,cy0-sc,sc*1.6,'#FFC94D');if(p>0.6)zt('SOLSTICE',cx0,cy0+sc*1.4,sc*0.8,'#F4F2FA')}
+
+const ART_ALL={archer:mythScene,tin:(typeof tinScene!=='undefined'?tinScene:mythScene),quotes:quotesScene,tetra:tetraScene,legend:legendScene,chiron:chironScene,body:bodyScene,sky:skyScene,gem:gemScene,decans:decansScene,square:squareScene,herbs:herbsScene,planet:planetScene,scope:scopeScene,wheel:wheelScene};
+
+function draw(){
+ if(VID&&scene==='myth'){print(true);(ART_ALL[(window.EPV||{}).art]||mythScene)((T-(window._segStart||0))/(window._segDur||30))}else print(false);
+ if(!VID){const ax=((T*40)%(W+80))-40,ay=H-((T*40)%(W+80))*H/(W+80);cx.fillStyle='#FFC94D';for(let i=0;i<10;i++)cx.fillRect(ax-i,ay+i,1,1)}
+ codex();
+}
+/* ---- codex mini-canvases ---- */
+const wh=document.getElementById('wheel').getContext('2d'),te=document.getElementById('tet').getContext('2d'),sp=document.getElementById('scope').getContext('2d');
+function px(ctx,x,y,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),1,1)}
+function line(ctx,x0,y0,x1,y1,c){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))|0;for(let i=0;i<=n;i++)px(ctx,x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,c)}
+function codex(){
+ // wheel: 12 segments, Sagittarius 240-270 lit, decans, fire trine
+ wh.fillStyle='#07051A';wh.fillRect(0,0,96,96);const cx0=48,cy0=48;
+ for(let d=0;d<360;d+=1){const a=(180-d)*Math.PI/180;const lit=d>=240&&d<270,dec=lit&&(d===250||d===260);
+  for(let r=34;r<=42;r++)px(wh,cx0+r*Math.cos(a),cy0-r*Math.sin(a),dec?'#0A071C':lit?(d<250?'#9D7BFF':d<260?'#F4F2FA':'#FFC94D'):(d%30===0?'#F4F2FA':'#2B1F5C'))}
+ const fire=[0,120,240].map(d=>{const a=(180-d-15)*Math.PI/180;return[cx0+30*Math.cos(a),cy0-30*Math.sin(a)]});
+ for(let i=0;i<3;i++)line(wh,...fire[i],...fire[(i+1)%3],'#FF6A3D');
+ const sweep=(T*20)%360,a=(180-sweep)*Math.PI/180;line(wh,cx0,cy0,cx0+44*Math.cos(a),cy0-44*Math.sin(a),'#3B2F7A');
+ spr(wh,'glyph',cx0-6,cy0-6);
+ // tetrahedron, rotating wireframe
+ te.fillStyle='#07051A';te.fillRect(0,0,96,96);const V=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];const ay2=T*0.8,ax2=T*0.5;
+ const P=V.map(([x,y,z])=>{let X=x*Math.cos(ay2)+z*Math.sin(ay2),Z=-x*Math.sin(ay2)+z*Math.cos(ay2);let Y=y*Math.cos(ax2)-Z*Math.sin(ax2);Z=y*Math.sin(ax2)+Z*Math.cos(ax2);const s=26/(3.2-Z)*2.2;return[48+X*s,48+Y*s]});
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)line(te,...P[i],...P[j],'#FF6A3D');P.forEach(p=>{te.fillStyle='#FFC94D';te.fillRect(p[0]-1,p[1]-1,3,3)});
+ // scope: Jupiter wave + decan ripples (slowed for the eye)
+ sp.fillStyle='#07051A';sp.fillRect(0,0,96,96);for(let x=0;x<96;x+=8)for(let y=0;y<96;y+=8)px(sp,x,y,'#2B1F5C');
+ let prev=null;for(let x=0;x<96;x++){const y=48-24*Math.sin(x/96*2*Math.PI*1.8358+T*2)-5*Math.sin(x/96*2*Math.PI*4.2+T*3.1);if(prev)line(sp,x-1,prev,x,y,'#9D7BFF');prev=y}
+ sp.fillStyle='#FFC94D';sp.font='7px "Press Start 2P"';sp.fillText('F#',4,10);
+}
+function loop(ms){if(run){T+=Math.min(.05,(ms-last)/1000||0);draw()}last=ms;requestAnimationFrame(loop)}
+new ResizeObserver(size).observe(cv);if(!VID)requestAnimationFrame(loop);
+document.fonts&&document.fonts.ready.then(draw);
+
+/* ---- episode content (shared by page and video) ---- */
+const EP=[
+ {k:'MYTH',t:'EP 1 · MYTH',pages:['A centaur draws his bow, the arrow aimed at the red heart of the Scorpion: the star Antares.','Old writers named him Chiron, the wise centaur who trained heroes. A teacher before he was a hunter.','The Archer doesn’t chase. He aims.'],s:'ALLEN, STAR-NAMES AND THEIR MEANINGS (1899) P.353 · BULFINCH, THE AGE OF FABLE CH.X'},
+ {k:'STARS & CODES',t:'EP 2 · STARS & CODES',pages:['Three stars make the bow: Kaus Borealis, Media and Australis. Nunki takes its name from an old Babylonian star list.','Sagittarius holds 240° to 270° of the wheel, in three faces: Mercury, the Moon, then Saturn.','Fire is the tetrahedron. Jupiter’s metal is tin, Sn 50. Its tone is 183.58 Hz: the F# under this music.'],s:'ALLEN PP.358–359 · PLATO, TIMAEUS · KEPLER, MYSTERIUM COSMOGRAPHICUM (1596) · COUSTO, THE COSMIC OCTAVE (1978)'},
+ {k:'BODY & HERBS',t:'EP 3 · BODY & HERBS',pages:['The old physician-astrologers gave Sagittarius the hips and thighs.','Culpeper filed oak, dandelion, balm and agrimony under Jupiter. History only, not medical advice.'],s:'DÄATH, MEDICAL ASTROLOGY (1907) P.11 · CULPEPER, SEMEIOTICA URANICA (1671) PT IV P.100 · CULPEPER’S HERBAL'},
+ {k:'LEGEND',t:'LEGEND · WILLIAM BLAKE',pages:['William Blake, born November 28, 1757, Sun in Sagittarius: poet, painter, maker of his own mythology.','“The road of excess leads to the palace of wisdom.”'],s:'BLAKE, THE MARRIAGE OF HEAVEN AND HELL (c.1790)'}
+];
+const menu=document.getElementById('menu'),txt=document.getElementById('txt'),who=document.getElementById('who'),src=document.getElementById('src');
+menu.innerHTML=EP.map((e,i)=>`<li role="option" tabindex="0" id="m${i}" aria-selected="${i===0}">${e.k}</li>`).join('');
+let sel=0,pg=0,typer=null;
+function show(i,p){sel=i;pg=p||0;[...menu.children].forEach((li,j)=>li.setAttribute('aria-selected',j===i));const e=EP[i];who.textContent=e.t;src.textContent='SOURCES · '+e.s;clearInterval(typer);
+ const d=e.pages[pg];if(!run){txt.textContent=d;return}let n=0;txt.textContent='';typer=setInterval(()=>{txt.textContent=d.slice(0,++n);if(n>=d.length)clearInterval(typer)},22)}
+function advance(){const e=EP[sel];if(pg+1<e.pages.length)show(sel,pg+1);else show((sel+1)%EP.length,0)}
+if(!VID){
+ menu.addEventListener('click',ev=>{const li=ev.target.closest('li');if(li)show(+li.id.slice(1),0)});
+ document.getElementById('dlg').addEventListener('click',advance);
+ document.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'){show((sel+1)%EP.length,0);ev.preventDefault()}else if(ev.key==='ArrowUp'){show((sel+EP.length-1)%EP.length,0);ev.preventDefault()}else if((ev.key==='Enter'||ev.key===' ')&&document.activeElement.tagName!=='BUTTON'){advance();ev.preventDefault()}});
+ show(0,0);
+ const tog=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on)})};
+ tog('bPrint',on=>document.getElementById('ui').style.display=on?'none':'');
+ tog('bPause',on=>{run=!on;if(!on)show(sel,pg);draw()});
+ if(!run)document.getElementById('bPause').setAttribute('aria-pressed','true');
+}
+/* ---- video timeline: Episode 1, 62 s ---- */
+let TL=[[0,4,'title'],[4,16,'codex'],[16,46,'myth'],[46,53,'bump'],[53,62,'end']];
+window.setTL=function(x){TL=x};
+const CODEX_LINES=['Sagittarius holds 240° to 270° of the zodiac wheel. Fire, mutable, ruled by Jupiter.','Fire’s solid is the tetrahedron. Jupiter’s metal: tin, Sn 50. Its tone: 183.58 Hz, the F# under this music.'];
+function typed(s,t0,t){return s.slice(0,Math.max(0,Math.floor((t-t0)*38)))}
+window.setT=function(t){
+ T=t;const seg=TL.find(s=>t>=s[0]&&t<s[1])||TL[TL.length-1];scene=seg[2];window._segStart=seg[0];window._segDur=seg[1]-seg[0];
+ {const bk=document.getElementById('book');if(bk)bk.style.transform='rotateY('+(-50+(((t-seg[0])*75)%360))+'deg) rotateX(-8deg)'}
+ document.querySelectorAll('.scene').forEach(el=>el.classList.toggle('on',el.dataset.s.split(' ').includes(scene)));
+ const V=window.EPV,L=window.LINES||{};
+ {const pm=/^promo(\d)$/.exec(scene);if(pm){const want=(V.promos||['promo1','promo2','promo3'])[+pm[1]-1]||'promo1';document.querySelectorAll('.scene.promo').forEach(el=>el.classList.toggle('on',el.dataset.s===want))}}
+ if(scene==='title'){document.getElementById('titleTxt').innerHTML=V.titleHTML;who.textContent=V.titleWho;txt.textContent=typed(V.titleLine,L.t1||0.6,t);src.textContent=''}
+ if(scene==='myth'){const ms=L.ms||[L.m1||seg[0]+0.4,L.m2||1e9];let si=0;for(let i=0;i<ms.length;i++)if(t>=ms[i]-0.3)si=i;const po=V.pageOf||[0,1];const pg=Math.min(po[Math.min(si,po.length-1)],V.pages.length-1);window._page=pg;const ps=ms[po.indexOf(pg)]||seg[0]+0.4;who.textContent=V.tag;txt.textContent=typed(V.pages[pg],ps,t);src.textContent='SOURCES · '+V.src}
+ if(scene==='bump')document.getElementById('bumpTxt').textContent=typed(V.bump[0],L.b1||seg[0]+0.3,t)+(V.bump[1]&&t>=(L.b2||1e9)-0.1?' '+typed(V.bump[1],L.b2,t):'');
+ if(scene==='end')document.getElementById('endTxt').innerHTML=V.endHTML;
+ draw();
+};
+if(VID)window.setT(Number(Q.get('t')||5));
+}
+</script>
+</body>
+</html>

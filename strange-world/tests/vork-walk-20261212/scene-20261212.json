@@ -1,0 +1,117 @@
+{
+ "version": 2,
+ "render": {
+  "resolution": [
+   480,
+   360
+  ],
+  "fps": 24,
+  "duration": 2,
+  "camera": "cam"
+ },
+ "materials": {
+  "grass": {
+   "inputs": {
+    "base_color": [
+     0.2,
+     0.2,
+     0.18
+    ],
+    "specular_roughness": 0.95
+   }
+  }
+ },
+ "nodes": [
+  {
+   "type": "mesh",
+   "name": "ground",
+   "geometry": {
+    "std": "grid",
+    "size": [
+     20,
+     20
+    ],
+    "segments": [
+     1,
+     1
+    ]
+   },
+   "materials": [
+    "grass"
+   ]
+  },
+  {
+   "type": "asset",
+   "name": "seeker",
+   "file": "seeker-walk.glb",
+   "translation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "light",
+   "name": "sun",
+   "shape": "sun",
+   "translation": [
+    3,
+    6,
+    5
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "energy": 3,
+   "angle": 0.05,
+   "color": [
+    1,
+    0.95,
+    0.9
+   ]
+  },
+  {
+   "type": "light",
+   "name": "sky",
+   "shape": "environment",
+   "energy": 0.4,
+   "color": [
+    0.6,
+    0.7,
+    0.9
+   ]
+  },
+  {
+   "type": "camera",
+   "name": "cam",
+   "translation": [
+    3.2,
+    1.2,
+    3.2
+   ],
+   "target": [
+    0,
+    0.9,
+    0
+   ],
+   "material": {
+    "program": "std/camera",
+    "inputs": {
+     "lens": 35,
+     "use_dof": false
+    }
+   }
+  }
+ ],
+ "animation": [
+  {
+   "clip": {
+    "target": "seeker",
+    "index": 0
+   },
+   "loop": true
+  }
+ ]
+}
