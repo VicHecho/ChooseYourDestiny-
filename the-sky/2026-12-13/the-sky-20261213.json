@@ -1,0 +1,65 @@
+{
+"slug": "the-sky-20261213",
+"date_label": "SUN · DEC 13",
+"slides": [
+{
+"kind": "cover",
+"kicker": "TODAY · AROUND 9:35 AM ET",
+"glyph": "☿",
+"title": ["THE MOON", "MEETS", "MERCURY"],
+"sub": ["☽ sextile ☿ · ☽ in ♒ · ♃ ℞"]
+},
+{
+"kind": "grid",
+"title": "TODAY'S SKY",
+"rows": [
+["MOON", "☽ crescent · in ♒ all day", "about 17% lit · sets ~8:45 PM ET"],
+["SUN DECAN", "♐ III · ruled by ♄ Saturn", "10 of Wands · Dec 11–21"],
+["LUNAR MANSION", "25 of 28 · Sadalabra", "Agrippa: 'a butterfly'"],
+["DAY", "Sunday · ☉ Sun", "vitality · purpose · being seen"],
+["STILL", "♃ ℞ 27°01′ ♌ · day 1", "♆ direct 1°37′ ♈ · day 1"]
+]
+},
+{
+"kind": "text",
+"title": "THE EVENT",
+"head": "The Moon and Mercury talk in easy terms.",
+"body": [
+"Around 9:35 AM ET the Moon in Aquarius makes a sextile to Mercury in Sagittarius: feeling and thinking on friendly terms.",
+"It is the first day after yesterday's double station. Jupiter has barely moved off 27°01′ Leo, and Neptune still sits at 1°37′ Aries.",
+"A good morning to say the thing out loud, write the message, or send it."
+],
+"source": "Times: ephemeris, Eastern Time (±1 h)"
+},
+{
+"kind": "text",
+"title": "OLD BOOK LORE",
+"head": "Agrippa's 25th mansion: \"a butterfly, or a spreading forth.\"",
+"body": [
+"From 4:35 AM the Moon walks Sadalabra, the 25th mansion. Agrippa says it confirms prisons and buildings and hastens messengers, a fit match for this morning's Moon–Mercury sextile.",
+"For its image, to keep trees and harvests safe: a man planting."
+],
+"quote": "a butterfly, or a spreading forth",
+"source": "Agrippa, Three Books of Occult Philosophy (1533; Eng. 1651) Bk II ch. 33, 46"
+},
+{
+"kind": "text",
+"title": "THE BODY",
+"head": "Calves, shins and ankles.",
+"body": [
+"The Moon stays in Aquarius all day, the sign of the shins, calves and ankles. A long Sunday walk suits it.",
+"The Sun is in Sagittarius, the hips and thighs, the sign of the traveler.",
+"Watch The Zodiac Ep 12: William Blake, who saw a tree full of angels."
+],
+"source": "Medical astrology · Lilly, Christian Astrology (1647)"
+},
+{
+"kind": "cta",
+"kicker": "OUT TODAY",
+"title": ["WILLIAM", "BLAKE"],
+"sub": ["The Zodiac · Sagittarius Ep 12", "Legend · 6 PM ET"],
+"more": ["Hack The Matrix · Day 13", "Structural Analysis", "A New Door · 8-hour sleep subliminal"],
+"button": "LINK IN BIO"
+}
+]
+}
