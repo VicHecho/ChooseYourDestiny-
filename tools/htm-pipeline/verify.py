@@ -20,9 +20,11 @@ def main(cfg_path, html_dir=None):
     prev_words = [w.strip() for w in re.split(r'[/·]', prv['module']) if len(w.strip()) > 3]
     prev_wall_sample = None
     for f in glob.glob(os.path.join(C['PREV_DIR'], '*.html')):
-        m = re.search(r"const WALL(?:%d)? = 'data:image/jpeg;base64,([A-Za-z0-9+/=]{4000})" % C['PREV_DAY'], open(f).read())
+        m = re.search(r"const WALL(?:%d)? = 'data:image/jpeg;base64,([A-Za-z0-9+/=]{4000,})" % C['PREV_DAY'], open(f).read())
         if m:
-            prev_wall_sample = m.group(1)[3000:3200]  # past the JPEG header, which is the same for every re-encode
+            # sample from the middle of the image data: wallpapers that share a top design encode the same first few KB
+            data = m.group(1)
+            prev_wall_sample = data[len(data) // 2:len(data) // 2 + 200]
             break
     bad = 0
     for f in sorted(glob.glob(os.path.join(html_dir, '*.html'))):

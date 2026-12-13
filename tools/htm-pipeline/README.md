@@ -8,3 +8,10 @@ To run it in a fresh session:
 4. Wallpaper: Shopify Files `cyd-htm-day-DD.jpg` → `/home/claude/htm/wall/<date>.jpg`.
 5. Posts file goes to `/home/claude/htm/htm-day-DD-posts-YYYYMMDD.md`; then `ship2.sh <out> <date> <day>`.
 If a day was skipped, pass `prev_day=<last built day>` to `build(...)` (Day 9 was built from Day 7).
+
+## Days 14-20 (built 2026-12-13 with gen7/)
+`gen7/` builds a December day folder from `gen7/spec7.py` (text, scene visuals, Glitch stills, posts):
+`python3 gen7/mk7.py 15` → `days/dec15/` + `/home/claude/htm/htm-day-15-posts-20261215.md`, then `gen.py`, `verify.py`, `shoot4.sh`, and `gen7/ship7.sh 15`
+(ship7.sh pushes to htm-daily from a separate worktree, so the main checkout never changes branch).
+From Day 15 the previous day's pages come from `out/decNN` (set in each config). verify.py now samples the old wallpaper from the middle of
+the image data: days whose wallpapers share the same top design encode identical first kilobytes, which gave false "previous wallpaper" failures.
