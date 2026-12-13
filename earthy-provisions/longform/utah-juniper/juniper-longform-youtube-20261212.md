@@ -33,7 +33,9 @@ Sources: Train, Henrichs & Archer, Medicinal Uses of Plants by Indian Tribes of 
 #earthyprovisions #utahjuniper #juniper #ethnobotany #folklore #herbalism #astrology
 
 ## Status
-Waiting for Vic's approval. Not scheduled.
+Approved by Vic Dec 13. Scheduled in Metricool for Sun Dec 13, 3:00 PM ET (YouTube, regular video, post 466405594).
+Title trimmed to fit YouTube's 100-character limit: "Utah Juniper: Medicine, Ceremony, Astrology & Lore · Earthy Provisions (All 7 Episodes)" (87).
+Still to do by hand after it's live: pin a comment pointing to the playlist of single episodes.
 
 ## Settings
 Type: regular video (16:9, not a Short) · Audience: not made for kids · Category: Education · Altered content: No
