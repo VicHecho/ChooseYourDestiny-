@@ -18,13 +18,13 @@ git add daily/$DATE
 git commit -q -m "HTM Day $N drop ($DATE files)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01C2pRLUPzUxPXJLujsLHM5L"
+Claude-Session: https://claude.ai/code/session_012YPLd9teN1d1N2NYviiWyN"
 date -u +%FT%TZ > daily/$DATE/READY
 git add daily/$DATE/READY
 git commit -q -m "HTM Day $N drop ($DATE)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01C2pRLUPzUxPXJLujsLHM5L"
+Claude-Session: https://claude.ai/code/session_012YPLd9teN1d1N2NYviiWyN"
 git -c push.negotiate=true push -q 2>&1 | grep -v -i "moved\|^remote: *$" || true
 git log --oneline -2
 git status -sb | head -1
