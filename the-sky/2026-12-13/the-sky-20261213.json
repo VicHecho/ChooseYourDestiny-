@@ -4,32 +4,68 @@
 "slides": [
 {
 "kind": "cover",
-"kicker": "TODAY · AROUND 9:35 AM ET",
-"glyph": "☿",
-"title": ["THE MOON", "MEETS", "MERCURY"],
-"sub": ["☽ sextile ☿ · ☽ in ♒ · ♃ ℞"]
+"kicker": "TONIGHT · PEAK ~12:45 AM ET",
+"glyph": "♊",
+"title": [
+"THE",
+"GEMINIDS",
+"PEAK"
+],
+"sub": [
+"☽ sets ~9 PM · dark skies"
+]
 },
 {
 "kind": "grid",
 "title": "TODAY'S SKY",
 "rows": [
-["MOON", "☽ crescent · in ♒ all day", "about 17% lit · sets ~8:45 PM ET"],
-["SUN DECAN", "♐ III · ruled by ♄ Saturn", "10 of Wands · Dec 11–21"],
-["LUNAR MANSION", "25 of 28 · Sadalabra", "Agrippa: 'a butterfly'"],
-["DAY", "Sunday · ☉ Sun", "vitality · purpose · being seen"],
-["STILL", "♃ ℞ 27°01′ ♌ · day 1", "♆ direct 1°37′ ♈ · day 1"]
+[
+"MOON",
+"☽ crescent · in ♒ all day",
+"about 17% lit · sets ~9 PM ET"
+],
+[
+"SUN DECAN",
+"♐ III · ruled by ♄ Saturn",
+"10 of Wands · Dec 11–21"
+],
+[
+"LUNAR MANSION",
+"25 of 28 · Sadalabra",
+"Agrippa: 'a butterfly'"
+],
+[
+"DAY",
+"Sunday · ☉ Sun",
+"vitality · purpose · being seen"
+],
+[
+"METEORS",
+"Geminids · out of ♊ Gemini",
+"peak ~12:45 AM ET Monday"
+]
 ]
 },
 {
 "kind": "text",
 "title": "THE EVENT",
-"head": "The Moon and Mercury talk in easy terms.",
+"head": "The year's best meteor shower peaks tonight.",
 "body": [
-"Around 9:35 AM ET the Moon in Aquarius makes a sextile to Mercury in Sagittarius: feeling and thinking on friendly terms.",
-"It is the first day after yesterday's double station. Jupiter has barely moved off 27°01′ Leo, and Neptune still sits at 1°37′ Aries.",
-"A good morning to say the thing out loud, write the message, or send it."
+"The Geminids fly out of Gemini, near the bright star Castor. The peak is predicted around 12:45 AM ET, and the crescent Moon sets about 9 PM.",
+"Find a dark spot after 10 PM and give your eyes 20 minutes. Up to 120 an hour under perfect skies; 40 to 50 is a good night."
 ],
-"source": "Times: ephemeris, Eastern Time (±1 h)"
+"source": "EarthSky · NASA · Times: ephemeris, Eastern Time"
+},
+{
+"kind": "text",
+"title": "THE SOURCE",
+"head": "Dust from a fallen son of the Sun.",
+"body": [
+"The Geminids come from 3200 Phaethon, a rocky asteroid, not a comet.",
+"In Ovid, Phaethon begged to drive his father the Sun's chariot for one day, lost the reins and fell burning out of the sky."
+],
+"quote": "as a star from a clear sky can seem to fall",
+"source": "Ovid, Metamorphoses II.319–322 (our translation) · NASA"
 },
 {
 "kind": "text",
@@ -56,9 +92,19 @@
 {
 "kind": "cta",
 "kicker": "OUT TODAY",
-"title": ["WILLIAM", "BLAKE"],
-"sub": ["The Zodiac · Sagittarius Ep 12", "Legend · 6 PM ET"],
-"more": ["Hack The Matrix · Day 13", "Structural Analysis", "A New Door · 8-hour sleep subliminal"],
+"title": [
+"WILLIAM",
+"BLAKE"
+],
+"sub": [
+"The Zodiac · Sagittarius Ep 12",
+"Legend · 6 PM ET"
+],
+"more": [
+"Hack The Matrix · Day 13",
+"Structural Analysis",
+"A New Door · 8-hour sleep subliminal"
+],
 "button": "LINK IN BIO"
 }
 ]

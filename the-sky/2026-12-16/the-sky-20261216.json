@@ -1,0 +1,100 @@
+{
+"slug": "the-sky-20261216",
+"date_label": "WED · DEC 16",
+"slides": [
+{
+"kind": "cover",
+"kicker": "TONIGHT · 12:42 AM ET",
+"glyph": "☽",
+"title": [
+"FIRST",
+"QUARTER",
+"MOON"
+],
+"sub": [
+"☉ 25°17′ ♐ □ ☽ 25°17′ ♓"
+]
+},
+{
+"kind": "grid",
+"title": "TODAY'S SKY",
+"rows": [
+[
+"MOON",
+"☽ waxing · half lit tonight",
+"about 44% lit · sets ~12 AM ET"
+],
+[
+"SUN DECAN",
+"♐ III · ruled by ♄ Saturn",
+"10 of Wands · Dec 11–21"
+],
+[
+"LUNAR MANSION",
+"28 of 28 · Albotham",
+"Agrippa: 'Pisces'"
+],
+[
+"DAY",
+"Wednesday · ☿ Mercury",
+"words · messages · trade"
+],
+[
+"NEXT",
+"☽ enters ♈ Dec 17",
+"9:34 AM ET · mansion 1"
+]
+]
+},
+{
+"kind": "text",
+"title": "THE EVENT",
+"head": "The Moon reaches her first quarter.",
+"body": [
+"Just after midnight, at 12:42 AM ET Thursday, the Sun at 25°17′ Sagittarius squares the Moon at 25°17′ Pisces.",
+"Tonight she is half lit, high in the south at sunset and down around midnight.",
+"Astrologers read the first quarter as a turn toward action."
+],
+"source": "Times: ephemeris, Eastern Time"
+},
+{
+"kind": "text",
+"title": "OLD BOOK LORE",
+"head": "Agrippa's 28th mansion: \"Pisces.\"",
+"body": [
+"From 9:09 AM the Moon walks Albotham, the last of the 28. Agrippa says it increases harvest and merchandise, keeps travellers safe in dangerous places and gladdens married people, but strengthens prisons and loses treasure.",
+"Its image: a copper fish, cast into the water to gather the fish together."
+],
+"quote": "the image of a fish",
+"source": "Agrippa, Three Books of Occult Philosophy (1533; Eng. 1651) Bk II ch. 33, 46"
+},
+{
+"kind": "text",
+"title": "THE BODY",
+"head": "Still the feet.",
+"body": [
+"The Moon finishes Pisces, the feet. Tomorrow she enters Aries, the head.",
+"The old almanacs' Man of Signs ran from the Ram at the head to the Fishes at the feet."
+],
+"source": "Medical astrology · Lilly, Christian Astrology (1647)"
+},
+{
+"kind": "cta",
+"kicker": "OUT TODAY",
+"title": [
+"THE",
+"PLANETS"
+],
+"sub": [
+"The Zodiac · Sagittarius Ep 15",
+"6 PM ET"
+],
+"more": [
+"Hack The Matrix · Day 16",
+"Sensory Immersion",
+"A New Door · 8-hour sleep subliminal"
+],
+"button": "LINK IN BIO"
+}
+]
+}
