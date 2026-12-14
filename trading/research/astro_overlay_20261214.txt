@@ -1,0 +1,29 @@
+BTC 2015-09-08..2026-12-07 | train to 2022-12-31, test from 2023-01-01
+Benchmark trend rule: train Sharpe 1.43 +87%/yr worst -63% | test Sharpe 1.13 +38%/yr worst -32% | 198 switches
+
+overlay                                              days on | train Sharpe (chg)   CAGR  worst | test Sharpe (chg)   CAGR  worst | sw  | beats shifted calendars
+cash during Venus retrograde                             7% |  1.49 (+0.07)   +92%   -63% |  1.20 (+0.07)   +41%   -32% | 192 | 93%
+cash during Mercury retrograde                          19% |  1.35 (-0.08)   +70%   -66% |  1.06 (-0.07)   +33%   -30% | 200 | 83%
+cash during December                                     8% |  1.19 (-0.24)   +60%   -62% |  1.08 (-0.05)   +35%   -32% | 206 | 17%
+cash during Q4 (Oct-Dec)                                26% |  0.67 (-0.76)   +22%   -62% |  0.62 (-0.51)   +15%   -39% | 186 | 2%
+cash during Moon conjunct Mars (orb 5)                   3% |  1.49 (+0.06)   +91%   -59% |  0.99 (-0.14)   +32%   -32% | 330 | 100%
+cash during Moon square Jupiter separating (orb 5)       3% |  1.35 (-0.07)   +78%   -60% |  0.91 (-0.21)   +29%   -38% | 324 | 73%
+cash during Moon square Jupiter applying (orb 5)         3% |  1.23 (-0.20)   +67%   -63% |  0.91 (-0.22)   +28%   -40% | 308 | 11%
+ALSO hold during Moon square Jupiter applying (orb 5)     3% |  1.28 (-0.15)   +74%   -72% |  1.05 (-0.07)   +36%   -33% | 290 | 23%
+cash during Moon conjunct Mars (orb 8)                   5% |  1.45 (+0.02)   +86%   -59% |  0.89 (-0.24)   +27%   -36% | 354 | 99%
+cash during Moon square Jupiter separating (orb 8)       5% |  1.34 (-0.08)   +77%   -61% |  0.68 (-0.45)   +19%   -39% | 396 | 81%
+cash during Moon square Jupiter applying (orb 8)         4% |  1.21 (-0.22)   +65%   -59% |  0.70 (-0.43)   +19%   -48% | 368 | 20%
+ALSO hold during Moon square Jupiter applying (orb 8)     4% |  1.25 (-0.18)   +72%   -75% |  1.00 (-0.13)   +34%   -36% | 352 | 43%
+cash during Moon conjunct Mars (orb 10)                  6% |  1.43 (+0.01)   +85%   -60% |  1.00 (-0.13)   +32%   -32% | 352 | 100%
+cash during Moon square Jupiter separating (orb 10)      6% |  1.32 (-0.10)   +75%   -61% |  0.49 (-0.64)   +11%   -45% | 422 | 76%
+cash during Moon square Jupiter applying (orb 10)        6% |  1.09 (-0.33)   +55%   -61% |  0.64 (-0.49)   +17%   -47% | 428 | 9%
+ALSO hold during Moon square Jupiter applying (orb 10)     6% |  1.24 (-0.19)   +71%   -76% |  0.97 (-0.16)   +33%   -39% | 376 | 60%
+
+== Per Venus-retrograde episode: what the trend rule held, and what cash avoided
+2017-03-04 to 2017-04-15: BTC -9% over the period | trend rule was holding 26/43 days, earning -15.4% on those days -> the overlay avoided a loss of 15.4%
+2018-10-06 to 2018-11-16: BTC -16% over the period | trend rule was holding 1/42 days, earning -1.5% on those days -> the overlay avoided a loss of 1.5%
+2020-05-13 to 2020-06-25: BTC +5% over the period | trend rule was holding 40/44 days, earning +1.0% on those days -> the overlay gave up a gain of 1.0%
+2021-12-19 to 2022-01-29: BTC -18% over the period | trend rule was holding 0/42 days, earning +0.0% on those days -> the overlay gave up a gain of 0.0%
+2023-07-23 to 2023-09-04: BTC -13% over the period | trend rule was holding 9/44 days, earning -3.5% on those days -> the overlay avoided a loss of 3.5%
+2025-03-02 to 2025-04-13: BTC -3% over the period | trend rule was holding 1/43 days, earning -1.8% on those days -> the overlay avoided a loss of 1.8%
+2026-10-03 to 2026-11-14: BTC -24% over the period | trend rule was holding 20/43 days, earning -3.8% on those days -> the overlay avoided a loss of 3.8%

@@ -69,6 +69,7 @@ DEFAULTS = {
     "trend_hour": 9,            # local hour (astro_tz) to post it
     "trend_days": 50,           # BTC average length for the signal
     "trend_fee_pct": 0.5,       # paper fee per switch (exchange spot fee)
+    "dca_usd": 100,             # weekly-buying baseline: paper $ per coin each Monday
 }
 
 
@@ -1157,14 +1158,28 @@ class Bot:
         if "start" not in tr:
             tr.update(start=snap["date"], pos=0, eq_btc=1.0, eq_sol=1.0, hold_btc=1.0, hold_sol=1.0,
                       btc=snap["btc"], sol=snap["sol"], switches=0, date=snap["date"])
-        elif snap["date"] != tr.get("date"):
+        new_day = snap["date"] != tr.get("date")
+        tr.setdefault("pos_v", tr["pos"]); tr.setdefault("eq_btc_v", tr["eq_btc"]); tr.setdefault("eq_sol_v", tr["eq_sol"])
+        for k in ("dca_in", "dca_btc", "dca_sol"):
+            tr.setdefault(k, 0.0)
+        if new_day and tr.get("btc"):
             rb, rs = snap["btc"] / tr["btc"], snap["sol"] / tr["sol"]
             tr["hold_btc"] *= rb
             tr["hold_sol"] *= rs
             if tr["pos"]:
                 tr["eq_btc"] *= rb
                 tr["eq_sol"] *= rs
+            if tr["pos_v"]:
+                tr["eq_btc_v"] *= rb
+                tr["eq_sol_v"] *= rs
             tr.update(btc=snap["btc"], sol=snap["sol"], date=snap["date"])
+        # weekly-buying baseline: buy dca_usd of each coin at the close of every Monday (UTC)
+        if new_day and date.fromisoformat(snap["date"]).weekday() == 0 and tr.get("dca_last") != snap["date"]:
+            usd = self.cfg["dca_usd"]
+            tr["dca_in"] += usd
+            tr["dca_btc"] += usd * (1 - fee) / snap["btc"]
+            tr["dca_sol"] += usd * (1 - fee) / snap["sol"]
+            tr["dca_last"] = snap["date"]
         new_pos = 1 if snap["hold"] else 0
         switched = new_pos != tr["pos"]
         if switched:
@@ -1172,10 +1187,20 @@ class Bot:
             tr["eq_sol"] *= 1 - fee
             tr["switches"] += 1
             tr["pos"] = new_pos
+        # trend + Venus-retrograde overlay: cash whenever Venus is retrograde on the coming day
+        nxt = datetime.fromisoformat(snap["date"] + "T12:00:00+00:00").timestamp() + 86400
+        venus_rx = is_retro("Venus", nxt)
+        pos_v = 1 if (snap["hold"] and not venus_rx) else 0
+        if pos_v != tr["pos_v"]:
+            tr["eq_btc_v"] *= 1 - fee
+            tr["eq_sol_v"] *= 1 - fee
+            tr["pos_v"] = pos_v
         gap = snap["btc"] / snap["avg"] - 1
         lines = [("📈" if new_pos else "📉") + f" <b>Daily trend signal</b> ({snap['date']} close)",
                  f"BTC ${snap['btc']:,.0f} vs {self.cfg['trend_days']}-day avg ${snap['avg']:,.0f} ({gap:+.1%})",
                  f"Signal: <b>{'HOLD' if new_pos else 'CASH'}</b> for BTC and SOL (SOL ${snap['sol']:,.2f})"]
+        if venus_rx:
+            lines.append("♀℞ Venus is retrograde: the Venus-rule record stays in cash.")
         if switched:
             lines.append("🔔 <b>Signal changed today.</b> Paper record switched" + (" into BTC and SOL." if new_pos else " to cash."))
         lines.append(self.trend_record_line())
@@ -1186,8 +1211,15 @@ class Bot:
         tr = self.state.get("trend") or {}
         if "start" not in tr:
             return "No paper record yet (starts with the first daily signal)."
-        return (f"Paper since {tr['start']}: rule BTC {tr['eq_btc'] - 1:+.1%} · SOL {tr['eq_sol'] - 1:+.1%} | "
+        line = (f"Paper since {tr['start']}: rule BTC {tr['eq_btc'] - 1:+.1%} · SOL {tr['eq_sol'] - 1:+.1%} | "
                 f"just holding BTC {tr['hold_btc'] - 1:+.1%} · SOL {tr['hold_sol'] - 1:+.1%} | {tr['switches']} switches")
+        if "eq_btc_v" in tr:
+            line += f"\nRule + Venus-retrograde cash: BTC {tr['eq_btc_v'] - 1:+.1%} · SOL {tr['eq_sol_v'] - 1:+.1%}"
+        if tr.get("dca_in"):
+            vb = tr["dca_btc"] * tr["btc"]; vs = tr["dca_sol"] * tr["sol"]
+            line += (f"\nWeekly buying (${self.cfg['dca_usd']:,.0f}/coin each Monday, ${tr['dca_in']:,.0f} per coin so far): "
+                     f"BTC worth ${vb:,.0f} ({vb / tr['dca_in'] - 1:+.1%}) · SOL worth ${vs:,.0f} ({vs / tr['dca_in'] - 1:+.1%})")
+        return line
 
     # ---------- watching wallets ----------
     def poll_wallet(self, w):
