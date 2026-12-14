@@ -374,6 +374,27 @@ check(len(sent()) == n5 + 1 and "Daily trend signal" in sent()[-1]["text"], "one
 upd("/trend"); n6 = len(sent()); bot.step()
 check("Trend signal" in sent()[n6]["text"] and "Paper since" in sent()[n6]["text"], f"/trend {sent()[n6]['text']}")
 print("Part C4 trend signal ok")
+# weekly-buying baseline + Venus-retrograde overlay record
+bot.state.pop("trend", None)
+mon = "2026-12-14"   # a Monday; Venus direct
+s1 = {"date": "2026-12-13", "btc": 100.0, "sol": 10.0, "avg": 90.0, "hold": True, "sol_date": "2026-12-13"}
+bot.trend_update(s1)
+tr = bot.state["trend"]
+check(tr["dca_in"] == 0 and tr["pos_v"] == 1, f"no buy on Sunday, venus rule follows trend {tr}")
+bot.trend_update(dict(s1, date=mon, btc=110.0, sol=12.0))
+check(tr["dca_in"] == 100 and abs(tr["dca_btc"] - 100 * 0.995 / 110) < 1e-12, f"Monday buy {tr}")
+check(abs(tr["eq_btc_v"] - tr["eq_btc"]) < 1e-12, "venus record equals rule when direct")
+bot.trend_update(dict(s1, date=mon, btc=110.0, sol=12.0))
+check(tr["dca_in"] == 100, "no double buy same day")
+check("Weekly buying" in bot.trend_record_line() and "Venus-retrograde" in bot.trend_record_line(), "record lines")
+bot.state.pop("trend", None)
+rx = {"date": "2026-10-10", "btc": 100.0, "sol": 10.0, "avg": 90.0, "hold": True, "sol_date": "2026-10-10"}   # Venus retrograde
+m = bot.trend_update(rx)
+tr = bot.state["trend"]
+check(tr["pos"] == 1 and tr["pos_v"] == 0 and "Venus is retrograde" in m, f"venus overlay cash {tr}")
+bot.trend_update(dict(rx, date="2026-10-11", btc=80.0, sol=8.0))
+check(abs(tr["eq_btc_v"] - 1.0) < 1e-12 and tr["eq_btc"] < 0.81, f"overlay avoided the drop {tr}")
+print("Part C5 baseline + venus ok")
 
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]
