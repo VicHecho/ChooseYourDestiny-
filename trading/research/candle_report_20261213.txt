@@ -1,0 +1,24 @@
+Benchmark Sharpe train 1.40 / test 1.06
+
+== Summary per setup and framing (108 grid cells each)
+setup   frame | median entries train/test | cells beating benchmark Sharpe: train / test / both | median Sharpe train/test | median worst drop train/test
+engulf  B     |   19 /  19  (cells with 30+ train entries: 15) |   2 /   0 /   0 | 0.65 / 0.77 | -52% / -35%
+engulf  A     |   27 /  28  (cells with 30+ train entries: 49) |   0 /   0 /   0 | -0.28 / -0.63 | -55% / -36%
+pin     B     |   12 /  12  (cells with 30+ train entries: 1) |   0 /   0 /   0 | 0.07 / 0.06 | -59% / -36%
+pin     A     |   16 /  18  (cells with 30+ train entries: 26) |   0 /   0 /   0 | -0.56 / -0.86 | -46% / -35%
+inside  B     |   12 /   8  (cells with 30+ train entries: 0) |   0 /   2 /   0 | 1.03 / 0.67 | -45% / -29%
+inside  A     |   16 /   9  (cells with 30+ train entries: 15) |   0 /   0 /   0 | 0.02 / 0.35 | -31% / -18%
+
+== Walk-forward: best cell chosen on TRAIN Sharpe (30+ train entries), then its TEST result
+engulf  B: N=5 tol=2.0xATR th=1.0 vol=False | train Sharpe 1.41 (33 entries) -> TEST Sharpe 0.81 CAGR +22% MDD -41% (26 entries) | neighbour train Sharpe 0.67..1.39  ⚠ COLLAPSES
+engulf  A: N=5 tol=2.0xATR th=1.25 vol=True | train Sharpe 0.01 (32 entries) -> TEST Sharpe -0.47 CAGR -10% MDD -44% (34 entries) | neighbour train Sharpe -0.37..-0.02  ⚠ COLLAPSES
+pin     B: N=3 tol=2.0xATR th=0.5 vol=False | train Sharpe 1.33 (30 entries) -> TEST Sharpe 0.59 CAGR +14% MDD -38% (21 entries) | neighbour train Sharpe 1.06..1.37  ⚠ COLLAPSES
+pin     A: N=3 tol=2.0xATR th=0.5 vol=True | train Sharpe 0.13 (35 entries) -> TEST Sharpe -0.80 CAGR -13% MDD -51% (35 entries) | neighbour train Sharpe -0.55..0.12  ⚠ COLLAPSES
+inside B: no cell has 30+ train entries
+inside  A: N=3 tol=1.0xATR th=0.1 vol=False | train Sharpe 0.43 (36 entries) -> TEST Sharpe -0.14 CAGR -4% MDD -43% (20 entries) | neighbour train Sharpe -0.04..0.41  ⚠ COLLAPSES
+
+== Random-entry control (timing framing): same entry frequency, random days instead of patterns, 300 runs each
+engulf: pattern entries 59, Sharpe 1.24 | random entries median 38, Sharpe median 1.06 (5th-95th pct 0.77..1.27) | pattern beats 87% of random runs
+   pattern entry price vs the trend rule's own entry in the same up-leg: median +0.0% (positive = pays more)
+pin: pattern entries 51, Sharpe 1.12 | random entries median 35, Sharpe median 1.04 (5th-95th pct 0.74..1.26) | pattern beats 70% of random runs
+   pattern entry price vs the trend rule's own entry in the same up-leg: median +1.7% (positive = pays more)
