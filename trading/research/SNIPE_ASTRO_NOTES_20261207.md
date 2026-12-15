@@ -86,3 +86,12 @@ One launch snipe, the only complete trade the bot could see.
 | Time (UTC) | Token | Lag | Whale P&L (SOL) | Moon | Hour / day | Moon–Mars / Moon–Jupiter | Retrogrades |
 |---|---|---|---|---|---|---|---|
 | 2026-12-14 23:49 | DOOM | 23 s | +1.2 | Waxing Crescent, Aquarius | Mercury hr / Moon day | - / opposition separating |  |
+
+## Entry 7: wallet 498g1rVn…AayQ ("Frank", GMGN KOL), Nov 18 – Dec 14 2026 (window cut to 26 days by the 10,000-transaction limit)
+One snipe out of 10 complete trades. Its lag is −8 s: the wallet bought 8 s before the token's current trading pool opened, so this is either a true launch buy or a buy just before the token moved to a new pool (as in entry 4). Still held at the time of the check.
+
+| Time (UTC) | Token | Lag | Whale P&L (SOL) | Moon | Hour / day | Moon–Mars / Moon–Jupiter | Other |
+|---|---|---|---|---|---|---|---|
+| 2026-12-12 22:52 | NWB | -8 s | +1.8 (unsold) | Waxing Crescent, Aquarius | Moon hr / Saturn day | - / - | Moon–Venus square applying; Mercury and Venus direct |
+
+**Note:** entries 6 and 7 are two different wallets with small snipes (+1.2 and +1.8 SOL) two days apart, both with a Waxing Crescent Moon in Aquarius. That is one pass of the Moon through one sign, so it repeats the timing, not a pattern. Frank's real profit came from ordinary buys held hours to days (TWO +206 SOL, bought 80 minutes after launch).

@@ -1,4 +1,4 @@
-# Handoff: Vic's trading bot project (as of 2026-12-13)
+# Handoff: Vic's trading bot project (as of 2026-12-13, updated 2026-12-14)
 
 Paste this into a new chat to continue the trading work. Paper only. Not financial advice.
 
@@ -27,6 +27,9 @@ Paste this into a new chat to continue the trading work. Paper only. Not financi
 - PR #4: tags each trade with **Bitcoin mood** (above/below its 50-day average); `/pnl` split by mood.
 - PR #5: `/check` skips copy fills more than 5× off the whale's price (it had shown a fake +593 SOL).
 - PR #6: **daily trend signal** at 9:00 AM ET: HOLD or CASH for BTC and SOL, from BTC's last completed close vs its 50-day average, with a paper record vs just holding (0.5% per switch). `/trend` shows it. Started 2026-12-07 in CASH.
+- PR #7: **weekly-buying baseline** ($100 of BTC and of SOL each Monday close, 0.5% fee) and a separate **"rule + Venus-retrograde cash"** paper record next to the trend signal.
+- PR #8: `/check` reads trades paid in USDC and other dollar coins (converted at that day's SOL price), skips airdrop spam, warns when the window was cut short, and gives ✅ only with at least 10 filled copies at 30 s (else "⚠️ Promising but unproven").
+- ChooseBot still has to pull PR #7 (commit 5db7ccf) and PR #8 (commit 867a293) and restart the bot, if not done yet.
 - Commands: `/add /remove /wallets /check <wallet> [days] /open /pnl /astro /trend /auto /size /sells /pause /resume /help`. Send `/check` one at a time (one audit at a time, a few minutes each).
 
 ## Results so far
@@ -37,15 +40,16 @@ Paste this into a new chat to continue the trading work. Paper only. Not financi
 - **SOL trend backtest** (`research/SOL_TREND_BACKTEST_20261208.md`): SOL's own average is fragile; **holding SOL only when BTC is above its average** beat holding at every length 40–200 days (2022–2026), smaller drops.
 - **Candlestick patterns** (`research/CANDLESTICK_BACKTEST_20261213.md`): engulfing, pin bar and inside-bar breakout as a timing layer or with wick stops: 0 of 648 variants beat the trend rule in both train and test. Don't add them.
 - **Friend's C++ 3/5-day crossover:** −9%/yr on BTC with fees (890 trades). Speed/C++ isn't the bottleneck.
-- **Snipe astrology log** (`research/SNIPE_ASTRO_NOTES_20261207.md`): entries 1–3 (DHr6, ApEG, glitch trades). Observations only; Dec 7 snipes were one event seen twice; ApEG's New Moon snipes were its weakest.
+- **Astrology overlays on the trend rule** (`research/ASTRO_OVERLAY_BACKTEST_20261214.md`): only "cash during Venus retrograde" helped in both periods (+0.07 Sharpe each, beat 93% of shifted calendars); BTC fell in 6 of 7 Venus retrogrades since 2017. Next one 2028-05-11 to 2028-06-23, tracked on paper. Moon aspects, December/Q4 and Mercury retrograde hurt.
+- **Slow-whale search** (`research/SLOW_WHALE_SHORTLIST_20261214.md`): of 5 GMGN KOLs, CryptoD and Frank are promising but unproven (slow holds, profit from a few big winners); RC, skrr (one-trade wonders) and jijo (automated) rejected. Plan: paper-copy CryptoD and Frank. Found a `/check` limit: copy prices on busy tokens often can't be found (fix proposed, awaiting Vic's OK).
+- **Snipe astrology log** (`research/SNIPE_ASTRO_NOTES_20261207.md`): entries 1–7 (DHr6, ApEG, glitch trades, skrr, RC, jijo, Frank). Observations only; Dec 7 snipes were one event seen twice; ApEG's New Moon snipes were its weakest.
 - **Today (Dec 7–9 data):** BTC ~$47K, far below its 50-day (~$68K) and 200-day (~$70K) averages; SOL ~$59–61 below its averages. Signal: CASH.
 
 ## Pipeline for any new strategy
 1. Write an exact rule. 2. Backtest on history with fees, train 2015–2022 / test 2023+, plus a sensitivity grid. 3. Only if it passes, add it as a separate paper record in the bot. 4. Judge after ~3 months. 5. Log everything tried, including failures.
 
 ## Open next steps (Vic picks)
-- Astrology overlay on the trend signal (e.g., cash during Venus retrograde), tested with the same pipeline.
-- Slow-whale search (GMGN KOL list, longer holds), audited with `/check`.
-- Steady weekly buying as a baseline strategy in the bot.
+- Paper-copy the two slow whales: `/add G1pRtSyKuWSjTqRDcazzKBDzqEF96i1xSURpiXj3yFcc CryptoD` and `/add 498g1rVnFcnjBjpfw1xyqA1WvgQXUU8RWuELjxkjAayQ Frank`; judge after at least 10 closed copies each.
+- `/check` fix for copy prices on busy tokens (if Vic OKs: compile-check, merge, ChooseBot redeploys).
 - Weekly: paste `/pnl`, `/astro` and `/trend` or let the Sunday scorecard run; watch for the first 🔔 trend switch.
 - Optional: update the Destiny Grid Trading Desk with this status.
