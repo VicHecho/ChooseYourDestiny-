@@ -1,7 +1,7 @@
 # EARTHY PROVISIONS · Holly · Ep 6 of 7: The Planets
 Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
 (Astrology episode. Suggest airing on a Saturday, Saturn's day.)
-CHECKED 2026-12-14: the Mars line matches Cunningham's Holly entry as summarized by secondary sources (masculine, Mars, fire; protection, anti-lightning, luck, dream magic; kept in and around the home against lightning). Reworded to stay inside that. A glance at Vic's own copy is still welcome.
+CHECKED 2026-12-14: the Mars line matches Cunningham's Holly entry as summarized by secondary sources (masculine, Mars, fire; protection, anti-lightning, luck, dream magic; kept in and around the home against lightning). Reworded to stay inside that. The thrown-holly line (Pliny section) is from Vic's memory of the entry (Dec 14); check the wording against the book if handy.
 
 [COLD OPEN, 0:00]
 In the old European herbals, every plant has a ruling planet. Holly drew the coldest, slowest one: Saturn.
@@ -13,7 +13,7 @@ Nicholas Culpeper's herbal says plainly that holly "is under the dominion of Sat
 Modern magic sees it another way. In Scott Cunningham's Encyclopedia of Magical Herbs, holly belongs to Mars and to fire: a plant of protection, luck and dream magic, kept in and around the home to guard it from lightning. A spiny, scarlet plant for the warrior planet.
 
 [PLINY, 1:00]
-That protection is old. Around the year 77, Pliny wrote that a holly planted at a town house or country house "is a preservative against sorceries and spells." He added that its blossom freezes water, and that a holly staff thrown at an animal, if it falls short, rolls back to the thrower on its own. By Culpeper's time, Pliny's line had grown into holly guarding houses from lightning and men from witchcraft.
+That protection is old. Around the year 77, Pliny wrote that a holly planted at a town house or country house "is a preservative against sorceries and spells." He added that its blossom freezes water, and that a holly staff thrown at an animal, if it falls short, rolls back to the thrower on its own. Cunningham carries that story into modern magic: holly thrown at a wild animal, even if it misses, makes the animal lie down and leave you alone. By Culpeper's time, Pliny's line had grown into holly guarding houses from lightning and men from witchcraft.
 
 [GAWAIN, 1:35]
 In the fourteenth-century poem Sir Gawain and the Green Knight, a giant all in green rides into King Arthur's New Year feast with an axe in one hand, and in the other "a holly-bough, that is greenest when the groves are bare."
