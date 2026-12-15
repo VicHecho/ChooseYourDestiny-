@@ -169,6 +169,12 @@ for mode in ("history-api", "fallback"):
         got, exp = rows[A][f"copy_{dly}s"], expected_copy_A(dly)
         check(got is not None and abs(got - exp) < 1e-6, f"{mode} copy A @{dly}s got {got} exp {exp}")
     check(rows[Cm]["copy_30s"] is not None and rows[Cm]["copy_30s"] < -0.49, f"{mode} copy on dead token ≈ -size")
+    rtxt = W.report_text(r, html_mode=False)
+    if mode == "history-api":
+        check(r["own_exits"] and r["own_exits"]["n"] >= 1 and "our own exits" in rtxt and "Trailing stop 30%" in rtxt,
+              f"own exits in report {r.get('own_exits')}")
+    else:
+        check(r["own_exits_skipped"] and "Own-exit test skipped" in rtxt, "own exits skipped without history api")
     txt = W.report_text(r, html_mode=False)
     check("Honest win rate" in txt and "launch snipes" in txt and "never bought" in txt, "report text")
     path = W.save_report_csv(r)
@@ -420,6 +426,92 @@ v_cut = W.verdict({"normal": 10, "covered_from": time.time() - 26 * 86400})
 v_full = W.verdict({"normal": 10, "covered_from": None})
 check("90" not in v_cut[1] and "paper-copy" in v_cut[1] and "90" in v_full[1], f"few-trades advice {v_cut} {v_full}")
 print("Part C6 busy-token copy price ok")
+
+# ---------------- Part C7: our own exits on past trades (/check) ----------------
+check(W.exit_decision("stop", 1.0, 2.5, 2.5, 10) == (True, 2.0, "target"), "target fills at the target, not above")
+check(W.exit_decision("stop", 1.0, 1.0, 0.65, 10) == (True, 0.65, "stop"), "stop loss")
+check(W.exit_decision("stop", 1.0, 1.5, 1.2, 86400) == (True, 1.2, "time"), "stop rule sells after 24 h")
+check(W.exit_decision("trail", 1.0, 3.0, 2.2, 10)[0] is False and W.exit_decision("trail", 1.0, 3.0, 2.0, 10) == (True, 2.0, "trail"),
+      "trailing stop 30% below the peak")
+check(W.exit_decision("trail", 1.0, 1.0, 0.69, 10)[2] == "trail" and W.exit_decision("trail", 1.0, 1.4, 1.3, 259200)[2] == "time",
+      "trailing also covers -30% from entry and the 3-day limit")
+K = "KKKKmint11111111111111111111111111111111pump"
+tk = int(time.time()) - 4 * 86400
+PATH = {60: 1.2, 120: 1.5, 300: 1.8, 600: 2.2, 900: 2.6, 1800: 3.0, 3600: 2.8, 7200: 2.4, 14400: 1.9, 28800: 1.6,
+        43200: 1.2, 86400: 0.6, 172800: 0.4, 259200: 0.3}
+sig_k = C.swap(tk, WHALE, K, "buy", 100000, 1e-5)
+C.swap(tk + 31, TR[4], K, "buy", 1000, 1e-5)                 # the 30-s copy's entry
+te_k = tk + 31
+for c, m in sorted(PATH.items()):
+    for j in range(3):
+        C.swap(te_k + c + 1 + j, TR[5 + j], K, "buy", 1000, m * 1e-5)
+posK = {"mint": K, "buys": [{"time": tk, "sig": sig_k, "sol": 1.0, "tokens": 100000.0}], "sells": []}
+ek = (0.01 + 5e-6) / 1000                                    # market entry incl. network fee
+tokk = (0.5 * 0.99 - 0.0005) / ek
+own = W.simulate_own_exits(posK, W.Market(rpcF, WHALE, [(tk, sig_k)]), 30, 0.5, 1.0, 0.0005, 0.3e-5)
+check(own["stop"]["why"] == "target" and own["stop"]["held"] == 600
+      and abs(own["stop"]["pnl"] - (0.4945 * 2 * 0.99 - 0.5005)) < 1e-6, f"stop rule hits its target {own['stop']}")
+exp_trail = tokk * (0.019 + 5e-6) / 1000 * 0.99 - 0.5005       # sold at the 4 h sample (1.9x), 30% under the 3x peak
+check(own["trail"]["why"] == "trail" and own["trail"]["held"] == 14400 and abs(own["trail"]["pnl"] - exp_trail) < 1e-6,
+      f"trailing stop sells after the peak {own['trail']} vs {exp_trail}")
+own2 = W.simulate_own_exits(posK, W.Market(rpcF, WHALE, [(tk, sig_k)]), 30, 0.5, 1.0, 0.0005, 2.2e-5, now=te_k + 700)
+check(own2["stop"]["why"] == "target" and own2["trail"]["open"]
+      and abs(own2["trail"]["pnl"] - (tokk * 2.2e-5 - 0.5)) < 1e-9, f"recent trade still open {own2}")
+print("Part C7 own exits (check) ok")
+
+# ---------------- Part C8: live paper twins ----------------
+L2 = "LLLLmint11111111111111111111111111111111pump"
+L3 = "MMMMmint11111111111111111111111111111111pump"
+bot3 = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state3.json"), log=lambda *a: None)
+W._dex_cache.clear()
+S.dex[L2] = [M.pair(L2, "LOOP", 1e-4)]
+S.dex[L3] = [M.pair(L3, "MOP", 1e-4)]
+def pend(pid, mint, sym):
+    bot3.state["pending"][pid] = {"wallet": WHALE, "label": "Twin Fish", "mint": mint, "symbol": sym, "whale_sol": 1.0,
+                                  "whale_tokens": 10000.0, "time": time.time() - 30, "sig": "x" + pid}
+    return bot3.paper_open(pid)
+pend("90", L2, "LOOP")
+tw = [t for t in bot3.state["twins"] if t["pid"] == "90"]
+check(len(tw) == 2 and {t["rule"] for t in tw} == set(W.EXIT_RULES) and all(t["entry"] == 1e-4 for t in tw), f"twins opened {tw}")
+t0 = tw[0]["opened"]
+S.dex[L2] = [M.pair(L2, "LOOP", 2.5e-4)]; W._dex_cache.clear()
+bot3.check_twins(now=t0 + 600)
+cl = bot3.state["twins_closed"]
+check(len(cl) == 1 and cl[0]["rule"] == "stop" and cl[0]["why"] == "target" and abs(cl[0]["exit"] - 2e-4) < 1e-15
+      and abs(cl[0]["pnl"] - (4945 * 2e-4 * 0.99 - 0.5005)) < 1e-9, f"stop twin sells at its target {cl}")
+S.dex[L2] = [M.pair(L2, "LOOP", 1.7e-4)]; W._dex_cache.clear()   # 1.7 < 0.7 x 2.5 peak
+bot3.check_twins(now=t0 + 1200)
+check(not [t for t in bot3.state["twins"] if t["pid"] == "90"] and cl[1]["why"] == "trail"
+      and abs(cl[1]["pnl"] - (4945 * 1.7e-4 * 0.99 - 0.5005)) < 1e-9, f"trailing twin sells {cl[1]}")
+# whale sells at 1.5e-4: the mirror copy closes (conservative price capped at the whale's)
+bot3.on_sell({"address": WHALE, "label": "Twin Fish"}, {"mint": L2, "tokens": 10000.0, "pre": 10000.0, "sol": 1.5})
+ptxt = bot3.pnl_text()
+check("Exit styles</b> (same 1 buys" in ptxt and "Mirror the whale: 1/1 wins · <b>+0.234 SOL" in ptxt
+      and "Stop −30% / target +100% / 24 h: 1/1 wins · <b>+0.479 SOL" in ptxt
+      and "Trailing stop 30% / 3 days: 1/1 wins · <b>+0.332 SOL" in ptxt, f"exit styles in /pnl {ptxt}")
+# a token with no tradable price at the 24 h limit counts as worth 0; the 3-day twin keeps waiting
+pend("92", L3, "MOP")
+S.dex[L3] = []; W._dex_cache.clear()
+t3 = [t for t in bot3.state["twins"] if t["pid"] == "92"][0]["opened"]
+bot3.check_twins(now=t3 + 3600)
+check(len([t for t in bot3.state["twins"] if t["pid"] == "92"]) == 2, "no price: wait")
+bot3.check_twins(now=t3 + 86401)
+dead = [t for t in bot3.state["twins_closed"] if t["pid"] == "92"]
+check(len(dead) == 1 and dead[0]["why"] == "no price" and abs(dead[0]["pnl"] + 0.5005) < 1e-9
+      and len([t for t in bot3.state["twins"] if t["pid"] == "92"]) == 1, f"dead token at the time limit {dead}")
+# undo removes the twins too
+S.dex[L2] = [M.pair(L2, "LOOP", 1e-4)]; W._dex_cache.clear()
+pend("91", L2, "LOOP")
+bot3.handle_update({"update_id": 5000, "callback_query": {"id": "cbu", "data": "U|91",
+                                                          "message": {"message_id": 9, "chat": {"id": 777}}}})
+check(not [t for t in bot3.state["twins"] if t["pid"] == "91"], "undo removes twins")
+xp = W.export_twins_csv(bot3.state, out_dir=tmp)
+with open(xp) as f:
+    xr = list(csv.DictReader(f))
+check(len(xr) == 3 and xr[0]["rule"] == "stop" and xr[0]["why"] == "target", f"twins csv {xr}")
+bot3.save(); bot3b = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state3.json"), log=lambda *a: None)
+check(len(bot3b.state["twins_closed"]) == 3 and len(bot3b.state["twins"]) == 1, "twins persist")
+print("Part C8 live twins ok")
 # daily trend signal: paper record follows BTC vs its 50-day average, completed candles only
 from datetime import datetime as _dt, timezone as _tz
 mid = int(_dt.now(_tz.utc).replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
