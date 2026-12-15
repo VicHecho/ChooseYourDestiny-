@@ -72,3 +72,10 @@ No Moon–Mars or Moon–Venus aspects; Mercury and Venus direct for all nine. D
 | 2026-12-14 23:21 | NVIDIA | -25 s | +0.0 | Waxing Crescent, Aquarius | Mercury hr / Moon day | - / opposition separating |  |
 
 The one sizeable winner (SI-01, +23.1 SOL) was again on Dec 7 at the New Moon in Scorpio with the Moon applying a square to Jupiter: the same morning as the snipe bursts in entries 1–2. Still one event, now seen across three wallets.
+
+## Entry 5: wallet DxM1hfY8…spPv ("RC", GMGN KOL), Nov 14 – Dec 14 2026 (`/check` after PR #8)
+One launch snipe out of 15 complete trades, a near-breakeven flip. Logged for completeness.
+
+| Time (UTC) | Token | Lag | Whale P&L (SOL) | Moon | Hour / day | Moon–Mars / Moon–Jupiter | Retrogrades |
+|---|---|---|---|---|---|---|---|
+| 2026-12-02 21:51 | JEW | 35 s | +0.3 | Last Quarter, Libra | Sun hr / Mercury day | - / - |  |
