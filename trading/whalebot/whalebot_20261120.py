@@ -548,7 +548,7 @@ class Market:
         self.fallback_used = 0
 
     def window(self, mint, t_start, t_end, ref_sig):
-        key = (mint, t_start)
+        key = (mint, int(t_start), int(t_end))
         if key in self.cache:
             return self.cache[key]
         trades = None
@@ -631,10 +631,12 @@ GLITCH_X = 5.0   # a copy fill more than 5x away from the whale's own fill price
 
 
 def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_extra=300):
-    """Copy the whale's FIRST buy with `size` SOL, mirror each sell cluster proportionally, `delay` s late."""
+    """Copy the whale's FIRST buy with `size` SOL, mirror each sell cluster proportionally, `delay` s late.
+    Market lookups start at the copy time (whale time + delay): on a busy token the few hundred trades read
+    per lookup can cover only seconds, so starting at the whale's own time often never reached the copy time."""
     b0 = p["buys"][0]
     t0 = b0["time"]
-    w = market.window(p["mint"], t0, t0 + delay + window_extra, b0["sig"])
+    w = market.window(p["mint"], t0 + delay, t0 + delay + window_extra, b0["sig"])
     entry = market.first(w, t0 + delay, "buy")
     if entry is None:
         return {"filled": False}
@@ -649,7 +651,7 @@ def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_e
     for (ts, frac, sig, whale_px) in sell_clusters(p):
         if tokens <= 0:
             break
-        ws = market.window(p["mint"], ts, ts + delay + window_extra, sig)
+        ws = market.window(p["mint"], ts + delay, ts + delay + window_extra, sig)
         ex = market.first(ws, ts + delay, "sell")
         px = ex["price"] if ex else (whale_px * 0.95 if whale_px else None)
         if ex and whale_px and not (whale_px / GLITCH_X <= px <= whale_px * GLITCH_X):
@@ -759,6 +761,9 @@ MIN_COPY_FILLS = 10   # a ✅ needs at least this many simulated copies at the m
 def verdict(r):
     n = r["normal"]
     if n < 20:
+        if r.get("covered_from"):
+            return ("❌", f"Only {n} complete trades could be read before the transaction limit, so more days won't help. "
+                          "Too few to judge here: if its style looks right, paper-copy it to collect more trades.")
         return ("❌", f"Only {n} complete trades in this window. Too few to judge. Try --days 90.")
     mid = r["copy"].get(30) or r["copy"].get(r["delays"][len(r["delays"]) // 2])
     snipe_share = r["snipes"] / n
