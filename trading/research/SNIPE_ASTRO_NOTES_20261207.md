@@ -60,3 +60,15 @@ Nine trades where the old copy simulator filled at a junk price and reported fak
 No Moon–Mars or Moon–Venus aspects; Mercury and Venus direct for all nine. Days: Jupiter 3, Venus 3, Mars 2, Mercury 1.
 
 **Caution:** the copy simulation only covers the wallet's most recent 100 trades (Dec 1–7), and the Moon was in Virgo/Libra and waning for most of that stretch, so these tags mostly reflect the window, not the glitches. The glitches are bad price data (tiny or broken trades on thin tokens), not market moves. Logged per Vic for completeness; not a trading signal.
+
+## Entry 4: wallet B6f55Kyf…ZsKR ("skrr", GMGN KOL), Nov 15 – Dec 15 2026 (from `/check`)
+4 buys flagged as launch snipes out of 78 trades. All four have *negative* launch lags: the wallet bought before the token's current trading pair existed, i.e. around a migration to a new pool, not at a true launch. Weak data; logged for completeness.
+
+| Time (UTC) | Token | Lag | Whale P&L (SOL) | Moon | Hour / day | Moon–Mars / Moon–Jupiter | Retrogrades |
+|---|---|---|---|---|---|---|---|
+| 2026-11-18 10:50 | RIPJASON | -143293 s | +2.9 | First Quarter, Pisces | Venus hr / Mars day | - / - |  |
+| 2026-12-04 06:21 | GYATT | -191964 s | -0.4 | Waning Crescent, Libra | Moon hr / Jupiter day | - / - |  |
+| 2026-12-07 01:39 | SI-01 | -30014 s | +23.1 | New Moon, Scorpio | Venus hr / Sun day | - / square applying |  |
+| 2026-12-14 23:21 | NVIDIA | -25 s | +0.0 | Waxing Crescent, Aquarius | Mercury hr / Moon day | - / opposition separating |  |
+
+The one sizeable winner (SI-01, +23.1 SOL) was again on Dec 7 at the New Moon in Scorpio with the Moon applying a square to Jupiter: the same morning as the snipe bursts in entries 1–2. Still one event, now seen across three wallets.
