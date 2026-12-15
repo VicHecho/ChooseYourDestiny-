@@ -383,6 +383,37 @@ check(not junk_in["filled"] and junk_in.get("glitch"), f"junk entry skipped {jun
 junk_out = W.simulate_copy(pos, FakeMarket(1.1e-4, 0.5), 30, 0.5, 1.0, 0.0005, 0.0)
 check(junk_out["filled"] and junk_out["ret"] < 0.2 and junk_out["fallback_sells"] == 1, f"junk exit replaced {junk_out}")
 print("Part C3 glitch guard ok")
+
+# copy price on a busy token: 650 trades in the first 25 s after the whale's buy (more than one lookup reads)
+F = "FFFFmint11111111111111111111111111111111pump"
+S.gtfa = True
+tf = int(time.time()) - 2 * 86400
+sig_b = C.swap(tf, WHALE, F, "buy", 100000, 1e-5)
+for i in range(650):
+    C.swap(tf + 1 + (i * 24) // 650, TR[i % len(TR)], F, "buy", 1000, 1e-5 * (1 + i / 6500))
+C.swap(tf + 35, TR[0], F, "buy", 1000, 1.3e-5)
+C.swap(tf + 70, TR[1], F, "buy", 1000, 1.6e-5)
+sig_s = C.swap(tf + 400, WHALE, F, "sell", 100000, 2e-5)
+C.swap(tf + 440, TR[2], F, "sell", 1000, 1.9e-5)
+C.swap(tf + 470, TR[3], F, "sell", 1000, 1.8e-5)
+posF = {"mint": F, "buys": [{"time": tf, "sig": sig_b, "sol": 1.0, "tokens": 100000.0}],
+        "sells": [{"time": tf + 400, "sig": sig_s, "sol": 2.0, "tokens": 100000.0, "pre": 100000.0}]}
+wsigs = [(tf, sig_b), (tf + 400, sig_s)]
+rpcF = W.RPC(BASE + "/rpc", min_gap=0)
+old_way = W.Market(rpcF, WHALE, wsigs)
+check(old_way.first(old_way.window(F, tf, tf + 330, sig_b), tf + 30, "buy") is None,
+      "reading from the whale's time can't reach the copy time on a busy token")
+mk = W.Market(rpcF, WHALE, wsigs)
+s30 = W.simulate_copy(posF, mk, 30, 0.5, 1.0, 0.0005, 0.0)
+s60 = W.simulate_copy(posF, mk, 60, 0.5, 1.0, 0.0005, 0.0)
+check(s30["filled"] and s30["entry_lag"] == 35 and abs(s30["entry"] / 1.3e-5 - 1) < 0.01
+      and s30["fallback_sells"] == 0, f"30 s copy fills on a busy token {s30}")
+check(s60["filled"] and s60["entry_lag"] == 70 and abs(s60["entry"] / 1.6e-5 - 1) < 0.01
+      and s60["fallback_sells"] == 0 and s60["pnl"] < s30["pnl"], f"60 s copy uses its own window {s60}")
+v_cut = W.verdict({"normal": 10, "covered_from": time.time() - 26 * 86400})
+v_full = W.verdict({"normal": 10, "covered_from": None})
+check("90" not in v_cut[1] and "paper-copy" in v_cut[1] and "90" in v_full[1], f"few-trades advice {v_cut} {v_full}")
+print("Part C6 busy-token copy price ok")
 # daily trend signal: paper record follows BTC vs its 50-day average, completed candles only
 from datetime import datetime as _dt, timezone as _tz
 mid = int(_dt.now(_tz.utc).replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
