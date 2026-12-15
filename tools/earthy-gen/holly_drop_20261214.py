@@ -127,7 +127,7 @@ E[7] = dict(script='ep7-the-body-script-20261213.md', date='2026-12-21', name='T
 
 C = E[EP]
 DATE = C['date']; SD = DATE.replace('-', '')
-OUTNAME = '%s-holly-ep%d' % (DATE, EP)
+OUTNAME = '%s-ep%d-holly' % (DATE, EP)
 OUT = R0 + '/drops/' + OUTNAME
 os.makedirs(OUT, exist_ok=True)
 for f in ['cyd-qr-20261204.png', 'vic-doodle-20261204.png', 'cyd-wordmark-glow-20261201.png']:
@@ -146,10 +146,15 @@ SPLIT = lambda p: [x for x in re.split(r'(?<=[.!?:])\s+(?=[A-Z])', p) if x]
 TITLE = secs[0][1]
 mids = secs[1:N - 1]
 MYTH = ' '.join(t for _, t in mids)
-CH = []
-for pi, (_, text) in enumerate(mids):
-    for x in SPLIT(text): CH.append([pi + 1, x])
-assert ' '.join(c[1] for c in CH) == MYTH, 'chunk text mismatch'
+# chunks = the render tool's own sentence split of the whole narration, so page turns line up with the voice;
+# each sentence shows the page of the section it starts in
+starts, pos = [], 0
+for _, text in mids:
+    starts.append(pos); pos += len(text) + 1
+CH, ptr = [], 0
+for x in SPLIT(MYTH):
+    i = MYTH.index(x, ptr); ptr = i + len(x)
+    CH.append([max(k for k, st in enumerate(starts) if st <= i) + 1, x])
 TAG = "Holly. One of the Earth's provisions."
 CLOSE = secs[N - 1][1].replace(TAG, '').strip() or 'That’s all seven files on holly.'
 t = 12.0
