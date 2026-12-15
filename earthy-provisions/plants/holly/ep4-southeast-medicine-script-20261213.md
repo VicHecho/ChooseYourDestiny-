@@ -1,6 +1,6 @@
 # EARTHY PROVISIONS · Holly · Ep 4 of 7: Southeast Medicine
 Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
-NEEDS: Vic's Moerman pages for Ilex to confirm and to add Cherokee/Seminole entries for American holly (lines marked [CHECK]).
+CHECKED 2026-12-14: Other Uses line confirmed against the USDA NRCS Plant Guide for yaupon (bark for nightmares) and the Cherokee entries for American holly (wood for spoons and tools, berries for dye) cited by UT's McClung Museum and Maryland's Jefferson Patterson Park, both from Hamel & Chiltoskey 1975 via Moerman. The online Moerman database (naeb.brit.org) was down, so it was not checked directly.
 
 [COLD OPEN, 0:00]
 In the Southeast, holly wasn't only ceremony. It was medicine, and the same few uses turn up again and again, among nations that spoke completely different languages.
@@ -15,7 +15,7 @@ The Koasati boiled holly bark and rubbed it on itching skin. And the Catawba, wh
 Then yaupon. Here the medicine and the ceremony are the same thing: cleansing from the inside. The Alabama boiled toasted leaves and drank the brew to bring on vomiting. The Creek boiled the leaves and shoots. The Cherokee, who speak an Iroquoian language, made a strong infusion of the leaves for the same purpose, and so did the Natchez on the lower Mississippi.
 
 [OTHER USES, 1:25]
-[CHECK] Holly wood was carved into spoons and tools, and the ripe berries were used for dye. And yaupon bark was used for nightmares, the kind where a sleeper sees ghosts and talks in their sleep.
+The Cherokee carved American holly wood into spoons and tools, and used the berries for dye. And the USDA's plant guide records yaupon bark used for nightmares, the kind where a sleeper sees ghosts and talks in their sleep.
 
 [DEPTH: WHO WROTE IT DOWN, 1:50]
 Most of these come from one study: Lyda Averill Taylor's Plants Used as Curatives by Certain Southeastern Tribes, published by Harvard in 1940. Taylor gathered her own notes among the Choctaw and Koasati, took the Catawba remedies from the anthropologist Frank Speck, and drew the Cherokee formulas from the Swimmer Manuscript, written in the Cherokee syllabary by a healer named Swimmer and published by James Mooney. Daniel Moerman later folded it all into his great dictionary of Native American plants.
@@ -24,4 +24,4 @@ Most of these come from one study: Lyda Averill Taylor's Plants Used as Curative
 Next time: Carolina tea, and two hundred years of drinking holly on our coast. Holly. One of the Earth's provisions.
 
 [ON-SCREEN SOURCES]
-Taylor, Plants Used as Curatives by Certain Southeastern Tribes (Harvard, 1940) · Mooney & Olbrechts, The Swimmer Manuscript (1932) · Speck, Catawba Medicines and Curative Practices (1937) · Moerman, Native American Medicinal Plants (2009) · USDA NRCS Plant Guide
+Taylor, Plants Used as Curatives by Certain Southeastern Tribes (Harvard, 1940) · Mooney & Olbrechts, The Swimmer Manuscript (1932) · Speck, Catawba Medicines and Curative Practices (1937) · Moerman, Native American Medicinal Plants (2009) · Hamel & Chiltoskey, Cherokee Plants and Their Uses (1975) · USDA NRCS Plant Guide: Yaupon

@@ -1,7 +1,7 @@
 # EARTHY PROVISIONS · Holly · Ep 6 of 7: The Planets
 Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
 (Astrology episode. Suggest airing on a Saturday, Saturn's day.)
-NEEDS: confirm Cunningham's Holly entry in Vic's copy ([CHECK] line).
+CHECKED 2026-12-14: the Mars line matches Cunningham's Holly entry as summarized by secondary sources (masculine, Mars, fire; protection, anti-lightning, luck, dream magic; kept in and around the home against lightning). Reworded to stay inside that. A glance at Vic's own copy is still welcome.
 
 [COLD OPEN, 0:00]
 In the old European herbals, every plant has a ruling planet. Holly drew the coldest, slowest one: Saturn.
@@ -10,7 +10,7 @@ In the old European herbals, every plant has a ruling planet. Holly drew the col
 Nicholas Culpeper's herbal says plainly that holly "is under the dominion of Saturn." He notes that its berries aren't ripe until Christmas, after they've felt the winter frosts. Saturn rules the cold and the dark, and the Sun enters Saturn's sign, Capricorn, at the winter solstice. Saturn's own Roman festival, the Saturnalia, began on December 17.
 
 [MARS, 0:40]
-Modern magic sees it another way. [CHECK] In Scott Cunningham's Encyclopedia of Magical Herbs, holly belongs to Mars and to fire: a plant of protection, luck and dream magic, planted around a home to guard it from lightning and harm. A spiny, scarlet plant for the warrior planet.
+Modern magic sees it another way. In Scott Cunningham's Encyclopedia of Magical Herbs, holly belongs to Mars and to fire: a plant of protection, luck and dream magic, kept in and around the home to guard it from lightning. A spiny, scarlet plant for the warrior planet.
 
 [PLINY, 1:00]
 That protection is old. Around the year 77, Pliny wrote that a holly planted at a town house or country house "is a preservative against sorceries and spells." He added that its blossom freezes water, and that a holly staff thrown at an animal, if it falls short, rolls back to the thrower on its own. By Culpeper's time, Pliny's line had grown into holly guarding houses from lightning and men from witchcraft.
