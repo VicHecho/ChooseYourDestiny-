@@ -52,6 +52,8 @@ check(W.classify(W.wallet_deltas(ch.by_sig[s5], WHALE))[0]["kind"] == "skip", "t
 ch.tok[(WHALE, USDC)] = 500 * 10 ** 6
 s6 = ch.add(1500, WHALE, {}, {(WHALE, USDC): -100 * 10 ** 6, (WHALE, E): 1000})
 check(W.classify(W.wallet_deltas(ch.by_sig[s6], WHALE))[0]["kind"] == "skip", "usdc skip")
+cu = W.classify(W.wallet_deltas(ch.by_sig[s6], WHALE), usd_sol=lambda ts: 100.0)[0]
+check(cu["kind"] == "buy" and abs(cu["sol"] - 1.0) < 1e-9 and cu.get("paid") == "USD", f"usdc buy converted {cu}")
 s7 = ch.add(1600, WHALE, {WHALE: -10 ** 9}, {(WHALE, A): 5}, err={"InstructionError": [0, "x"]})
 check(W.wallet_deltas(ch.by_sig[s7], WHALE) is None, "failed tx ignored")
 print("Part A parsing ok")
@@ -173,6 +175,44 @@ for mode in ("history-api", "fallback"):
           f"copy A @5/30/60 = {rows[A]['copy_5s']:+.4f}/{rows[A]['copy_30s']:+.4f}/{rows[A]['copy_60s']:+.4f} SOL, "
           f"rpc calls {r['rpc_calls']}, verdict {r['verdict'][0]}")
 print(W.report_text(r, html_mode=False))
+
+# ---------------- Part B2: spam-flooded wallet, cut-short window, stricter verdict ----------------
+SPAMMER = "SPAMWALLET1111111111111111111111111111111"
+SPAMDEV = "SPAMDEV11111111111111111111111111111111111"
+X = "XXXXmint11111111111111111111111111111111pump"
+JUNK = [f"JUNK{i:02d}mint111111111111111111111111111pump"[:44] for i in range(40)]
+C.sol[SPAMMER] = 100 * M.LAMPORTS
+tb = int(time.time()) - 5 * 86400
+for i in range(5):                                   # old junk, before the trades
+    C.tok[(SPAMDEV, JUNK[i])] = 10 ** 12
+    C.transfer_tokens(tb - 3000 + i, SPAMDEV, SPAMMER, JUNK[i], 1000)
+C.swap(tb, SPAMMER, X, "buy", 1000, 1e-3)
+C.swap(tb + 100, SPAMMER, X, "sell", 1000, 2e-3)
+for i in range(5, 35):                               # newer airdrop spam on top
+    C.tok[(SPAMDEV, JUNK[i])] = 10 ** 12
+    C.transfer_tokens(tb + 1000 + i, SPAMDEV, SPAMMER, JUNK[i], 1000)
+S.gtfa = True
+rpc = W.RPC(BASE + "/rpc", min_gap=0)
+info = {}
+ev, ntx, _ = W.fetch_wallet_trades(rpc, SPAMMER, 30, max_tx=2, page_limit=5, info=info, log=lambda *a: None)
+kinds = [e["kind"] for e in ev if e.get("mint") == X]
+check(kinds == ["buy", "sell"] and info["spam"] >= 30, f"trades found under spam {kinds} {info}")
+info = {}
+ev, ntx, _ = W.fetch_wallet_trades(rpc, SPAMMER, 30, max_tx=1, page_limit=5, info=info, log=lambda *a: None)
+check(info["covered_from"] is not None, f"window cut short flagged {info}")
+info = {}
+ev, ntx, _ = W.fetch_wallet_trades(rpc, SPAMMER, 30, max_tx=50, page_limit=5, max_pages=3, info=info, log=lambda *a: None)
+check(ntx == 15 and info["covered_from"] is not None and not [e for e in ev if e["kind"] in ("buy", "sell")],
+      f"page cap stops and flags {ntx} {info}")
+base_r = {"normal": 25, "delays": [5, 30, 60], "snipes": 0, "free_sol": 0.0, "unclear_sol": 0.0, "total_pnl": 10.0,
+          "covered_from": None}
+v_few = W.verdict(dict(base_r, copy={30: {"filled": 4, "pnl": 2.0}}))
+v_many = W.verdict(dict(base_r, copy={30: {"filled": 12, "pnl": 2.0}}))
+check(v_few[0] == "⚠️" and "only 4" in v_few[1] and v_many[0] == "✅", f"verdict needs 10 fills {v_few} {v_many}")
+r2 = dict(r, covered_from=time.time() - 3 * 86400, stable_trades=7, spam=120)
+txt2 = W.report_text(r2, html_mode=False)
+check("Window cut short" in txt2 and "3 days" in txt2 and "dollar coin" in txt2 and "120 junk" in txt2, f"report notes {txt2[:300]}")
+print("Part B2 spam/coverage/verdict ok")
 
 # ---------------- Part C: Telegram bot end to end ----------------
 S.gtfa = True
