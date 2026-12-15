@@ -645,8 +645,11 @@ def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_e
     wp = b0["sol"] / b0["tokens"] if b0.get("tokens") else None
     if wp and not (wp / GLITCH_X <= entry["price"] <= wp * GLITCH_X):
         return {"filled": False, "glitch": True}
+    # Conservative, same rule as the paper record (/pnl): a copier buys after the whale, so it never pays less
+    # than the whale's own first-buy price, and (below) never sells for more than the whale's own sell price.
+    entry_px = max(entry["price"], wp) if wp else entry["price"]
     fee = fee_pct / 100.0
-    tokens = (size * (1 - fee) - prio) / entry["price"]
+    tokens = (size * (1 - fee) - prio) / entry_px
     proceeds, used_fallback = 0.0, 0
     for (ts, frac, sig, whale_px) in sell_clusters(p):
         if tokens <= 0:
@@ -656,6 +659,8 @@ def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_e
         px = ex["price"] if ex else (whale_px * 0.95 if whale_px else None)
         if ex and whale_px and not (whale_px / GLITCH_X <= px <= whale_px * GLITCH_X):
             px, ex = whale_px * 0.95, None          # glitchy exit price: fall back to just under the whale's own
+        if px is not None and whale_px:
+            px = min(px, whale_px)                  # conservative: never sell higher than the whale did
         if px is None:
             continue
         if not ex:
@@ -665,7 +670,7 @@ def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_e
         proceeds += q * px * (1 - fee) - prio
     open_value = tokens * now_price_sol if (now_price_sol and tokens > 0) else 0.0
     pnl = proceeds + open_value - size
-    return {"filled": True, "entry": entry["price"], "entry_lag": entry["time"] - t0, "pnl": pnl,
+    return {"filled": True, "entry": entry_px, "market_entry": entry["price"], "entry_lag": entry["time"] - t0, "pnl": pnl,
             "ret": pnl / size, "fallback_sells": used_fallback}
 
 
@@ -820,7 +825,8 @@ def report_text(r, html_mode=True):
         warn.append(f"ℹ️ {r['spam']} junk transactions skipped (airdrop spam, dust or non-trades)")
     if warn:
         lines += [""] + warn
-    lines += ["", b(f"If you had copied ({r['size']} SOL per trade, {r['fee_pct']:g}% bot fee each way):")]
+    lines += ["", b(f"If you had copied ({r['size']} SOL per trade, {r['fee_pct']:g}% bot fee each way, "
+                    f"never at a better price than the whale):")]
     for d in r["delays"]:
         cp = r["copy"][d]
         wr = f"{cp['wins'] / cp['filled']:.0%}" if cp["filled"] else "—"
