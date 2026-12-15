@@ -145,6 +145,8 @@ def expected_copy_A(delay, size=0.5, fee=0.01, prio=0.0005):
         k += 1
     e = next(p for dt, p in buys if dt >= 100 + delay)
     x = next(p for dt, p in sells if dt >= 250 + delay)
+    x = min(x, path_A(250) - 5000 / 1e9 / 100000)     # conservative: never sell higher than the whale did
+    e = max(e, path_A(100) + 5000 / 1e9 / 100000)      # ...or buy cheaper than the whale did
     tokens = (size * (1 - fee) - prio) / e
     return tokens * x * (1 - fee) - prio - size
 
@@ -382,6 +384,10 @@ junk_in = W.simulate_copy(pos, FakeMarket(1e-7, 1.15e-4), 30, 0.5, 1.0, 0.0005, 
 check(not junk_in["filled"] and junk_in.get("glitch"), f"junk entry skipped {junk_in}")
 junk_out = W.simulate_copy(pos, FakeMarket(1.1e-4, 0.5), 30, 0.5, 1.0, 0.0005, 0.0)
 check(junk_out["filled"] and junk_out["ret"] < 0.2 and junk_out["fallback_sells"] == 1, f"junk exit replaced {junk_out}")
+# conservative: a copy never buys cheaper (whale paid 1e-4) or sells higher (whale got 1.2e-4) than the whale
+better = W.simulate_copy(pos, FakeMarket(5e-5, 2.4e-4), 30, 0.5, 1.0, 0.0005, 0.0)
+check(better["filled"] and better["entry"] == 1e-4 and better["market_entry"] == 5e-5
+      and abs(better["pnl"] - 0.086966) < 1e-5 and better["ret"] < 0.2, f"copy capped at the whale's prices {better}")
 print("Part C3 glitch guard ok")
 
 # copy price on a busy token: 650 trades in the first 25 s after the whale's buy (more than one lookup reads)
