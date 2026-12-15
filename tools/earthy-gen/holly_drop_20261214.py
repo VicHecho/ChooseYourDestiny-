@@ -200,6 +200,7 @@ R("setT((performance.now()-t0)/1000%66)", "setT((performance.now()-t0)/1000%V.to
 R("const step=view==='world'?15:1;", "const step=(view==='am'||view==='eu')?5:1;")
 R("s.slice(0,Math.floor((t-t0)*40))", "s.slice(0,Math.floor((t-t0)*26))")
 R("$('spk').textContent='PROVISIONS · '+P.ptitle.toUpperCase();", "$('spk').textContent='HOLLY · '+P.ptitle.toUpperCase();")
+R("$('big').innerHTML='EP '+V.ep+' · '+V.name;", "$('big').innerHTML='EP '+V.ep+' · '+V.name;$('big').style.fontSize=Math.min(84,Math.floor(990/(('EP '+V.ep+' · '+V.name).length*0.64)))+'px';")
 R("$('hdrT').textContent=", "Object.values(V.imgs).forEach(s=>{const im=new Image();im.src=s});$('hdrT').textContent=")
 R("""let ci=0;V.chunks.forEach((c,i)=>{if(t>=c[2]-0.2)ci=i});""", """const CT=(L.ms&&L.ms.length===V.chunks.length)?L.ms:V.chunks.map(c=>c[2]);let ci=0;CT.forEach((x,i)=>{if(t>=x-0.2)ci=i});""")
 R("""$('line').textContent=typed(C[1],C[2],t)""", """$('line').textContent=typed(C[1],CT[ci],t)""")
