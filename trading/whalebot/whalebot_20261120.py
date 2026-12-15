@@ -46,7 +46,11 @@ UA = "whalebot/1.0"
 WSOL = "So11111111111111111111111111111111111111112"
 USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 USDT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
-QUOTES = {WSOL, USDC, USDT}
+USD1 = "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB"
+PYUSD = "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo"
+JUPUSD = "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD"
+STABLES = {USDC, USDT, USD1, PYUSD, JUPUSD}     # dollar coins: a trade paid in these is converted to SOL
+QUOTES = {WSOL} | STABLES
 LAMPORTS = 1_000_000_000
 
 TG_BASE = os.environ.get("WHALEBOT_TG_BASE", "https://api.telegram.org")
@@ -236,8 +240,10 @@ def wallet_deltas(tx, owner):
             "payer": keys[0] if keys else None}
 
 
-def classify(d, min_sol=0.003):
-    """One wallet's view of one transaction → list of trade events."""
+def classify(d, min_sol=0.003, usd_sol=None):
+    """One wallet's view of one transaction → list of trade events.
+    usd_sol(ts) -> SOL price in USD; when given, trades paid in dollar coins (USDC, USDT, …) are converted to SOL
+    so app traders who pay in USDC can be audited too. Without it they are skipped as before."""
     if not d:
         return []
     others = {m: v for m, v in d["tokens"].items() if m not in QUOTES}
@@ -249,13 +255,17 @@ def classify(d, min_sol=0.003):
     mint, (delta, pre, post) = next(iter(others.items()))
     base.update(mint=mint, tokens=abs(delta), pre=pre, post=post)
     sol = d["sol"]
-    stable = sum(v[0] for m, v in d["tokens"].items() if m in (USDC, USDT))
+    stable = sum(v[0] for m, v in d["tokens"].items() if m in STABLES)
     if delta > 0 and sol < -min_sol:
         return [dict(base, kind="buy", sol=-sol)]
     if delta < 0 and sol > min_sol:
         return [dict(base, kind="sell", sol=sol)]
     if (delta > 0 and stable < -0.5) or (delta < 0 and stable > 0.5):
-        return [dict(base, kind="skip", why="paid in USDC/USDT")]
+        px = usd_sol(d["time"]) if (usd_sol and d.get("time")) else None
+        if px:
+            amt = abs(stable) / px
+            return [dict(base, kind="buy" if delta > 0 else "sell", sol=amt, paid="USD")]
+        return [dict(base, kind="skip", why="paid in a dollar coin")]
     return [dict(base, kind="recv" if delta > 0 else "send", sol=0.0)]
 
 
@@ -265,7 +275,7 @@ def trade_at_payer(tx, mint):
     if not keys:
         return None
     payer = keys[0]
-    for t in classify(wallet_deltas(tx, payer)):
+    for t in classify(wallet_deltas(tx, payer), usd_sol=sol_usd_at):
         if t.get("mint") == mint and t["kind"] in ("buy", "sell") and t["tokens"] > 0:
             return {"time": t["time"], "slot": t["slot"], "side": t["kind"], "price": t["sol"] / t["tokens"],
                     "payer": payer, "sig": t["sig"]}
@@ -386,6 +396,30 @@ def sol_usd():
     return info["price_usd"] if info else None
 
 
+_solhist = {"t": 0.0, "px": {}}
+
+
+def sol_usd_at(ts):
+    """SOL's USD price on the UTC day of `ts` (Coinbase daily closes, cached 6 h); today -> live price."""
+    day = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+    if time.time() - _solhist["t"] > 6 * 3600:
+        try:
+            _solhist["px"] = dict(cb_daily_closes("SOL-USD", 300))
+        except (HTTPFail, ValueError, TypeError, IndexError):
+            _solhist["px"] = {}
+        _solhist["t"] = time.time()
+    px = _solhist["px"].get(day)
+    if px:
+        return px
+    earlier = [d for d in _solhist["px"] if d <= day]
+    if earlier and day < datetime.now(timezone.utc).date().isoformat():
+        return _solhist["px"][max(earlier)]
+    try:
+        return sol_usd()
+    except HTTPFail:
+        return None
+
+
 def price_in_sol(info, solusd):
     if not info:
         return None
@@ -399,22 +433,42 @@ def price_in_sol(info, solusd):
 # ======================================================================================
 # Wallet audit ("check")
 # ======================================================================================
-def fetch_wallet_trades(rpc, wallet, days, max_tx, log=print):
-    """All trade events for `wallet` in the last `days`, newest first fetched, returned oldest first."""
+def fetch_wallet_trades(rpc, wallet, days, max_tx, log=print, max_pages=100, page_limit=100, info=None):
+    """All trade events for `wallet` in the last `days`, newest first fetched, returned oldest first.
+    max_tx limits real trades (buys/sells), not raw transactions, so spam airdrops and dust don't use up the budget;
+    max_pages caps the RPC cost. `info` (dict) gets: covered_from (None = whole window), spam, stable_trades."""
     since = int(time.time() - days * 86400)
     events, txs, mode = [], 0, ""
+    info = {} if info is None else info
+    info.update(covered_from=None, spam=0, stable_trades=0)
     if rpc.gtfa_ok is not False:
         try:
-            token = None
-            while txs < max_tx:
+            token, pages, useful, oldest = None, 0, 0, None
+            while useful < max_tx and pages < max_pages:
                 items, token = rpc.history(wallet, {"blockTime": {"gte": since}, "status": "succeeded",
-                                                    "tokenAccounts": "balanceChanged"}, order="desc", token=token)
+                                                    "tokenAccounts": "balanceChanged"}, order="desc", token=token,
+                                           limit=page_limit)
                 rpc.gtfa_ok = True
+                pages += 1
                 for it in items:
                     txs += 1
-                    events += classify(wallet_deltas(it, wallet))
+                    if it.get("blockTime"):
+                        oldest = it["blockTime"] if oldest is None else min(oldest, it["blockTime"])
+                    evs = classify(wallet_deltas(it, wallet), usd_sol=sol_usd_at)
+                    trades = [e for e in evs if e["kind"] in ("buy", "sell")]
+                    useful += len(trades)
+                    info["stable_trades"] += sum(1 for e in trades if e.get("paid") == "USD")
+                    if not trades and not evs:
+                        info["spam"] += 1         # no token position change at all (dust, wraps, other programs)
+                    elif not trades and all(e["kind"] == "recv" for e in evs) and (it.get("transaction") or {}):
+                        keys = account_keys(it)
+                        if keys and keys[0] != wallet:
+                            info["spam"] += 1     # tokens sent to the wallet by someone else (airdrop spam)
+                    events += evs
                 if not token or not items:
                     break
+            if token and oldest and oldest > since + 3600:
+                info["covered_from"] = oldest
             mode = "Helius full history"
         except RPCError as e:
             rpc.gtfa_ok, rpc.gtfa_reason = False, str(e)
@@ -434,11 +488,16 @@ def fetch_wallet_trades(rpc, wallet, days, max_tx, log=print):
             if len(batch) < 1000 or (batch[-1].get("blockTime") or 0) < since:
                 break
             before = batch[-1]["signature"]
-        sigs = sigs[:max_tx]
+        if len(sigs) > max_tx:
+            sigs = sigs[:max_tx]
+            last = rpc.tx(sigs[-1])
+            info["covered_from"] = (last or {}).get("blockTime")
         for i, sig in enumerate(sigs):
             if i and i % 200 == 0:
                 log(f"  …{i}/{len(sigs)} transactions")
-            events += classify(wallet_deltas(rpc.tx(sig), wallet))
+            evs = classify(wallet_deltas(rpc.tx(sig), wallet), usd_sol=sol_usd_at)
+            info["stable_trades"] += sum(1 for e in evs if e.get("paid") == "USD")
+            events += evs
             txs += 1
     events = [e for e in events if e.get("time")]
     events.sort(key=lambda e: (e["time"], e.get("slot") or 0))
@@ -612,7 +671,8 @@ def audit(rpc, wallet, days=30, max_tx=3000, delays=(5, 30, 60), size=0.5, fee_p
           max_positions=100, log=print):
     t_start = time.time()
     log(f"Fetching trades for {wallet} (last {days} days)…")
-    events, ntx, mode = fetch_wallet_trades(rpc, wallet, days, max_tx, log)
+    finfo = {}
+    events, ntx, mode = fetch_wallet_trades(rpc, wallet, days, max_tx, log, info=finfo)
     pos = build_positions(events)
     skipped = sum(1 for e in events if e["kind"] == "skip")
     mints = [m for m in pos]
@@ -686,9 +746,14 @@ def audit(rpc, wallet, days=30, max_tx=3000, delays=(5, 30, 60), size=0.5, fee_p
         "copy": copy, "size": size, "fee_pct": fee_pct, "delays": list(delays), "rows": rows,
         "sol_usd": solusd, "seconds": time.time() - t_start, "rpc_calls": rpc.calls,
         "history_api": "yes" if rpc.gtfa_ok else f"no ({rpc.gtfa_reason[:80]})" if rpc.gtfa_reason else "no",
+        "covered_from": finfo.get("covered_from"), "spam": finfo.get("spam", 0),
+        "stable_trades": finfo.get("stable_trades", 0),
     }
     res["verdict"] = verdict(res)
     return res
+
+
+MIN_COPY_FILLS = 10   # a ✅ needs at least this many simulated copies at the middle delay
 
 
 def verdict(r):
@@ -698,8 +763,14 @@ def verdict(r):
     mid = r["copy"].get(30) or r["copy"].get(r["delays"][len(r["delays"]) // 2])
     snipe_share = r["snipes"] / n
     free_share = (r["free_sol"] + r["unclear_sol"]) / max(1e-9, r["free_sol"] + r["unclear_sol"] + max(0.0, r["total_pnl"]))
+    short = ""
+    if r.get("covered_from"):
+        short = f" Only the last {max(1, round((time.time() - r['covered_from']) / 86400))} days could be read."
     if mid and mid["filled"] and mid["pnl"] > 0 and snipe_share < 0.3 and free_share < 0.3:
-        return ("✅", "Worth paper-trading: a copier 30 s late would still have made money. Paper-copy it for a few weeks before anything real.")
+        if mid["filled"] < MIN_COPY_FILLS:
+            return ("⚠️", f"Promising but unproven: a copier 30 s late made money, but only {mid['filled']} of its trades "
+                          f"could be simulated (need {MIN_COPY_FILLS}). Paper-copy it to collect more data." + short)
+        return ("✅", "Worth paper-trading: a copier 30 s late would still have made money. Paper-copy it for a few weeks before anything real." + short)
     reasons = []
     if mid and mid["pnl"] <= 0:
         reasons.append("a copier 30 s late would have lost money")
@@ -721,6 +792,9 @@ def report_text(r, html_mode=True):
     net = f"{r['total_pnl']:+.2f} SOL"
     lines = [
         f"🔎 {b('Whale check')} {c(r['wallet'][:6] + '…' + r['wallet'][-4:])} · last {r['days']} days · {r['transactions']} txs",
+        *([f"⚠️ {b('Window cut short')}: only covered the last "
+           f"{max(1, round((time.time() - r['covered_from']) / 86400))} days (transaction limit reached)"]
+          if r.get("covered_from") else []),
         f"Complete trades analysed: {n}" + (f" (+{r['unclear_count']} excluded: held before the window)" if r["unclear_count"] else ""),
         "",
         f"Tracker-style win rate (sold trades only): {b(tracker)} ({r['tracker_wins']}/{cl})",
@@ -735,6 +809,10 @@ def report_text(r, html_mode=True):
         warn.append(f"⚠️ {r['free_count']} tokens sold that were never bought (received by transfer): {r['free_sol']:+.2f} SOL; that profit can't be copied")
     if r["flips"]:
         warn.append(f"⚠️ {r['flips']} trades held under 60 s")
+    if r.get("stable_trades"):
+        warn.append(f"ℹ️ {r['stable_trades']} trades were paid in USDC or another dollar coin; converted to SOL at that day's price")
+    if r.get("spam", 0) >= 50:
+        warn.append(f"ℹ️ {r['spam']} junk transactions skipped (airdrop spam, dust or non-trades)")
     if warn:
         lines += [""] + warn
     lines += ["", b(f"If you had copied ({r['size']} SOL per trade, {r['fee_pct']:g}% bot fee each way):")]
@@ -1239,7 +1317,7 @@ class Bot:
             ok = ok[-cap:]
         for s in ok:
             tx = self.rpc.tx(s["signature"])
-            for t in classify(wallet_deltas(tx, w["address"])):
+            for t in classify(wallet_deltas(tx, w["address"]), usd_sol=sol_usd_at):
                 if t["kind"] == "buy":
                     self.on_buy(w, t)
                 elif t["kind"] == "sell":
