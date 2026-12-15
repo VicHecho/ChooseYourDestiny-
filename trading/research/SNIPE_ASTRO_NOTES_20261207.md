@@ -79,3 +79,10 @@ One launch snipe out of 15 complete trades, a near-breakeven flip. Logged for co
 | Time (UTC) | Token | Lag | Whale P&L (SOL) | Moon | Hour / day | Moon–Mars / Moon–Jupiter | Retrogrades |
 |---|---|---|---|---|---|---|---|
 | 2026-12-02 21:51 | JEW | 35 s | +0.3 | Last Quarter, Libra | Sun hr / Mercury day | - / - |  |
+
+## Entry 6: wallet 4BdKaxN8…EFUk ("jijo", GMGN KOL), Dec 14 2026 only (window cut to 1 day: ~10,000 non-trade transactions a day)
+One launch snipe, the only complete trade the bot could see.
+
+| Time (UTC) | Token | Lag | Whale P&L (SOL) | Moon | Hour / day | Moon–Mars / Moon–Jupiter | Retrogrades |
+|---|---|---|---|---|---|---|---|
+| 2026-12-14 23:49 | DOOM | 23 s | +1.2 | Waxing Crescent, Aquarius | Mercury hr / Moon day | - / opposition separating |  |
