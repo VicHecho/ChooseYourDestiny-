@@ -1,7 +1,7 @@
 # THE SKY · Daily · Fri Dec 18, 2026 · The Sun trines Jupiter
 Slides: the-sky-20261218-01…06.png (1080x1350) · 9x16/*.jpg (TikTok photo mode) · the-sky-20261218-short.mp4 (YouTube Short, 27 s)
 Proposed post time: 9:30 AM ET carousels; 10:30 AM Reels + YouTube Short. Also: website News blog + Discord.
-DRAFT · waiting for Vic's approval (built Dec 13 by Claude). Nothing is scheduled.
+APPROVED by Vic Dec 14 · SCHEDULED in Metricool Dec 14: 7 posts (IG carousel, FB photo, Threads, TikTok photo at 9:30 AM; IG Reel, FB Reel, YouTube Short at 10:30 AM). Media pinned at commit 88e663a.
 
 ## Instagram (carousel)
 The Sun trines Jupiter ☉♃
