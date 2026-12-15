@@ -1,5 +1,5 @@
-# EARTHY PROVISIONS · Holly · Ep 6 of 7: The Planets
-Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
+# EARTHY PROVISIONS · Holly · Ep 5 of 7: The Planets
+Draft v1, 2026-12-13 · target under 3:00 (~380 words) · APPROVED by Vic 2026-12-14
 (Astrology episode. Suggest airing on a Saturday, Saturn's day.)
 CHECKED 2026-12-14: the Mars line matches Cunningham's Holly entry as summarized by secondary sources (masculine, Mars, fire; protection, anti-lightning, luck, dream magic; kept in and around the home against lightning). Reworded to stay inside that. The thrown-holly line (Pliny section) is from Vic's memory of the entry (Dec 14); check the wording against the book if handy.
 
@@ -22,7 +22,7 @@ In the fourteenth-century poem Sir Gawain and the Green Knight, a giant all in g
 In Ireland, holly is cuileann, and in the medieval Irish tree lists the Ogham letter T, tinne, stands for holly. And modern pagans tell of the Holly King, who rules the dark half of the year until the solstice turns it.
 
 [CLOSE, 2:15]
-Next time, the last file: holly and the body. Holly. One of the Earth's provisions.
+Next time: Carolina tea, and two hundred years of drinking holly on our coast. Holly. One of the Earth's provisions.
 
 [ON-SCREEN SOURCES]
 Culpeper, The Complete Herbal (1653; 1814 ed.) · Cunningham, Encyclopedia of Magical Herbs (1985) · Pliny, Natural History 24.72 (tr. Bostock & Riley, 1856) · Sir Gawain and the Green Knight (tr. Weston, 1898)

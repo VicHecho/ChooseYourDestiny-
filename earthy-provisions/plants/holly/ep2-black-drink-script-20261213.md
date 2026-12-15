@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Holly · Ep 2 of 7: The Black Drink
-Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
+Draft v1, 2026-12-13 · target under 3:00 (~380 words) · APPROVED by Vic 2026-12-14
 (Plays the role juniper's Ep 2, Suffumigation, played: the plant's purification rite.)
 
 [COLD OPEN, 0:00]

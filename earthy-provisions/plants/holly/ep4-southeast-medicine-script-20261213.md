@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Holly · Ep 4 of 7: Southeast Medicine
-Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
+Draft v1, 2026-12-13 · target under 3:00 (~380 words) · APPROVED by Vic 2026-12-14
 CHECKED 2026-12-14: Other Uses line confirmed against the USDA NRCS Plant Guide for yaupon (bark for nightmares) and the Cherokee entries for American holly (wood for spoons and tools, berries for dye) cited by UT's McClung Museum and Maryland's Jefferson Patterson Park, both from Hamel & Chiltoskey 1975 via Moerman. The online Moerman database (naeb.brit.org) was down, so it was not checked directly.
 
 [COLD OPEN, 0:00]
@@ -21,7 +21,7 @@ The Cherokee carved American holly wood into spoons and tools, and used the berr
 Most of these come from one study: Lyda Averill Taylor's Plants Used as Curatives by Certain Southeastern Tribes, published by Harvard in 1940. Taylor gathered her own notes among the Choctaw and Koasati, took the Catawba remedies from the anthropologist Frank Speck, and drew the Cherokee formulas from the Swimmer Manuscript, written in the Cherokee syllabary by a healer named Swimmer and published by James Mooney. Daniel Moerman later folded it all into his great dictionary of Native American plants.
 
 [CLOSE, 2:25]
-Next time: Carolina tea, and two hundred years of drinking holly on our coast. Holly. One of the Earth's provisions.
+Next time: the planets, and why the old herbals gave holly to Saturn. Holly. One of the Earth's provisions.
 
 [ON-SCREEN SOURCES]
 Taylor, Plants Used as Curatives by Certain Southeastern Tribes (Harvard, 1940) · Mooney & Olbrechts, The Swimmer Manuscript (1932) · Speck, Catawba Medicines and Curative Practices (1937) · Moerman, Native American Medicinal Plants (2009) · Hamel & Chiltoskey, Cherokee Plants and Their Uses (1975) · USDA NRCS Plant Guide: Yaupon

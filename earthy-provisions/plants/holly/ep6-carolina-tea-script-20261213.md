@@ -1,5 +1,5 @@
-# EARTHY PROVISIONS · Holly · Ep 5 of 7: Carolina Tea
-Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
+# EARTHY PROVISIONS · Holly · Ep 6 of 7: Carolina Tea
+Draft v1, 2026-12-13 · target under 3:00 (~380 words) · APPROVED by Vic 2026-12-14
 (Plays the role of juniper's Ep 5, Daily Life. Local folk use, North Carolina.)
 
 [COLD OPEN, 0:00]
@@ -24,7 +24,7 @@ You can still read the story on a North Carolina map: Yaupon Beach in Brunswick 
 And it's coming back. Small farms from Texas to the Carolinas sell yaupon tea again: North America's own caffeine, from a yard shrub most people walk right past.
 
 [CLOSE, 2:20]
-Next time: the planets, and why the old herbals gave holly to Saturn. Holly. One of the Earth's provisions.
+Next time, the last file: holly and the body. Holly. One of the Earth's provisions.
 
 [ON-SCREEN SOURCES]
 Lawson, A New Voyage to Carolina (1709) · NCpedia, "Yaupon" · Hale, Ilex cassine (USDA, 1891) · Coastal Review (2014) · Folch, Comparative Studies in Society and History (2021)

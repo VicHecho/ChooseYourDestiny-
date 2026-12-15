@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Holly · Ep 1 of 7: Meet the Holly
-Draft v1, 2026-12-13 · target under 3:00 (~380 words at ~150 wpm) · awaiting Vic's OK
+Draft v1, 2026-12-13 · target under 3:00 (~380 words at ~150 wpm) · APPROVED by Vic 2026-12-14
 
 [COLD OPEN, 0:00]
 Every December, one plant turns up on every door, card and mantel: dark leaves edged with spines, and berries red as a warning light. This is holly. In the American South it isn't just a decoration. It's a whole family of trees, and it was here long before the holidays it now dresses up.

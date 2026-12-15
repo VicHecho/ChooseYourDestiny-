@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Holly · Ep 3 of 7: Cahokia
-Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
+Draft v1, 2026-12-13 · target under 3:00 (~380 words) · APPROVED by Vic 2026-12-14
 (Mississippian culture, a priority culture for the series.)
 
 [COLD OPEN, 0:00]

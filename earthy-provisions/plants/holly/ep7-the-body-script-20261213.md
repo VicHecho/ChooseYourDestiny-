@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Holly · Ep 7 of 7: The Body
-Draft v1, 2026-12-13 · target under 3:00 (~380 words) · awaiting Vic's OK
+Draft v1, 2026-12-13 · target under 3:00 (~380 words) · APPROVED by Vic 2026-12-14
 (Medical astrology episode, same shape as juniper's Ep 7.)
 
 [COLD OPEN, 0:00]
