@@ -29,6 +29,8 @@ Paste this into a new chat to continue the trading work. Paper only. Not financi
 - PR #6: **daily trend signal** at 9:00 AM ET: HOLD or CASH for BTC and SOL, from BTC's last completed close vs its 50-day average, with a paper record vs just holding (0.5% per switch). `/trend` shows it. Started 2026-12-07 in CASH.
 - PR #7: **weekly-buying baseline** ($100 of BTC and of SOL each Monday close, 0.5% fee) and a separate **"rule + Venus-retrograde cash"** paper record next to the trend signal.
 - PR #8: `/check` reads trades paid in USDC and other dollar coins (converted at that day's SOL price), skips airdrop spam, warns when the window was cut short, and gives ✅ only with at least 10 filled copies at 30 s (else "⚠️ Promising but unproven").
+- PR #10: `/check` copies never buy cheaper or sell higher than the whale (same rule as `/pnl`).
+- PR #11: **own exit rules** next to mirroring the whale: "stop −30% / target +100% / 24 h" and "trailing stop 30% / 3 days". `/check` tests them on past trades (prices sampled at 14 moments, rough); every live paper copy gets two twins checked every minute; `/pnl` shows an "Exit styles" block; `export` writes `paper_twins_<date>.csv`.
 - PR #9: `/check` looks up copy prices starting at the copy time, so busy tokens get priced; no more "Try --days 90" when the transaction limit already cut the window short.
 - Commands: `/add /remove /wallets /check <wallet> [days] /open /pnl /astro /trend /auto /size /sells /pause /resume /help`. Send `/check` one at a time (one audit at a time, a few minutes each).
 
@@ -50,6 +52,7 @@ Paste this into a new chat to continue the trading work. Paper only. Not financi
 
 ## Open next steps (Vic picks)
 - Paper-copy the two slow whales: `/add G1pRtSyKuWSjTqRDcazzKBDzqEF96i1xSURpiXj3yFcc CryptoD` and `/add 498g1rVnFcnjBjpfw1xyqA1WvgQXUU8RWuELjxkjAayQ Frank`; judge after at least 10 closed copies each.
-- ChooseBot: pull PR #7, #8 and #9 (latest commit 3964f6d) and restart the bot, if not done yet.
+- ChooseBot: pull the latest main (commit 691b1a6, PRs #7–#11) and restart the bot, if not done yet.
+- Own exits (Vic's idea, PR #11): the whale picks the entry, our rules pick the exit. Compare in `/pnl` "Exit styles" and in `/check`; judge after 30+ buys closed under all three styles. Rules are fixed in advance; don't retune them to a few trades.
 - Weekly: paste `/pnl`, `/astro` and `/trend` or let the Sunday scorecard run; watch for the first 🔔 trend switch.
 - Optional: update the Destiny Grid Trading Desk with this status.
