@@ -74,6 +74,8 @@ DEFAULTS = {
     "trend_days": 50,           # BTC average length for the signal
     "trend_fee_pct": 0.5,       # paper fee per switch (exchange spot fee)
     "dca_usd": 100,             # weekly-buying baseline: paper $ per coin each Monday
+    "own_exits": True,          # paper "twins" of every copy that exit by our own rules (EXIT_RULES)
+    "twin_check_seconds": 60,   # how often twins check live prices
 }
 
 
@@ -547,15 +549,15 @@ class Market:
         self.whale_sigs = whale_sigs_by_time      # sorted [(time, sig)] of the whale's own txs (fallback anchors)
         self.fallback_used = 0
 
-    def window(self, mint, t_start, t_end, ref_sig):
-        key = (mint, int(t_start), int(t_end))
+    def window(self, mint, t_start, t_end, ref_sig, pages=6):
+        key = (mint, int(t_start), int(t_end), pages)
         if key in self.cache:
             return self.cache[key]
         trades = None
         if self.rpc.gtfa_ok is not False:
             try:
                 trades, token = [], None
-                for _ in range(6):
+                for _ in range(pages):
                     items, token = self.rpc.history(mint, {"blockTime": {"gte": int(t_start), "lte": int(t_end)},
                                                            "status": "succeeded"}, order="asc", token=token)
                     self.rpc.gtfa_ok = True
@@ -674,8 +676,84 @@ def simulate_copy(p, market, delay, size, fee_pct, prio, now_price_sol, window_e
             "ret": pnl / size, "fallback_sells": used_fallback}
 
 
+# ---------- our own exits: the whale picks the entry, a fixed rule picks the exit ----------
+# Fixed in advance (Dec 14 2026) so they can't be tuned to one lucky trade. Used by /check and the live paper twins.
+EXIT_RULES = {
+    "stop": {"name": "Stop −30% / target +100% / 24 h", "stop": 0.30, "target": 1.00, "trail": None, "max_hold": 86400},
+    "trail": {"name": "Trailing stop 30% / 3 days", "stop": None, "target": None, "trail": 0.30, "max_hold": 259200},
+}
+# /check samples the market price at these moments after the copy's entry (seconds)
+OWN_EXIT_CHECKPOINTS = (60, 120, 300, 600, 900, 1800, 3600, 7200, 14400, 28800, 43200, 86400, 172800, 259200)
+
+
+def exit_decision(rule, entry, peak, px, age):
+    """One price observation → (sell?, fill price, reason). `peak` already includes px.
+    A target is a limit order: it fills at the target, never above it. Stops fill at the observed price."""
+    r = EXIT_RULES[rule]
+    if r["target"] is not None and px >= entry * (1 + r["target"]):
+        return True, entry * (1 + r["target"]), "target"
+    if r["stop"] is not None and px <= entry * (1 - r["stop"]):
+        return True, px, "stop"
+    if r["trail"] is not None and px <= peak * (1 - r["trail"]):
+        return True, px, "trail"
+    if age >= r["max_hold"]:
+        return True, px, "time"
+    return False, None, None
+
+
+def sample_price(market, mint, t, ref_sig, span=120):
+    """Market price around time t: median of the first few other-trader trades in [t, t+span] (one page)."""
+    w = market.window(mint, t, t + span, ref_sig, pages=1)
+    if not w:
+        return None
+    px = sorted(tr["price"] for tr in w[:5])
+    return px[len(px) // 2]
+
+
+def simulate_own_exits(p, market, delay, size, fee_pct, prio, now_price_sol, now=None):
+    """Same entry as simulate_copy (conservative), then each EXIT_RULES rule decides the exit from prices
+    sampled at OWN_EXIT_CHECKPOINTS. Stops are only checked at those moments, so this is a rough guide."""
+    b0 = p["buys"][0]
+    t0 = b0["time"]
+    w = market.window(p["mint"], t0 + delay, t0 + delay + 300, b0["sig"])
+    entry = market.first(w, t0 + delay, "buy")
+    if entry is None:
+        return None
+    wp = b0["sol"] / b0["tokens"] if b0.get("tokens") else None
+    if wp and not (wp / GLITCH_X <= entry["price"] <= wp * GLITCH_X):
+        return None
+    entry_px = max(entry["price"], wp) if wp else entry["price"]
+    te, now = entry["time"], now or time.time()
+    fee = fee_pct / 100.0
+    tokens = (size * (1 - fee) - prio) / entry_px
+    samples = []
+    for c in OWN_EXIT_CHECKPOINTS:
+        if te + c > now - 60:
+            break
+        samples.append((c, sample_price(market, p["mint"], te + c, b0["sig"])))
+    out = {}
+    for rule, r in EXIT_RULES.items():
+        peak, res = entry_px, None
+        for c, px in samples:
+            if px is None:
+                if c >= r["max_hold"]:            # no trades at the deadline: treat as illiquid, current price
+                    res = (now_price_sol or 0.0, "time", c)
+                    break
+                continue
+            peak = max(peak, px)
+            sell, fill, why = exit_decision(rule, entry_px, peak, px, c)
+            if sell:
+                res = (fill, why, c)
+                break
+        if res:
+            out[rule] = {"pnl": tokens * res[0] * (1 - fee) - prio - size, "why": res[1], "held": res[2], "open": False}
+        else:                                      # still inside the rule's holding time: value at today's price
+            out[rule] = {"pnl": tokens * (now_price_sol or 0.0) - size, "why": "open", "held": None, "open": True}
+    return out
+
+
 def audit(rpc, wallet, days=30, max_tx=3000, delays=(5, 30, 60), size=0.5, fee_pct=1.0, prio=0.0005,
-          max_positions=100, log=print):
+          max_positions=100, own_exits=True, own_exit_max=40, log=print):
     t_start = time.time()
     log(f"Fetching trades for {wallet} (last {days} days)…")
     finfo = {}
@@ -732,6 +810,25 @@ def audit(rpc, wallet, days=30, max_tx=3000, delays=(5, 30, 60), size=0.5, fee_p
             s["mint"] = r["mint"]
             sims[d].append(s)
             r[f"copy_{d}s"] = s.get("pnl")
+    own = None
+    if own_exits and rpc.gtfa_ok:
+        od = 30 if 30 in delays else delays[len(delays) // 2]
+        subset = [r for r in sample if r.get(f"copy_{od}s") is not None][-own_exit_max:]
+        log(f"  Testing our own exits on {len(subset)} copies ({od} s behind)…")
+        own = {"delay": od, "n": 0, "mirror": [], "open": 0, **{k: [] for k in EXIT_RULES}}
+        for r in subset:
+            try:
+                o = simulate_own_exits(r, market, od, size, fee_pct, prio, r["price_sol"] if not r["dead"] else 0.0)
+            except (RPCError, HTTPFail):
+                o = None
+            if not o:
+                continue
+            own["n"] += 1
+            own["mirror"].append(r[f"copy_{od}s"])
+            for k in EXIT_RULES:
+                own[k].append(o[k]["pnl"])
+                r[f"own_{k}"] = o[k]["pnl"]
+            own["open"] += any(o[k]["open"] for k in EXIT_RULES)
     copy = {}
     for d in delays:
         filled = [s for s in sims[d] if s.get("filled")]
@@ -754,7 +851,8 @@ def audit(rpc, wallet, days=30, max_tx=3000, delays=(5, 30, 60), size=0.5, fee_p
         "sol_usd": solusd, "seconds": time.time() - t_start, "rpc_calls": rpc.calls,
         "history_api": "yes" if rpc.gtfa_ok else f"no ({rpc.gtfa_reason[:80]})" if rpc.gtfa_reason else "no",
         "covered_from": finfo.get("covered_from"), "spam": finfo.get("spam", 0),
-        "stable_trades": finfo.get("stable_trades", 0),
+        "stable_trades": finfo.get("stable_trades", 0), "own_exits": own,
+        "own_exits_skipped": bool(own_exits and not rpc.gtfa_ok),
     }
     res["verdict"] = verdict(res)
     return res
@@ -832,6 +930,15 @@ def report_text(r, html_mode=True):
         wr = f"{cp['wins'] / cp['filled']:.0%}" if cp["filled"] else "—"
         lines.append(f"• {d} s behind: {cp['pnl']:+.2f} SOL · win rate {wr} · {cp['filled']}/{cp['tried']} trades filled"
                      + (f" · {cp['glitches']} skipped (price glitch)" if cp.get("glitches") else ""))
+    own = r.get("own_exits")
+    if own and own["n"]:
+        lines += ["", b(f"Same buys, our own exits instead of the whale's ({own['delay']} s behind, {own['n']} trades):")]
+        for name, vals in [("Mirror the whale", own["mirror"])] + [(EXIT_RULES[k]["name"], own[k]) for k in EXIT_RULES]:
+            lines.append(f"• {name}: {sum(vals):+.2f} SOL · win rate {sum(1 for v in vals if v > 0) / len(vals):.0%}")
+        lines.append("ℹ️ Own exits use prices sampled at 14 moments after each buy (1 min to 3 days), so treat them as rough"
+                     + (f"; {own['open']} still inside their holding time, valued at today's price" if own["open"] else "") + ".")
+    elif r.get("own_exits_skipped"):
+        lines += ["", "ℹ️ Own-exit test skipped: it needs the Helius history API."]
     icon, text = r["verdict"]
     lines += ["", f"{icon} {b(text)}",
               f"\nData: Solana RPC ({r['mode']}), DexScreener prices now. {r['rpc_calls']} RPC calls, {r['seconds']:.0f} s."]
@@ -843,7 +950,8 @@ def save_report_csv(r):
     stamp = datetime.now().strftime("%Y%m%d")
     path = os.path.join(REPORT_DIR, f"whalecheck_{r['wallet'][:8]}_{stamp}.csv")
     cols = ["mint", "symbol", "type", "first_buy_utc", "launch_lag_s", "cost_sol", "proceeds_sol", "open_value_sol",
-            "pnl_sol", "closed", "dead", "hold_s"] + [f"copy_{d}s_pnl" for d in r["delays"]]
+            "pnl_sol", "closed", "dead", "hold_s"] + [f"copy_{d}s_pnl" for d in r["delays"]] + \
+           [f"own_{k}_pnl" for k in EXIT_RULES]
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -853,7 +961,8 @@ def save_report_csv(r):
                         f"{x['launch_lag']:.0f}" if x.get("launch_lag") is not None else "", f"{x['cost']:.4f}",
                         f"{x['proceeds']:.4f}", f"{x['open_value']:.4f}", f"{x['pnl']:.4f}", x["closed"], x["dead"],
                         x["hold_s"] if x["hold_s"] is not None else ""] +
-                       [f"{x.get(f'copy_{d}s'):.4f}" if x.get(f"copy_{d}s") is not None else "" for d in r["delays"]])
+                       [f"{x.get(f'copy_{d}s'):.4f}" if x.get(f"copy_{d}s") is not None else "" for d in r["delays"]] +
+                       [f"{x.get(f'own_{k}'):.4f}" if x.get(f"own_{k}") is not None else "" for k in EXIT_RULES])
     return path
 
 
@@ -1069,7 +1178,7 @@ HELP = """<b>Whale paper-copy bot</b> (paper only, no real trades)
 /wallets  list watched wallets
 /check &lt;wallet&gt; [days]  honest audit + copy simulation
 /open  open paper positions (live value)
-/pnl  results so far, per whale
+/pnl  results so far, per whale, plus our own exit styles
 /astro  results by moon phase / planetary hour / aspects
 /auto on|off  auto paper-copy every whale buy (now: {auto})
 /size &lt;SOL&gt;  paper size per copy (now: {size})
@@ -1145,6 +1254,29 @@ def export_paper_csv(state, cfg, out_dir=None):
     return path
 
 
+TWIN_FIELDS = ["pid", "rule", "label", "wallet", "symbol", "mint", "opened_utc", "closed_utc", "size_sol", "entry",
+               "peak", "exit", "why", "pnl_sol", "pnl_pct", "moon_phase", "moon_sign", "hour_ruler", "day_ruler",
+               "btc_mood"]
+
+
+def export_twins_csv(state, out_dir=None):
+    """Write closed paper twins (own exit rules) to whale_reports/paper_twins_<YYYYMMDD>.csv."""
+    out_dir = out_dir or REPORT_DIR
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"paper_twins_{time.strftime('%Y%m%d', time.gmtime())}.csv")
+    iso = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t)) if t else ""
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(TWIN_FIELDS)
+        for t in state.get("twins_closed", []):
+            a = t.get("astro") or {}
+            w.writerow([t["pid"], t["rule"], t.get("label"), t.get("wallet"), t.get("symbol"), t.get("mint"),
+                        iso(t.get("opened")), iso(t.get("closed")), t["size"], t["entry"], t["peak"], t["exit"],
+                        t["why"], round(t["pnl"], 6), f"{t['pnl'] / t['size']:+.4f}", a.get("moon_phase"),
+                        a.get("moon_sign"), a.get("hour_ruler"), a.get("day_ruler"), a.get("btc_mood")])
+    return path
+
+
 class Bot:
     def __init__(self, rpc, tg, state_path=STATE_FILE, log=print):
         self.rpc, self.tg, self.path, self.log = rpc, tg, state_path, log
@@ -1152,6 +1284,7 @@ class Bot:
         self.cfg = dict(DEFAULTS)
         self.cfg.update(self.state.get("settings", {}))
         self.next_poll = 0.0
+        self.next_twin_check = 0.0
         self.busy_check = False
 
     # ---------- state ----------
@@ -1172,6 +1305,8 @@ class Bot:
         st.setdefault("settings", {})
         st.setdefault("paused", False)
         st.setdefault("counter", 0)
+        st.setdefault("twins", [])          # open paper twins (own exit rules)
+        st.setdefault("twins_closed", [])
         return st
 
     def save(self):
@@ -1210,6 +1345,12 @@ class Bot:
         for u in self.tg.updates(timeout=tg_timeout):
             self.handle_update(u)
         self.maybe_trend()
+        if self.state["twins"] and time.time() >= self.next_twin_check:
+            self.next_twin_check = time.time() + self.cfg["twin_check_seconds"]
+            try:
+                self.check_twins()
+            except HTTPFail as e:
+                self.log(f"[warn] twins: {e}")
         if not self.state["paused"] and time.time() >= self.next_poll:
             self.next_poll = time.time() + self.cfg["poll_seconds"]
             for w in list(self.state["wallets"]):
@@ -1416,6 +1557,13 @@ class Bot:
                "whale_exit_value": 0.0, "whale_frac_sold": 0.0, "astro": self.tags(pend["time"]),
                "entry_cons": cons_px, "tokens_cons": (size * (1 - fee) - prio) / cons_px, "proceeds_cons": 0.0}
         self.state["open"].append(pos)
+        if self.cfg.get("own_exits", True):
+            # Same buy, our own exit rules instead of the whale's sells (conservative entry, like /pnl)
+            for rule in EXIT_RULES:
+                self.state["twins"].append({"pid": pid, "rule": rule, "wallet": pend["wallet"], "label": pend["label"],
+                                            "mint": pend["mint"], "symbol": pend["symbol"], "size": size,
+                                            "entry": cons_px, "peak": cons_px, "opened": now, "astro": pos["astro"],
+                                            "tokens": (size * (1 - fee) - prio) / cons_px})
         gap = f" · {px / whale_px - 1:+.1%} vs whale's price" if whale_px else ""
         return f"📝 Paper-copied {size:g} SOL at {px:.3g} SOL/token, {pos['delay_s']:.0f} s after the whale{gap}"
 
@@ -1460,6 +1608,60 @@ class Bot:
             else:
                 self.tg.send(f"💸 {esc(p['label'])} sold {frac:.0%} of ${esc(p['symbol'])}. Paper copy sold the same share for {got:.3f} SOL")
 
+    def check_twins(self, now=None):
+        """Live paper twins: sell by our own exit rules using the current price. No liquidity → can't sell;
+        at the rule's time limit a token with no tradable price counts as worth 0."""
+        now = now or time.time()
+        tw = self.state["twins"]
+        if not tw:
+            return
+        info = dex_info(list({t["mint"] for t in tw}), max_age=30)
+        solusd = sol_usd()
+        fee, prio = self.cfg["bot_fee_pct"] / 100, self.cfg["priority_fee_sol"]
+        for t in list(tw):
+            inf = info.get(t["mint"])
+            px = price_in_sol(inf, solusd) if inf and (inf.get("liq") or 0) >= 1000 else None
+            age = now - t["opened"]
+            if px is None:
+                if age < EXIT_RULES[t["rule"]]["max_hold"]:
+                    continue
+                sell, fill, why = True, 0.0, "no price"
+            else:
+                t["peak"] = max(t["peak"], px)
+                sell, fill, why = exit_decision(t["rule"], t["entry"], t["peak"], px, age)
+            if sell:
+                t.update(exit=fill, why=why, closed=now, pnl=t["tokens"] * fill * (1 - fee) - prio - t["size"])
+                tw.remove(t)
+                self.state["twins_closed"].append(t)
+
+    def exit_styles_text(self):
+        """Compare exit styles on the same buys: only buys closed under all of them."""
+        closed = {}
+        for t in self.state["twins_closed"]:
+            closed.setdefault(t["pid"], {})[t["rule"]] = t
+        mirror = {p["pid"]: p for p in self.state["closed"]}
+        both = [pid for pid, d in closed.items() if pid in mirror and all(k in d for k in EXIT_RULES)]
+        running = len({t["pid"] for t in self.state["twins"]})
+        if not both:
+            return (f"\n<b>Exit styles</b>: no buy closed under all three yet"
+                    + (f" ({running} still running)." if running else ". Twins start with copies made after Dec 14."))
+        lines = [f"\n<b>Exit styles</b> (same {len(both)} buys, conservative prices)"]
+        styles = [("Mirror the whale", lambda pid: cons_pnl(mirror[pid], self.cfg))] + \
+                 [(EXIT_RULES[k]["name"], lambda pid, k=k: closed[pid][k]["pnl"]) for k in EXIT_RULES]
+        for name, f in styles:
+            vals = [f(pid) for pid in both]
+            lines.append(f"• {name}: {sum(1 for v in vals if v > 0)}/{len(vals)} wins · <b>{sum(vals):+.3f} SOL</b>")
+        by = {}
+        for pid in both:
+            by.setdefault(mirror[pid]["label"], []).append(pid)
+        if len(by) > 1:
+            for label, pids in sorted(by.items()):
+                lines.append(f"   ↳ {esc(label)} ({len(pids)}): " + " · ".join(
+                    f"{sum(f(pid) for pid in pids):+.2f}" for _, f in styles) + " SOL")
+        if running:
+            lines.append(f"<i>{running} buys still running under at least one style.</i>")
+        return "\n".join(lines)
+
     # ---------- Telegram input ----------
     def handle_update(self, u):
         if "callback_query" in u:
@@ -1473,6 +1675,7 @@ class Bot:
             elif kind == "U":
                 before = len(self.state["open"])
                 self.state["open"] = [p for p in self.state["open"] if p["pid"] != pid]
+                self.state["twins"] = [t for t in self.state["twins"] if t["pid"] != pid]
                 text = "Paper copy removed." if len(self.state["open"]) < before else "Nothing to undo (already closed?)."
             else:
                 text = "Skipped."
@@ -1645,6 +1848,8 @@ class Bot:
             lines.append("<i>Trades closed before Dec 7 use an estimated conservative number.</i>")
         if len(cl) < 30:
             lines.append(f"<i>{len(cl)} trades is too few to judge. Aim for 30+ per whale.</i>")
+        if self.cfg.get("own_exits", True):
+            lines.append(self.exit_styles_text())
         return "\n".join(lines)
 
     def astro_text(self):
@@ -1684,13 +1889,14 @@ def main(argv=None):
     c.add_argument("--telegram", action="store_true", help="also post the report to Telegram")
     sub.add_parser("run", help="start the Telegram bot")
     sub.add_parser("chatid", help="show the chat ID of whoever messaged your bot")
-    sub.add_parser("export", help="write closed paper trades to whale_reports/paper_closed_<date>.csv")
+    sub.add_parser("export", help="write closed paper trades (and own-exit twins) to whale_reports/*_<date>.csv")
     a = ap.parse_args(argv)
     if a.cmd == "export":
         st = Bot._load_file(STATE_FILE)
         cfg = dict(DEFAULTS)
         cfg.update(st.get("settings", {}))
         print(export_paper_csv(st, cfg))
+        print(export_twins_csv(st))
         return
     rpc_url = os.environ.get("SOLANA_RPC_URL")
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
