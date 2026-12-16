@@ -19,7 +19,7 @@ The Archer answers to the giant. Welcome to The Zodiac. Sagittarius, episode fif
 
 In Ptolemy's scheme, Jupiter rules Sagittarius, and Mercury, ruler of the opposite sign, Gemini, is in detriment here. Jupiter is the largest planet, more than twice the mass of all the others combined. It takes almost twelve years to circle the zodiac, so it spends about a year in each sign. In 1610, Galileo found its four great moons.
 
-Think big. Then bigger.
+Think big. And then think even bigger.
 
 Grab the free Sagittarius wallpapers.
 
