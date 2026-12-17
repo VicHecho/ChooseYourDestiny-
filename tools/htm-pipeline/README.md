@@ -15,3 +15,10 @@ If a day was skipped, pass `prev_day=<last built day>` to `build(...)` (Day 9 wa
 (ship7.sh pushes to htm-daily from a separate worktree, so the main checkout never changes branch).
 From Day 15 the previous day's pages come from `out/decNN` (set in each config). verify.py now samples the old wallpaper from the middle of
 the image data: days whose wallpapers share the same top design encode identical first kilobytes, which gave false "previous wallpaper" failures.
+
+## Added Dec 17 (built Days 21–31 in one run)
+- `gen7/spec8.py`: Days 21–31 (merged into spec7.DAYS by mk7.py). `python3 gen7/mk7.py 21 … 31`, then gen/verify per day, `ship7.sh N`.
+- Vault voice must stay ≤ 140 words: two-word day names (twenty one…) leave room for a 5-word frequency line, so `freq=` is set per day.
+- verify.py false alarms seen: "previous wallpaper still embedded" when two wallpapers share a flat region (Day 26), and
+  "previous code" when the new code contains the old one as a substring (Day 31: 185214321 contains 1852143).
+- Don't name a scene variable `S`, `s`, `t`, `e` or `mid` (S is the scene lookup). Briefing scenes have `IFig`, not `Me`.

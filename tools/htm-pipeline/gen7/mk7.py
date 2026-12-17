@@ -7,10 +7,11 @@ PIPE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import pixlib
 spec7 = importlib.import_module('spec7')
+spec7.DAYS.update(importlib.import_module('spec8').DAYS)   # Days 21-31 (built Dec 17)
 J = lambda s: json.dumps(s, ensure_ascii=False)
-WORDS = {13: 'thirteen', 14: 'fourteen', 15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen', 20: 'twenty'}
+WORDS = {21: 'twenty one', 22: 'twenty two', 23: 'twenty three', 24: 'twenty four', 25: 'twenty five', 26: 'twenty six', 27: 'twenty seven', 28: 'twenty eight', 29: 'twenty nine', 30: 'thirty', 31: 'thirty one', 13: 'thirteen', 14: 'fourteen', 15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen', 20: 'twenty'}
 ICONS = open(os.path.join(HERE, 'icons.jsx')).read()
-WALLV = {14: '1790570232', 15: '1790537918', 16: '1790570232', 17: '1790570232', 18: '1790570234', 19: '1790570234', 20: '1790570234', 13: '1790537918'}
+WALLV = {21: '1790570234', 22: '1790537918', 23: '1790570234', 24: '1790570234', 25: '1790570234', 26: '1790570234', 27: '1790570234', 28: '1790570234', 29: '1790570234', 30: '1790570234', 31: '1790537918', 14: '1790570232', 15: '1790537918', 16: '1790570232', 17: '1790570232', 18: '1790570234', 19: '1790570234', 20: '1790570234', 13: '1790537918'}
 
 
 def jsx_text(s):
