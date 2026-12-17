@@ -1,0 +1,98 @@
+{
+"slug": "the-sky-20261225",
+"date_label": "FRI · DEC 25",
+"slides": [
+{
+"kind": "cover",
+"kicker": "CHRISTMAS DAY",
+"glyph": "☉",
+"title": [
+"THE",
+"UNCONQUERED",
+"SUN"
+],
+"sub": [
+"☿ into ♑ · ☽ into ♌"
+]
+},
+{
+"kind": "grid",
+"title": "TODAY'S SKY",
+"rows": [
+[
+"MOON",
+"☽ waning · ♋, then ♌ 4:12 PM",
+"about 96% lit · rises ~7:04 PM"
+],
+[
+"SUN DECAN",
+"♑ I · ruled by ♃ Jupiter",
+"2 of Pentacles · Dec 21–30"
+],
+[
+"LUNAR MANSION",
+"10 of 28 · Algelioche",
+"Agrippa: 'the neck of Leo'"
+],
+[
+"DAY",
+"Friday · ♀ Venus",
+"love · art · harmony"
+],
+[
+"MERCURY",
+"☿ enters ♑ 1:19 PM",
+"plain words · long plans"
+]
+]
+},
+{
+"kind": "text",
+"title": "THE EVENT",
+"head": "Mercury and the Moon change signs.",
+"body": [
+"At 1:19 PM ET Mercury follows the Sun into Capricorn: plain words and long plans.",
+"At 4:12 PM the Moon enters Leo, the Sun's own sign, and trines Neptune at 6:51 PM."
+],
+"source": "Times: ephemeris, Eastern Time"
+},
+{
+"kind": "text",
+"title": "OLD BOOK LORE",
+"head": "The birthday of the Unconquered.",
+"body": [
+"A Roman calendar of the year 354, the Chronograph, marks December 25 as N·INVICTI: the birthday of Sol Invictus, the Unconquered Sun.",
+"The same book lists the birth of Christ on that day. Both mark the light returning after the solstice."
+],
+"quote": "N · INVICTI",
+"source": "Chronograph of 354 (Philocalian calendar)"
+},
+{
+"kind": "text",
+"title": "THE BODY",
+"head": "Leo rules the heart and the back.",
+"body": [
+"From 4:12 PM the Moon is in Leo, the Sun's sign: the heart, the spine, the back.",
+"The Moon in Agrippa's 10th mansion is good for love and benevolence. Merry Christmas."
+],
+"source": "Medical astrology · Lilly, Christian Astrology (1647) · Agrippa, Three Books of Occult Philosophy"
+},
+{
+"kind": "cta",
+"kicker": "OUT TODAY",
+"title": [
+"VOICES"
+],
+"sub": [
+"The Zodiac · Capricorn Ep 4",
+"6 PM ET"
+],
+"more": [
+"Hack The Matrix · Day 25",
+"The Eternal Observer",
+"Earthy Provisions · Sardonyx Ep 4"
+],
+"button": "LINK IN BIO"
+}
+]
+}

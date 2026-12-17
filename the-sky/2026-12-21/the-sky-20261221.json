@@ -1,0 +1,99 @@
+{
+"slug": "the-sky-20261221",
+"date_label": "MON · DEC 21",
+"slides": [
+{
+"kind": "cover",
+"kicker": "TODAY · 3:50 PM ET",
+"glyph": "♑",
+"title": [
+"THE",
+"WINTER",
+"SOLSTICE"
+],
+"sub": [
+"☉ enters ♑ · the longest night"
+]
+},
+{
+"kind": "grid",
+"title": "TODAY'S SKY",
+"rows": [
+[
+"MOON",
+"☽ gibbous · ♉, then ♊ 5:27 PM",
+"about 91% lit · rises ~2:30 PM"
+],
+[
+"SUN DECAN",
+"♐ III, then ♑ I at 3:50 PM",
+"♑ I ruled by ♃ · 2 of Pentacles"
+],
+[
+"LUNAR MANSION",
+"5 of 28 · Alchatay",
+"from 3:30 AM"
+],
+[
+"DAY",
+"Monday · ☽ Moon",
+"feeling · home · the tides"
+],
+[
+"SUNSET",
+"~5:00 PM in Greenville NC",
+"the year's longest night"
+]
+]
+},
+{
+"kind": "text",
+"title": "THE EVENT",
+"head": "The Sun stands still and turns back north.",
+"body": [
+"At 3:50 PM ET the Sun enters Capricorn: the winter solstice, the shortest day and longest night of the year in the north.",
+"The Moon in Taurus squares Jupiter at 12:25 PM, enters Gemini at 5:27 PM and meets Uranus at 9:40 PM."
+],
+"source": "Times: ephemeris, Eastern Time · solstice 20:50 UTC"
+},
+{
+"kind": "text",
+"title": "OLD BOOK LORE",
+"head": "Capricorn, the gate of the gods.",
+"body": [
+"The Roman writer Macrobius taught that souls come down into bodies through Cancer, the gate of men.",
+"They rise back to the heavens through Capricorn, the gate of the gods. The Sun walks through that gate today."
+],
+"quote": "the gate of the gods",
+"source": "Macrobius, Commentary on the Dream of Scipio I.12 (c. AD 430)"
+},
+{
+"kind": "text",
+"title": "THE BODY",
+"head": "From the throat to the arms; the Sun to the knees.",
+"body": [
+"The Moon leaves Taurus, the neck and throat, for Gemini, the shoulders, arms and hands.",
+"The Sun moves from Sagittarius, the thighs, to Capricorn, the knees: the joints that carry the climb."
+],
+"source": "Medical astrology · Lilly, Christian Astrology (1647)"
+},
+{
+"kind": "cta",
+"kicker": "OUT TODAY",
+"title": [
+"THE LAST",
+"DEGREE"
+],
+"sub": [
+"The Zodiac · Sagittarius Ep 20",
+"6 PM ET"
+],
+"more": [
+"Hack The Matrix · Day 21",
+"The Architect's Hand",
+"Earthy Provisions · Holly Ep 7"
+],
+"button": "LINK IN BIO"
+}
+]
+}
