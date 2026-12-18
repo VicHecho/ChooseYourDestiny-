@@ -1,31 +1,55 @@
-# Hashish · Earthy Provisions · episode map (open-ended)
-2026-12-17. Vic: "We aren't putting a time limit on this project. We will take as many episodes as required… People need to know the long storied and nuanced history and documented and otherwise conveyed use of this plant."
-Rules that stay: history and lore only (no use, dosing, preparation or buying info; never health or legal advice); credit nations and sources; documented history kept apart from legend and oral tradition, and each labelled as such; real reference images only.
-Pattern per week: Saturday = The Planets / occult; Sunday = a Legend (one person). Each finished arc also becomes a long-form YouTube compilation (like the juniper long-form) plus promos.
-Status: week 1 scripted (waiting for approval); arcs 2+ are a plan, every topic still to be researched and checked.
+# Hashish · Earthy Provisions · episode map (open-ended), v2
+2026-12-17, 8 PM. Vic: no time limit, as many episodes as needed; "Let's go deep." v2 adds his Dec 17 asks: controversies before and after Randolph's day, per-tribe uses from Moerman, Cunningham and the full correspondences (elements, deities, planets, zodiac), the hemp industry of Randolph's time, and hemp cloth, the "bioelectric field" and the aura.
+Rules that stay: history and lore only (no use, dosing, preparation or buying info; never health or legal advice). Credit nations and sources. Keep documented history apart from legend, oral tradition and modern claims, and label each. Claims with no evidence get said so plainly. Real reference images only.
+Weekly pattern: Saturday = Planets / occult; Sunday = a Legend (one person). Each finished arc → a long-form YouTube compilation + promos.
+Status: arc 1 scripted (waiting for approval). Arcs 2+ planned; every topic gets researched and checked before scripting.
 
 ## Arc 1 · Origins and the Occultist (Dec 22–28) · SCRIPTED
-1 Meet the Plant · 2 The Tent and the Papyrus · 3 Fumo de Angola · 4 The Hashish Eaters · 5 The Planets (Sat) · 6 P. B. Randolph 1: The Names (Sun) · 7 P. B. Randolph 2: The Royal Road
+1 Meet the Plant · 2 The Tent and the Papyrus · 3 Fumo de Angola · 4 The Hashish Eaters · 5 The Planets · 6 Randolph 1: The Names · 7 Randolph 2: The Royal Road
 
-## Arc 2 · The Old World (Dec 29–Jan 4)
-8 China: hemp, rope and the first paper; the Shennong herbal tradition · 9 India 1: bhang, the Vedas and Shiva · 10 India 2: the Indian Hemp Drugs Commission (1893–94) · 11 The Sufis and medieval Egypt: hashish and the Haydar legend · 12 The Assassins: Marco Polo, Hasan-i Sabbah and how a myth named the drug · 13 The Planets (Sat): Arabic and Persian medicine, the humours · 14 Legend (Sun): Ibn al-Baytar, the Andalusian botanist of Cairo
+## Arc 2 · Randolph's America: the hemp trade and the fights (Dec 29–Jan 4)
+8 Kentucky hemp: the Bluegrass crop and the enslaved people who worked it (Hopkins 1951) · 9 Rope, bagging and cotton bales: how hemp tied into the slave economy · 10 The Navy's rigging, Missouri hemp, and the decline (Civil War, jute, Manila hemp, steam) · 11 The 1860 Spiritualist drug debate after Randolph's Banner of Light interviews · 12 Planets (Sat): Mesmer's fluid, Reichenbach's Od, and the vital force Randolph believed in · 13 Legend (Sun): Fitz Hugh Ludlow and "the hasheesh thralldom" · 14 The Great Free-Love Trial (Boston, 1872) and the Comstock Act (1873)
 
-## Arc 3 · Africa (Jan 5–11)
-15 Dagga in southern Africa: Khoikhoi and San · 16 Ethiopia and the old pipes · 17 The Bena Riamba, "sons of hemp," of the Kasai (1880s) · 18 Egypt: Napoleon's ban (1800) and the Cairo cafés · 19 Zanzibar and the Swahili coast · 20 The Planets (Sat) · 21 Legend (Sun): Kalamba Mukenge of the Bena Riamba
+## Arc 3 · The Correspondences (Jan 5–11)
+15 Cunningham's Hemp entry in full: gender, planet, element, powers, uses (Vic's copy) · 16 Saturn's signs: Capricorn and Aquarius, and why some modern lists say otherwise · 17 Deities: Shiva and bhang (sourced) vs. gods hemp gets linked to online (checked one by one) · 18 Element and humour: Culpeper's degrees, Cunningham's element · 19 Rope magic: knots, binding and the hangman's halter · 20 Planets (Sat): planetary hours and days in the old herbals · 21 Legend (Sun): Nicholas Culpeper
 
-## Arc 4 · The Americas (Jan 12–18)
-22 Colonial hemp: Jamestown, Washington's fields, Kentucky hemp and enslaved labor · 23 The other "Indian hemp": dogbane and Native fiber arts · 24 Brazil deeper: diamba, maconha and the first bans · 25 Jamaica: ganja, Indian indentured workers after 1845, and Rastafari · 26 Mexico: marihuana, soldiers and the Revolution · 27 The Planets (Sat) · 28 Legend (Sun): Mary Jane Randolph and the Utica remedies (if sources allow)
+## Arc 4 · Native Lands and the "Indian" misnomer (Jan 12–18)
+22 Dogbane, "Indian hemp," tribe by tribe (Moerman: needs Vic's pages) · 23 Dogbane fiber arts: cordage, nets, bags and baskets · 24 Cannabis in Native records: what Moerman and the databases do and don't show · 25 Tobacco, kinnikinnick and the real Native smoking plants (contrast, sourced) · 26 "Indian," "mulatto," "white": the census and the law in Randolph's day · 27 Planets (Sat) · 28 Legend (Sun): Mary Jane Randolph and her Utica remedies (if sources allow)
 
-## Arc 5 · The Occult Revival (Jan 19–25)
-29 Baudelaire's Artificial Paradises (1860) · 30 The Hermetic Brotherhood of Luxor and Randolph's papers · 31 Crowley, "The Psychology of Hashish" (1909) · 32 Mirrors, scrying and seership · 33 Theosophy and the drug debate · 34 The Planets (Sat) · 35 Legend (Sun): Louis-Alphonse Cahagnet
+## Arc 5 · After Randolph: the controversies (Jan 19–25)
+29 Blavatsky, the Theosophists and the Spiritualists · 30 The Hermetic Brotherhood of Luxor (1884) and Randolph's papers · 31 The Burgoyne scandal · 32 Clymer and the fight over the Rosicrucian lineage · 33 Magia Sexualis (1931): Randolph's book or Naglowska's? · 34 Planets (Sat) · 35 Legend (Sun): Emma Hardinge Britten
 
-## Arc 6 · Medicine (Jan 26–Feb 1)
-36 O'Shaughnessy's Calcutta trials, in full · 37 Victorian pharmacies and patent medicines · 38 The Pharmacopeia years (1850–1942) · 39 The chemistry: Mechoulam and THC (1964) · 40 The body's own cannabinoids · 41 The Body (Sat, medical astrology) · 42 Legend (Sun): Raphael Mechoulam
+## Arc 6 · Hemp Cloth, the Aura and the "Body Electric" (Jan 26–Feb 1)
+36 Hemp cloth through history: the Thracians' linen-like hemp, homespun and sailcloth · 37 Wool and linen: Deuteronomy 22:11 and the law of shatnez · 38 The "fabric frequency" claim (2003): where the numbers came from and why they don't hold up · 39 What's measurable: static, the triboelectric series, breathability, UV and fiber strength · 40 Kilner's aura screens (1911) and Leadbeater's aura colours (1903) · 41 Planets (Sat): the odic flame and the old "human atmosphere" · 42 Legend (Sun): Walter J. Kilner
 
-## Arc 7 · Prohibition (Feb 2–8)
-43 Geneva 1925: how Egypt put cannabis on the world's agenda · 44 Mexico's ban (1920) and the border · 45 Anslinger and the 1937 Act (draft exists: later-the-law-1937-draft-20261217.md) · 46 Jazz and "the reefer": Louis Armstrong, Mezz Mezzrow, and the musicians' files · 47 The La Guardia Report (1944) · 48 The Planets (Sat) · 49 Legend (Sun): Louis Armstrong
+## Arc 7 · The Old World (Feb 2–8)
+China's hemp and paper · India: bhang, the Vedas, Shiva · the Indian Hemp Drugs Commission (1893–94) · the Sufis and medieval Egypt · the Assassins myth · Planets: Arabic and Persian medicine · Legend: Ibn al-Baytar
 
-## Arc 8 · The Long Present (Feb 9–15)
-50 The 1970 Controlled Substances Act · 51 Rastafari and the sacrament question · 52 Hemp's comeback · 53 Legal change, state by state (as of air date) · 54 What we know and don't · 55 The Planets (Sat) · 56 Legend (Sun): open
+## Arc 8 · Africa (Feb 9–15)
+Dagga in southern Africa · Ethiopia's old pipes · the Bena Riamba of the Kasai · Napoleon's Egypt ban (1800) · the Swahili coast · Planets · Legend: Kalamba Mukenge
 
-More arcs as research turns them up (Japan's taima and Shinto, Nepal and the sadhus, Central Asia, the Rif, Lebanon, the Caribbean, North Carolina hemp history).
+## Arc 9 · The Americas (Feb 16–22)
+Colonial hemp (Jamestown, Washington) · Brazil's diamba and first bans · Jamaica: ganja, Indian indentured workers, Rastafari · Mexico and the Revolution · Caribbean ports and New Orleans · Planets · Legend
+
+## Arc 10 · The Occult Revival (Feb 23–Mar 1)
+Baudelaire's Artificial Paradises (1860) · Crowley, "The Psychology of Hashish" (1909) · mirrors and seership · Theosophy's drug debate · Planets · Legend: Cahagnet
+
+## Arc 11 · Medicine (Mar 2–8)
+O'Shaughnessy in full · Victorian pharmacies · the Pharmacopeia years · Mechoulam and THC (1964) · the body's own cannabinoids · The Body (medical astrology) · Legend: Raphael Mechoulam
+
+## Arc 12 · Prohibition (Mar 9–15)
+Geneva 1925 · Mexico's ban (1920) · Anslinger and the 1937 Act (draft: later-the-law-1937-draft-20261217.md) · jazz musicians and the Bureau's files · the La Guardia Report (1944) · Planets · Legend: Louis Armstrong
+
+## Arc 13 · The Long Present (Mar 16–22)
+The 1970 Controlled Substances Act · Rastafari and the sacrament question · hemp's comeback · the law today, state by state (as of air date) · what science knows and doesn't · Planets · Legend
+
+More arcs as research turns them up: Japan's taima and Shinto, Nepal and the sadhus, Central Asia, the Rif, Lebanon, and North Carolina's own hemp history.
+
+## Research notes for the new arcs (Dec 17)
+- Hemp trade: Kentucky led U.S. hemp through the first half of the 1800s; most of it went into cotton-bale bagging and rope; enslaved labor did most of the work (Kentucky Historical Society markers; Hopkins, A History of the Hemp Industry in Kentucky, 1951). Decline: Civil War, end of slavery, jute and abaca ("Manila hemp"), tobacco.
+- 1872 trial: Hamilton College lists Randolph's pamphlet "The Great Free-Love Trial. Randolph's Grand Defence… The Verdict" (Boston, [1872?]). Get the verdict and charge from Deveney before scripting.
+- HBofL: founded 1884 by Thomas H. Burgoyne and Peter Davidson (Encyclopedia.com); whether Randolph was ever part of it is unclear (Wikipedia, citing Godwin, Chanel & Deveney 1995).
+- Moerman: Native American Ethnobotany (1998) covers 4,000+ plants and 44,000 uses; Cannabis is not native and no Native entries were found online yet. Dogbane (Apocynum cannabinum) has many. Need Vic's Moerman pages for Apocynum and any Cannabis entry.
+- Cunningham: the book gives gender, planet, element and deity per herb "when appropriate"; the Hemp entry needs Vic's copy. Online "correspondence" lists (e.g. Scorpio, Freyr, the Green Man) are unsourced modern claims: label them so or leave them out.
+- Fabric frequency: traced to a 2003 "study" credited to a Dr. Heidi Yellen using an "Ag-Environ machine"; never published, no methods or data, no record of the device; versions disagree (some even call hemp and cotton "not healing"). Present as a modern claim with no evidence.
+- Aura: Kilner, The Human Atmosphere (1911), public domain (Wellcome Collection, archive.org); his screens used dicyanin dye. Leadbeater, Man Visible and Invisible (1903), public domain.
