@@ -54,7 +54,7 @@ days['2026-12-22'] = {"slug": "the-sky-20261222", "date_label": "TUE · DEC 22",
   "body": ["The Moon stays in Gemini all day: the shoulders, the arms, the hands.",
            "The Sun in Capricorn holds the knees. Stretch both before the cold sets in."],
   "source": LILLY},
- cta(["THE", "SEA-GOAT"], 1, "Capricorn", 22, "The Architecture of Love", "Earthy Provisions · Sardonyx begins")]}
+ cta(["THE", "SEA-GOAT"], 1, "Capricorn", 22, "The Architecture of Love", "Earthy Provisions · Hashish begins")]}
 
 days['2026-12-23'] = {"slug": "the-sky-20261223", "date_label": "WED · DEC 23", "slides": [
  {"kind": "cover", "kicker": "TONIGHT · 8:28 PM ET", "glyph": "☽", "title": ["THE COLD", "SUPER", "MOON"],
@@ -76,7 +76,7 @@ days['2026-12-23'] = {"slug": "the-sky-20261223", "date_label": "WED · DEC 23",
   "body": ["The full Moon in Cancer falls on the breast, the stomach and the ribs: the house of nourishment.",
            "Cook something warm tonight and eat it under the Moon."],
   "source": LILLY},
- cta(["THE SKY"], 2, "Capricorn", 23, "The Unified Field", "Earthy Provisions · Sardonyx Ep 2")]}
+ cta(["THE SKY"], 2, "Capricorn", 23, "The Unified Field", "Earthy Provisions · Hashish Ep 2")]}
 
 days['2026-12-24'] = {"slug": "the-sky-20261224", "date_label": "THU · DEC 24", "slides": [
  {"kind": "cover", "kicker": "CHRISTMAS EVE · 7:09 PM ET", "glyph": "♀", "title": ["THE MOON", "TRINES", "VENUS"],
@@ -98,7 +98,7 @@ days['2026-12-24'] = {"slug": "the-sky-20261224", "date_label": "THU · DEC 24",
   "body": ["The Moon stays in Cancer all day: the breast, the stomach, the house of the meal.",
            "It is a night for feasting, and the old astrologers would say: eat slowly."],
   "source": LILLY},
- cta(["SATURN'S", "METAL: LEAD"], 3, "Capricorn", 24, "The Love Imperative", "Earthy Provisions · Sardonyx Ep 3")]}
+ cta(["SATURN'S", "METAL: LEAD"], 3, "Capricorn", 24, "The Love Imperative", "Earthy Provisions · Hashish Ep 3")]}
 
 days['2026-12-25'] = {"slug": "the-sky-20261225", "date_label": "FRI · DEC 25", "slides": [
  {"kind": "cover", "kicker": "CHRISTMAS DAY", "glyph": "☉", "title": ["THE", "UNCONQUERED", "SUN"],
@@ -120,7 +120,7 @@ days['2026-12-25'] = {"slug": "the-sky-20261225", "date_label": "FRI · DEC 25",
   "body": ["From 4:12 PM the Moon is in Leo, the Sun's sign: the heart, the spine, the back.",
            "The Moon in Agrippa's 10th mansion is good for love and benevolence. Merry Christmas."],
   "source": LILLY + " · " + AGR.split(' (')[0]},
- cta(["VOICES"], 4, "Capricorn", 25, "The Eternal Observer", "Earthy Provisions · Sardonyx Ep 4")]}
+ cta(["VOICES"], 4, "Capricorn", 25, "The Eternal Observer", "Earthy Provisions · Hashish Ep 4")]}
 
 days['2026-12-26'] = {"slug": "the-sky-20261226", "date_label": "SAT · DEC 26", "slides": [
  {"kind": "cover", "kicker": "SATURN'S DAY · 5:15 AM ET", "glyph": "♄", "title": ["THE MOON", "TRINES", "SATURN"],
@@ -142,7 +142,7 @@ days['2026-12-26'] = {"slug": "the-sky-20261226", "date_label": "SAT · DEC 26",
   "body": ["The Moon stays in Leo all day: the heart and the back.",
            "Saturn rules the bones. Sit up straight today."],
   "source": LILLY},
- cta(["EARTH AND", "THE CUBE"], 5, "Capricorn", 26, "The Eternity Engine", "Earthy Provisions · Sardonyx Ep 5")]}
+ cta(["EARTH AND", "THE CUBE"], 5, "Capricorn", 26, "The Eternity Engine", "Earthy Provisions · Hashish Ep 5")]}
 
 days['2026-12-27'] = {"slug": "the-sky-20261227", "date_label": "SUN · DEC 27", "slides": [
  {"kind": "cover", "kicker": "TODAY · 11:38 AM ET", "glyph": "♃", "title": ["THE MOON", "MEETS", "JUPITER"],
@@ -164,7 +164,7 @@ days['2026-12-27'] = {"slug": "the-sky-20261227", "date_label": "SUN · DEC 27",
   "body": ["The Moon leaves Leo, the heart and back, for Virgo at 5:13 PM: the belly and the bowels.",
            "After the holiday feasts, Virgo asks for something simple."],
   "source": LILLY},
- cta(["KEPLER"], 6, "Capricorn", 27, "The Ecology of Help", "Earthy Provisions · Sardonyx Ep 6", "Legend · 6 PM ET")]}
+ cta(["KEPLER"], 6, "Capricorn", 27, "The Ecology of Help", "Earthy Provisions · Hashish Ep 6", "Legend · 6 PM ET")]}
 
 for d, c in days.items():
     os.makedirs(f'{REPO}/the-sky/{d}', exist_ok=True)
