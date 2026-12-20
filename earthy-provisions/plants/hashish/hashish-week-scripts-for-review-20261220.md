@@ -1,0 +1,198 @@
+# Hashish · Earthy Provisions · the clean run: all 7 scripts for review
+2026-12-20 · daily at 12:30 PM, Tue Dec 22 → Mon Dec 28 · each under 3:00 · WAITING FOR VIC'S REVIEW
+Rules for the run: history and lore only (no use, dosing, preparation or buying info) · documented history said plainly · legends told as "the belief + what the record shows" · authors only in the sources list · under sell, over deliver.
+
+---
+
+## Ep 1 · Tue Dec 22 · The Royal Road (v4)
+v4 vs v3: new ending for the cold open (Dred Scott, 1857); the closing paragraph is quieter and makes no claim about who had it first.
+
+**[COLD OPEN, 0:00]**
+March 29, 1858. A man in America lies down and, by his own account, leaves his body. He comes back certain the soul outlives death, and he gives the credit to a plant. The man is Paschal Beverly Randolph. The plant is hashish. And the year before, the Supreme Court had ruled that a man of his color could never be a citizen of his own country.
+
+**[FIVE POINTS, 0:25]**
+He was born in 1825 in Five Points, the most notorious slum in New York. He lost his mother as a boy and went to sea in his teens. He came back and made himself into a barber, a trance medium, a doctor by his own title, a novelist, the founder of what's called America's first Rosicrucian order, and one of the first Americans to sell hashish as a road to the spirit world.
+
+**[THE NAMES, 0:55]**
+Nobody could agree on what he was, him included. Some days he said his mother's people were Native American. Other days, Malagasy, from Madagascar. Some days he denied any African blood; other days he claimed it. The labels kept moving. The color line didn't.
+
+**[THE ROYAL ROAD, 1:15]**
+He called hashish "the royal road": a way to open the inner senses and speak with the other side. He wasn't the first to walk it. Long before him the plant was rope and cloth in China and bhang for Shiva in India. In Brazil they called it fumo de Angola, Angola smoke. In Paris, writers met in a gilded room to eat it and write down what they saw. Randolph first tried it there, around 1855, and he came home a believer.
+
+**[THIS WEEK, 1:50]**
+This week we follow the plant along his road, one stop a day: the plant itself, the old world, Angola and Rio, the planets, Paris, and Toledo, where the road ended. Where the record stops and the legend starts, we'll say so.
+
+**[CLOSE, 2:10]**
+Next time: meet the plant. Hashish. One of the Earth's provisions.
+
+Sources: Deveney, Paschal Beverly Randolph (SUNY, 1996) · Hanegraaff, "The First Psychonaut?" IJSNR 7.2 (2016) · Banner of Light (1860) · Dred Scott v. Sandford, 60 U.S. 393 (1857) · Gautier, "Le Club des Hachichins," Revue des Deux Mondes (1846)
+
+---
+
+## Ep 2 · Wed Dec 23 · Meet the Plant
+
+**[COLD OPEN, 0:00]**
+One plant gave the world rope, sailcloth, paper and medicine, and a word that still makes people lower their voices. Randolph called it the royal road. Before we walk it, meet the plant.
+
+**[THE PLANT, 0:15]**
+It's cannabis. The hemp grown for rope and the cannabis grown for resin are the same plant; what changed was how people bred it and what they grew it for. The resin gathers on the female flowers. Pressed into dark cakes, that resin is hashish.
+
+**[THE NAMES, 0:40]**
+Everyone who met it named it, and the names travel like footprints. Hashish is Arabic for grass, or herbage: the plain word for something everyone knew. In India: bhang, ganja, charas. In Angola: diamba. In Brazil: maconha, and an older name, fumo de Angola, Angola smoke. And on an American pharmacy shelf in Randolph's day, the label read "Indian hemp."
+
+**[TWO INDIAN HEMPS, 1:10]**
+That label points at two different plants. In the pharmacy it meant cannabis from India. But across North America, "Indian hemp" is also the old name for dogbane, a native plant that's no relation to cannabis at all. Long before Europeans arrived, Native nations twisted its tough fiber into cordage, nets and bags.
+[OPTIONAL, from Vic's Moerman pages: name two or three nations and their own word for dogbane.]
+
+**[CARD, 1:35, 4 s, no narration]** GOOD TO KNOW / Dogbane is poisonous / to people and animals
+
+**[THE LABELS, 1:40]**
+One name, two plants, and two different "Indians": India's and America's. Keep that in mind this week. The labels on this plant kept moving, and so did the labels on the man who called it a royal road.
+
+**[CLOSE, 2:00]**
+Next time: the old world. A tent on the steppe, a word in Egypt nobody can settle, and the legend of the Assassins. Hashish. One of the Earth's provisions.
+
+Sources: O'Shaughnessy, On the Preparations of the Indian Hemp, or Gunjah (Calcutta, 1839) · USDA NRCS Plant Guide: Indian Hemp (Apocynum cannabinum) · Duvall, "Drugs, Labor, and Knowledge in Western Central Africa," AHA 2016 · Moerman, Native American Medicinal Plants (2009) [if used]
+
+---
+
+## Ep 3 · Thu Dec 24 · The Old World
+
+**[COLD OPEN, 0:00]**
+Around 440 BC, a Greek traveler named Herodotus wrote down how the Scythians, horse people north of the Black Sea, cleansed themselves after a burial. They leaned three poles together, covered them with wool felt, and set red-hot stones in a pit inside. Then they crawled in and threw hemp seed on the stones.
+
+**[THE TENT, 0:25]**
+It smouldered, he wrote, with fumes no Greek vapor-bath could match. In the 1920 translation: "The Scythians howl in their joy at the vapor-bath." He took it for a bath. Most readers since have taken it for a purification after a death: a suffumigation, and an intoxicating one. He adds that their neighbors, the Thracians, wove hemp cloth so fine you'd swear it was linen.
+
+**[THE GROUND AGREES, 1:00]**
+In the 1940s, archaeologists opened frozen tombs in the Altai Mountains of Siberia. Inside: the frames of small tents, cauldrons packed with stones, and charred hemp seed. The ground backed him up.
+
+**[EGYPT, 1:15]**
+In Egypt the trail goes faint. A plant called shemshemet turns up in the medical papyri, and some read it as cannabis. Many Egyptologists don't. The papyri don't settle it, and we won't pretend they do.
+
+**[EAST, 1:35]**
+In China, hemp was cloth and rope, and the fiber in some of the oldest paper ever found. In India, bhang belongs to Shiva, drunk at Holi and on Maha Shivaratri, Shiva's great night.
+
+**[LEGEND: THE ASSASSINS, 1:55]**
+And then there's the story everyone's heard. In the mountains of Persia, the Old Man of the Mountain drugged young men with hashish, showed them a garden paradise, and sent them out to kill. That's supposedly where we get the word "assassin." What the record shows: the word does come from hashishi, but their enemies used it as an insult, something like "riffraff." Marco Polo's telling never names hashish. The group's own writings never mention it. The word is real. The drugged killers are legend.
+
+**[CLOSE, 2:40]**
+Tomorrow: Angola, Rio, and a law about a pipe. Hashish. One of the Earth's provisions.
+
+Sources: Herodotus, Histories 4.73–75 (tr. Godley, 1920) · Rudenko, Frozen Tombs of Siberia (1953; Eng. 1970) · Manniche, An Ancient Egyptian Herbal (1989) · Daftary, The Assassin Legends (1994) · Marco Polo, The Travels
+
+---
+
+## Ep 4 · Fri Dec 25 · Angola to Rio
+
+**[COLD OPEN, 0:00]**
+October 4, 1830. Rio de Janeiro's city council passes a law about a pipe: the pito do pango, the cannabis pipe. Selling it costs a fine of twenty mil-réis. Using it costs enslaved people, and anyone else caught with it, three days in jail. That year, in New York, Paschal Beverly Randolph was five years old.
+
+**[ANGOLA, 0:25]**
+By the 1600s the plant grew in Angola, where people called it diamba, liamba, riamba.
+
+**[THE CROSSING, 0:35]**
+Brazil took in more enslaved Africans than anywhere else in the Americas: close to five million people, most of them from Angola and the Congo. Their words crossed with them. Diamba survived in Brazil, next to maconha and the name that says where Brazilians believed the plant came from: fumo de Angola. Angola smoke.
+
+**[THE RULE, 1:05]**
+The law followed the people. In Rio, three days in jail. From the start, the rules about this plant were rules about who was holding it.
+
+**[KENTUCKY, 1:20]**
+Meanwhile, in Kentucky, the same plant had a different job. Hemp was one of the state's great cash crops, and enslaved men broke the stalks by hand, by the task, so many pounds a day. The fiber became rope and coarse bagging, and that rope and bagging baled the South's cotton.
+
+**[THE PATTERN, 1:50]**
+So: in Rio, jail for the enslaved who used it. In Kentucky, enslaved hands turning it into the rope that tied up the cotton economy. And a few years later, in New York, a free man of color would call it the royal road to the spirit world. Same plant. Different hands.
+
+**[CLOSE, 2:15]**
+Tomorrow is Saturday, Saturn's day: what the old astrologers said about this plant. Hashish. One of the Earth's provisions.
+
+Sources: Câmara Municipal do Rio de Janeiro, postura of Oct 4, 1830 · Duvall, AHA 2016; Souza, Sonhos da diamba (EDUFBA, 2015) · SlaveVoyages (Trans-Atlantic Slave Trade Database) · Hopkins, A History of the Hemp Industry in Kentucky (1951)
+
+---
+
+## Ep 5 · Sat Dec 26 · The Planets
+
+**[COLD OPEN, 0:00]**
+In the old herbals, every plant answers to a planet. This one drew the slowest, coldest and most serious of them all: Saturn.
+
+**[SATURN'S ROPE, 0:15]**
+England's best-known herbal, in 1652, doesn't even bother describing hemp; every good housewife, it says, already knows it. Then one line: "It is a plant of Saturn, and good for something else, you see, than to make halters only." A halter is a rope, the hangman's included. Saturn rules rope and binding, limits and endings, and England grew its hemp for rope and the rigging of its ships.
+
+**[SATURN'S BODY, 0:50]**
+In medical astrology, each planet keeps its own part of the body, and the same herbal spells out the rule: Saturn's herbs answer for the spleen. Saturn also holds the bones and the joints. So it fits that the herbal lists hemp root, historically, for gout, for "the hard humours of knots in the joints," for the shrinking of the sinews and the pains of the hips. Saturn's plant, for Saturn's territory. That's how the old system reasoned.
+
+**[THE MODERN HERBAL, 1:25]**
+Today's magical herbals keep Saturn, give hemp the element of water, and list its powers as healing, love, visions and meditation. Visions is the word Randolph would have underlined.
+
+**[TWO SKIES, 1:45]**
+In India, the same plant answers to Shiva: the great ascetic of the mountains, and the god who drank the poison churned up from the cosmic ocean and held it in his throat so it couldn't destroy the world. Saturn's discipline in the West. Shiva's fire in the East. Two very different skies over one plant.
+
+**[SATURN'S DAY, 2:15]**
+Saturn is the hermit's planet: solitude, study, knowledge earned the hard way, a road you walk alone. Randolph walked most of his that way.
+
+**[CLOSE, 2:30]**
+Tomorrow: Paris, a club of hashish eaters, and how Randolph found his road. Hashish. One of the Earth's provisions.
+
+Sources: Culpeper, The English Physitian (1652) / The Complete Herbal (1653; 1814 ed.) · Cunningham, Encyclopedia of Magical Herbs (1985) · the Bhagavata Purana (the churning of the ocean)
+
+---
+
+## Ep 6 · Sun Dec 27 · The Hashish Eaters
+
+**[COLD OPEN, 0:00]**
+Paris, the 1840s. Once a month, some of the best-known writers in France climb the stairs of a gilded old mansion on an island in the Seine, eat a spoonful of green paste, and write down what they see.
+
+**[CALCUTTA, 0:20]**
+The road to that room ran through India. In 1839 an Irish doctor in Calcutta, William O'Shaughnessy, published his trials of "Indian hemp" as a medicine, and noted that in Western Europe it was almost unknown. Within ten years, it wasn't.
+
+**[THE CLUB, 0:40]**
+A French doctor, Jacques-Joseph Moreau, had met hashish on his travels through Egypt and the Near East. Back in Paris, he used it to study the border between dreams and madness, and he brought it to the Hôtel Pimodan. The writers called themselves the Club des Hashischins. Théophile Gautier wrote it up in 1846. Baudelaire came through, and later wrote a whole book about it. Paris couldn't stop talking.
+
+**[AMERICA, 1:15]**
+America caught up. In 1850 the U.S. Pharmacopeia listed an extract of hemp as a recognized medicine. A young man in Poughkeepsie, New York, Fitz Hugh Ludlow, bought some off a pharmacist's shelf, and in 1857 he published The Hasheesh Eater. It made him famous. Within a few years a New York company was advertising "Hasheesh Candy."
+
+**[RANDOLPH IN PARIS, 1:45]**
+Into this world, around 1855, walked a free man of color from New York, looking for the mystics. In Paris he found the circle around Louis-Alphonse Cahagnet, a magnetizer who had been testing hashish to see whether it opened the spirit world. Randolph tried it. He went home with what he would call the royal road.
+
+**[CLOSE, 2:10]**
+Tomorrow, the last stop: Toledo, 1875. Hashish. One of the Earth's provisions.
+
+Sources: O'Shaughnessy (1839) · Moreau, Du Hachisch et de l'aliénation mentale (1845) · Gautier, Revue des Deux Mondes (1846) · Baudelaire, Les Paradis artificiels (1860) · Ludlow, The Hasheesh Eater (1857) · USP (1850) · Hanegraaff, IJSNR 7.2 (2016)
+
+---
+
+## Ep 7 · Mon Dec 28 · Toledo, 1875
+
+**[COLD OPEN, 0:00]**
+July 29, 1875. Toledo, Ohio. Paschal Beverly Randolph is dead at forty-nine, from a gunshot to the head. The local paper runs it under three words: "By His Own Hand."
+
+**[THE ROAD, 0:20]**
+Twenty years earlier, in Paris, he'd found what he called the royal road. In 1860 he told the Spiritualist paper Banner of Light that hashish was "the royal road to a kind of 'mediumship.'" Some Spiritualists answered with warnings about drugs. He kept going.
+
+**[THE BUSINESS, 0:40]**
+He made a living from it: hashish tonics, books with formulas attached, and dark magic mirrors for seeing at a distance. He founded what's called America's first Rosicrucian order. Then he turned on the trance mediums he'd come up with. Don't wait for the spirits, he taught. Train your own will. Train your own sight.
+
+**[TWO STORIES, 1:10]**
+So how did he die? The record is the paper: by his own hand. Years later, the men who carried on his order told another story: that a former friend, dying, confessed to killing him out of jealousy. One is a newspaper. The other is a legend. Now you've heard both.
+
+**[WHO TOOK HIS WORK, 1:40]**
+His ideas didn't die with him. By the 1880s a secret order founded in Britain, the Hermetic Brotherhood of Luxor, was teaching his methods, the will, the mirror, the sexual magic, with his name mostly left off. His widow, Kate, kept his books in print. Some of what came after in Western magic runs through him, usually under someone else's name.
+
+**[CLOSE, 2:15]**
+A plant of Saturn, a road to the spirit world, and a man nobody could label. That's hashish. One of the Earth's provisions.
+
+Sources: Toledo Daily Blade, "By His Own Hand" (July 29, 1875) · Hanegraaff, IJSNR 7.2 (2016) · Deveney, Paschal Beverly Randolph (1996) · Godwin, Chanel & Deveney, The Hermetic Brotherhood of Luxor (1995) · Waite, The Brotherhood of the Rosy Cross (1924)
+
+---
+
+## Checked for this draft
+- Culpeper's hemp lines ("plant of Saturn… halters only"; the root "eases the pains of the gout, the hard humours of knots in the joints, the pains and shrinking of the sinews, and the pains of the hips") and his rule "Saturn the Spleen": verified against the herbal's text.
+- Herodotus 4.75 in Godley (1920, public domain): "The Scythians howl in their joy at the vapor-bath."
+- Rio, Oct 4, 1830: seller fined 20$000; "escravos e mais pessoas" who used it, three days in jail.
+- Dred Scott v. Sandford: decided March 6, 1857.
+
+## [CHECK] before recording
+- Ep 5: Cunningham's Hemp entry (water; healing, love, visions, meditation) against Vic's copy.
+- Ep 6: Cahagnet "testing hashish" (Hanegraaff 2016); Moreau's travels in Egypt and the Near East (1837–40).
+- Ep 7: Kate kept his books in print; HBofL teaching his methods with little credit (Godwin, Chanel & Deveney 1995); the later deathbed-confession story (Clymer); the date and wording of the Blade headline.
+- Ep 3: Pazyryk finds (Rudenko): tent frames, cauldrons with stones, charred hemp seed.
