@@ -8,7 +8,7 @@
 #                                               that the speed test says will finish in about 9 hours. For overnight.
 #   Film size and quality default to 1280x720 and 32 samples. To set them yourself, put them in front:
 #       RES=1920x1080 SAMPLES=64 bash render_trailer_mac_20261220.sh film
-#   To redo one shot: delete renders/<id>.mp4 and run film again.
+#   A shot is rendered again by itself when its scene changes. To force one: delete renders/<id>.mp4 and run film again.
 #
 # Everything is written to renders/ next to this script (test stills in renders/test/). Nothing is uploaded.
 set -u
@@ -16,6 +16,7 @@ cd "$(dirname "$0")"
 VORK=$(command -v vork || echo "$HOME/.local/bin/vork")
 [ -x "$VORK" ] || { echo "vork not found. Install: curl -fsSL https://vork.world/install | sh"; exit 1; }
 MODE="${1:-test}"
+REDO="05a 05b 09 12b 12d 15b 15d"      # shots whose lighting changed after the first full render (Dec 20, 5:10 AM): made again once
 python3 gen_trailer_scenes_20261220.py scenes || { echo "could not write the scene files"; exit 1; }
 mkdir -p renders/test
 IDS=$(python3 -c "import json;print(' '.join(i['id'] for i in json.load(open('scenes/index.json'))))")
@@ -49,10 +50,17 @@ run_test() {
 run_film() {
   echo "film: $RES, $SAMPLES samples" | tee renders/_settings.txt
   for id in $IDS; do
-    [ -f renders/$id.mp4 ] && { echo "skip $id (already done)"; continue; }
+    # a shot is done when its video exists and was made from the scene file as it is now (renders/<id>.sha remembers that).
+    # Videos from before this check existed have no .sha: they count as done, except the shots in REDO, whose scenes changed since.
+    NOW=$(shasum scenes/$id.json | cut -d' ' -f1); OLD=$(cat renders/$id.sha 2>/dev/null || echo none)
+    if [ -f renders/$id.mp4 ]; then
+      if [ "$OLD" = "$NOW" ]; then echo "skip $id (already done)"; continue; fi
+      if [ "$OLD" = "none" ] && ! echo " $REDO " | grep -q " $id "; then echo "$NOW" > renders/$id.sha; echo "skip $id (already done)"; continue; fi
+      echo "redo $id (its scene changed)"
+    fi
     echo "render $id ...  $(date '+%H:%M')"
     if "$VORK" render scenes/$id.json --profile std/path --set resolution=$RES --set samples=$SAMPLES --out renders/_part-$id.mp4 >> renders/_log.txt 2>&1; then
-      mv renders/_part-$id.mp4 renders/$id.mp4
+      mv renders/_part-$id.mp4 renders/$id.mp4; echo "$NOW" > renders/$id.sha
     else
       echo "  FAILED $id (see renders/_log.txt)"
     fi

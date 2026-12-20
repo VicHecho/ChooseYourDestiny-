@@ -12,7 +12,8 @@ cut drops straight into its place: python3 make_storyboard_20261220.py ... --ren
 
 Usage:  python3 gen_trailer_scenes_20261220.py [OUT_DIR]        (default: scenes)
 First test on the Mac mini (Dec 20, 4:07 AM ET, vork 0.9.0): the 19 scenes without a standing figure rendered and were
-framed as meant; the 17 with one failed to load (fixed in bake_stand_20261220.py). Always run the test pass
+framed as meant; the 17 with one failed to load (fixed in bake_stand_20261220.py). Second test (5:10 AM ET): all 36 render;
+the Informant and the Narrator were too dark, so their two empty sets got more light (not yet re-tested). Always run the test pass
 (render_trailer_mac_20261220.sh test) and look at the stills before the long render.
 """
 import json, math, os, runpy, shutil, sys, copy
@@ -50,8 +51,8 @@ def void(floor, key_pos, key_col, key_energy, rim_col, rim_energy, fog_col, fron
     return nodes, mats
 
 
-WARM = void([0.05, 0.035, 0.025], [1.3, 2.2, 1.9], [1.0, 0.62, 0.30], 60, [1.0, 0.7, 0.4], 0.10, [0.9, 0.6, 0.35])
-GREEN = void([0.01, 0.014, 0.011], [2.5, 3.0, 3.5], [0.7, 0.85, 1.0], 25, [0.2, 1.0, 0.4], 0.45, [0.25, 0.9, 0.45], front=0.22, fog=0.007)
+WARM = void([0.05, 0.035, 0.025], [1.3, 2.2, 1.9], [1.0, 0.62, 0.30], 240, [1.0, 0.7, 0.4], 0.10, [0.9, 0.6, 0.35], front=0.2, fog=0.008)   # second Mac test: she was too dark
+GREEN = void([0.01, 0.014, 0.011], [2.5, 3.0, 3.5], [0.7, 0.85, 1.0], 25, [0.2, 1.0, 0.4], 0.30, [0.25, 0.9, 0.45], front=0.9, fog=0.004)   # second Mac test: still a silhouette, so more front light, less fog
 SETS = {'xr': (XR_NODES, XR_MATS), 'warm': WARM, 'green': GREEN}
 
 CHAR = {'seeker': 'SW-P02', 'man': 'SW-P01', 'elder': 'SW-P03', 'host': 'SW-H01'}
