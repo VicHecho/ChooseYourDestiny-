@@ -84,4 +84,15 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 - The trailer is assembled by `make_storyboard_20261220.py --renders renders --final`; cuts without a render keep their stand-in, so it can be rebuilt as renders arrive.
 - Any chat with access to the Mac's `~/cyd` folder can read the test stills and carry this on.
 
+## Trailer: first Mac test done, second run not started (5:00 AM ET)
+
+- **First test (4:07 AM ET, vork 0.9.0):** 19 of the 36 cuts rendered and are framed as planned (the set, lantern, signpost, the Seeker walking and running, the Man walking, the Narrator). Sheet: `strange-world/trailer-20261220/mac-test-1-stills-20261220.jpg`. The scene format guesses were right: assets with `rotation.euler` in radians, translation tracks, looping clips.
+- **The 17 cuts with a standing figure failed** to load ("glTF scene 0 root node 28 has a parent"). Fixed in `bake_stand_20261220.py` and the four `SW-*-stand-20261220.glb` files re-made. **Not yet re-tested in vork.**
+- Also changed after the stills: front light and thinner fog for the Narrator (he was a silhouette), the Man starts nearer in cut 11, the camera for cut 12a moved inside the fence line.
+- The first speed test was invalid (it used a failed cut). The small stills took about 3 s each (480x270, 16 samples, denoise on). The script now times five settings.
+- **Waiting on Vic** to run this on the Mac mini (as of 5:00 AM ET it had not run; the Mac's clone was still at commit 0511a86):
+  `cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh auto`
+  `auto` = the test, then (only if all 36 stills come out) the full render at the best path-traced setting that fits in about 9 hours. `test` alone stops after the stills.
+- When renders exist in `~/cyd/strange-world/trailer-20261220/renders/`, stage them and build the trailer with `make_storyboard_20261220.py --renders DIR --final`.
+
 **What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/` (with the CC0 drum sample pack, 16 MB), `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.

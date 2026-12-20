@@ -26,8 +26,10 @@ Vic approved the storyboard as it is (Dec 20, 3:29 AM ET: "Good. Good. On screen
 The real 3D shots are rendered with vork on the Mac mini. Claude cannot start that itself: vork cannot be installed in the cloud workspace, and Claude is not allowed to type into Terminal on the Mac. **Vic runs one command on the Mac mini:**
 
 ```bash
-cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh test
+cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh auto
 ```
+
+**Where it stands (Dec 20, 5:00 AM ET):** the first test ran at 4:07 AM. 19 of 36 cuts rendered and look right (`mac-test-1-stills-20261220.jpg`); the 17 with a standing figure failed on a fault in the standing-pose model files, since fixed but not re-tested. The second run has not started. `auto` runs the test and then, only if all 36 stills come out, the full render at a setting that fits in about 9 hours; use `test` instead to stop after the stills.
 
 - **`test`** (about 10 minutes): one small still for each of the 36 3D cuts, plus a speed test that says how long the full render will take. Results land in `~/cyd/strange-world/trailer-20261220/renders/test/`. Claude has read access to `~/cyd` and looks at them there.
 - **`film`** (hours; leave it running): every cut as video, 1280x720 and 32 samples unless changed. Safe to stop and start again.
