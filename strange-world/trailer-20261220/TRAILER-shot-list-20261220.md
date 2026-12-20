@@ -29,14 +29,17 @@ The real 3D shots are rendered with vork on the Mac mini. Claude cannot start th
 cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh auto
 ```
 
-**Where it stands (Dec 20, 5:35 AM ET):**
+**Where it stands (Dec 20, 5:47 AM ET):**
 - First test (4:07 AM): 19 of 36 cuts rendered; the 17 with a standing figure failed on a fault in the standing-pose files (fixed).
 - Second run (5:07 AM, `auto`): all 36 stills rendered with no errors (`mac-test-2-stills-20261220.jpg`), and the long render started at 1280x720, 16 samples (about 11 s a frame).
 - **Problem found in those stills: every person came out as a black cut-out.** The character files leave `metallicFactor` at the glTF default of 1.0, so the path tracer treats skin and cloth as bare metal. The close-ups were also tighter than the storyboard, and the Man and the Seeker had no light on their faces (the moon is behind them). Places without people look right.
 - **Fixed (commit b49ed29):** the scene generator writes matte copies of the models (metallic 0, roughness 0.85); the four close-ups are head and shoulders as in the storyboard (the Man from low on his left, with the moon half hidden behind his hat); small face lights for the Man and the Seeker; more light on the Informant's and the Narrator's empty sets.
 - **New: the face lights set themselves.** `auto` now renders the test stills, measures one face per light with `lightcheck_20261220.py` (plain Python, nothing to install) and adjusts the light (up to 3 rounds, never more than 4x or less than 1/4 of the plan), then renders every still again that changed, then the videos. Targets, in levels of 255: Informant 85, Seeker 62, Narrator 62, the Man 30 (only just visible under the brim).
 - **The render keeps finished work:** `scenes/keys.txt` has a key per cut (scene file plus the model files it uses). A video is redone only when its key changes. Videos from the first long render are kept for the shots without people whose scene is unchanged (`legacy-scene-shas-5a0b878-20261220.json`).
-- **Waiting on Vic:** stop the old render (Control-C) and run the same command again (`auto`). Not yet re-tested in vork.
+- **Third run (5:39 AM ET):** the fix works. The people take light: faces, skin and clothes show, and the close-ups are head and shoulders as in the storyboard, with the moon half hidden behind the Man's hat (`mac-test-3-stills-20261220.jpg`, `mac-test-3-closeups-20261220.jpg`). The Informant (84 of 85) and the Seeker (68 of 62) came out on target. The light check worked out the right changes for the Man (18 of 30, light x2.16) and the Narrator (30 of 62, x2.5), but a comment had swallowed the line that saves them, so the film started without them. Fixed in commit b9caf51.
+- **Waiting on Vic (5:47 AM ET):** in a new Terminal window, stop the running render and start again with the fix (only the 7 shots with the Man or the Narrator change: 01d 08b 08c 09 13d 15c 15d):
+  `pkill -f render_trailer_mac_20261220.sh; pkill -f "vork render scenes/"; sleep 10; cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh auto`
+- Wide night shots (10, 11, 12a, 14) stay near-silhouettes against the fog. That is darker than the storyboard but reads as night; a fill light for them is an option for v2.
 
 - **`auto`** (overnight): test stills and light check (about 5 minutes), then every cut as video, 1280x720 and 16 samples unless changed (up to about 7 hours). Safe to stop and start again.
 - **`test`**: only the stills and the light check. Results land in `~/cyd/strange-world/trailer-20261220/renders/test/`. Claude has read access to `~/cyd` and looks at them there.
