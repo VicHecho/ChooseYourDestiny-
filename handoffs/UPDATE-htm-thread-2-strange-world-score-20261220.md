@@ -64,6 +64,14 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 - It is a plan waiting on Vic's mark-up. Nothing is rendered. Rendering needs vork on the Mac mini; missing pieces are the title cards, the Informant's porch, the guitar prop and Vic's narration.
 - **For the Strange World chat:** this is where the CH-xx story work and this branch meet. If the real CH-01..33 list changes who is in the trailer, edit the shot list rather than starting a new one.
 
-**Status:** cues 01 and 02 approved by ear (Vic) and in the pool. Cues 03 and 04 heard and not approved. **Cue 05 approved by ear (Vic) as the A Strange World score (this show only).** Trailer v1 shot list written, waiting on Vic.
+**Status:** cues 01 and 02 approved by ear (Vic) and in the pool. Cues 03 and 04 heard and not approved. **Cue 05 approved by ear (Vic) as the A Strange World score (this show only).** Trailer v1 shot list written.
+
+## Trailer: Vic said go for 2:00, storyboard video made (about 3:20 AM ET)
+
+- Vic, 3:06 AM ET: "Go for 2:00 trailer."
+- **Storyboard video of the whole trailer:** `strange-world/trailer-20261220/strange-world-trailer-v1-storyboard-20261220.mp4` on the **renders** branch (1080p, 2:00, with score cue 05). Sheet of frames: `strange-world/trailer-20261220/storyboard-v1-frames-20261220.jpg` on main.
+- It uses the real rigged characters with their walk and run clips, drawn by a small renderer that runs in the cloud workspace with no GPU: `strange-world/trailer-20261220/sw_char_20261220.py`. **Other chats can reuse it** to check a pose, a framing or a clip without the Mac mini (`python3 sw_char_20261220.py strange-world/characters out.png` makes a test sheet).
+- The sets are stand-ins. The final shots still need vork on the Mac mini, the title cards approved, the Informant's porch, the guitar prop and Vic's narration.
+- Waiting on Vic: his notes on the storyboard, the release line, and whether the Narrator is on screen.
 
 **What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/` (with the CC0 drum sample pack, 16 MB), `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.

@@ -2,7 +2,16 @@
 
 Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about 2:53 AM ET), after Vic approved score cue 05 and chose "Trailer" as the next step.
 
-**Status: a plan for Vic to mark up. Nothing is rendered yet.**
+**Status: length locked at 2:00 by Vic (Dec 20, 3:06 AM ET: "Go for 2:00 trailer"). A storyboard video of the whole trailer exists (about 3:20 AM ET). No final shot is rendered yet.**
+
+## Storyboard video (v1)
+
+- **File:** `strange-world/trailer-20261220/strange-world-trailer-v1-storyboard-20261220.mp4` on the **renders** branch (1080p, 2:00, 27 MB). It was also sent to Vic in chat.
+- **Frames from it:** `storyboard-v1-frames-20261220.jpg` in this folder (22 moments on one sheet).
+- **What it is:** every shot below in its place, cut on the drum hits of the score. The four characters are the real models, walking and running from their real clips, drawn with a quick flat renderer (`sw_char_20261220.py`). The sets are drawn stand-ins, except shots 2, 3 (two details) and 7, which use the low-res preview of the real Crossroads set. The case-file cards are the real ones. The three title cards are a first design. The draft narration shows as captions at the top.
+- **What it is not:** a final render. It is for judging order, framing and timing before the Mac mini renders the real shots with vork.
+- **Choices made without Vic** (he answered only the length): the Narrator is on screen (shots 9 and 15), and the brand card says "Coming soon". Both are one-line changes.
+- **Rebuild:** `python3 make_storyboard_20261220.py REPO_DIR strange-world-score-cue05-20261220.wav OUT.mp4` (about 4 minutes; needs opencv, pygltflib, ffmpeg and `/tmp/zrender` built from `strange-world/characters/zrender_20261212.c`). Each shot is one `cut(...)` line near the end of that file.
 
 - **Music:** `strange-world/music/strange-world-score-cue05-20261220.mp3` (2:00, approved by Vic for this show only).
 - **Length:** 2:00, the full cue. A 60-second version is marked at the end.
@@ -54,7 +63,7 @@ These are placeholders so the timing can be judged. They say nothing specific ab
 | 2–3 | 3.5–13 | "There are places where two roads meet, and people have always said the same thing about them." |
 | 4–5 | 15–24 | "In the 1930s, people across the South told what they had seen there. Someone wrote it down." |
 | 7 | 35–43 | "What would you ask for, if someone was waiting?" |
-| 14 | 80–88 | "These are their words. Decide for yourself." |
+| 14 | 80–88 | "These are the stories they told. Decide for yourself." |
 
 Leave 45 to 80 s without narration: that is where the music is fullest.
 
@@ -79,6 +88,7 @@ It needs a 60-second edit of the score: 0.0 to 45.2 s as it is, then the final h
 
 ## Questions for Vic
 
-1. 2:00 or 60 seconds for the first trailer?
-2. The release line on the brand card (a date, "coming soon", or nothing)?
-3. Should the Narrator appear in the trailer (shots 9 and 15), or stay a voice only?
+1. ~~2:00 or 60 seconds for the first trailer?~~ **2:00** (Vic, Dec 20).
+2. The release line on the brand card (a date, "coming soon", or nothing)? The storyboard uses "Coming soon".
+3. Should the Narrator appear in the trailer (shots 9 and 15), or stay a voice only? The storyboard shows him.
+4. After watching the storyboard: which shots to change, drop or reorder (give the time shown in the top right corner)?
