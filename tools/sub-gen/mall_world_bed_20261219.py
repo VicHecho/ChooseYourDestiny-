@@ -1,5 +1,6 @@
 """Mall World bed (2026-12-19): 963 Hz solfeggio + a real binaural beat + a slow melodic pad, 210 s, seamless loop.
-Usage: python3 mall_world_bed_20261219.py <out.wav>
+Usage: python3 mall_world_bed_20261219.py <out.wav> [seconds, even, default 210]
+  (Dec 20: length is an argument so the bed matches the picture loop, e.g. 310 s for the all-video cut.)
 - Seamless: every layer is placed on a circle (tails wrap to the start) and every steady tone completes whole cycles
   in 210 s, so the loop repeats for 8 hours with no fade and no click at the seam (Vic, Dec 9).
 - Binaural: carrier 160.5 Hz left / 164.5 Hz right (963/6 and +4 Hz) = a 4 Hz theta beat. Real L/R difference.
@@ -12,7 +13,9 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import fftconvolve
 
-SR, T = 48000, 210
+SR = 48000
+T = int(sys.argv[2]) if len(sys.argv) > 2 else 210
+assert T % 2 == 0, "160.5 Hz and 164.5 Hz need an even loop length for whole cycles"
 N = SR * T
 t = np.arange(N) / SR
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sound-library', 'tera-mangala')
@@ -70,9 +73,10 @@ for i, chord in enumerate(CH):
 
 # 4. music-box notes: chord tones two octaves up, sparse and soft
 for i, chord in enumerate(CH):
-    for j in range(5):
+    nper = max(5, round(5 * T / 210))
+    for j in range(nper):
         f = chord[rng.integers(len(chord))] * r * 4
-        st = i * dur + j * dur / 5 + rng.uniform(0, 2.5)
+        st = i * dur + j * dur / nper + rng.uniform(0, 2.5)
         L = int(4.5 * SR); tt = np.arange(L) / SR
         v = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt) * np.exp(-tt * 3)) * np.exp(-tt * 1.1)
         v *= np.minimum(1, tt / 0.01)
@@ -82,7 +86,7 @@ for i, chord in enumerate(CH):
 bells = ['tm-344-963hz-night-bell.mp3', 'tm-338-963hz-ice-bell.mp3', 'tm-353-963hz-sine-bell.mp3',
          'tm-335-963hz-glass7-bell.mp3', 'tm-343-963hz-mystery-bell.mp3']
 B = [load(b) for b in bells]
-for k, st in enumerate((4, 31, 57, 84, 109, 136, 162, 188)):
+for k, st in enumerate(x0 * T / 210 for x0 in (4, 31, 57, 84, 109, 136, 162, 188)):
     x = B[k % len(B)][:int(14 * SR)]
     n = len(x); fo = min(n // 2, int(6 * SR)); env = np.ones(n); env[-fo:] = np.linspace(1, 0, fo)
     add_circ(pan(x * env, [0.3, 0.7, 0.45, 0.6, 0.35, 0.65, 0.5, 0.4][k]) * db(-38), st)
