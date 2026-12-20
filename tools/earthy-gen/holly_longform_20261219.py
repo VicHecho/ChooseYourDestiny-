@@ -139,7 +139,10 @@ segs, chapters, t = [], [], 0.0
 intro = os.path.join(WORK, 'intro.jpg')
 card(['HOLLY', 'All %d files' % len(EPS)], 'Earthy Provisions · the full series', intro)
 segs.append(os.path.join(WORK, 's00.mp4')); card_clip(intro, 6, segs[-1]); chapters.append((0.0, 'Intro')); t += 6
+PREP = os.environ.get('PREP')  # PREP=1: build the episode clips that already have a render, skip the rest and the join (run again with REUSE=1 when all exist)
 for n, ep in enumerate(EPS, 1):
+    if PREP and not glob.glob(os.path.join(SRC, 'earthy-provisions-ep%d-final-*.mp4' % ep)):
+        print('ep%d not rendered yet: skipped (PREP)' % ep); continue
     cimg = os.path.join(WORK, 'card%d.jpg' % ep)
     card(['FILE %d' % n, TITLES[ep]], 'Holly · ' + LATIN, cimg)
     segs.append(os.path.join(WORK, 'c%02d.mp4' % n)); card_clip(cimg, 3, segs[-1], music_from=6 + n * 3)
@@ -149,6 +152,8 @@ for n, ep in enumerate(EPS, 1):
         wimg = os.path.join(WORK, 'warn.jpg')
         card(['GOOD TO KNOW', 'Holly berries are poisonous'], 'to people, dogs, cats and horses', wimg)
         segs.append(os.path.join(WORK, 'w01.mp4')); card_clip(wimg, 4, segs[-1], music_from=20); t += 4
+if PREP:
+    print('PREP done: episode clips are in', WORK); sys.exit(0)
 outro = os.path.join(WORK, 'outro.jpg')
 card(["That's holly.", "One of the Earth's provisions."], 'New Earthy Provisions daily · chooseyourdestiny.us', outro)
 segs.append(os.path.join(WORK, 's99.mp4')); card_clip(outro, 8, segs[-1], music_from=40); chapters.append((t, 'Outro'))

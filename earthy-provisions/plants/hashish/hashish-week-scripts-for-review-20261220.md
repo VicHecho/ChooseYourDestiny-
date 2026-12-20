@@ -173,8 +173,8 @@ Twenty years earlier, in Paris, he'd found what he called the royal road. In 186
 **[THE BUSINESS, 0:40]**
 He made a living from it: hashish tonics, books with formulas attached, and dark magic mirrors for seeing at a distance. He founded what's called America's first Rosicrucian order. Then he turned on the trance mediums he'd come up among. Don't wait for the spirits, he taught. Train your own will. Train your own sight.
 
-**[TWO STORIES, 1:10]**
-So how did he die? The record is the paper: by his own hand. Years later, the men who carried on his order told another story: that a former friend, dying, confessed to killing him out of jealousy. One is a newspaper. The other is a legend. Now you've heard both.
+**[THREE STORIES, 1:10]**
+So how did he die? The paper said by his own hand. The county's death record says accidental. And years later, the men who carried on his order told a third story: that a former friend, dying, confessed to killing him out of jealousy. A newspaper, a court record and a legend. Now you've heard all three.
 
 **[WHO TOOK HIS WORK, 1:40]**
 His ideas didn't die with him. By the 1880s a secret order founded in Britain, the Hermetic Brotherhood of Luxor, was teaching his methods, the will, the mirror, the sexual magic, with his name mostly left off. His widow, Kate, kept his books in print. Some of what came after in Western magic runs through him, usually under someone else's name.
@@ -193,7 +193,7 @@ Sources: Toledo Daily Blade, "By His Own Hand" (July 29, 1875) · Hanegraaff, IJ
 - Ep 5: Cunningham's Hemp entry checked against Vic's copy (Dec 20): Feminine, Saturn, Water; Healing, Love, Visions, Meditation; folk names include Gallowgrass and Neckweede; the hempseed love charm (church, midnight, Midsummer), hemp scourges shaped like snakes in China, hemp and mugwort burned before a magic mirror.
 - Dec 20, 6:45 AM (Hack The Matrix thread 2): Ep 4 said Randolph "was five" on Oct 4, 1830, but he was born Oct 8, 1825, so the line now says he turned five four days later. Ep 7: "the trance mediums he'd come up with" read as if he invented them; now "come up among".
 
-## [CHECK] before recording
-- Ep 6: Cahagnet "testing hashish" (Hanegraaff 2016); Moreau's travels in Egypt and the Near East (1837–40).
-- Ep 7: Kate kept his books in print; HBofL teaching his methods with little credit (Godwin, Chanel & Deveney 1995); the later deathbed-confession story (Clymer); the date and wording of the Blade headline.
-- Ep 3: Pazyryk finds (Rudenko): tent frames, cauldrons with stones, charred hemp seed.
+## Checked before building (Dec 20, 7:30 AM, Hack The Matrix thread 2)
+- Ep 3: Pazyryk (Altai): barrow 1 dug in 1929, barrows 2–5 by Rudenko in 1947–49; tent frames of six poles, bronze vessels filled with stones, charred hemp seed (Rudenko 1953/1970; Science First Hand).
+- Ep 6: Moreau travelled in Egypt, Syria and Asia Minor 1837–40 (1836–40 in some sources); the club met monthly at the Hôtel Pimodan on the Île Saint-Louis; Gautier, Revue des Deux Mondes, Feb 1846. Cahagnet's systematic hashish experiments and his line to Randolph: Hanegraaff 2016.
+- Ep 7: "By His Own Hand," Toledo Daily Blade, July 29, 1875, p. 3. Lucas County Probate Court death records list the death as accidental (now in the script: three stories, not two). Clymer's story of a former friend's deathbed confession, "jealousy and temporary insanity." Kate Corson Randolph kept publishing his works (Randolph Publishing Co.) into the early 1900s. His sexual-magic teachings formed the basis of much of the Hermetic Brotherhood of Luxor's (Godwin, Chanel & Deveney 1995).
