@@ -1,4 +1,5 @@
 # Hashish · Earthy Provisions · episode map v3 (open-ended)
+**SUPERSEDED 2026-12-20 by hashish-episode-map-v4-clean-run-20261220.md (7 episodes). Kept for the shelved topics.**
 2026-12-19, 9 PM. New angle (Vic, Dec 19: "too safe and mediocre… there's a real story here"): same plant, same pattern.
 Randolph first, then his road backward. Who gets to use the plant for God, who gets rich off it, who gets locked up.
 v3 adds Vic's Dec 19 asks: the Lincoln years (the war-measure framing, the prisoner-of-war question), the Trail of Tears,
