@@ -35,7 +35,9 @@ The next render is Episode 19 on Sun Dec 20. Without the fix it will be timed th
 
 ## 3. The other three programs (answers given to Vic, nothing installed)
 
-- **NATS:** skip. Our Claude-to-Choosebot link runs on repo files and the Shopify outbox, and Claude's cloud side could not connect to a NATS server anyway. Cheaper fix for the one manual step (Vic pasting a nudge to Choosebot): have Choosebot check an inbox folder in the repo.
+- **NATS:** skip. Claude and Choosebot already pass work both ways through the Shopify mailbox (`cyd_bot.inbox` and `cyd_bot.outbox`, which the Destiny Grid says Choosebot checks every 10 minutes) and through repo files, and Claude's cloud side could not connect to a NATS server anyway.
+  - Correction: earlier in this chat Claude told Vic that getting work to Choosebot needed him to paste a message, and suggested adding an inbox. That came from the Dec 11 handoff note. The inbox already exists. If nudges are still being pasted by hand, the thing to look at is why they are not going through the inbox.
+- The Destiny Grid was updated from this chat on Dec 19 with a reminder and a "Latest · Dec 19" entry about the above.
 - **herdr-core:** only useful if we start running terminal agents on the Mac mini or the VPS.
 - **Sellbird:** usable (AGPL-3.0) for the webmaster and walking-billboard offers. It would run on the Mac mini. Suggested start: list-building only, as a call-and-visit list, with no emailing. Keep its data out of this public repo.
 
