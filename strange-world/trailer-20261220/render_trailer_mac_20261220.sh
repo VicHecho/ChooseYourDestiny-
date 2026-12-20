@@ -1,92 +1,102 @@
 #!/bin/bash
 # A Strange World trailer v1: render the real 3D shots on the Mac mini with vork.   2026-12-20
 #
-#   bash render_trailer_mac_20261220.sh test    one small still per shot, plus speed tests. A few minutes.
-#   bash render_trailer_mac_20261220.sh film    every shot as video. Long: leave it running.
-#                                               Safe to stop (Ctrl-C) and run again: finished shots are skipped.
-#   bash render_trailer_mac_20261220.sh auto    test, then (only if all 36 stills came out) film, at the best quality
-#                                               that the speed test says will finish in about 9 hours. For overnight.
-#   Film size and quality default to 1280x720 and 32 samples. To set them yourself, put them in front:
-#       RES=1920x1080 SAMPLES=64 bash render_trailer_mac_20261220.sh film
-#   A shot is rendered again by itself when its scene changes. To force one: delete renders/<id>.mp4 and run film again.
+#   bash render_trailer_mac_20261220.sh auto    For overnight. Makes a small test still of every shot, measures the faces
+#                                               and sets the face lights (lightcheck_20261220.py), then renders every shot
+#                                               as video at 1280x720, 16 samples (about 11 s a frame here: up to ~7 hours).
+#   bash render_trailer_mac_20261220.sh test    only the stills and the light check. A few minutes.
+#   bash render_trailer_mac_20261220.sh film    only the videos.
+#   bash render_trailer_mac_20261220.sh speed   one frame of shot 11 at five settings, to time them.
+#
+#   Safe to stop (Control-C) and run again: a finished shot is skipped unless its scene or a model file it uses changed
+#   (scenes/keys.txt, written by the scene generator). To force a shot again: delete renders/<id>.mp4.
+#   Other size or quality:  RES=1920x1080 SAMPLES=32 bash render_trailer_mac_20261220.sh film
 #
 # Everything is written to renders/ next to this script (test stills in renders/test/). Nothing is uploaded.
 set -u
 cd "$(dirname "$0")"
 VORK=$(command -v vork || echo "$HOME/.local/bin/vork")
 [ -x "$VORK" ] || { echo "vork not found. Install: curl -fsSL https://vork.world/install | sh"; exit 1; }
+if pgrep -f "vork render scenes/" > /dev/null; then
+  echo "Another render is still running. Press Control-C in its Terminal window, wait a few seconds, then run this again."; exit 1
+fi
 MODE="${1:-test}"
-REDO="05a 05b 09 12b 12d 15b 15d"      # shots whose lighting changed after the first full render (Dec 20, 5:10 AM): made again once
-python3 gen_trailer_scenes_20261220.py scenes || { echo "could not write the scene files"; exit 1; }
 mkdir -p renders/test
-IDS=$(python3 -c "import json;print(' '.join(i['id'] for i in json.load(open('scenes/index.json'))))")
+GAINS=renders/gains.json
+gen() { python3 gen_trailer_scenes_20261220.py scenes "$GAINS" > /dev/null || { echo "could not write the scene files"; exit 1; }; }
+gen
+IDS=$(awk '{print $1}' scenes/keys.txt)
 NIDS=$(echo $IDS | wc -w | tr -d ' ')
-FR=$(python3 -c "import json;print(sum(i['frames'] for i in json.load(open('scenes/index.json'))))")
+key() { awk -v i="$1" '$1==i {print $2}' scenes/keys.txt; }
+legacy() { awk -v i="$1" '$1==i {print $3}' scenes/keys.txt; }
 mid() { python3 -c "import json,sys;print([i['mid'] for i in json.load(open('scenes/index.json')) if i['id']==sys.argv[1]][0])" "$1"; }
+PROBES=$(python3 -c "import json;print(' '.join(i['id'] for i in json.load(open('scenes/index.json')) if i.get('probe')))")
+
+still() {   # a small still of one shot, at the middle of the shot; remembers which scene it was made from
+  "$VORK" render scenes/$1.json --profile std/path --at "$(mid $1)" --set resolution=480x270 --set samples=16 --out renders/test/$1.png >> renders/test/_log.txt 2>&1 < /dev/null \
+    && key $1 > renders/test/$1.key || echo "  FAILED still $1 (see renders/test/_log.txt)"
+}
 
 run_test() {
-  : > renders/test/_log.txt
-  rm -f renders/test/*.png renders/test/*.json renders/test/_speed*
-  ("$VORK" --version; "$VORK" --help; "$VORK" render --help; "$VORK" help profiles) > renders/test/_vork-help.txt 2>&1
-  for id in $IDS; do
-    echo "still $id"
-    "$VORK" render scenes/$id.json --profile std/path --at "$(mid $id)" --set resolution=480x270 --set samples=16 --out renders/test/$id.png >> renders/test/_log.txt 2>&1 || echo "  FAILED $id (see renders/test/_log.txt)"
+  : > renders/test/_log.txt; : > renders/test/_lightcheck.txt
+  rm -f renders/test/*.png renders/test/*.key
+  echo "stills of all $NIDS shots ..."
+  for id in $IDS; do still $id; done
+  for round in 1 2 3; do                        # measure the faces; if a light was off, fix it and redo only those stills
+    echo "light check $round:"
+    python3 lightcheck_20261220.py scenes renders/test "$GAINS"; rc=$?
+    [ $rc -ne 1 ] && break
+    gen; for id in $PROBES; do still $id; done
   done
-  echo "speed tests: one frame of shot 11 ..."
-  : > renders/test/_speed.txt
-  #        profile    size      samples (0 = the profile's own)
-  for cfg in "std/path 1280x720 32" "std/path 1280x720 16" "std/path 960x540 16" "std/final 1280x720 0" "std/previs 1280x720 0"; do
-    set -- $cfg; name=$(echo "$1-$2-$3" | tr '/' '-')
-    if [ "$3" != "0" ]; then extra="--set samples=$3"; else extra=""; fi
-    "$VORK" render scenes/11.json --profile $1 --at 3 --set resolution=$2 $extra --out renders/test/_speed-$name.png > renders/test/_speed-$name.log 2>&1
-    secs=$(grep -o 'Rendered 1 frames in [0-9.]*s' renders/test/_speed-$name.log | grep -o '[0-9.]*' | tail -1)
-    echo "$1 $2 $3 ${secs:-FAILED}" | tee -a renders/test/_speed.txt
+  [ ${rc:-0} -eq 1 ] && { python3 lightcheck_20261220.py scenes renders/test "$GAINS" > /dev/null; gen; }
+  for id in $IDS; do                            # every still now matches its scene, so the stills show what the film will be
+    [ "$(cat renders/test/$id.key 2>/dev/null)" = "$(key $id)" ] || still $id
   done
-  echo "frames $FR" >> renders/test/_speed.txt
-  NOK=$(ls renders/test/*.png 2>/dev/null | grep -v _speed | wc -l | tr -d ' ')
+  NOK=$(ls renders/test/*.png 2>/dev/null | wc -l | tr -d ' ')
   echo "stills written: $NOK of $NIDS"
 }
 
 run_film() {
   echo "film: $RES, $SAMPLES samples" | tee renders/_settings.txt
   for id in $IDS; do
-    # a shot is done when its video exists and was made from the scene file as it is now (renders/<id>.sha remembers that).
-    # Videos from before this check existed have no .sha: they count as done, except the shots in REDO, whose scenes changed since.
-    NOW=$(shasum scenes/$id.json | cut -d' ' -f1); OLD=$(cat renders/$id.sha 2>/dev/null || echo none)
+    K=$(key $id); OLD=$(cat renders/$id.key 2>/dev/null || echo none)
     if [ -f renders/$id.mp4 ]; then
-      if [ "$OLD" = "$NOW" ]; then echo "skip $id (already done)"; continue; fi
-      if [ "$OLD" = "none" ] && ! echo " $REDO " | grep -q " $id "; then echo "$NOW" > renders/$id.sha; echo "skip $id (already done)"; continue; fi
+      if [ "$OLD" = "$K" ]; then echo "skip $id (already done)"; continue; fi
+      # made by the first long render (before keys existed): kept only for shots without people whose scene is unchanged
+      if [ "$OLD" = "none" ] && [ "$(legacy $id)" = "1" ]; then echo "$K" > renders/$id.key; echo "skip $id (already done)"; continue; fi
       echo "redo $id (its scene changed)"
     fi
     echo "render $id ...  $(date '+%H:%M')"
-    if "$VORK" render scenes/$id.json --profile std/path --set resolution=$RES --set samples=$SAMPLES --out renders/_part-$id.mp4 >> renders/_log.txt 2>&1; then
-      mv renders/_part-$id.mp4 renders/$id.mp4; echo "$NOW" > renders/$id.sha
+    if "$VORK" render scenes/$id.json --profile std/path --set resolution=$RES --set samples=$SAMPLES --out renders/_part-$id.mp4 >> renders/_log.txt 2>&1 < /dev/null; then
+      mv renders/_part-$id.mp4 renders/$id.mp4; echo "$K" > renders/$id.key
     else
       echo "  FAILED $id (see renders/_log.txt)"
     fi
   done
-  echo "shots done: $(ls renders/*.mp4 2>/dev/null | grep -v _part | wc -l | tr -d ' ') of $NIDS"
+  NDONE=0; for id in $IDS; do [ -f renders/$id.mp4 ] && [ "$(cat renders/$id.key 2>/dev/null)" = "$(key $id)" ] && NDONE=$((NDONE + 1)); done
+  echo "shots done: $NDONE of $NIDS"
 }
 
+run_speed() {
+  : > renders/test/_speed.txt
+  for cfg in "std/path 1280x720 32" "std/path 1280x720 16" "std/path 960x540 16" "std/final 1280x720 0" "std/previs 1280x720 0"; do
+    set -- $cfg; name=$(echo "$1-$2-$3" | tr '/' '-')
+    if [ "$3" != "0" ]; then extra="--set samples=$3"; else extra=""; fi
+    "$VORK" render scenes/11.json --profile $1 --at 3 --set resolution=$2 $extra --out renders/test/_speed-$name.png > renders/test/_speed-$name.log 2>&1 < /dev/null
+    secs=$(grep -o 'Rendered 1 frames in [0-9.]*s' renders/test/_speed-$name.log | grep -o '[0-9.]*' | tail -1)
+    echo "$1 $2 $3 ${secs:-FAILED}" | tee -a renders/test/_speed.txt
+  done
+}
+
+RES="${RES:-1280x720}"; SAMPLES="${SAMPLES:-16}"
 case "$MODE" in
-  test) run_test; echo "Done. Tell Claude: the trailer test finished." ;;
-  film) RES="${RES:-1280x720}"; SAMPLES="${SAMPLES:-32}"; run_film; echo "Done. Tell Claude: the trailer render finished." ;;
+  test)  run_test; echo "Done. Tell Claude: the trailer test finished." ;;
+  film)  run_film; echo "Done. Tell Claude: the trailer render finished." ;;
+  speed) run_speed ;;
   auto)
     run_test
     if [ "$NOK" != "$NIDS" ]; then echo "Some shots did not render, so the long render was NOT started. Tell Claude."; exit 1; fi
-    # the best path-traced setting whose worst-case time fits in about 9 hours; otherwise the fastest of the three
-    PICK=$(python3 - <<'PY'
-rows=[l.split() for l in open('renders/test/_speed.txt') if l.startswith('std/path')]
-fr=int([l.split()[1] for l in open('renders/test/_speed.txt') if l.startswith('frames')][0])
-ok=[(r[1], r[2], float(r[3])) for r in rows if r[3] != 'FAILED']
-fit=[r for r in ok if r[2]*fr/3600 <= 9.0]
-best=fit[0] if fit else (min(ok, key=lambda r: r[2]) if ok else None)
-print('%s %s %.1f' % (best[0], best[1], best[2]*fr/3600) if best else 'none')
-PY
-)
-    [ "$PICK" = "none" ] && { echo "The speed test failed, so the long render was NOT started. Tell Claude."; exit 1; }
-    set -- $PICK; RES=$1; SAMPLES=$2
-    echo "auto: rendering at $RES, $SAMPLES samples. Worst case about $3 hours. Leave this window open."
+    echo "auto: rendering at $RES, $SAMPLES samples. Leave this window open; it can take up to about 7 hours."
     run_film; echo "Done. Tell Claude: the trailer render finished." ;;
-  *) echo "use: test, film or auto"; exit 1 ;;
+  *) echo "use: auto, test, film or speed"; exit 1 ;;
 esac
