@@ -80,7 +80,9 @@ def main():
         if abs(m - pr['level']) <= TOL:
             rows.append('%-7s %-3s face %5.1f  target %3d  ok        light x%.2f' % (pr['group'], i['id'], m, pr['level'], g)); continue
         step = min(2.5, max(0.4, lin(pr['level']) / max(lin(m), 1e-5)))   # the face light is most of the light on the face
-        ng = min(4.0, max(0.25, g * step))                                  # never more than 4x or less than 1/4 of the planned light; gains[pr['group']] = round(ng, 3); changed = changed or abs(ng - g) > 1e-3
+        ng = min(4.0, max(0.25, g * step))                                  # never more than 4x or less than 1/4 of the planned light
+        gains[pr['group']] = round(ng, 3)
+        changed = changed or abs(ng - g) > 1e-3
         rows.append('%-7s %-3s face %5.1f  target %3d  changed   light x%.2f -> x%.2f' % (pr['group'], i['id'], m, pr['level'], g, ng))
     json.dump(gains, open(gfile, 'w'), indent=1)
     open(os.path.join(stills, '_lightcheck.txt'), 'a').write('\n'.join(rows) + '\n--\n')
