@@ -18,6 +18,26 @@ INK, GLOW, GLOW2 = (255, 214, 244), (255, 47, 185), (63, 244, 255)
 DECO_TOP = None      # optional RGBA mark centred at the top of every bump (MALLWORLD v2: the neon angel)
 DECO_BOTTOM = None   # optional RGBA mark centred at the bottom of every bump (MALLWORLD v2: the glow logo)
 DECO_MARGIN = 34
+FLANK = False        # Vic's Choose bump layout: his outline sword left of the words, his lily right of them (neon glow)
+_FLANK_CACHE = {}
+
+
+def _flank_art(name, h):
+    key = (name, h)
+    if key not in _FLANK_CACHE:
+        im = Image.open(os.path.join(HERE, '..', '..', 'brand', 'choose-bumps', 'assets', name)).convert('RGBA')
+        im = im.crop(im.getbbox()); im = im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)
+        _FLANK_CACHE[key] = im
+    return _FLANK_CACHE[key]
+
+
+def _neon_paste(cv, L, x, y, big=False):
+    g2, p2 = glow(L, GLOW2, 0.35, 26 if big else 20); cv.alpha_composite(g2, (x - p2, y - p2))
+    g1, p1 = glow(L, GLOW, 0.9, 8); cv.alpha_composite(g1, (x - p1, y - p1)); cv.alpha_composite(g1, (x - p1, y - p1))
+    # keep the art's own light and shade, tinted to the neon ink
+    a = np.asarray(L).astype(np.float32); lum = a[..., :3].mean(2, keepdims=True) / 255
+    a[..., :3] = (0.25 + 0.75 * lum) * np.array(INK, np.float32)
+    cv.alpha_composite(Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA'), (x, y))
 GRADE = "eq=gamma=0.9:saturation=0.92,lutyuv=y=val*{y}"
 
 # (bump text, slide kind, source, in-point s, luma scale, extra crop)
@@ -73,6 +93,24 @@ def card(text, title=False):
             lines = [L.resize((max(1, round(L.width * f)), max(1, round(L.height * f))), Image.LANCZOS) for L in lines]
             gap = round(gap * f); hh = sum(L.height for L in lines) + gap * (len(lines) - 1)
         y = max(top, min((H - hh) // 2, bot - hh))
+    if FLANK:
+        # sword left, flower right, as in Vic's centered Choose bumps: a bit taller than the words, centred a little low
+        # Vic, 7:30 AM (circled them): his isolated OUTLINE sword and lily, brand/choose-bumps/assets/sword.png and
+        # flower.png (about 1070 px tall, so they stay sharp); flower 0.88 of the sword's height, bottoms level
+        GAP, EDGE = 120, 70
+        sh = int(min(max(hh * 1.15, 320), 440))
+        sw, fl = _flank_art('sword.png', sh), _flank_art('flower.png', int(sh * 0.88))
+        room = W - 2 * (EDGE + max(sw.width, fl.width) + GAP)
+        mw = max(L.width for L in lines)
+        if mw > room:
+            f = room / mw
+            lines = [L.resize((max(1, round(L.width * f)), max(1, round(L.height * f))), Image.LANCZOS) for L in lines]
+            gap = round(gap * f); hh = sum(L.height for L in lines) + gap * (len(lines) - 1); mw = max(L.width for L in lines)
+            y = (H - hh) // 2 if DECO_TOP is None and DECO_BOTTOM is None else max(top, min((H - hh) // 2, bot - hh))
+        x0, x1 = (W - mw) // 2, (W + mw) // 2
+        cy = y + hh / 2 + 0.12 * sh
+        _neon_paste(cv, sw, x0 - GAP - sw.width, int(cy - sw.height / 2))
+        _neon_paste(cv, fl, x1 + GAP, int(cy + sw.height / 2 - fl.height))
         if DECO_TOP is not None: cv.alpha_composite(DECO_TOP, ((W - DECO_TOP.width) // 2, DECO_MARGIN))
         if DECO_BOTTOM is not None: cv.alpha_composite(DECO_BOTTOM, ((W - DECO_BOTTOM.width) // 2, H - DECO_MARGIN - DECO_BOTTOM.height))
     for L in lines:
@@ -139,14 +177,18 @@ def main():
     parts = []
     last = len(ORDER) - 1
     for i, (b, kind, src, ss, y, crop) in enumerate(ORDER):
+        # each piece is written to a .part name and renamed only once ffmpeg finishes,
+        # so a stopped run never leaves a short file that a later run would reuse
         p = f'{work}/seg/s{2 * i:03d}.mp4'
-        if not os.path.exists(p): seg_bump(f'{work}/seg/b{i:02d}.png', p, 1.5 if i == 0 else 0.4, 0.4)
+        if not os.path.exists(p):
+            t = p[:-4] + '.part.mp4'; seg_bump(f'{work}/seg/b{i:02d}.png', t, 1.5 if i == 0 else 0.4, 0.4); os.replace(t, p)
         parts.append(p)
         p = f'{work}/seg/s{2 * i + 1:03d}.mp4'
         if not os.path.exists(p):
-            fo = 2.0 if i == last else 0.4
-            if kind == 'still': seg_still(f'{work}/stills/{src}', p, y, crop, fout=fo)
-            else: seg_clip(f'{work}/clips/{src}', ss, p, y, crop, fout=fo)
+            fo = 2.0 if i == last else 0.4; t = p[:-4] + '.part.mp4'
+            if kind == 'still': seg_still(f'{work}/stills/{src}', t, y, crop, fout=fo)
+            else: seg_clip(f'{work}/clips/{src}', ss, t, y, crop, fout=fo)
+            os.replace(t, p)
         parts.append(p); print('seg', i + 1, flush=True)
     open(f'{work}/list.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{work}/list.txt', '-c', 'copy', f'{work}/video.mp4'], check=True)

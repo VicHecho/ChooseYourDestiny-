@@ -95,6 +95,7 @@ def brand_marks(angel_h=230, logo_w=290, angel_dim=0.72):
 if __name__ == '__main__':
     work = sys.argv[1]
     M.DECO_TOP, M.DECO_BOTTOM = brand_marks()
+    M.FLANK = True   # Vic, 7:28 AM: a sword to the left and a flower to the right of the text on every bump
     rows = []
     for b, clip, ss, y, pre in ORDER:
         p = f'{work}/clips/{clip}'
