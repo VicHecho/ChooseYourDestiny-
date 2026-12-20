@@ -8,10 +8,11 @@ after the title fade-in). Nothing is sped up, slowed down or reversed.
 Level (Vic, Dec 20, 6:50 AM: subliminal = reduced to just below normal human perception): the voice sits 31 dB under
 the bed, as in A New Door ("voice ~-31 dB under the bed"): about -53 LUFS of speech under a -22 LUFS bed.
 (The first mix put the voice at -31 LUFS, only 9 dB under; Vic heard it at normal volume.)
+Vic, 6:56 AM: "This is good. Reduce my volume by 50% of current" -> half the amplitude (-6 dB): -59 LUFS, 37 dB under.
 The bed is the circular 330 s 963 Hz + 4 Hz binaural bed (mall_world_bed_20261219.py ... 330); it only gets a fixed
 gain, so the loop seam stays clean. The voice never crosses the seam.
 
-Usage: python3 mallworld_amenti_voice_mix_20261220.py <voice.m4a> <bed330.wav> <outdir> [voice_db=-53]
+Usage: python3 mallworld_amenti_voice_mix_20261220.py <voice.m4a> <bed330.wav> <outdir> [voice_db=-59]
 Writes: mallworld-amenti-voice-placed-20261220.wav, mallworld-amenti-loop-audio-20261220.{wav,flac,m4a}
         and mallworld-amenti-voicecheck-20261220.m4a (voice raised to bed level, for checking only).
 """
@@ -69,7 +70,7 @@ def lufs(path):
 
 def main():
     voice_in, bed_in, out = sys.argv[1], sys.argv[2], sys.argv[3]
-    vdb = float(sys.argv[4]) if len(sys.argv) > 4 else -53.0
+    vdb = float(sys.argv[4]) if len(sys.argv) > 4 else -59.0
     os.makedirs(out, exist_ok=True)
     tmp = os.path.join(out, '_voice_proc.wav')
     # gentle clean-up: rumble cut, light compression; the memo is 16 kHz so the top is already soft

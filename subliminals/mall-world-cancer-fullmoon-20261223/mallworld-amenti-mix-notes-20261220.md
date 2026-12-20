@@ -23,10 +23,11 @@ Release: Wed Dec 23, 2026, 8:28 PM ET (Full Moon in Cancer). Loop: 33 bumps + 33
 
 ## Levels and checks (final loop audio)
 - Bed: circular 330 s 963 Hz + 4 Hz theta binaural (mall_world_bed_20261219.py, 330), fixed gain to −22 LUFS.
-- Voice 31 dB under the bed, as in A New Door: about −53 LUFS of speech under −22 LUFS (Vic, Dec 20: subliminal =
-  just below normal human perception; the first mix at −31 LUFS, 9 dB under, was too loud). Mix −22.0 LUFS, peak −10 dBFS.
+- Voice 37 dB under the bed: about −59 LUFS of speech under −22 LUFS. History (Dec 20): −31 LUFS (9 dB under) was too
+  loud ("subliminals are when my audio is reduced to just below normal human perception"); 31 dB under (as A New Door)
+  was "good", then Vic asked for 50% of that volume: −6 dB more. Mix −22.0 LUFS, peak −10 dBFS.
 - The bed has little energy from about 1.3 to 4 kHz, so the voice is not fully masked there: in a silent room on
-  headphones a sharp listener may catch a faint whisper. If Vic wants it fully hidden: lower it further (e.g. −36 dB).
+  headphones a sharp listener may catch a faint whisper. At 37 dB under this is much less likely than before.
 - Left carrier 160.5 Hz, right 164.5 Hz (real binaural); 963 Hz present at −6 dB re the strongest component.
 - Seam: no voice in the last 8 s; the bed is continuous across the seam (no fade needed).
 - Builder: tools/sub-gen/mallworld_amenti_voice_mix_20261220.py.
