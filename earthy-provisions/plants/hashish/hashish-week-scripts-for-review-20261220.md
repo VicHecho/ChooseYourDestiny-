@@ -4,11 +4,11 @@ Rules for the run: history and lore only (no use, dosing, preparation or buying 
 
 ---
 
-## Ep 1 · Tue Dec 22 · The Royal Road (v4)
-v4 vs v3: new ending for the cold open (Dred Scott, 1857); the closing paragraph is quieter and makes no claim about who had it first.
+## Ep 1 · Tue Dec 22 · The Royal Road (v5)
+v5: cold open revamped (Dec 20, 2:50 AM); the closing paragraph stays quiet and makes no claim about who had it first.
 
 **[COLD OPEN, 0:00]**
-March 29, 1858. A man in America lies down and, by his own account, leaves his body. He comes back certain the soul outlives death, and he gives the credit to a plant. The man is Paschal Beverly Randolph. The plant is hashish. And the year before, the Supreme Court had ruled that a man of his color could never be a citizen of his own country.
+March 29, 1858. A free man of color lies down and, by his own account, leaves his body. He comes back certain the soul outlives death, and he gives the credit to a plant. The man is Paschal Beverly Randolph. The plant is hashish. In a country whose laws still decided who could own a body, he had found the one thing no law could touch.
 
 **[FIVE POINTS, 0:25]**
 He was born in 1825 in Five Points, the most notorious slum in New York. He lost his mother as a boy and went to sea in his teens. He came back and made himself into a barber, a trance medium, a doctor by his own title, a novelist, the founder of what's called America's first Rosicrucian order, and one of the first Americans to sell hashish as a road to the spirit world.
@@ -25,7 +25,7 @@ This week we follow the plant along his road, one stop a day: the plant itself, 
 **[CLOSE, 2:10]**
 Next time: meet the plant. Hashish. One of the Earth's provisions.
 
-Sources: Deveney, Paschal Beverly Randolph (SUNY, 1996) · Hanegraaff, "The First Psychonaut?" IJSNR 7.2 (2016) · Banner of Light (1860) · Dred Scott v. Sandford, 60 U.S. 393 (1857) · Gautier, "Le Club des Hachichins," Revue des Deux Mondes (1846)
+Sources: Deveney, Paschal Beverly Randolph (SUNY, 1996) · Hanegraaff, "The First Psychonaut?" IJSNR 7.2 (2016) · Banner of Light (1860) · Gautier, "Le Club des Hachichins," Revue des Deux Mondes (1846)
 
 ---
 
@@ -189,7 +189,6 @@ Sources: Toledo Daily Blade, "By His Own Hand" (July 29, 1875) · Hanegraaff, IJ
 - Culpeper's hemp lines ("plant of Saturn… halters only"; the root "eases the pains of the gout, the hard humours of knots in the joints, the pains and shrinking of the sinews, and the pains of the hips") and his rule "Saturn the Spleen": verified against the herbal's text.
 - Herodotus 4.75 in Godley (1920, public domain): "The Scythians howl in their joy at the vapor-bath."
 - Rio, Oct 4, 1830: seller fined 20$000; "escravos e mais pessoas" who used it, three days in jail.
-- Dred Scott v. Sandford: decided March 6, 1857.
 
 ## [CHECK] before recording
 - Ep 5: Cunningham's Hemp entry (water; healing, love, visions, meditation) against Vic's copy.
