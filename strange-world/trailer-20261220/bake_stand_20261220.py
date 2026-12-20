@@ -43,6 +43,9 @@ if prim.attributes.NORMAL is not None:                               # normals f
 prim.attributes.JOINTS_0 = None; prim.attributes.WEIGHTS_0 = None
 mesh_node = [i for i, n in enumerate(g.nodes) if n.mesh is not None][0]
 n = g.nodes[mesh_node]; n.skin = None; n.translation = None; n.rotation = None; n.scale = None; n.matrix = None
+for other in g.nodes:                                                # lift the mesh out of the skeleton: a scene root may not have a parent
+    if other.children and mesh_node in other.children:
+        other.children = [c for c in other.children if c != mesh_node]
 g.scenes[g.scene or 0].nodes = [mesh_node]                           # the mesh alone; the old bones stay in the file unused
 g.animations = []; g.skins = []
 g.set_binary_blob(bytes(blob)); g.save(dst)

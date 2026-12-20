@@ -11,7 +11,8 @@ Every cut has the same id and the same length as in the storyboard (make_storybo
 cut drops straight into its place: python3 make_storyboard_20261220.py ... --renders renders
 
 Usage:  python3 gen_trailer_scenes_20261220.py [OUT_DIR]        (default: scenes)
-NOT YET TESTED IN VORK: written in a cloud workspace where vork cannot be installed. Run the test pass first
+First test on the Mac mini (Dec 20, 4:07 AM ET, vork 0.9.0): the 19 scenes without a standing figure rendered and were
+framed as meant; the 17 with one failed to load (fixed in bake_stand_20261220.py). Always run the test pass
 (render_trailer_mac_20261220.sh test) and look at the stills before the long render.
 """
 import json, math, os, runpy, shutil, sys, copy
@@ -37,18 +38,20 @@ F = [0.2, 0.0, -0.6]                                             # where the Man
 SIGN = [-2.1, 2.1, -2.2]                                         # the signpost boards
 
 
-def void(floor, key_pos, key_col, key_energy, rim_col, rim_energy, fog_col):
+def void(floor, key_pos, key_col, key_energy, rim_col, rim_energy, fog_col, front=0.0, fog=0.02):
     mats = {'floor': {'inputs': {'base_color': floor, 'specular_roughness': 0.7}}}
     nodes = [{'type': 'mesh', 'name': 'floor', 'geometry': {'std': 'grid', 'size': [80, 80], 'segments': [1, 1]}, 'materials': ['floor'], 'translation': [0, 0, 0]},
              {'type': 'light', 'name': 'key', 'shape': 'point', 'translation': key_pos, 'energy': key_energy, 'radius': 0.25, 'color': key_col},
              {'type': 'light', 'name': 'rim', 'shape': 'sun', 'translation': [-6, 6, -14], 'target': [0, 1.2, -3], 'energy': rim_energy, 'angle': 0.03, 'color': rim_col},
              {'type': 'light', 'name': 'sky', 'shape': 'environment', 'energy': 0.006, 'color': fog_col,
-              'medium': {'program': 'std/height_fog', 'inputs': {'density': 0.02, 'falloff': 1.2, 'base_height': 0.0, 'color': fog_col, 'anisotropy': 0.5}}}]
+              'medium': {'program': 'std/height_fog', 'inputs': {'density': fog, 'falloff': 1.2, 'base_height': 0.0, 'color': fog_col, 'anisotropy': 0.5}}}]
+    if front:                                                    # a soft light from the camera side, so a face walking toward us is not a silhouette
+        nodes.append({'type': 'light', 'name': 'front', 'shape': 'sun', 'translation': [3, 5, 9], 'target': [0, 1.2, -4], 'energy': front, 'angle': 0.06, 'color': key_col})
     return nodes, mats
 
 
 WARM = void([0.05, 0.035, 0.025], [1.3, 2.2, 1.9], [1.0, 0.62, 0.30], 60, [1.0, 0.7, 0.4], 0.10, [0.9, 0.6, 0.35])
-GREEN = void([0.01, 0.014, 0.011], [2.5, 3.0, 3.5], [0.7, 0.85, 1.0], 25, [0.2, 1.0, 0.4], 0.55, [0.25, 0.9, 0.45])
+GREEN = void([0.01, 0.014, 0.011], [2.5, 3.0, 3.5], [0.7, 0.85, 1.0], 25, [0.2, 1.0, 0.4], 0.45, [0.25, 0.9, 0.45], front=0.22, fog=0.007)
 SETS = {'xr': (XR_NODES, XR_MATS), 'warm': WARM, 'green': GREEN}
 
 CHAR = {'seeker': 'SW-P02', 'man': 'SW-P01', 'elder': 'SW-P03', 'host': 'SW-H01'}
@@ -121,10 +124,10 @@ scene('09', bar(16), bar(18), 'green', (0, 1.45, 1.6), (0, 1.3, -9), 40, [who('h
 scene('10', bar(18), bar(20), 'xr', (0, 1.35, 7.6), (0, 1.2, 0.2), 40, [who('seeker', 'stand', (-1.1, 0, 0.2), PI / 2), who('man', 'stand', (1.1, 0, 0.2), -PI / 2)], cam_to=(0, 1.35, 6.8))
 # 11 · the Man walks at the camera, seen from low down
 d = bar(22) - bar(20)
-scene('11', bar(20), bar(22), 'xr', (0.5, 0.45, 8.6), (0.2, 1.5, 0), 35, [who('man', 'walk', (0.2, 0, -3), 0.0, to=(0.2, 0, -3 + WALK * d))])
+scene('11', bar(20), bar(22), 'xr', (0.5, 0.45, 8.6), (0.2, 1.5, 0), 35, [who('man', 'walk', (0.2, 0, -1.2), 0.0, to=(0.2, 0, -1.2 + WALK * d))])
 # 12 · running, cut with the Informant
 d = bar(22, 12) - bar(22)
-scene('12a', bar(22), bar(22, 12), 'xr', (-2.5, 1.2, 9), (-2.5, 1.0, 0), 35, [who('seeker', 'run', (-6, 0, 0), PI / 2, to=(-6 + RUN * d, 0, 0))])
+scene('12a', bar(22), bar(22, 12), 'xr', (-2.0, 1.2, 3.5), (-2.0, 1.0, 0), 35, [who('seeker', 'run', (-5.5, 0, 0), PI / 2, to=(-5.5 + RUN * d, 0, 0))])   # camera inside the fence line
 scene('12b', bar(22, 12), bar(23), 'warm', (0.25, 1.42, 1.4), (0, 1.40, 0), 70, [ELDER])
 d = bar(23, 4) - bar(23)
 scene('12c', bar(23), bar(23, 4), 'xr', (0.5, 1.3, 5), (0.3, 1.3, -2), 50, [who('seeker', 'run', (0.3, 0, -2), 0.0, to=(0.3, 0, -2 + RUN * d))])

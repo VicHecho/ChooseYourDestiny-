@@ -25,12 +25,17 @@ if [ "$MODE" = "test" ]; then
     echo "still $id"
     "$VORK" render scenes/$id.json --profile std/path --at "$(mid $id)" --set resolution=480x270 --set samples=16 --out renders/test/$id.png >> renders/test/_log.txt 2>&1 || echo "  FAILED $id (see renders/test/_log.txt)"
   done
-  echo "speed test: one frame at $RES, $SAMPLES samples ..."
-  T0=$(date +%s)
-  "$VORK" render scenes/10.json --profile std/path --at 2 --set resolution=$RES --set samples=$SAMPLES --out renders/test/_speed.png >> renders/test/_log.txt 2>&1
-  T1=$(date +%s)
+  echo "speed test: one frame of shot 11 at $RES, three ways ..."
+  : > renders/test/_speed.txt
+  for prof in std/path std/final std/previs; do
+    name=$(echo $prof | tr '/' '-')
+    if [ "$prof" = "std/path" ]; then extra="--set samples=$SAMPLES"; else extra=""; fi
+    "$VORK" render scenes/11.json --profile $prof --at 3 --set resolution=$RES $extra --out renders/test/_speed-$name.png > renders/test/_speed-$name.log 2>&1
+    secs=$(grep -o 'Rendered 1 frames in [0-9.]*s' renders/test/_speed-$name.log | grep -o '[0-9.]*' | tail -1)
+    echo "$prof at $RES: ${secs:-FAILED} s for one frame" | tee -a renders/test/_speed.txt
+  done
   FR=$(python3 -c "import json;print(sum(i['frames'] for i in json.load(open('scenes/index.json'))))")
-  python3 -c "s=$T1-$T0; f=$FR; print('one frame at $RES, $SAMPLES samples took %d s (this includes loading the scene). All %d frames: about %.1f hours at most.' % (s, f, s*f/3600))" | tee renders/test/_speed.txt
+  echo "frames to render in all: $FR" | tee -a renders/test/_speed.txt
   echo "stills written: $(ls renders/test/*.png 2>/dev/null | grep -v _speed | wc -l | tr -d ' ') of $(echo $IDS | wc -w | tr -d ' ')"
   echo "Done. Tell Claude: the trailer test finished."
 else
