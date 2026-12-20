@@ -17,7 +17,7 @@ The WAV master was sent to Vic in chat and can be rebuilt exactly with the scrip
 | 10–35 s: pulsing bass and slow arpeggio; rising pad; occasional dissonant swell | 9.9–35.3 s, nine bars: A minor, F, D minor, E, E7 flat 9. The arpeggio starts in quarter notes and moves to eighths. Rising pad from 21 s. Swells peak at 18.4 s and 29.6 s |
 | 35–50 s: sustained haunting chord, reverb tail, unresolved | 35.3 s: A minor with a major 7th and 9th (A, C, E, G sharp, B), held and left unresolved. The heartbeat returns and fades. Silent by 50 s |
 | Subtle percussive ticks, choir-like high pad | Soft hat ticks on the eighths and a clock-like click on beats 2 and 4. Choir pad enters at 21 s and holds E, G sharp, B through the last chord |
-| Reverb-heavy, slightly lo-fi, 1980s broadcast quality | Reverb almost as loud as the dry sound, tape wow and flutter of a few cents, gentle saturation, nothing above 10.5 kHz, faint hiss |
+| Reverb-heavy, slightly lo-fi, 1980s broadcast quality | Reverb almost as loud as the dry sound, tape wow and flutter of a few cents, gentle saturation, highs rolled off above 10.5 kHz, faint hiss |
 
 ## What was checked, and what was not
 
