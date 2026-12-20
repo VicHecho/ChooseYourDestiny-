@@ -1,0 +1,28 @@
+ORB backtest (opening-range breakout, long only), 2026-09-25 to 2026-12-18, 61 trading days, split at 2026-11-06
+65 symbols. Entry at the next bar's open, 0.05% slippage each way, flat by 3:55 PM.
+R = profit in units of the risk per trade (risk $50 a trade: +0.10R = +$5 a trade on average).
+
+STOCKS
+  stop range middle · target 1R · entries until 11:00: 1556 trades, 43% winners, avg -0.180R (random-day control -0.176R, edge -0.004R) · halves -0.179R / -0.182R · fails
+  stop range middle · target 1R · entries until 15:30: 2011 trades, 44% winners, avg -0.154R (random-day control -0.175R, edge +0.021R) · halves -0.159R / -0.149R · fails
+  stop range middle · target 2R · entries until 11:00: 1556 trades, 36% winners, avg -0.184R (random-day control -0.185R, edge +0.001R) · halves -0.155R / -0.214R · fails
+  stop range middle · target 2R · entries until 15:30: 2011 trades, 38% winners, avg -0.151R (random-day control -0.185R, edge +0.034R) · halves -0.147R / -0.156R · fails
+  stop range low · target 1R · entries until 11:00: 1556 trades, 44% winners, avg -0.112R (random-day control -0.129R, edge +0.017R) · halves -0.109R / -0.114R · fails
+  stop range low · target 1R · entries until 15:30: 2011 trades, 44% winners, avg -0.094R (random-day control -0.124R, edge +0.030R) · halves -0.099R / -0.089R · fails
+  stop range low · target 2R · entries until 11:00: 1556 trades, 42% winners, avg -0.122R (random-day control -0.134R, edge +0.011R) · halves -0.133R / -0.112R · fails
+  stop range low · target 2R · entries until 15:30: 2011 trades, 43% winners, avg -0.102R (random-day control -0.131R, edge +0.029R) · halves -0.120R / -0.084R · fails
+  Pack's own version (fills at the signal close, no costs): 2039 trades, 48% winners, avg -0.036R
+
+CRYPTO (BTC, ETH, SOL during US market hours)
+  stop range middle · target 1R · entries until 11:00: 55 trades, 45% winners, avg -0.190R (random-day control -0.157R, edge -0.033R) · halves +0.150R / -0.329R · fails
+  stop range middle · target 1R · entries until 15:30: 72 trades, 44% winners, avg -0.181R (random-day control -0.202R, edge +0.021R) · halves +0.226R / -0.360R · fails
+  stop range middle · target 2R · entries until 11:00: 55 trades, 31% winners, avg -0.333R (random-day control -0.112R, edge -0.221R) · halves -0.266R / -0.361R · fails
+  stop range middle · target 2R · entries until 15:30: 72 trades, 28% winners, avg -0.397R (random-day control -0.217R, edge -0.180R) · halves -0.304R / -0.437R · fails
+  stop range low · target 1R · entries until 11:00: 55 trades, 44% winners, avg -0.135R (random-day control -0.164R, edge +0.029R) · halves +0.012R / -0.195R · fails
+  stop range low · target 1R · entries until 15:30: 72 trades, 42% winners, avg -0.131R (random-day control -0.165R, edge +0.034R) · halves +0.133R / -0.247R · fails
+  stop range low · target 2R · entries until 11:00: 55 trades, 36% winners, avg -0.210R (random-day control -0.150R, edge -0.060R) · halves -0.229R / -0.203R · fails
+  stop range low · target 2R · entries until 15:30: 72 trades, 36% winners, avg -0.181R (random-day control -0.163R, edge -0.018R) · halves -0.020R / -0.253R · fails
+  Pack's own version (fills at the signal close, no costs): 72 trades, 51% winners, avg +0.004R
+
+No variant passed: none made money AND beat its random-day control in both halves.
+Not financial advice. 60 days of 5-minute data is a first look, not a promise.

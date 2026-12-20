@@ -54,7 +54,8 @@ Paste this into a new chat to continue the trading work. Paper only. Not financi
 Vic: copying is getting us nowhere. Two paper tracks using Jake Schincariol's day-trader-skill (vendored in `trading/day-trader-skill/`, MIT): US stocks, and the same setups on BTC/ETH/SOL for the crypto bot. Step 1 is the opening-range breakout backtest in `trading/stockdesk/` (rules, control and pass test in its README). It must run on the VPS (the Claude workspace can't reach Yahoo). TSLA-only preview: every variant lost money and did worse than random-day entries. Next: the full watchlist run; if a variant passes, build the live paper desk (pack's entry timer, exit plan, budget, risk check); if not, test the pack's other setups the same way.
 
 ## Open next steps (Vic picks)
-- Run the ORB backtest on the VPS (ChooseBot) and send Claude the report; decide the live paper desk from it.
+- ORB backtest done Dec 20 (ChooseBot, VPS): **nothing passed** (stocks −0.09R to −0.18R a trade, no edge over random-day entries; crypto unstable). See `research/ORB_BACKTEST_20261220.md`. Not going live. Next: daily setups on ~10 years of data.
+- Whale bot running commit d00ac1b on the VPS since Dec 20 (includes PR #10 and #11: own exit styles, 4 wallets polled).
 - Paper-copy the two slow whales: `/add G1pRtSyKuWSjTqRDcazzKBDzqEF96i1xSURpiXj3yFcc CryptoD` and `/add 498g1rVnFcnjBjpfw1xyqA1WvgQXUU8RWuELjxkjAayQ Frank`; judge after at least 10 closed copies each.
 - ChooseBot: pull the latest main (commit 691b1a6, PRs #7–#11) and restart the bot, if not done yet.
 - Own exits (Vic's idea, PR #11): the whale picks the entry, our rules pick the exit. Compare in `/pnl` "Exit styles" and in `/check`; judge after 30+ buys closed under all three styles. Rules are fixed in advance; don't retune them to a few trades.
