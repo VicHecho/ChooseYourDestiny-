@@ -50,7 +50,11 @@ Paste this into a new chat to continue the trading work. Paper only. Not financi
 ## Pipeline for any new strategy
 1. Write an exact rule. 2. Backtest on history with fees, train 2015–2022 / test 2023+, plus a sensitivity grid. 3. Only if it passes, add it as a separate paper record in the bot. 4. Judge after ~3 months. 5. Log everything tried, including failures.
 
+## Dec 19 2026: new direction — the bot learns to trade on its own rules
+Vic: copying is getting us nowhere. Two paper tracks using Jake Schincariol's day-trader-skill (vendored in `trading/day-trader-skill/`, MIT): US stocks, and the same setups on BTC/ETH/SOL for the crypto bot. Step 1 is the opening-range breakout backtest in `trading/stockdesk/` (rules, control and pass test in its README). It must run on the VPS (the Claude workspace can't reach Yahoo). TSLA-only preview: every variant lost money and did worse than random-day entries. Next: the full watchlist run; if a variant passes, build the live paper desk (pack's entry timer, exit plan, budget, risk check); if not, test the pack's other setups the same way.
+
 ## Open next steps (Vic picks)
+- Run the ORB backtest on the VPS (ChooseBot) and send Claude the report; decide the live paper desk from it.
 - Paper-copy the two slow whales: `/add G1pRtSyKuWSjTqRDcazzKBDzqEF96i1xSURpiXj3yFcc CryptoD` and `/add 498g1rVnFcnjBjpfw1xyqA1WvgQXUU8RWuELjxkjAayQ Frank`; judge after at least 10 closed copies each.
 - ChooseBot: pull the latest main (commit 691b1a6, PRs #7–#11) and restart the bot, if not done yet.
 - Own exits (Vic's idea, PR #11): the whale picks the entry, our rules pick the exit. Compare in `/pnl` "Exit styles" and in `/check`; judge after 30+ buys closed under all three styles. Rules are fixed in advance; don't retune them to a few trades.
