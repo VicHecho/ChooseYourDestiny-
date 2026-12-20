@@ -4,7 +4,7 @@ Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about
 
 **Why it exists.** Vic on cue 04, 2:37 AM ET: "It's ok. Let's make the percussion inputs more sparse like season 1 ep 1 intro to unsolved mysteries."
 
-**Status: APPROVED by Vic for A Strange World.** Dec 20, 2026, 2:44 AM ET: "I like it. Let's continue with the project." This is the show's score cue. He has not said whether it also goes in the general music pool.
+**Status: APPROVED by Vic for A Strange World.** Dec 20, 2026, 2:44 AM ET: "I like it. Let's continue with the project." This is the show's score cue. Asked about the general music pool, he chose "Strange World only".
 
 **File:** `strange-world-score-cue05-20261220.mp3` (320 kbps, 48 kHz stereo, 120 s, -16 LUFS, peak -4.7 dBFS). The WAV master went to Vic in chat; the script rebuilds it exactly.
 

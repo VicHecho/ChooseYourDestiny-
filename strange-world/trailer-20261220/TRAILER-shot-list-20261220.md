@@ -1,0 +1,84 @@
+# A Strange World · trailer v1 · shot list timed to the score · 20261220
+
+Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about 2:53 AM ET), after Vic approved score cue 05 and chose "Trailer" as the next step.
+
+**Status: a plan for Vic to mark up. Nothing is rendered yet.**
+
+- **Music:** `strange-world/music/strange-world-score-cue05-20261220.mp3` (2:00, approved by Vic for this show only).
+- **Length:** 2:00, the full cue. A 60-second version is marked at the end.
+- **Shape:** 16:9 master, with a 9:16 version from the same shots (the Crossroads scene already has both cameras).
+- **Built from what exists:** the Crossroads set and the four rigged characters (walk and run clips), plus their case-file cards.
+- **Machine-readable copy** (every in and out time, and every drum hit to cut on): `trailer-timeline-20261220.json` in this folder.
+
+## The shots
+
+Every shot starts on a bar line of the score, so the cuts land on the heavy drum hits.
+
+| # | Seconds | Name | On screen | Needs |
+|---|---|---|---|---|
+| 1 | 0.0–2.8 | Cold open | Black. On the hit: text card "CHOOSE YOUR DESTINY PRESENTS". Three flash frames on the three toms: lantern flame, signpost, hat brim. | title card (to make); 3 stills from the Crossroads set |
+| 2 | 2.8–8.5 | The place | Wide: the moonlit crossroads, camera creeping down the road through ground mist. The lantern flickers on the snare. | Crossroads set, cam_wide move (exists as the pilot shot) |
+| 3 | 8.5–14.1 | Details | Lantern on the fence post, close. Cut to the leaning signpost on the snare. Dead oak and fence on the two toms. | Crossroads set, 4 new camera angles |
+| 4 | 14.1–19.8 | The Seeker | He walks down the road toward the crossing, seen from behind, guitar in hand, lantern at his side. On the snare: front view, medium. | SW-P02 walk clip in the Crossroads set; guitar prop (not built yet) |
+| 5 | 19.8–25.4 | The Informant | The elder who tells the story. Slow push in on the snare. | SW-P03. Her porch set does not exist yet: use her case-file card, or the model lit warm against black |
+| 6 | 25.4–33.9 | Case files | Three case-file cards land on the three thuds: The Seeker, The Informant, The Man at the Crossroads. Snare and toms, then cut to black. | cards SW-P02, SW-P03, SW-P01 (exist, 1080x1350) |
+| 7 | 33.9–43.8 | The figure appears | Quiet. The empty crossroads, slow push toward the crossing. A man in a long coat and wide hat fades in where the roads meet. The lantern dips on the two soft kicks. | Crossroads set + SW-P01 standing (replaces the stand-in figure) |
+| 8 | 43.8–45.2 | Four toms | Four jump cuts, each closer on the figure: full, waist, hat brim, black. | same set-up as shot 7, 3 framings |
+| 9 | 45.2–50.8 | The Narrator | Vic's Matrix guy walks out of the dark toward camera, long coat, green rim light. | SW-H01 walk clip, dark study or black void, green light |
+| 10 | 50.8–56.5 | Face to face | Wide profile two-shot: the Seeker stands facing the Man at the crossing, mist between them. | SW-P02 + SW-P01 in the Crossroads set |
+| 11 | 56.5–62.1 | The Man | Low angle. He walks slowly toward camera; the hat brim hides his face. | SW-P01 walk clip (slowed), Crossroads set |
+| 12 | 62.1–67.8 | Running | The Seeker runs down the road. The Informant's face cuts in on the two snare hits. Three toms: three quick road shots. | SW-P02 run clip; SW-P03 as in shot 5 |
+| 13 | 67.8–79.1 | Montage | The hook starts again. One shot per thud: the guitar, the lantern flaring, the Seeker's face, the hat brim tilting up. | guitar prop (not built yet); Crossroads set; SW-P02, SW-P01 close |
+| 14 | 79.1–88.9 | The bargain | Slow push on the two figures at the crossing. The Narrator's last line. | as shot 10, slow camera move |
+| 15 | 88.9–90.3 | Four faces | Four flash cuts on the four toms: Seeker, Informant, the Man, the Narrator. | 4 close framings (models or cards) |
+| 16 | 90.3–101.7 | Title | On the final hit and gong: "A STRANGE WORLD". | title card (to make) |
+| 17 | 101.7–112.0 | Brand and date | On the distant timpani: "CHOOSE YOUR DESTINY" and the release line. The pulse returns. | title card (to make); release line from Vic |
+| 18 | 112.0–120.0 | Out | The lantern goes out. Black. | Crossroads set, lantern energy to zero |
+
+## How it follows the music
+
+| Score | Seconds | Trailer |
+|---|---|---|
+| Hit, three slow toms | 0.0–2.8 | Presents card, three flash frames |
+| Part A: hook, sparse thuds | 2.8–33.9 | The place, then the people, then their case files |
+| Breakdown: almost no drums | 33.9–45.2 | The figure appears at the crossroads |
+| Part B: a thud on every downbeat | 45.2–90.4 | The host, the meeting, the chase, the bargain. One cut per thud at the fastest |
+| Final hit, gong, held chord | 90.4–120.0 | Title, brand and date, the lantern goes out |
+
+## Narration (drafts for Vic to rewrite in his own words)
+
+These are placeholders so the timing can be judged. They say nothing specific about the accounts; Vic knows the source and should replace them.
+
+| Over shot | Seconds | Draft line |
+|---|---|---|
+| 2–3 | 3.5–13 | "There are places where two roads meet, and people have always said the same thing about them." |
+| 4–5 | 15–24 | "In the 1930s, people across the South told what they had seen there. Someone wrote it down." |
+| 7 | 35–43 | "What would you ask for, if someone was waiting?" |
+| 14 | 80–88 | "These are their words. Decide for yourself." |
+
+Leave 45 to 80 s without narration: that is where the music is fullest.
+
+## What exists and what is missing
+
+| Item | State |
+|---|---|
+| Score | Done (cue 05) |
+| Crossroads set | Exists with stand-ins: the oak is procedural, the ground is flat colour, the figure is a primitive silhouette |
+| Four characters, rigged, walk and run | Exist (`strange-world/characters/`, Meshy rigs, Mixamo skeleton). No finger bones, so no hand close-ups |
+| Case-file cards | Exist for the Seeker, the Informant and the Man. None for the Narrator yet |
+| Title cards (presents, title, brand and date) | To make. Claude can make these in the cloud workspace |
+| The Informant's porch | Not built. Shots 5 and 12 use her card or the model against black until it is |
+| Guitar prop | Described in the cast file, not modelled. Shots 4 and 13 need it or a substitute |
+| Narration | Vic to write and record |
+| Rendering | vork on the Mac mini (it is not installed in this cloud workspace) |
+
+## 60-second version
+
+Shots 1, 2, 4, 6, 7 and 8, then straight to the title (16) and the brand card (17).
+It needs a 60-second edit of the score: 0.0 to 45.2 s as it is, then the final hit and chord. Claude can render that edit from the score script on request.
+
+## Questions for Vic
+
+1. 2:00 or 60 seconds for the first trailer?
+2. The release line on the brand card (a date, "coming soon", or nothing)?
+3. Should the Narrator appear in the trailer (shots 9 and 15), or stay a voice only?

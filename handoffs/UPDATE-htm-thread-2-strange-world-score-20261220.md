@@ -55,8 +55,15 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 - **Cue 04:** Vic, 2:37 AM ET: "It's ok. Let's make the percussion inputs more sparse like season 1 ep 1 intro to unsolved mysteries." Not approved.
 - **Vic's reference for A Strange World's music is now on record: the original Unsolved Mysteries theme** (season 1). Use it as the yardstick for mood and for how little the drums play. Do not copy its melody.
 - **Cue 05** is cue 04's music with sparse drums: no steady beat and no hi-hat; a heavy "thud" on the downbeat, one big gated snare, two low toms answering each phrase. About 2 to 3 hits a bar against 11 to 21 in cue 04. Notes and hit times: `strange-world/music/README-score-cue05-20261220.md`.
-- **Cue 05 is APPROVED for A Strange World.** Vic, 2:44 AM ET: "I like it. Let's continue with the project." Use `strange-world/music/strange-world-score-cue05-20261220.mp3` as the show's score cue. He has not said whether it joins the general pool, so it is listed in the pool file as approved for this show only.
+- **Cue 05 is APPROVED for A Strange World.** Vic, 2:44 AM ET: "I like it. Let's continue with the project." Use `strange-world/music/strange-world-score-cue05-20261220.mp3` as the show's score cue. Asked about the general pool he chose "Strange World only", so no other show uses it.
 
-**Status:** cues 01 and 02 approved by ear (Vic) and in the pool. Cues 03 and 04 heard and not approved. **Cue 05 approved by ear (Vic) as the A Strange World score.**
+## Next step Vic chose: the trailer (about 2:53 AM ET)
+
+- Asked what to do next for the show in this chat, Vic chose **"Trailer"**.
+- **Trailer v1 shot list, timed to cue 05:** `strange-world/trailer-20261220/TRAILER-shot-list-20261220.md` (18 shots, each starting on a bar line; narration drafts; what exists and what is missing; a 60-second version). Every in and out time and every drum hit to cut on is in `strange-world/trailer-20261220/trailer-timeline-20261220.json`.
+- It is a plan waiting on Vic's mark-up. Nothing is rendered. Rendering needs vork on the Mac mini; missing pieces are the title cards, the Informant's porch, the guitar prop and Vic's narration.
+- **For the Strange World chat:** this is where the CH-xx story work and this branch meet. If the real CH-01..33 list changes who is in the trailer, edit the shot list rather than starting a new one.
+
+**Status:** cues 01 and 02 approved by ear (Vic) and in the pool. Cues 03 and 04 heard and not approved. **Cue 05 approved by ear (Vic) as the A Strange World score (this show only).** Trailer v1 shot list written, waiting on Vic.
 
 **What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/` (with the CC0 drum sample pack, 16 MB), `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.

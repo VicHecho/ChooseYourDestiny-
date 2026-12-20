@@ -1,0 +1,449 @@
+{
+ "title": "A Strange World trailer v1",
+ "made": "2026-12-20",
+ "score": "strange-world/music/strange-world-score-cue05-20261220.mp3",
+ "length_seconds": 120.0,
+ "bpm": 85,
+ "bar_seconds": 2.8235,
+ "sections": [
+  {
+   "name": "cold open",
+   "start": 0.0
+  },
+  {
+   "name": "part A",
+   "start": 2.82
+  },
+  {
+   "name": "arpeggio and choir join",
+   "start": 14.12
+  },
+  {
+   "name": "breakdown",
+   "start": 33.88
+  },
+  {
+   "name": "part B",
+   "start": 45.18
+  },
+  {
+   "name": "hook restarts",
+   "start": 67.76
+  },
+  {
+   "name": "final hit and chord",
+   "start": 90.35
+  },
+  {
+   "name": "distant timpani",
+   "start": 101.65
+  }
+ ],
+ "score_hits": {
+  "thud_or_kick": [
+   2.82,
+   8.47,
+   14.12,
+   19.76,
+   25.41,
+   28.23,
+   31.06,
+   33.88,
+   39.53,
+   42.35,
+   45.18,
+   48.0,
+   50.82,
+   53.65,
+   56.47,
+   59.3,
+   62.12,
+   64.94,
+   67.77,
+   70.59,
+   73.41,
+   76.23,
+   79.06,
+   81.88,
+   84.7,
+   87.53,
+   90.35
+  ],
+  "snare": [
+   6.35,
+   12.0,
+   17.65,
+   23.29,
+   32.47,
+   47.29,
+   48.71,
+   52.94,
+   54.35,
+   58.59,
+   60.0,
+   64.24,
+   65.65,
+   69.88,
+   71.29,
+   75.53,
+   76.94,
+   81.18,
+   82.59,
+   86.82,
+   88.24,
+   90.18
+  ],
+  "tom": [
+   1.41,
+   2.12,
+   2.47,
+   2.82,
+   7.76,
+   8.12,
+   8.47,
+   13.41,
+   13.76,
+   14.12,
+   19.06,
+   19.41,
+   19.77,
+   24.71,
+   25.06,
+   25.41,
+   28.23,
+   31.06,
+   33.18,
+   33.53,
+   33.7,
+   33.88,
+   43.77,
+   44.47,
+   44.82,
+   45.0,
+   45.18,
+   48.0,
+   50.12,
+   50.47,
+   50.82,
+   53.65,
+   55.41,
+   55.76,
+   56.12,
+   56.47,
+   59.3,
+   61.41,
+   61.77,
+   62.12,
+   64.94,
+   66.71,
+   67.06,
+   67.41,
+   67.77,
+   70.59,
+   72.71,
+   73.06,
+   73.41,
+   76.24,
+   78.0,
+   78.35,
+   78.7,
+   79.06,
+   81.88,
+   84.0,
+   84.35,
+   84.71,
+   87.53,
+   88.94,
+   89.65,
+   90.0,
+   90.17,
+   90.35
+  ],
+  "note": "the first thud at 0.0 s is crash, timpani, bass drum and gong only"
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "in": 0.0,
+   "out": 2.82,
+   "seconds": 2.82,
+   "name": "Cold open",
+   "on_screen": "Black. On the hit: text card \"CHOOSE YOUR DESTINY PRESENTS\". Three flash frames on the three toms: lantern flame, signpost, hat brim.",
+   "needs": "title card (to make); 3 stills from the Crossroads set",
+   "cut_points_inside": [
+    1.41,
+    2.12,
+    2.47
+   ]
+  },
+  {
+   "shot": 2,
+   "in": 2.82,
+   "out": 8.47,
+   "seconds": 5.65,
+   "name": "The place",
+   "on_screen": "Wide: the moonlit crossroads, camera creeping down the road through ground mist. The lantern flickers on the snare.",
+   "needs": "Crossroads set, cam_wide move (exists as the pilot shot)",
+   "cut_points_inside": [
+    6.35,
+    7.76,
+    8.12
+   ]
+  },
+  {
+   "shot": 3,
+   "in": 8.47,
+   "out": 14.12,
+   "seconds": 5.65,
+   "name": "Details",
+   "on_screen": "Lantern on the fence post, close. Cut to the leaning signpost on the snare. Dead oak and fence on the two toms.",
+   "needs": "Crossroads set, 4 new camera angles",
+   "cut_points_inside": [
+    12.0,
+    13.41,
+    13.76
+   ]
+  },
+  {
+   "shot": 4,
+   "in": 14.12,
+   "out": 19.76,
+   "seconds": 5.64,
+   "name": "The Seeker",
+   "on_screen": "He walks down the road toward the crossing, seen from behind, guitar in hand, lantern at his side. On the snare: front view, medium.",
+   "needs": "SW-P02 walk clip in the Crossroads set; guitar prop (not built yet)",
+   "cut_points_inside": [
+    17.65,
+    19.06,
+    19.41
+   ]
+  },
+  {
+   "shot": 5,
+   "in": 19.76,
+   "out": 25.41,
+   "seconds": 5.65,
+   "name": "The Informant",
+   "on_screen": "The elder who tells the story. Slow push in on the snare.",
+   "needs": "SW-P03. Her porch set does not exist yet: use her case-file card, or the model lit warm against black",
+   "cut_points_inside": [
+    23.29,
+    24.71,
+    25.06
+   ]
+  },
+  {
+   "shot": 6,
+   "in": 25.41,
+   "out": 33.88,
+   "seconds": 8.47,
+   "name": "Case files",
+   "on_screen": "Three case-file cards land on the three thuds: The Seeker, The Informant, The Man at the Crossroads. Snare and toms, then cut to black.",
+   "needs": "cards SW-P02, SW-P03, SW-P01 (exist, 1080x1350)",
+   "cut_points_inside": [
+    28.23,
+    31.06,
+    32.47,
+    33.18,
+    33.53,
+    33.7
+   ]
+  },
+  {
+   "shot": 7,
+   "in": 33.88,
+   "out": 43.76,
+   "seconds": 9.88,
+   "name": "The figure appears",
+   "on_screen": "Quiet. The empty crossroads, slow push toward the crossing. A man in a long coat and wide hat fades in where the roads meet. The lantern dips on the two soft kicks.",
+   "needs": "Crossroads set + SW-P01 standing (replaces the stand-in figure)",
+   "cut_points_inside": [
+    39.53,
+    42.35
+   ]
+  },
+  {
+   "shot": 8,
+   "in": 43.76,
+   "out": 45.18,
+   "seconds": 1.42,
+   "name": "Four toms",
+   "on_screen": "Four jump cuts, each closer on the figure: full, waist, hat brim, black.",
+   "needs": "same set-up as shot 7, 3 framings",
+   "cut_points_inside": [
+    44.47,
+    44.82,
+    45.0
+   ]
+  },
+  {
+   "shot": 9,
+   "in": 45.18,
+   "out": 50.82,
+   "seconds": 5.64,
+   "name": "The Narrator",
+   "on_screen": "Vic's Matrix guy walks out of the dark toward camera, long coat, green rim light.",
+   "needs": "SW-H01 walk clip, dark study or black void, green light",
+   "cut_points_inside": [
+    47.29,
+    48.0,
+    48.71,
+    50.12,
+    50.47
+   ]
+  },
+  {
+   "shot": 10,
+   "in": 50.82,
+   "out": 56.47,
+   "seconds": 5.65,
+   "name": "Face to face",
+   "on_screen": "Wide profile two-shot: the Seeker stands facing the Man at the crossing, mist between them.",
+   "needs": "SW-P02 + SW-P01 in the Crossroads set",
+   "cut_points_inside": [
+    52.94,
+    53.65,
+    54.35,
+    55.41,
+    55.76,
+    56.12
+   ]
+  },
+  {
+   "shot": 11,
+   "in": 56.47,
+   "out": 62.12,
+   "seconds": 5.65,
+   "name": "The Man",
+   "on_screen": "Low angle. He walks slowly toward camera; the hat brim hides his face.",
+   "needs": "SW-P01 walk clip (slowed), Crossroads set",
+   "cut_points_inside": [
+    58.59,
+    59.3,
+    60.0,
+    61.41,
+    61.77
+   ]
+  },
+  {
+   "shot": 12,
+   "in": 62.12,
+   "out": 67.76,
+   "seconds": 5.64,
+   "name": "Running",
+   "on_screen": "The Seeker runs down the road. The Informant's face cuts in on the two snare hits. Three toms: three quick road shots.",
+   "needs": "SW-P02 run clip; SW-P03 as in shot 5",
+   "cut_points_inside": [
+    64.24,
+    64.94,
+    65.65,
+    66.71,
+    67.06,
+    67.41
+   ]
+  },
+  {
+   "shot": 13,
+   "in": 67.76,
+   "out": 79.06,
+   "seconds": 11.3,
+   "name": "Montage",
+   "on_screen": "The hook starts again. One shot per thud: the guitar, the lantern flaring, the Seeker's face, the hat brim tilting up.",
+   "needs": "guitar prop (not built yet); Crossroads set; SW-P02, SW-P01 close",
+   "cut_points_inside": [
+    69.88,
+    70.59,
+    71.29,
+    72.71,
+    73.06,
+    73.41,
+    75.53,
+    76.23,
+    76.24,
+    76.94,
+    78.0,
+    78.35,
+    78.7
+   ]
+  },
+  {
+   "shot": 14,
+   "in": 79.06,
+   "out": 88.94,
+   "seconds": 9.88,
+   "name": "The bargain",
+   "on_screen": "Slow push on the two figures at the crossing. The Narrator's last line.",
+   "needs": "as shot 10, slow camera move",
+   "cut_points_inside": [
+    81.18,
+    81.88,
+    82.59,
+    84.0,
+    84.35,
+    84.7,
+    84.71,
+    86.82,
+    87.53,
+    88.24
+   ]
+  },
+  {
+   "shot": 15,
+   "in": 88.94,
+   "out": 90.35,
+   "seconds": 1.41,
+   "name": "Four faces",
+   "on_screen": "Four flash cuts on the four toms: Seeker, Informant, the Man, the Narrator.",
+   "needs": "4 close framings (models or cards)",
+   "cut_points_inside": [
+    89.65,
+    90.0,
+    90.17,
+    90.18
+   ]
+  },
+  {
+   "shot": 16,
+   "in": 90.35,
+   "out": 101.65,
+   "seconds": 11.3,
+   "name": "Title",
+   "on_screen": "On the final hit and gong: \"A STRANGE WORLD\".",
+   "needs": "title card (to make)",
+   "cut_points_inside": []
+  },
+  {
+   "shot": 17,
+   "in": 101.65,
+   "out": 112.0,
+   "seconds": 10.35,
+   "name": "Brand and date",
+   "on_screen": "On the distant timpani: \"CHOOSE YOUR DESTINY\" and the release line. The pulse returns.",
+   "needs": "title card (to make); release line from Vic",
+   "cut_points_inside": []
+  },
+  {
+   "shot": 18,
+   "in": 112.0,
+   "out": 120.0,
+   "seconds": 8.0,
+   "name": "Out",
+   "on_screen": "The lantern goes out. Black.",
+   "needs": "Crossroads set, lantern energy to zero",
+   "cut_points_inside": []
+  }
+ ],
+ "short_version_60s": {
+  "shots": [
+   1,
+   2,
+   4,
+   6,
+   7,
+   8,
+   16,
+   17
+  ],
+  "note": "needs a 60 s edit of the score: 0.0-45.2 s, then the final hit and chord"
+ }
+}

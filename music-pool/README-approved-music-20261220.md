@@ -25,7 +25,7 @@ Notes and rebuild steps: `strange-world/music/README-score-cue01-20261220.md` an
 
 | Track | File | Length | Sound | Approved |
 |---|---|---|---|---|
-| A Strange World · score cue 05 | `strange-world/music/strange-world-score-cue05-20261220.mp3` | 2:00 | The A Strange World score: real drums played sparsely (heavy thuds, one gated snare, low toms), a hook, fast bass. A minor, 85 BPM. Parts change at 2.8, 14.1, 33.9, 45.2, 67.8 and 90.4 s | Vic, Dec 20, 2026 ("I like it"), for A Strange World. Ask Vic before using it under anything else. |
+| A Strange World · score cue 05 | `strange-world/music/strange-world-score-cue05-20261220.mp3` | 2:00 | The A Strange World score: real drums played sparsely (heavy thuds, one gated snare, low toms), a hook, fast bass. A minor, 85 BPM. Parts change at 2.8, 14.1, 33.9, 45.2, 67.8 and 90.4 s | Vic, Dec 20, 2026 ("I like it"). He chose "Strange World only": do not use it under anything else. |
 
 ## Not in the pool
 
