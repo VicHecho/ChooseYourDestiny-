@@ -5,11 +5,13 @@ Section times were found from the memo (silence gaps + a rough offline transcrip
 its bumps play in the 330 s loop (33 bumps, 10 s per bump+slide), starting 1 s into its slot (2 s for the first,
 after the title fade-in). Nothing is sped up, slowed down or reversed.
 
-Level (as in A New Door, which Vic approved): voice about -31 LUFS under a -22 LUFS bed, i.e. just below hearing.
+Level (Vic, Dec 20, 6:50 AM: subliminal = reduced to just below normal human perception): the voice sits 31 dB under
+the bed, as in A New Door ("voice ~-31 dB under the bed"): about -53 LUFS of speech under a -22 LUFS bed.
+(The first mix put the voice at -31 LUFS, only 9 dB under; Vic heard it at normal volume.)
 The bed is the circular 330 s 963 Hz + 4 Hz binaural bed (mall_world_bed_20261219.py ... 330); it only gets a fixed
 gain, so the loop seam stays clean. The voice never crosses the seam.
 
-Usage: python3 mallworld_amenti_voice_mix_20261220.py <voice.m4a> <bed330.wav> <outdir> [voice_db=-31]
+Usage: python3 mallworld_amenti_voice_mix_20261220.py <voice.m4a> <bed330.wav> <outdir> [voice_db=-53]
 Writes: mallworld-amenti-voice-placed-20261220.wav, mallworld-amenti-loop-audio-20261220.{wav,flac,m4a}
         and mallworld-amenti-voicecheck-20261220.m4a (voice raised to bed level, for checking only).
 """
@@ -67,7 +69,7 @@ def lufs(path):
 
 def main():
     voice_in, bed_in, out = sys.argv[1], sys.argv[2], sys.argv[3]
-    vdb = float(sys.argv[4]) if len(sys.argv) > 4 else -31.0
+    vdb = float(sys.argv[4]) if len(sys.argv) > 4 else -53.0
     os.makedirs(out, exist_ok=True)
     tmp = os.path.join(out, '_voice_proc.wav')
     # gentle clean-up: rumble cut, light compression; the memo is 16 kHz so the top is already soft
@@ -112,7 +114,7 @@ def main():
     run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-c:a', 'flac', '-compression_level', '8', base[:-4] + '.flac'])
     run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-c:a', 'aac', '-b:a', '192k', base[:-4] + '.m4a'])
     # check copy: voice raised to the bed's level so Vic can hear placement and clean-up (not for release)
-    chk = bed[:n] + voice * 10 ** (9 / 20)
+    chk = bed[:n] + voice * 10 ** (31 / 20)
     pc = os.path.join(out, '_voicecheck.wav'); write_wav(pc, chk / max(1.0, float(np.abs(chk).max()) / 0.89))
     run(['ffmpeg', '-v', 'error', '-y', '-i', pc, '-c:a', 'aac', '-b:a', '160k', os.path.join(out, 'mallworld-amenti-voicecheck-20261220.m4a')])
     mi, mp = lufs(base)
