@@ -17,6 +17,24 @@ GitHub: https://github.com/VicHecho/ChooseYourDestiny-/blob/main/handoffs/UPDATE
 - 35.3 s: everything stops on one sustained chord, left unresolved
 - 50.0 s: silence
 
-**Status:** checked by measurement and by spectrogram only. Vic has not said yet whether it sounds right, so treat it as a first pass until he does.
+## Cue 02, added the same night (2:00 AM ET)
+
+Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two minutes, same key and tempo, with gated snare, kick and low toms, a ticking hat, timpani and a melody line.
+
+- Audio: `strange-world/music/strange-world-score-cue02-20261220.mp3` (-16 LUFS, peak -2.5 dBFS, 48 kHz stereo)
+- Notes: `strange-world/music/README-score-cue02-20261220.md`
+- Generator: `tools/strange-world-music/strange_world_score_cue02_20261220.py`
+
+**Timing, for cutting picture to it**
+- 0.0–14.1 s: sparse opening
+- 14.1 s: timpani hit; kick and gated snare enter (first snare at 15.5 s)
+- 19.8 s: arpeggio enters
+- 45.2 s: timpani hit; march beat and melody begin
+- 53.6, 76.2 and 87.5 s: dissonant swells peak
+- 90.4 s: timpani hit and the sustained chord; everything else stops
+- 101.6 s: one distant timpani
+- 120.0 s: silence
+
+**Status of both cues:** checked by measurement and by spectrogram only. Vic has not said yet whether it sounds right, so treat it as a first pass until he does.
 
 **What this chat changed:** added the two folders above and this file. Nothing else.
