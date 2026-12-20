@@ -11,8 +11,9 @@ against the other episodes before using it (tested on the six Holly voices Dec 2
 If a match is low it stops and asks for CUTS="7:123.4" (video seconds). Ep 2's dogbane warning sits before the cut, so it stays in.
 Win95 chapter card between files, live chapter list on the right, intro and outro cards, loudness -14 LUFS.
 
-## Schedule (needs Vic's yes)
-Mon Dec 28, 3:50 PM ET, same slot as the Holly full video. Ep 7 airs at 12:30 PM the same day.
+## Schedule (Vic said yes, Dec 20: "Go for all")
+Mon Dec 28, 3:50 PM ET, same slot as the Holly full video. A follow-up in the Hack The Matrix thread 2 chat
+(Dec 28, 12:13 PM ET) builds it once Ep 7 has rendered, pushes it to the renders branch and books it in Metricool. Ep 7 airs at 12:30 PM the same day.
 YouTube only, regular video (16:9, not a Short).
 
 ## Title (99 characters)

@@ -18,7 +18,7 @@ Each folder has READY, the episode page, the posts file (with the 5-paragraph "#
 2. `python3 tools/zodiac_render_mp4.py "earthy-provisions/drops/<folder>" <voice.wav> <out.mp4>`
 3. Push to branch **renders** at `earthy-provisions/<folder>/final/` as `earthy-provisions-hashish-epN-final-<yyyymmdd>.mp4` + `earthy-provisions-hashish-epN-voice-<yyyymmdd>.wav`.
 
-Rendering early is fine (the full-length YouTube version needs all seven), but nothing goes to any social account: Claude schedules the posts, and only with Vic's yes.
+Rendering early is fine (the full-length YouTube version needs all seven), but nothing goes to any social account: Claude schedules the posts (Vic said yes on Dec 20; Claude's daily task books each episode at 12:30 PM ET once its render is on the renders branch).
 Music: only the Earthy Provisions theme already in each folder.
 
 Git safety (same rule as Dec 13): full clone, `git pull --rebase` first, `git add` explicit paths only (never -A), check `git diff --cached --stat` before committing, and stop if it shows any deletions or more than 50 files.

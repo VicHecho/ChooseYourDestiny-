@@ -15,7 +15,7 @@ Vic's request (6:59 AM ET): "Build holly long form full length YouTube video and
 - Scripts locked: `earthy-provisions/plants/hashish/hashish-week-scripts-for-review-20261220.md` (Ep 5 v2 has Vic's Cunningham entry; Ep 7 has three accounts of Randolph's death; facts checked, list at the end).
 - Seven drops on main: `earthy-provisions/drops/2026-12-22-ep1-hashish` … `2026-12-28-ep7-hashish` (episode page, posts, 5-paragraph voice script, cover, theme, READY).
 - Choosebot: `handoffs/CHOOSEBOT-earthy-hashish-run-20261220.md` (render each by 11 AM ET on its air day; push to renders as earthy-provisions-hashish-epN-final/voice-<date>; nothing to socials). Vic pastes the message to Choosebot.
-- Posting: asked Vic on Dec 20 whether to set up a Holly-style daily task (11:23 AM and 2:23 PM runs, Dec 22–28). Note: the daily content guard schedules any Earthy drop on main that has a render, so these will post even without that task, just later in the day if the render lands after 9:47 AM.
+- Posting: Vic said yes (7:36 AM). New scheduled task "Earthy Provisions · Hashish daily scheduling (Dec 22–28)" runs at 12:07 PM and 2:07 PM ET and books each episode for 12:30 PM (IG Reel + TikTok, Threads, FB Reel, YouTube Short), like the Holly task. The daily content guard may book one first; both check Metricool before booking.
 
 ## Hashish wallpapers
 - `earthy-provisions/wallpapers/hashish-specimen-desktop-20261220.png` (1920×1080) and `hashish-specimen-phone-20261220.png` (1080×1920), after O. W. Thomé (1885). Generator: `tools/earthy-gen/hashish_walls_20261220.py`.
@@ -23,9 +23,14 @@ Vic's request (6:59 AM ET): "Build holly long form full length YouTube video and
 
 ## Hashish full-length video (Mon Dec 28)
 - Builder: `tools/earthy-gen/hashish_longform_20261220.py` (same look as Holly). It cuts the provisions line out of Ep 1's voice and checks it against the other episodes before using it; tested on the six Holly voices (same cuts within 0.01 s).
-- Plan, title, description, sources: `earthy-provisions/longform/hashish/hashish-longform-youtube-20261220.md`. Proposed slot Mon Dec 28, 3:50 PM ET (needs Vic's yes).
+- Plan, title, description, sources: `earthy-provisions/longform/hashish/hashish-longform-youtube-20261220.md`. Vic said yes: Mon Dec 28, 3:50 PM ET. A follow-up in the Hack The Matrix thread 2 chat (Dec 28, 12:13 PM ET) builds it after Ep 7 renders, pushes it to renders at earthy-provisions/longform/hashish/ and books it in Metricool.
 
 ## Website (PROVISIONS.EXE + wallpapers)
 - New PROVISIONS.EXE: `earthy-provisions/site/provisions-exe-site-20261220.html` at main commit f1290b0743e8195c72b776c58f11231ac0c00be6. HOLLY.TXT and HASHISH.TXT, nations and places for both, episodes unlock at 12:30 PM ET on their air date, hashish stays hidden until Ep 1 airs Dec 22.
-- Live theme "CYD · Nov 4 · face reading 1–3 photos": saved, NOT published (Shopify commit 13164c2d). `templates/page.provisions.json` points at the new file and adds four wallpaper tiles (holly and hemp, desktop and phone); `templates/page.wallpapers.json` adds "Holly Specimen" and "Hemp Specimen" to the Earthy Provisions pack. Publishing waits for Vic's yes.
+- Live theme "CYD · Nov 4 · face reading 1–3 photos": PUBLISHED Dec 20, 7:40 AM ET with Vic's yes (Shopify commit 13164c2d). `templates/page.provisions.json` points at the new file and adds four wallpaper tiles (holly and hemp, desktop and phone); `templates/page.wallpapers.json` adds "Holly Specimen" and "Hemp Specimen" to the Earthy Provisions pack.
 - Live now: shop metafield cyd_provisions.aired = e0, j1–j7 (all seven juniper files open on the current page).
+
+## Vic's answers (7:36 AM ET): "Go for all"
+- Site update published (PROVISIONS.EXE with Holly + hashish, holly + hemp wallpapers on /pages/provisions and /pages/wallpapers).
+- Daily hashish posting task created (Dec 22–28).
+- Hashish full video: booked for Dec 28, 3:50 PM ET by the Dec 28 follow-up in this chat.
