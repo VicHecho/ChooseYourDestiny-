@@ -10,7 +10,7 @@ import numpy as np
 from scipy.signal import butter, sosfilt
 
 BANDS = {'kick': (40, 160), 'drums': (50, 250), 'toms': (60, 300), 'snare': (800, 4500), 'claps': (800, 3500), 'rim': (1300, 2200),
-         'sticks': (1200, 2600), 'hat': (6000, 10000), 'tambourine': (5000, 10000), 'impact': (30, 120), 'timpani': (60, 260)}
+         'sticks': (1200, 2600), 'hat': (6000, 10000), 'tambourine': (5000, 10000), 'impact': (30, 120), 'timpani': (60, 260), 'crash': (3000, 10000), 'bass drum': (30, 120), 'gong': (150, 1200)}
 w = wave.open(sys.argv[1]); sr = w.getframerate()
 x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(float).reshape(-1, 2).mean(axis=1) / 32768
 hits = json.load(open(sys.argv[2]))

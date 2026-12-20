@@ -42,6 +42,14 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 - **Cue 03 is waiting on Vic.** He wants different percussion for A Strange World itself ("not quite what I want to hear for this project") without saying how, so there are two takes of cue 02 with new percussion: take A is a 1980s drum machine at half speed, take B has no drum kit (low hand drums, sticks, tambourine, claps). Files and a side-by-side table: `strange-world/music/README-score-cue03-20261220.md`. Neither take is in the pool.
 - Choosebot has not been told about the pool list. If Choosebot should use these cues, the main chat can pass it on through the mailbox.
 
-**Status:** cues 01 and 02 approved by ear (Vic). Cue 03 checked by measurement and spectrogram only.
+## Cue 03 verdict and cue 04 (about 2:36 AM ET)
 
-**What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/`, `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.
+- **Cue 03 is not approved.** Vic, 2:12 AM ET: "It's ok. About like the others. It doesn't stand out. I think it starts too slow. And I don't like the percussion."
+- Asked what the drums should be, Vic chose **"Big 1980s live kit"** and **"Same tempo, straight in"**.
+- **Cue 04** follows that: a hit at 0.0 s and the full beat and melody from 2.8 s; **real recorded drums** (a live kit with the gated 1980s room and reverb, plus real timpani, bass drum, gong and cymbal swells); a repeating two-bar hook, a fast sixteenth-note bass, synth-brass stabs, a breakdown at 33.9 s. Same key, tempo and length. Notes and cut times: `strange-world/music/README-score-cue04-20261220.md`.
+- **New for other chats to know:** the drum hits are CC0 (public domain) recordings from Virtuosity Drums and VSCO 2 Community Edition, kept in `tools/strange-world-music/samples-cc0-20261220/`. They are single hits, not loops or stock music; free to use anywhere with no credit. Any chat can reuse the pack and the kit code (`drum()`, `squash()`, `gate_env()`, `nonlin()` in `strange_world_score_cue04_20261220.py`) for real-sounding drums in other shows' music.
+- Cue 04 is waiting on Vic's listen and is not in the pool.
+
+**Status:** cues 01 and 02 approved by ear (Vic) and in the pool. Cue 03 heard and not approved. Cue 04 checked by measurement and spectrogram only.
+
+**What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/` (with the CC0 drum sample pack, 16 MB), `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.

@@ -4,7 +4,7 @@ Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about
 Vic approved cues 01 and 02 for the music pool, then asked for a new version: "switch up the percussion it's not quite
 what I want to hear for this project." He did not say what to change, so there are two takes that go in different directions.
 
-**Status: waiting on Vic's pick. Neither take is in the music pool yet.**
+**Status: not approved.** Vic, 2:12 AM ET: "It's ok. About like the others. It doesn't stand out. I think it starts too slow. And I don't like the percussion." Cue 04 answers that (`README-score-cue04-20261220.md`). Neither take is in the music pool.
 
 The pads, bass, arpeggio, melody, key (A minor), tempo (85 BPM), length (120 s) and section times (14.1 / 45.2 / 90.4 s)
 are the same as cue 02. Only the percussion changed. Original and synthesized in code: no samples, no stock, no music model.

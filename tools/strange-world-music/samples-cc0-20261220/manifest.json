@@ -1,0 +1,973 @@
+{
+ "license": "CC0 1.0 Universal (public domain dedication) for every file in this folder",
+ "sources": {
+  "kit": "https://github.com/sfzinstruments/virtuosity_drums",
+  "orchestra": "https://github.com/sgossner/VSCO-2-CE"
+ },
+ "files": {
+  "kick_snon_vl3_rr1_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl3_rr1",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -8.0
+  },
+  "kick_snon_vl3_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl3_rr1",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -15.3
+  },
+  "kick_snon_vl3_rr2_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl3_rr2",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -7.6
+  },
+  "kick_snon_vl3_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl3_rr2",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -14.7
+  },
+  "kick_snon_vl3_rr3_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl3_rr3",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -7.0
+  },
+  "kick_snon_vl3_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl3_rr3",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -13.9
+  },
+  "kick_snon_vl3_rr4_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl3_rr4",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -7.6
+  },
+  "kick_snon_vl3_rr4_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl3_rr4",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -14.8
+  },
+  "kick_snon_vl4_rr1_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl4_rr1",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -1.3
+  },
+  "kick_snon_vl4_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl4_rr1",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -7.5
+  },
+  "kick_snon_vl4_rr2_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl4_rr2",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -1.1
+  },
+  "kick_snon_vl4_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl4_rr2",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -7.0
+  },
+  "kick_snon_vl4_rr3_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl4_rr3",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -0.9
+  },
+  "kick_snon_vl4_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl4_rr3",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -6.2
+  },
+  "kick_snon_vl4_rr4_close.flac": {
+   "source": "Virtuosity Drums: kick_snon_vl4_rr4",
+   "mics": {
+    "kickmic": 1.0,
+    "oh": 0.5
+   },
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -1.5
+  },
+  "kick_snon_vl4_rr4_room.flac": {
+   "source": "Virtuosity Drums: room mics, kick_snon_vl4_rr4",
+   "gain": 1.509,
+   "seconds": 0.9,
+   "peak_dbfs": -7.5
+  },
+  "snare_rimshot_vl7_close.flac": {
+   "source": "Virtuosity Drums: snare_rimshot_vl7",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -6.1
+  },
+  "snare_rimshot_vl7_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_rimshot_vl7",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -6.2
+  },
+  "snare_rimshot_vl8_close.flac": {
+   "source": "Virtuosity Drums: snare_rimshot_vl8",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -10.1
+  },
+  "snare_rimshot_vl8_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_rimshot_vl8",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -10.6
+  },
+  "snare_rimshot_vl9_close.flac": {
+   "source": "Virtuosity Drums: snare_rimshot_vl9",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -9.3
+  },
+  "snare_rimshot_vl9_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_rimshot_vl9",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -9.8
+  },
+  "snare_rimshot_vl10_close.flac": {
+   "source": "Virtuosity Drums: snare_rimshot_vl10",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -4.4
+  },
+  "snare_rimshot_vl10_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_rimshot_vl10",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -5.2
+  },
+  "snare_rimshot_vl11_close.flac": {
+   "source": "Virtuosity Drums: snare_rimshot_vl11",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -3.8
+  },
+  "snare_rimshot_vl11_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_rimshot_vl11",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -4.0
+  },
+  "snare_rimshot_vl12_close.flac": {
+   "source": "Virtuosity Drums: snare_rimshot_vl12",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -2.3
+  },
+  "snare_rimshot_vl12_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_rimshot_vl12",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -3.2
+  },
+  "snare_center_vl12_close.flac": {
+   "source": "Virtuosity Drums: snare_center_vl12",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -22.6
+  },
+  "snare_center_vl12_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_center_vl12",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -19.7
+  },
+  "snare_center_vl16_close.flac": {
+   "source": "Virtuosity Drums: snare_center_vl16",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -19.3
+  },
+  "snare_center_vl16_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_center_vl16",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -16.4
+  },
+  "snare_center_vl20_close.flac": {
+   "source": "Virtuosity Drums: snare_center_vl20",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -16.6
+  },
+  "snare_center_vl20_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_center_vl20",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -13.2
+  },
+  "snare_center_vl24_close.flac": {
+   "source": "Virtuosity Drums: snare_center_vl24",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -11.9
+  },
+  "snare_center_vl24_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_center_vl24",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -10.7
+  },
+  "snare_center_vl28_close.flac": {
+   "source": "Virtuosity Drums: snare_center_vl28",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -9.5
+  },
+  "snare_center_vl28_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_center_vl28",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -8.6
+  },
+  "snare_center_vl32_close.flac": {
+   "source": "Virtuosity Drums: snare_center_vl32",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -6.7
+  },
+  "snare_center_vl32_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_center_vl32",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -3.6
+  },
+  "snare_center_vl36_close.flac": {
+   "source": "Virtuosity Drums: snare_center_vl36",
+   "mics": {
+    "snaremic": 1.0,
+    "oh": 0.6
+   },
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -2.6
+  },
+  "snare_center_vl36_room.flac": {
+   "source": "Virtuosity Drums: room mics, snare_center_vl36",
+   "gain": 0.913,
+   "seconds": 1.3,
+   "peak_dbfs": -0.9
+  },
+  "hh_closed_vl2_rr1_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl2_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -22.9
+  },
+  "hh_closed_vl2_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl2_rr1",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -28.6
+  },
+  "hh_closed_vl2_rr2_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl2_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -23.7
+  },
+  "hh_closed_vl2_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl2_rr2",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -30.0
+  },
+  "hh_closed_vl2_rr3_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl2_rr3",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -20.3
+  },
+  "hh_closed_vl2_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl2_rr3",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -28.0
+  },
+  "hh_closed_vl2_rr4_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl2_rr4",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -22.6
+  },
+  "hh_closed_vl2_rr4_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl2_rr4",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -27.6
+  },
+  "hh_closed_vl3_rr1_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl3_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -17.9
+  },
+  "hh_closed_vl3_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl3_rr1",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -20.0
+  },
+  "hh_closed_vl3_rr2_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl3_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -19.4
+  },
+  "hh_closed_vl3_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl3_rr2",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -21.6
+  },
+  "hh_closed_vl3_rr3_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl3_rr3",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -16.4
+  },
+  "hh_closed_vl3_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl3_rr3",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -20.6
+  },
+  "hh_closed_vl3_rr4_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl3_rr4",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -15.6
+  },
+  "hh_closed_vl3_rr4_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl3_rr4",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -21.3
+  },
+  "hh_closed_vl4_rr1_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl4_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -8.8
+  },
+  "hh_closed_vl4_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl4_rr1",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -11.9
+  },
+  "hh_closed_vl4_rr2_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl4_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -5.6
+  },
+  "hh_closed_vl4_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl4_rr2",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -12.5
+  },
+  "hh_closed_vl4_rr3_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl4_rr3",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -5.6
+  },
+  "hh_closed_vl4_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl4_rr3",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -12.8
+  },
+  "hh_closed_vl4_rr4_close.flac": {
+   "source": "Virtuosity Drums: hh_closed_vl4_rr4",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -5.4
+  },
+  "hh_closed_vl4_rr4_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_closed_vl4_rr4",
+   "gain": 0.997,
+   "seconds": 0.5,
+   "peak_dbfs": -12.1
+  },
+  "hh_open_vl3_rr1_close.flac": {
+   "source": "Virtuosity Drums: hh_open_vl3_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -14.8
+  },
+  "hh_open_vl3_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_open_vl3_rr1",
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -21.1
+  },
+  "hh_open_vl3_rr2_close.flac": {
+   "source": "Virtuosity Drums: hh_open_vl3_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -13.7
+  },
+  "hh_open_vl3_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_open_vl3_rr2",
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -18.6
+  },
+  "hh_open_vl3_rr3_close.flac": {
+   "source": "Virtuosity Drums: hh_open_vl3_rr3",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -12.3
+  },
+  "hh_open_vl3_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_open_vl3_rr3",
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -14.3
+  },
+  "hh_open_vl4_rr1_close.flac": {
+   "source": "Virtuosity Drums: hh_open_vl4_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -0.9
+  },
+  "hh_open_vl4_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_open_vl4_rr1",
+   "gain": 0.997,
+   "seconds": 2.5,
+   "peak_dbfs": -9.1
+  },
+  "hh_half_vl3_rr1_close.flac": {
+   "source": "Virtuosity Drums: hh_half_vl3_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -21.2
+  },
+  "hh_half_vl3_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_half_vl3_rr1",
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -17.1
+  },
+  "hh_half_vl3_rr2_close.flac": {
+   "source": "Virtuosity Drums: hh_half_vl3_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -23.3
+  },
+  "hh_half_vl3_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_half_vl3_rr2",
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -17.9
+  },
+  "hh_half_vl3_rr3_close.flac": {
+   "source": "Virtuosity Drums: hh_half_vl3_rr3",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -22.2
+  },
+  "hh_half_vl3_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_half_vl3_rr3",
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -16.8
+  },
+  "hh_half_vl3_rr4_close.flac": {
+   "source": "Virtuosity Drums: hh_half_vl3_rr4",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -20.3
+  },
+  "hh_half_vl3_rr4_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_half_vl3_rr4",
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -15.1
+  },
+  "hh_half_vl4_rr1_close.flac": {
+   "source": "Virtuosity Drums: hh_half_vl4_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -18.1
+  },
+  "hh_half_vl4_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_half_vl4_rr1",
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -11.6
+  },
+  "hh_half_vl4_rr2_close.flac": {
+   "source": "Virtuosity Drums: hh_half_vl4_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -16.4
+  },
+  "hh_half_vl4_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, hh_half_vl4_rr2",
+   "gain": 0.997,
+   "seconds": 1.2,
+   "peak_dbfs": -11.0
+  },
+  "htom_center_vl11_close.flac": {
+   "source": "Virtuosity Drums: htom_center_vl11",
+   "mics": {
+    "oh": 1.0,
+    "snaremic": 1.0,
+    "kickmic": 0.6
+   },
+   "gain": 1.294,
+   "seconds": 1.933,
+   "peak_dbfs": -6.5
+  },
+  "htom_center_vl11_room.flac": {
+   "source": "Virtuosity Drums: room mics, htom_center_vl11",
+   "gain": 1.294,
+   "seconds": 1.933,
+   "peak_dbfs": -5.7
+  },
+  "htom_center_vl13_close.flac": {
+   "source": "Virtuosity Drums: htom_center_vl13",
+   "mics": {
+    "oh": 1.0,
+    "snaremic": 1.0,
+    "kickmic": 0.6
+   },
+   "gain": 1.294,
+   "seconds": 1.922,
+   "peak_dbfs": -4.0
+  },
+  "htom_center_vl13_room.flac": {
+   "source": "Virtuosity Drums: room mics, htom_center_vl13",
+   "gain": 1.294,
+   "seconds": 1.922,
+   "peak_dbfs": -2.3
+  },
+  "htom_center_vl15_close.flac": {
+   "source": "Virtuosity Drums: htom_center_vl15",
+   "mics": {
+    "oh": 1.0,
+    "snaremic": 1.0,
+    "kickmic": 0.6
+   },
+   "gain": 1.294,
+   "seconds": 2.0,
+   "peak_dbfs": -2.7
+  },
+  "htom_center_vl15_room.flac": {
+   "source": "Virtuosity Drums: room mics, htom_center_vl15",
+   "gain": 1.294,
+   "seconds": 2.0,
+   "peak_dbfs": -1.4
+  },
+  "htom_center_vl16_close.flac": {
+   "source": "Virtuosity Drums: htom_center_vl16",
+   "mics": {
+    "oh": 1.0,
+    "snaremic": 1.0,
+    "kickmic": 0.6
+   },
+   "gain": 1.294,
+   "seconds": 2.0,
+   "peak_dbfs": -2.5
+  },
+  "htom_center_vl16_room.flac": {
+   "source": "Virtuosity Drums: room mics, htom_center_vl16",
+   "gain": 1.294,
+   "seconds": 2.0,
+   "peak_dbfs": -0.9
+  },
+  "ltom_center_vl11_close.flac": {
+   "source": "Virtuosity Drums: ltom_center_vl11",
+   "mics": {
+    "oh": 1.0,
+    "kickmic": 1.0,
+    "snaremic": 0.6
+   },
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -8.2
+  },
+  "ltom_center_vl11_room.flac": {
+   "source": "Virtuosity Drums: room mics, ltom_center_vl11",
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -7.2
+  },
+  "ltom_center_vl13_close.flac": {
+   "source": "Virtuosity Drums: ltom_center_vl13",
+   "mics": {
+    "oh": 1.0,
+    "kickmic": 1.0,
+    "snaremic": 0.6
+   },
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -7.7
+  },
+  "ltom_center_vl13_room.flac": {
+   "source": "Virtuosity Drums: room mics, ltom_center_vl13",
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -5.6
+  },
+  "ltom_center_vl15_close.flac": {
+   "source": "Virtuosity Drums: ltom_center_vl15",
+   "mics": {
+    "oh": 1.0,
+    "kickmic": 1.0,
+    "snaremic": 0.6
+   },
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -2.3
+  },
+  "ltom_center_vl15_room.flac": {
+   "source": "Virtuosity Drums: room mics, ltom_center_vl15",
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -1.4
+  },
+  "ltom_center_vl16_close.flac": {
+   "source": "Virtuosity Drums: ltom_center_vl16",
+   "mics": {
+    "oh": 1.0,
+    "kickmic": 1.0,
+    "snaremic": 0.6
+   },
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -3.8
+  },
+  "ltom_center_vl16_room.flac": {
+   "source": "Virtuosity Drums: room mics, ltom_center_vl16",
+   "gain": 1.272,
+   "seconds": 3.0,
+   "peak_dbfs": -0.9
+  },
+  "crash_crash_vl3_rr1_close.flac": {
+   "source": "Virtuosity Drums: crash_crash_vl3_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -4.5
+  },
+  "crash_crash_vl3_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, crash_crash_vl3_rr1",
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -0.9
+  },
+  "crash_crash_vl3_rr2_close.flac": {
+   "source": "Virtuosity Drums: crash_crash_vl3_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -6.6
+  },
+  "crash_crash_vl3_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, crash_crash_vl3_rr2",
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -1.6
+  },
+  "crash_crash_vl3_rr3_close.flac": {
+   "source": "Virtuosity Drums: crash_crash_vl3_rr3",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -5.5
+  },
+  "crash_crash_vl3_rr3_room.flac": {
+   "source": "Virtuosity Drums: room mics, crash_crash_vl3_rr3",
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -2.0
+  },
+  "crash_crash_vl3_rr4_close.flac": {
+   "source": "Virtuosity Drums: crash_crash_vl3_rr4",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -7.7
+  },
+  "crash_crash_vl3_rr4_room.flac": {
+   "source": "Virtuosity Drums: room mics, crash_crash_vl3_rr4",
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -2.3
+  },
+  "crash_crash_vl2_rr1_close.flac": {
+   "source": "Virtuosity Drums: crash_crash_vl2_rr1",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -12.1
+  },
+  "crash_crash_vl2_rr1_room.flac": {
+   "source": "Virtuosity Drums: room mics, crash_crash_vl2_rr1",
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -7.1
+  },
+  "crash_crash_vl2_rr2_close.flac": {
+   "source": "Virtuosity Drums: crash_crash_vl2_rr2",
+   "mics": {
+    "oh": 1.0
+   },
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -13.0
+  },
+  "crash_crash_vl2_rr2_room.flac": {
+   "source": "Virtuosity Drums: room mics, crash_crash_vl2_rr2",
+   "gain": 3.223,
+   "seconds": 6.0,
+   "peak_dbfs": -8.5
+  },
+  "timp_A2_loud_1.flac": {
+   "source": "VSCO 2 CE: Percussion/Timpani/Timpani2_Hit_v4_rr1_Sum.wav",
+   "tuned": "122.1 Hz -> 110.00 Hz by resampling",
+   "gain": 2.64,
+   "seconds": 6.0,
+   "peak_dbfs": -0.9
+  },
+  "timp_A2_loud_2.flac": {
+   "source": "VSCO 2 CE: Percussion/Timpani/Timpani2_Hit_v4_rr2_Sum.wav",
+   "tuned": "122.1 Hz -> 110.00 Hz by resampling",
+   "gain": 1.93,
+   "seconds": 6.0,
+   "peak_dbfs": -0.9
+  },
+  "timp_A2_soft_1.flac": {
+   "source": "VSCO 2 CE: Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+   "tuned": "122.0 Hz -> 110.00 Hz by resampling",
+   "gain": 2.89,
+   "seconds": 5.0,
+   "peak_dbfs": -5.2
+  },
+  "timp_A2_soft_2.flac": {
+   "source": "VSCO 2 CE: Percussion/Timpani/Timpani2_Hit_v3_rr2_Sum.wav",
+   "tuned": "122.0 Hz -> 110.00 Hz by resampling",
+   "gain": 3.12,
+   "seconds": 5.0,
+   "peak_dbfs": -5.2
+  },
+  "timp_E2_1.flac": {
+   "source": "VSCO 2 CE: Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+   "tuned": "89.6 Hz -> 82.41 Hz by resampling",
+   "gain": 24.83,
+   "seconds": 5.0,
+   "peak_dbfs": -3.1
+  },
+  "timp_E2_2.flac": {
+   "source": "VSCO 2 CE: Percussion/Timpani/Timpani1_Hit_v3_rr2_Sum.wav",
+   "tuned": "89.6 Hz -> 82.41 Hz by resampling",
+   "gain": 10.82,
+   "seconds": 5.0,
+   "peak_dbfs": -3.1
+  },
+  "bassdrum_ff.flac": {
+   "source": "VSCO 2 CE: VSCO 1 Percussion/drums/bass/bdrum_ff_1.wav",
+   "gain": 1.24,
+   "seconds": 4.0,
+   "peak_dbfs": -0.9
+  },
+  "bassdrum_fff.flac": {
+   "source": "VSCO 2 CE: VSCO 1 Percussion/drums/bass/bdrum_fff_1.wav",
+   "gain": 1.13,
+   "seconds": 4.5,
+   "peak_dbfs": -0.9
+  },
+  "gong_ff.flac": {
+   "source": "VSCO 2 CE: VSCO 1 Percussion/varMetal/Gong/gong_hit_ff.wav",
+   "gain": 3.15,
+   "seconds": 20.0,
+   "peak_dbfs": -0.9
+  },
+  "gong_mf.flac": {
+   "source": "VSCO 2 CE: VSCO 1 Percussion/varMetal/Gong/gong_hit_mf.wav",
+   "gain": 5.65,
+   "seconds": 12.0,
+   "peak_dbfs": -0.9
+  },
+  "cymbal_swell.flac": {
+   "source": "VSCO 2 CE: VSCO 1 Percussion/varMetal/Cymbals/susp/susp_hit_softmall_roll2_cresc.wav",
+   "loudest_at_seconds": 3.3,
+   "seconds": 5.1,
+   "peak_dbfs": -0.9
+  }
+ }
+}

@@ -24,7 +24,8 @@ Notes and rebuild steps: `strange-world/music/README-score-cue01-20261220.md` an
 ## Not in the pool
 
 - Choosebot playlist music and stock packs (Vic's rule).
-- A Strange World score cue 03, takes A and B (new percussion): made Dec 20, waiting on Vic's pick.
+- A Strange World score cue 03, takes A and B: Vic heard them Dec 20 ("It's ok. About like the others... I don't like the percussion"). Not approved.
+- A Strange World score cue 04 (real recorded drums, starts at once, a hook): made Dec 20, waiting on Vic's listen.
 - Anything else not listed above. Ask Vic first.
 
 ## Using a track
