@@ -35,6 +35,13 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 - 101.6 s: one distant timpani
 - 120.0 s: silence
 
-**Status of both cues:** checked by measurement and by spectrogram only. Vic has not said yet whether it sounds right, so treat it as a first pass until he does.
+## Vic's verdict and cue 03 (about 2:15 AM ET)
 
-**What this chat changed:** added the two folders above and this file. Nothing else.
+- **Cues 01 and 02 are approved.** Vic, 1:53 AM ET: "These first two are good. Lets add them to the pool of usable background music."
+- **The pool now has a list:** `music-pool/README-approved-music-20261220.md` (the show themes plus these two cues, with paths and lengths). A short "Background music pool" section was added to `CLAUDE.md` so every chat and scheduled task finds it. Nothing was moved.
+- **Cue 03 is waiting on Vic.** He wants different percussion for A Strange World itself ("not quite what I want to hear for this project") without saying how, so there are two takes of cue 02 with new percussion: take A is a 1980s drum machine at half speed, take B has no drum kit (low hand drums, sticks, tambourine, claps). Files and a side-by-side table: `strange-world/music/README-score-cue03-20261220.md`. Neither take is in the pool.
+- Choosebot has not been told about the pool list. If Choosebot should use these cues, the main chat can pass it on through the mailbox.
+
+**Status:** cues 01 and 02 approved by ear (Vic). Cue 03 checked by measurement and spectrogram only.
+
+**What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/`, `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.

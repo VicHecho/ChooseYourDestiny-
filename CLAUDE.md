@@ -13,3 +13,8 @@
 - Video posts: pass the cover to Metricool as videoThumbnailUrl (IG Reels, TikTok, YouTube, FB Reels). Carousels: slide 1 is the cover.
 - Covers: Earthy Provisions → tools/earthy-gen/cover_template_20261206.py · Hack The Matrix → glitch covers · The Zodiac → episode cover · THE SKY Short → slide 1 (9x16) · promos and subliminals → title card.
 - Save each cover in the drop folder with a numeric date, e.g. earthy-provisions-ep4-cover-20261209.jpg, and back it up to GitHub.
+
+## Background music pool (Vic 2026-12-20)
+- Music Vic has approved for use under any video is listed, with where each file lives, in music-pool/README-approved-music-20261220.md.
+- In it: The Zodiac themes, the Earthy Provisions theme and, added 2026-12-20, A Strange World score cues 01 and 02 (strange-world/music/).
+- Show-specific music rules still apply. A track joins the pool only when Vic says so.

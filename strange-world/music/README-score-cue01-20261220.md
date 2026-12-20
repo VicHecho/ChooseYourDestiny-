@@ -1,5 +1,7 @@
 # A Strange World · score cue 01 · 20261220
 
+**Approved by Vic on Dec 20, 2026 (1:53 AM ET) and added to the background music pool** (`music-pool/README-approved-music-20261220.md`). He listened to it; the "nobody has listened" note below is from before that.
+
 Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026, from Vic's music prompt.
 
 **What it is:** an original 50-second score cue, synthesized entirely in code. No samples, no stock music and no music model, so it is ours to use anywhere.
