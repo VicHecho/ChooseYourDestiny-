@@ -15,6 +15,9 @@ import choose_bump_20261207 as CB
 W, H, FPS, SEG = 1920, 1080, 30, 5.0
 ENC = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
 INK, GLOW, GLOW2 = (255, 214, 244), (255, 47, 185), (63, 244, 255)
+DECO_TOP = None      # optional RGBA mark centred at the top of every bump (MALLWORLD v2: the neon angel)
+DECO_BOTTOM = None   # optional RGBA mark centred at the bottom of every bump (MALLWORLD v2: the glow logo)
+DECO_MARGIN = 34
 GRADE = "eq=gamma=0.9:saturation=0.92,lutyuv=y=val*{y}"
 
 # (bump text, slide kind, source, in-point s, luma scale, extra crop)
@@ -62,6 +65,16 @@ def card(text, title=False):
     if not title: m = min(sc); sc = [m] * len(lines)
     lines = [L.resize((max(1, round(L.width * q)), max(1, round(L.height * q))), Image.LANCZOS) for q, L in zip(sc, lines)]
     gap = 38; hh = sum(L.height for L in lines) + gap * (len(lines) - 1); y = (H - hh) // 2
+    if DECO_TOP is not None or DECO_BOTTOM is not None:
+        top = DECO_MARGIN + (DECO_TOP.height + 22 if DECO_TOP is not None else 0)
+        bot = H - DECO_MARGIN - (DECO_BOTTOM.height + 22 if DECO_BOTTOM is not None else 0)
+        if hh > bot - top:   # shrink the words to fit between the marks
+            f = (bot - top) / hh
+            lines = [L.resize((max(1, round(L.width * f)), max(1, round(L.height * f))), Image.LANCZOS) for L in lines]
+            gap = round(gap * f); hh = sum(L.height for L in lines) + gap * (len(lines) - 1)
+        y = max(top, min((H - hh) // 2, bot - hh))
+        if DECO_TOP is not None: cv.alpha_composite(DECO_TOP, ((W - DECO_TOP.width) // 2, DECO_MARGIN))
+        if DECO_BOTTOM is not None: cv.alpha_composite(DECO_BOTTOM, ((W - DECO_BOTTOM.width) // 2, H - DECO_MARGIN - DECO_BOTTOM.height))
     for L in lines:
         x = (W - L.width) // 2
         g2, p2 = glow(L, GLOW2, 0.35, 34); cv.alpha_composite(g2, (x - p2, y - p2))

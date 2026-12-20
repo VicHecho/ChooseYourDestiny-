@@ -2,8 +2,8 @@
 
 STATUS: WAITING FOR VIC'S OK on the title card, title and description (drafted Dec 20). Do not upload before Vic says go.
 
-Loop (330 s, 1920x1080, 30 fps, −22 LUFS, voice 37 dB under the bed, seamless bed with no fade), on branch `renders`
-at commit af1972c5fa30e6d8e9009d4f592f19a158479e79:
+Loop (330 s, 1920x1080, 30 fps, −22 LUFS, voice 37 dB under the bed, seamless bed with no fade; every bump carries the neon angel and the Choose Your Destiny glow logo), on branch `renders`
+at commit 7dec163915ce8ab6c4e1ed0e89f923834ec29149:
 - subliminals/mallworld-amenti-loop-video-20261220.mp4 (video only)
 - subliminals/mallworld-amenti-loop-audio-20261220.flac (sound only)
 Title card / thumbnail (main): subliminals/mall-world-cancer-fullmoon-20261223/mallworld-amenti-title-card-20261220.jpg

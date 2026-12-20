@@ -6,6 +6,7 @@ Dowsing (clip33) is a near-white room, so it gets a dim lavender grade (DIMWHITE
 Repeats left out: clip02 (= clip01 take b), clip15 (= clip09 take b), clip21/22 (same room as clip18, sign text garbles).
 Daylight desert clips get a dusk grade (NIGHT) plus low luma for sleep.
 Uses the v1 builder's cards, grades and encoder (mall_world_loop_20261220.py).
+Dec 20, 7:10 AM: every bump carries the neon angel (top) and the Choose Your Destiny glow logo (bottom).
 Usage: python3 mall_world_loop_v2_videos_20261220.py <workdir> <bed-330s.m4a> <out.mp4> [--sheet]
 """
 import os, subprocess, sys
@@ -74,8 +75,26 @@ def dur(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
 
 
+BRAND = os.path.join(HERE, "..", "..", "subliminals", "mall-world-cancer-fullmoon-20261223", "brand")
+
+
+def brand_marks(angel_h=230, logo_w=290, angel_dim=0.72):
+    """Vic, Dec 20: the angel and the glow logo (sword + flower) on every bump, in this project's own versions
+    (mallworld_brand_20261220.py). The angel is dimmed for sleep; the logo is as bright as the words."""
+    from PIL import Image
+    import numpy as np
+    an = Image.open(os.path.join(BRAND, "mallworld-angel-neon-20261220.png")).convert("RGBA")
+    an = an.resize((round(an.width * angel_h / an.height), angel_h), Image.LANCZOS)
+    a = np.asarray(an).astype(np.float32); a[..., :3] *= angel_dim
+    an = Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
+    lg = Image.open(os.path.join(BRAND, "mallworld-cyd-glow-logo-20261220.png")).convert("RGBA")
+    lg = lg.resize((logo_w, round(lg.height * logo_w / lg.width)), Image.LANCZOS)
+    return an, lg
+
+
 if __name__ == '__main__':
     work = sys.argv[1]
+    M.DECO_TOP, M.DECO_BOTTOM = brand_marks()
     rows = []
     for b, clip, ss, y, pre in ORDER:
         p = f'{work}/clips/{clip}'

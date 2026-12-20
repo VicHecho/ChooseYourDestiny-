@@ -1,6 +1,7 @@
 """MALLWORLD: Amenti · title card / YouTube thumbnail (2026-12-20).
 Same layout as A New Door's approved Shlop thumbnail (title on the dark left, art on the right), in the Mall World
 bump colours (neon pink ink, magenta + cyan glow). Art: Vic's AMENTI MALLWORLD gate still (still 23, the guide in front).
+Dec 20, 7:10 AM: header with the project's neon angel and the Choose Your Destiny glow logo (mallworld_brand_20261220.py).
 Usage: python3 mallworld_amenti_title_card_20261220.py <still.png> <out.jpg>
 """
 import os, sys
@@ -30,9 +31,17 @@ def main(still, out):
     mask = Image.fromarray((a * 255).astype(np.uint8))
     cv.paste(art, (x0, 0), mask)
     cv = cv.convert('RGBA')
-    lines = [(shlop('MALLWORLD', 150, 880), 0), (shlop('AMENTI', 140, 880), 34),
-             (shlop('SLEEP SUBLIMINAL', 64, 620), 78), (shlop('EIGHT HOURS', 64, 620), 22)]
-    hh = sum(L.height + g for L, g in lines); y = (H - hh) // 2
+    # header (Vic, Dec 20): the project's neon angel and the Choose Your Destiny glow logo (sword + flower)
+    brand = os.path.join(HERE, '..', '..', 'subliminals', 'mall-world-cancer-fullmoon-20261223', 'brand')
+    an = Image.open(os.path.join(brand, 'mallworld-angel-neon-20261220.png')).convert('RGBA')
+    an = an.resize((round(an.width * 250 / an.height), 250), Image.LANCZOS)
+    lg = Image.open(os.path.join(brand, 'mallworld-cyd-glow-logo-20261220.png')).convert('RGBA')
+    lg = lg.resize((330, round(lg.height * 330 / lg.width)), Image.LANCZOS)
+    cv.alpha_composite(an, (28, 26)); cv.alpha_composite(lg, (28 + an.width - 20, 26 + (an.height - lg.height) // 2))
+    top, bottom = 26 + an.height + 18, H - 40
+    lines = [(shlop('MALLWORLD', 150, 880), 0), (shlop('AMENTI', 140, 880), 30),
+             (shlop('SLEEP SUBLIMINAL', 64, 620), 66), (shlop('EIGHT HOURS', 64, 620), 20)]
+    hh = sum(L.height + g for L, g in lines); y = top + max(0, (bottom - top - hh) // 2)
     for i, (L, g) in enumerate(lines):
         y += g; x = 78
         big = i < 2
