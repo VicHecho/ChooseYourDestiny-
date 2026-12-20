@@ -107,7 +107,7 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 ## Trailer: third Mac run, people fixed (5:47 AM ET)
 
 - Vic restarted at 5:39 AM ET. The people now take light and the close-ups match the storyboard (`strange-world/trailer-20261220/mac-test-3-stills-20261220.jpg`). The long render started at 1280x720, 16 samples.
-- A bug in the new light check (fixed, commit b9caf51) kept it from saving its changes, so the Man and the Narrator came out darker than planned. Vic was asked to restart once more with the fix (a single pasted line in a new Terminal window, in the shot list). Only 7 shots change; everything finished is kept.
+- A bug in the new light check (fixed, commit b9caf51) kept it from saving its changes, so the Man and the Narrator come out darker than planned. Vic chose to let this render run (5:52 AM ET: "It can run for now"); it should end around noon ET. Re-running `auto` afterwards redoes only those 7 shots (about 45 minutes); the command is in the shot list. A check-in in this chat at 12:15 PM ET looks at the render and builds the trailer if it is done.
 - When the render is done, build the trailer from the renders: `python3 make_storyboard_20261220.py REPO SCORE.wav OUT.mp4 --renders DIR --final` (the score is `strange-world/music/strange-world-score-cue05-20261220.mp3`; the WAV master is in this chat's workspace).
 
 **What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/` (with the CC0 drum sample pack, 16 MB), `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.
