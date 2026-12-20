@@ -72,6 +72,16 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 - **Storyboard video of the whole trailer:** `strange-world/trailer-20261220/strange-world-trailer-v1-storyboard-20261220.mp4` on the **renders** branch (1080p, 2:00, with score cue 05). Sheet of frames: `strange-world/trailer-20261220/storyboard-v1-frames-20261220.jpg` on main.
 - It uses the real rigged characters with their walk and run clips, drawn by a small renderer that runs in the cloud workspace with no GPU: `strange-world/trailer-20261220/sw_char_20261220.py`. **Other chats can reuse it** to check a pose, a framing or a clip without the Mac mini (`python3 sw_char_20261220.py strange-world/characters out.png` makes a test sheet).
 - The sets are stand-ins. The final shots still need vork on the Mac mini, the title cards approved, the Informant's porch, the guitar prop and Vic's narration.
-- Waiting on Vic: his notes on the storyboard, the release line, and whether the Narrator is on screen.
+- Vic's answer (3:29 AM ET): "Good. Good. On screen. Go." So: no shot changes, "Coming soon" stays, the Narrator is on screen.
+
+## Trailer: real renders set up, waiting for one command on the Mac mini (about 3:39 AM ET)
+
+- **What blocks it:** vork cannot be installed in the cloud workspace (vork.world is not on the allowed network list), and Claude may not type into Terminal on the Mac mini. So Vic runs this on the Mac mini:
+  `cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh test`
+- `test` writes one still per cut and a speed estimate to `~/cyd/strange-world/trailer-20261220/renders/test/` (about 10 minutes). After Claude has checked the stills, `... film` renders every cut (hours).
+- The Mac's `~/cyd` clone was at a Dec 7 commit when checked; the `git pull` brings it up to date. It has untracked files (`tools/vork/preview.png*`, `trading/stockdesk_run_20261220/`) that do not clash.
+- **36 vork scene files** come from `strange-world/trailer-20261220/gen_trailer_scenes_20261220.py`. **They are untested in vork.** They reuse the pilot's Crossroads set and add the real characters: walk and run clips, and new standing-pose models (`SW-*-stand-20261220.glb`, arms lowered, baked from the rigs).
+- The trailer is assembled by `make_storyboard_20261220.py --renders renders --final`; cuts without a render keep their stand-in, so it can be rebuilt as renders arrive.
+- Any chat with access to the Mac's `~/cyd` folder can read the test stills and carry this on.
 
 **What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/` (with the CC0 drum sample pack, 16 MB), `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.

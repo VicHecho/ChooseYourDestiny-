@@ -6,7 +6,9 @@ drum hits of the score, with the real character models walking and running (quic
 the three case-file cards, first-design title cards and the draft narration as captions.
 It is for judging order, framing and timing. The final shots are rendered with vork on the Mac mini.
 
-Usage:  python3 make_storyboard_20261220.py REPO_DIR SCORE.wav OUT.mp4 [--sheet SHEET.jpg] [--only T0 T1]
+Usage:  python3 make_storyboard_20261220.py REPO_DIR SCORE.wav OUT.mp4 [--sheet SHEET.jpg] [--only T0 T1] [--renders DIR] [--final]
+        --renders DIR   use DIR/<cut id>.mp4 (vork renders from render_trailer_mac_20261220.sh) wherever one exists, stand-ins elsewhere
+        --final         no storyboard labels, captions or timecode
 Needs:  numpy, opencv, Pillow, pygltflib, ffmpeg, /tmp/zrender (see sw_char_20261220.py), fonts Cardo, Crimson Text, Anonymous Pro.
 """
 import sys, os, math, subprocess
@@ -415,12 +417,65 @@ def caption(fr, t):
     return fr
 
 
+# ------------------------------------------------------------------ real renders, where they exist
+RENDERS = sys.argv[sys.argv.index('--renders') + 1] if '--renders' in sys.argv else None
+FINAL = '--final' in sys.argv
+#        cut ids in the order of CUTS; None = made here (cards, titles, black, the guitar drawing); a pair = cross-fade of two renders
+CIDS = [None, '01b', '01c', '01d', '02', '03a', '03b', '03c', '03d', '04a', '04b', '05a', '05b', None, ('07a', '07b'), '08a', '08b', '08c', None, '09', '10', '11',
+        '12a', '12b', '12c', '12d', '12e', '12f', '12g', None, '13b', '13c', '13d', '14', '15a', '15b', '15c', '15d', None, None, '18']
+assert len(CIDS) == len(CUTS)
+
+
+class Clip:
+    """A rendered cut, read one frame at a time (frames are asked for in order)."""
+    def __init__(self, path):
+        self.cap = cv2.VideoCapture(path); self.i = -1; self.fr = None; self.n = max(1, int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT)))
+
+    def get(self, k):
+        k = max(0, min(k, self.n - 1))
+        if k < self.i:
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, k); self.i = k - 1
+        while self.i < k:
+            ok, fr = self.cap.read()
+            if not ok:
+                break
+            self.i += 1; self.fr = fr
+        if self.fr is None:
+            return None
+        out = cv2.cvtColor(self.fr, cv2.COLOR_BGR2RGB)
+        return out if out.shape[:2] == (H, W) else cv2.resize(out, (W, H), interpolation=cv2.INTER_LANCZOS4)
+
+
+_clips = {}
+
+
+def rendered(cid, k):
+    if cid not in _clips:
+        path = os.path.join(RENDERS, cid + '.mp4')
+        _clips[cid] = Clip(path) if os.path.exists(path) else None
+    return _clips[cid].get(k) if _clips[cid] else None
+
+
 def frame_at(t):
-    for t0, t1, shot, name, note, fn in CUTS:
+    for (t0, t1, shot, name, note, fn), cid in zip(CUTS, CIDS):
         if t0 <= t < t1:
-            fr = np.ascontiguousarray(fn(t, (t - t0) / (t1 - t0)))
-            caption(fr, t); label(fr, shot, name, note)
-            cv2.putText(fr, '%d:%04.1f' % (int(t // 60), t % 60), (W - 150, 48), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (170, 170, 176), 1, cv2.LINE_AA)
+            fr = None
+            if RENDERS and cid:
+                k = int(round((t - t0) * FPS))
+                if isinstance(cid, tuple):                          # the figure appears: without him, then with him
+                    a, b = rendered(cid[0], k), rendered(cid[1], k)
+                    if a is not None and b is not None:
+                        w_ = ease(min(1, max(0, (t - 36.7) / 4.3))); fr = cv2.addWeighted(a, 1 - w_, b, w_, 0)
+                else:
+                    fr = rendered(cid, k)
+                if fr is not None:
+                    note = 'rendered shot'
+            if fr is None:
+                fr = fn(t, (t - t0) / (t1 - t0))
+            fr = np.ascontiguousarray(fr)
+            if not FINAL:
+                caption(fr, t); label(fr, shot, name, note)
+                cv2.putText(fr, '%d:%04.1f' % (int(t // 60), t % 60), (W - 150, 48), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (170, 170, 176), 1, cv2.LINE_AA)
             return fr
     return np.zeros((H, W, 3), np.uint8)
 

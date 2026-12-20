@@ -2,7 +2,7 @@
 
 Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about 2:53 AM ET), after Vic approved score cue 05 and chose "Trailer" as the next step.
 
-**Status: length locked at 2:00 by Vic (Dec 20, 3:06 AM ET: "Go for 2:00 trailer"). A storyboard video of the whole trailer exists (about 3:20 AM ET). No final shot is rendered yet.**
+**Status: storyboard approved by Vic (3:29 AM ET). Real renders are set up and wait for one command on the Mac mini (see "Rendering the real shots").** Length locked at 2:00 by Vic (Dec 20, 3:06 AM ET: "Go for 2:00 trailer"). A storyboard video of the whole trailer exists (about 3:20 AM ET). No final shot is rendered yet.**
 
 ## Storyboard video (v1)
 
@@ -18,6 +18,32 @@ Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about
 - **Shape:** 16:9 master, with a 9:16 version from the same shots (the Crossroads scene already has both cameras).
 - **Built from what exists:** the Crossroads set and the four rigged characters (walk and run clips), plus their case-file cards.
 - **Machine-readable copy** (every in and out time, and every drum hit to cut on): `trailer-timeline-20261220.json` in this folder.
+
+## Rendering the real shots (set up about 3:39 AM ET, not run yet)
+
+Vic approved the storyboard as it is (Dec 20, 3:29 AM ET: "Good. Good. On screen. Go."): no shot changes, "Coming soon" stays, the Narrator is on screen.
+
+The real 3D shots are rendered with vork on the Mac mini. Claude cannot start that itself: vork cannot be installed in the cloud workspace, and Claude is not allowed to type into Terminal on the Mac. **Vic runs one command on the Mac mini:**
+
+```bash
+cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh test
+```
+
+- **`test`** (about 10 minutes): one small still for each of the 36 3D cuts, plus a speed test that says how long the full render will take. Results land in `~/cyd/strange-world/trailer-20261220/renders/test/`. Claude has read access to `~/cyd` and looks at them there.
+- **`film`** (hours; leave it running): every cut as video, 1280x720 and 32 samples unless changed. Safe to stop and start again.
+- **Then** Claude (or any chat) builds the trailer from the renders: `python3 make_storyboard_20261220.py REPO SCORE.wav OUT.mp4 --renders renders --final`. Any cut without a render keeps its stand-in.
+
+**The scene files are untested.** They were written without vork, from the two scene files that are known to work (the Crossroads pilot and the walk test). Expect the test stills to show things to fix: a figure facing the wrong way, a camera too close, lights too dim. That is what the test pass is for.
+
+| File in this folder | What it does |
+|---|---|
+| `gen_trailer_scenes_20261220.py` | Writes the 36 vork scene files into `scenes/` (the Crossroads pilot set, the real characters, a camera per cut) |
+| `render_trailer_mac_20261220.sh` | Runs vork on the Mac mini: `test` or `film` |
+| `make_storyboard_20261220.py` | Builds the trailer video; uses real renders where they exist |
+| `bake_stand_20261220.py` | Made the standing-pose models (`strange-world/characters/SW-*/SW-*-stand-20261220.glb`): arms lowered, no skeleton needed |
+| `sw_char_20261220.py` | The quick character renderer used for the storyboard |
+
+Still stand-ins after the render: the guitar (shot 13, no model), the Informant's porch (she is in a warm empty space), the Narrator's study (a green empty space), and standing figures do not move (no idle animation yet).
 
 ## The shots
 
