@@ -57,7 +57,7 @@ def card(text, title=False):
     lines = [CB.line_img(t.strip()) for t in text.split('|')]
     lines = [L.crop((0, 0, L.width, L.getbbox()[3])) for L in lines]
     cap = CB.META['cap_height']
-    target = ([150, 72] if title else [120 if len(lines) == 1 else 96 if len(lines) == 2 else 84] * len(lines))
+    target = (([150, 72] if len(lines) == 2 else [150, 112, 64]) if title else [120 if len(lines) == 1 else 96 if len(lines) == 2 else 84] * len(lines))
     sc = [min(t / cap, 1500 / L.width) for t, L in zip(target, lines)]
     if not title: m = min(sc); sc = [m] * len(lines)
     lines = [L.resize((max(1, round(L.width * q)), max(1, round(L.height * q))), Image.LANCZOS) for q, L in zip(sc, lines)]

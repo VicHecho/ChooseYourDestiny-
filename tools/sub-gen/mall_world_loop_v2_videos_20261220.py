@@ -1,11 +1,12 @@
 """Mall World loop v2, ALL VIDEO (2026-12-20). Vic, 1:23 AM: "the videos might be the finished version of my slides
 and we may only need to pair bumps and audio and post production to finish."
 Every slide is one of Vic's videos (no stills). 31 bumps + 31 videos, 5 s each, strict alternation = 310 s loop.
-Left out until Vic decides: clip33/34 dowsing (change didn't take, very bright), clip41 cobra king.
+Vic, 1:44 AM: series title MALLWORLD, episode Amenti; dowsing and cobra king stay in (cobra king = an avatar of Ananta).
+Dowsing (clip33) is a near-white room, so it gets a dim lavender grade (DIMWHITE). clip34 is its repeat take.
 Repeats left out: clip02 (= clip01 take b), clip15 (= clip09 take b), clip21/22 (same room as clip18, sign text garbles).
 Daylight desert clips get a dusk grade (NIGHT) plus low luma for sleep.
 Uses the v1 builder's cards, grades and encoder (mall_world_loop_20261220.py).
-Usage: python3 mall_world_loop_v2_videos_20261220.py <workdir> <bed-310s.m4a> <out.mp4> [--sheet]
+Usage: python3 mall_world_loop_v2_videos_20261220.py <workdir> <bed-330s.m4a> <out.mp4> [--sheet]
 """
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,12 +18,14 @@ NIGHT = ('colorbalance=rs=-0.12:gs=-0.10:bs=0.10:rm=-0.12:gm=-0.12:bm=0.06:rh=-0
 # Fake AI 'signatures' sit in the bottom-right corner of the cineplex/festival/library/Ma'at series (seen in clips 29, 30,
 # 32, 35). A 91% crop anchored near top-left keeps x,y < 92.5% so the corner never shows; applied to that whole series.
 SIG = 'crop=iw*0.91:ih*0.91:iw*0.015:ih*0.015'
+DIMWHITE = SIG + (',colorbalance=rs=-0.06:gs=-0.14:bs=0.06:rm=-0.10:gm=-0.16:bm=0.04:rh=-0.12:gh=-0.20:bh=-0.04,'
+                  'eq=saturation=0.9:gamma=0.72')
 C = lambda n, d: f'mall-world-vic-clip{n}-{d}-20261220.mp4'
 
 # (bump text, clip, wanted in-point s, luma scale, prefilter)
 ORDER = [
  # the crossing: desert at dusk
- ("MALL WORLD|FULL MOON IN CANCER",            C('01', 'hand-up-cliff-a'), 0, 0.62, NIGHT),
+ ("MALLWORLD|AMENTI|full moon in cancer",            C('01', 'hand-up-cliff-a'), 0, 0.62, NIGHT),
  ("the longest nights|the brightest moon",     C('06', 'lightning-runners-valley'), 0, 0.90, ''),
  ("I move fast|I move free",                   C('07', 'speed-run-dunes'), 0, 0.58, NIGHT),
  ("my body rests|my spirit runs",              C('05', 'run-desert-b'), 0, 0.58, NIGHT),
@@ -38,6 +41,7 @@ ORDER = [
  ("I rise out of my body|light and easy",      C('18', 'levitation-telepath-chamber'), 4.9, 0.70, ''),
  ("my psychic senses|open wider every night",  C('17', 'orb-room-telepaths'), 4.5, 0.80, ''),
  ("I see clearly|I hear clearly|I know",       C('19', 'light-whips-telepath-chamber'), 2.5, 0.70, ''),
+ ("my inner compass|always points home",       C('33', 'dowsing-white-room'), 2.5, 0.42, DIMWHITE),
  # library
  ("the library never closes",                  C('39', 'library-gate'), 2.5, 0.86, ''),
  ("I download what I need|I remember it when I wake", C('40', 'library-moon-goddess'), 2.5, 0.84, ''),
@@ -58,11 +62,12 @@ ORDER = [
  # hall of judgment
  ("my heart is light|as a feather",            C('42', 'hall-of-maat-portal'), 2.5, 0.90, ''),
  ("Hermes holds the map|Anubis holds the lantern", C('43', 'hall-of-maat-anubis'), 2.5, 0.90, ''),
+ ("I rest on Ananta|the endless one",           C('41', 'cobra-king'), 2.5, 0.86, ''),
  # the way home
  ("I come back to my body|rested and whole",   C('32', 'drive-in-double-decker'), 0.5, 0.84, ''),
  ("see you at the mall",                       C('31', 'drive-in-obelisk'), 4.9, 0.82, ''),
 ]
-assert len(ORDER) == 31
+assert len(ORDER) == 33
 
 
 def dur(p):
