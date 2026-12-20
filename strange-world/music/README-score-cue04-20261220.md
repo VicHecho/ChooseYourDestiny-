@@ -5,7 +5,7 @@ Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about
 **Why it exists.** Vic on cue 03: "It's ok. About like the others. It doesn't stand out. I think it starts too slow. And I don't like the percussion."
 Asked what the drums should be, he picked **"Big 1980s live kit"** and **"Same tempo, straight in"**.
 
-**Status: waiting on Vic's listen. Not in the music pool yet.**
+**Status: heard, not approved.** Vic, 2:37 AM ET: "It's ok. Let's make the percussion inputs more sparse like season 1 ep 1 intro to unsolved mysteries." Cue 05 does that (`README-score-cue05-20261220.md`). Not in the music pool.
 
 **File:** `strange-world-score-cue04-20261220.mp3` (320 kbps, 48 kHz stereo, 120 s, -16 LUFS, peak -5.0 dBFS). The WAV master went to Vic in chat; the script rebuilds it exactly.
 

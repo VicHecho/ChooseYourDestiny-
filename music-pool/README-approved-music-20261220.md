@@ -21,11 +21,17 @@ Earlier entries come from the main ops handoff of Dec 11 ("Music Vic has approve
 Both Strange World cues are original and synthesized in code (no samples, no stock music, no music model), at -16 LUFS.
 Notes and rebuild steps: `strange-world/music/README-score-cue01-20261220.md` and `README-score-cue02-20261220.md`.
 
+## Approved for one show only
+
+| Track | File | Length | Sound | Approved |
+|---|---|---|---|---|
+| A Strange World · score cue 05 | `strange-world/music/strange-world-score-cue05-20261220.mp3` | 2:00 | The A Strange World score: real drums played sparsely (heavy thuds, one gated snare, low toms), a hook, fast bass. A minor, 85 BPM. Parts change at 2.8, 14.1, 33.9, 45.2, 67.8 and 90.4 s | Vic, Dec 20, 2026 ("I like it"), for A Strange World. Ask Vic before using it under anything else. |
+
 ## Not in the pool
 
 - Choosebot playlist music and stock packs (Vic's rule).
 - A Strange World score cue 03, takes A and B: Vic heard them Dec 20 ("It's ok. About like the others... I don't like the percussion"). Not approved.
-- A Strange World score cue 04 (real recorded drums, starts at once, a hook): made Dec 20, waiting on Vic's listen.
+- A Strange World score cue 04 (real recorded drums, starts at once, a hook): Vic heard it Dec 20 ("It's ok") and asked for sparser percussion. Not approved.
 - Anything else not listed above. Ask Vic first.
 
 ## Using a track
