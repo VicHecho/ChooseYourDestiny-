@@ -153,8 +153,6 @@ scene('15d', bar(31, 15), bar(32), 'green', (0.15, 1.72, 1.1), (0, 1.70, 0), 80,
 scene('18', 112.0, 120.0, 'xr', (1.4, 1.52, 6.4), L, 55, tracks=[{'path': ['nodes', 'lantern_light', 'energy'], 'keys': [[0, 45], [0.6, 45], [5.0, 0], [8.0, 0]]}])
 
 for tag, f in sorted(USED):                                      # the model files sit next to the scene files
-    src = os.path.join(HERE, '..', 'characters', tag, f)
-    if not os.path.exists(os.path.join(OUT, f)) or os.path.getsize(os.path.join(OUT, f)) != os.path.getsize(src):
-        shutil.copy(src, os.path.join(OUT, f))
+    shutil.copy(os.path.join(HERE, '..', 'characters', tag, f), os.path.join(OUT, f))        # always a fresh copy, so a fixed model is never missed
 json.dump(INDEX, open(os.path.join(OUT, 'index.json'), 'w'), indent=1)
 print('wrote %d scenes to %s: %d frames in all (%.1f s of 3D), %d model files' % (len(INDEX), OUT, sum(i['frames'] for i in INDEX), sum(i['seconds'] for i in INDEX), len(USED)))
