@@ -1,0 +1,657 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.50",
+   "label_probs": {
+    "code_render": 0.8,
+    "static_hold": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "A single flat logo graphic with a blue glow on pure black; no texture, noise or camera movement",
+    "It dissolves into the next card over about 0.2 s (frames 12–18): a composited overlay, not a filmed shot"
+   ],
+   "description": "Half-second brand flash: the glowing blue-white CHOOSE YOUR DESTINY dripping wordmark with a sword and a flower, centred on black, then a short dissolve into the title card.",
+   "narrative": {
+    "role": "context",
+    "point": "A half-second brand flash before the hook, short enough not to delay it"
+   },
+   "embedded_assets": [
+    {
+     "kind": "logo",
+     "is_real_material": true,
+     "what": "Choose Your Destiny glow wordmark (PNG)"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "0.50-8.93",
+   "label_probs": {
+    "code_render": 0.97,
+    "static_hold": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Pixel font, flat colour panels with hard 1-pixel borders, bar meters and a type-on dialog box: drawn UI, every frame identical apart from the typed text",
+    "The tool read it as a UI screenshot; it is a drawn game-style stat card, not a capture of a real app"
+   ],
+   "description": "Game-style character sheet on the repeating pixel-art pattern of small orange flames, yellow leaves, purple archer/centaur glyphs and the labels Sn50, G#, IX and 9 on a near-black navy ground, drifting slowly. a fixed pixel HUD bar at the top: THE ZODIAC / LV 9 · FIRE · MUTABLE on the left, SAGITTARIUS · 240°–270° on the right. Centre panel: SAGITTARIUS in blue, rows RULER Jupiter · Thu, PLANET TONE 183.58 Hz · F#, SIGN NOTE G#, FIRE / AIM / LUCK bar meters, ITEM oak · acorn, BODY hips · thighs. Below it a framed title EP 18 SOUND in large blue pixel type. A caption chip with an emoji pops in under the title, and an RPG dialog box at the bottom types the narration line letter by letter.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a one-line claim, then names the series and the episode topic"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "8.93-38.10",
+   "label_probs": {
+    "code_render": 0.97,
+    "static_hold": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "A purple line graph redraws continuously while everything else holds: parameter-driven animation",
+    "Text rows fade in one by one and the caption chip swaps every few words; the dialog box types its text"
+   ],
+   "description": "Main explainer card. a fixed pixel HUD bar at the top: THE ZODIAC / LV 9 · FIRE · MUTABLE on the left, SAGITTARIUS · 240°–270° on the right. Top: a framed oscilloscope panel with a smooth purple sine-like wave that keeps morphing. Under it, yellow pixel text 183.58 HZ · F#, then white ✦ SIGN NOTE · G#, then orange SOLFEGGIO · 396 HZ appearing in step with the narration. A caption chip (emoji + 2–4 words, white on dark with a purple border) sits below, and the bottom dialog box (tab EP 18 · CODES) types each page of the script with a small SOURCES line. Background: the repeating pixel-art pattern of small orange flames, yellow leaves, purple archer/centaur glyphs and the labels Sn50, G#, IX and 9 on a near-black navy ground, drifting slowly, dimmed.",
+   "narrative": {
+    "role": "info",
+    "point": "Gives the facts one at a time, each one added to the screen as it is spoken"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "38.10-38.60",
+   "label_probs": {
+    "code_render": 0.97,
+    "static_hold": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Hard cut to the bare pattern with an empty framed text box; this and shots 5 and 6 are one continuous card, split by the tool where the box grows"
+   ],
+   "description": "Start of the bump card: the repeating pixel-art pattern of small orange flames, yellow leaves, purple archer/centaur glyphs and the labels Sn50, G#, IX and 9 on a near-black navy ground, drifting slowly at full brightness, a fixed pixel HUD bar at the top: THE ZODIAC / LV 9 · FIRE · MUTABLE on the left, SAGITTARIUS · 240°–270° on the right, and one empty dark text box with a white-purple border across the middle.",
+   "narrative": {
+    "role": "payoff",
+    "point": "A callback line that tells the viewer to notice something that was there all along"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "38.60-41.60",
+   "label_probs": {
+    "code_render": 0.97,
+    "static_hold": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Same card as shot 4: large yellow pixel text types on letter by letter and the box grows from one line to two"
+   ],
+   "description": "Bump card, continued: LISTEN UNDER THE MUSIC. types on in large yellow pixel capitals inside the bordered box over the patterned background, then JUPITER begins on the second line.",
+   "narrative": {
+    "role": "payoff",
+    "point": "A callback line that tells the viewer to notice something that was there all along"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "41.60-42.10",
+   "label_probs": {
+    "code_render": 0.97,
+    "static_hold": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Same card as shots 4 and 5: the box grows to three lines as JUPITER IS HUMMING. finishes typing"
+   ],
+   "description": "Bump card, end: the box now holds three lines, LISTEN UNDER THE MUSIC. JUPITER IS HUMMING., fully typed, held for about half a second before the cut.",
+   "narrative": {
+    "role": "payoff",
+    "point": "A callback line that tells the viewer to notice something that was there all along"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "42.10-45.50",
+   "label_probs": {
+    "code_render": 0.97,
+    "static_hold": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat framed card with a drawn phone outline showing the same pattern as the background; nothing moves except the caption chip"
+   ],
+   "description": "Promo card. a fixed pixel HUD bar at the top: THE ZODIAC / LV 9 · FIRE · MUTABLE on the left, SAGITTARIUS · 240°–270° on the right. A dark framed panel: NEW · WALLPAPERS in small orange type, SAGITTARIUS in blue, a white rounded phone outline filled with the episode pattern, and PHONE + DESKTOP · CHOOSEYOURDESTINY.US along the bottom. A caption chip under the panel shows the spoken words. Background: the repeating pixel-art pattern of small orange flames, yellow leaves, purple archer/centaur glyphs and the labels Sn50, G#, IX and 9 on a near-black navy ground, drifting slowly.",
+   "narrative": {
+    "role": "cta",
+    "point": "One short offer of something free, shown as the product itself"
+   },
+   "embedded_assets": [
+    {
+     "kind": "product_photo",
+     "is_real_material": true,
+     "what": "phone wallpaper image (wall-phone.png) inside a drawn phone frame"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "45.50-58.30",
+   "label_probs": {
+    "code_render": 0.97,
+    "static_hold": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Static text card on the moving pattern; only the caption chip changes"
+   ],
+   "description": "End card. a fixed pixel HUD bar at the top: THE ZODIAC / LV 9 · FIRE · MUTABLE on the left, SAGITTARIUS · 240°–270° on the right. Centre panel: NOW · DECAN III · SATURN · DEC 12–21 in orange, SOURCES with COUSTO · THE COSMIC OCTAVE and CASE · B.O.T.A. COLOR-SOUND in white, CHOOSEYOURDESTINY.US in yellow, NEW EPISODE EVERY DAY and TOMORROW · LEGEND · BEETHOVEN. A caption chip below carries the closing lines. The last four seconds hold with music only. Background: the repeating pixel-art pattern of small orange flames, yellow leaves, purple archer/centaur glyphs and the labels Sn50, G#, IX and 9 on a near-black navy ground, drifting slowly.",
+   "narrative": {
+    "role": "cta",
+    "point": "Credits the sources, says where to find more and names tomorrow's topic"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "",
+   "gear_guess": ""
+  },
+  "lighting": {
+   "lighting_overall": ""
+  },
+  "grade": {
+   "grade_overall": ""
+  },
+  "editing": {
+   "editing": ""
+  },
+  "format": {
+   "format": ""
+  }
+ },
+ "story": {
+  "summary": "A 58-second pixel-art explainer on the musical note assigned to Jupiter and Sagittarius, built entirely from code: one fact per beat, each added to the screen as it is spoken.",
+  "hook": "0.5–3.9 s: after a half-second logo flash the first spoken line is a flat claim, \"Every planet has a note\", over a game-style character sheet for the sign.",
+  "highlights": [
+   "Game character sheet at 0.5 s: stats, bars and an item slot make an astrology topic read like a familiar RPG screen, so the viewer knows how to read it at once.",
+   "Facts stack on screen from 9 s to 38 s: the tone, the sign note and the solfeggio number each appear as a new row when spoken, so the picture changes every few seconds without a cut.",
+   "Callback at 38 s: \"Listen under the music. Jupiter is humming.\" points at the 183.58 Hz tone that has been in the soundtrack the whole time, a reason to replay with sound on.",
+   "One free offer at 42 s (wallpapers) shown as the product itself, then sources and tomorrow's topic at 45.5 s."
+  ]
+ },
+ "cast": {
+  "characters": [],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "a pixel-art game UI, no physical location",
+    "when": "",
+    "shots": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "look": "near-black navy ground with a drifting icon pattern, purple-bordered dark panels, Press Start 2P style pixel type in blue, yellow, orange and white"
+   }
+  ],
+  "props": [
+   {
+    "name": "Choose Your Destiny glow wordmark",
+    "note": "opening half-second flash",
+    "shots": [
+     1
+    ]
+   },
+   {
+    "name": "Sagittarius phone wallpaper",
+    "note": "shown inside a drawn phone outline on the promo card",
+    "shots": [
+     7
+    ]
+   }
+  ],
+  "style": "2D flat pixel art drawn in code (HTML canvas), no outlines beyond 1-pixel panel borders; no material texture, only flat colour blocks and a limited palette (navy, purple, blue, yellow, orange, white); no lighting or shadows apart from a blue glow on the logo; no depth of field, bloom or camera movement"
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}
