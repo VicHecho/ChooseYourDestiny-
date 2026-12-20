@@ -84,7 +84,7 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
 - The trailer is assembled by `make_storyboard_20261220.py --renders renders --final`; cuts without a render keep their stand-in, so it can be rebuilt as renders arrive.
 - Any chat with access to the Mac's `~/cyd` folder can read the test stills and carry this on.
 
-## Trailer: first Mac test done, second run not started (5:00 AM ET)
+## Trailer: first Mac test done (4:07 AM ET); notes as of 5:00 AM ET
 
 - **First test (4:07 AM ET, vork 0.9.0):** 19 of the 36 cuts rendered and are framed as planned (the set, lantern, signpost, the Seeker walking and running, the Man walking, the Narrator). Sheet: `strange-world/trailer-20261220/mac-test-1-stills-20261220.jpg`. The scene format guesses were right: assets with `rotation.euler` in radians, translation tracks, looping clips.
 - **The 17 cuts with a standing figure failed** to load ("glTF scene 0 root node 28 has a parent"). Fixed in `bake_stand_20261220.py` and the four `SW-*-stand-20261220.glb` files re-made. **Not yet re-tested in vork.**
@@ -94,5 +94,14 @@ Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two m
   `cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh auto`
   `auto` = the test, then (only if all 36 stills come out) the full render at the best path-traced setting that fits in about 9 hours. `test` alone stops after the stills.
 - When renders exist in `~/cyd/strange-world/trailer-20261220/renders/`, stage them and build the trailer with `make_storyboard_20261220.py --renders DIR --final`.
+
+## Trailer: second Mac run, people came out black, fixed (5:35 AM ET)
+
+- **Second run (Vic ran `auto` at 5:07 AM ET):** all 36 stills rendered, no errors. Sheet: `strange-world/trailer-20261220/mac-test-2-stills-20261220.jpg`. Speed of one 1280x720 frame: path 32 samples 19.2 s, path 16 samples 10.8 s, 960x540 16 samples 6.7 s. The long render started at 1280x720, 16 samples.
+- **But every person came out as a black cut-out:** the character files leave glTF `metallicFactor` at its default of 1.0, so vork's path tracer shades skin and cloth as bare metal. (Our own storyboard renderer ignored that setting, so it never showed.) Also the close-ups were tighter than the storyboard, and the Man and the Seeker had no light on their faces.
+- **Fixed (commit b49ed29), not yet re-tested in vork:** matte copies of the models next to the scenes (metallic 0, roughness 0.85; the originals in `strange-world/characters/` are unchanged), head-and-shoulders close-ups, small face lights, and an automatic face-light check (`lightcheck_20261220.py`) inside `auto`. The render script now keeps any finished video whose scene and models are unchanged and redoes only the rest.
+- **Rule for anyone using these characters in another renderer (vork, Blender, a game engine):** set metallic to 0 first, or they render dark and metallic.
+- **Waiting on Vic:** Control-C the old render, then run the same command again:
+  `cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh auto`
 
 **What this chat changed:** added `strange-world/music/`, `tools/strange-world-music/` (with the CC0 drum sample pack, 16 MB), `music-pool/` and this file, and added the "Background music pool" section at the end of `CLAUDE.md`. Nothing else.

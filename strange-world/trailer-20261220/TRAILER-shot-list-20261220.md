@@ -19,7 +19,7 @@ Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about
 - **Built from what exists:** the Crossroads set and the four rigged characters (walk and run clips), plus their case-file cards.
 - **Machine-readable copy** (every in and out time, and every drum hit to cut on): `trailer-timeline-20261220.json` in this folder.
 
-## Rendering the real shots (set up about 3:39 AM ET, not run yet)
+## Rendering the real shots (set up about 3:39 AM ET; first long render stopped for a fix at 5:35 AM)
 
 Vic approved the storyboard as it is (Dec 20, 3:29 AM ET: "Good. Good. On screen. Go."): no shot changes, "Coming soon" stays, the Narrator is on screen.
 
@@ -29,18 +29,28 @@ The real 3D shots are rendered with vork on the Mac mini. Claude cannot start th
 cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_trailer_mac_20261220.sh auto
 ```
 
-**Where it stands (Dec 20, 5:00 AM ET):** the first test ran at 4:07 AM. 19 of 36 cuts rendered and look right (`mac-test-1-stills-20261220.jpg`); the 17 with a standing figure failed on a fault in the standing-pose model files, since fixed but not re-tested. The second run has not started. `auto` runs the test and then, only if all 36 stills come out, the full render at a setting that fits in about 9 hours; use `test` instead to stop after the stills.
+**Where it stands (Dec 20, 5:35 AM ET):**
+- First test (4:07 AM): 19 of 36 cuts rendered; the 17 with a standing figure failed on a fault in the standing-pose files (fixed).
+- Second run (5:07 AM, `auto`): all 36 stills rendered with no errors (`mac-test-2-stills-20261220.jpg`), and the long render started at 1280x720, 16 samples (about 11 s a frame).
+- **Problem found in those stills: every person came out as a black cut-out.** The character files leave `metallicFactor` at the glTF default of 1.0, so the path tracer treats skin and cloth as bare metal. The close-ups were also tighter than the storyboard, and the Man and the Seeker had no light on their faces (the moon is behind them). Places without people look right.
+- **Fixed (commit b49ed29):** the scene generator writes matte copies of the models (metallic 0, roughness 0.85); the four close-ups are head and shoulders as in the storyboard (the Man from low on his left, with the moon half hidden behind his hat); small face lights for the Man and the Seeker; more light on the Informant's and the Narrator's empty sets.
+- **New: the face lights set themselves.** `auto` now renders the test stills, measures one face per light with `lightcheck_20261220.py` (plain Python, nothing to install) and adjusts the light (up to 3 rounds, never more than 4x or less than 1/4 of the plan), then renders every still again that changed, then the videos. Targets, in levels of 255: Informant 85, Seeker 62, Narrator 62, the Man 30 (only just visible under the brim).
+- **The render keeps finished work:** `scenes/keys.txt` has a key per cut (scene file plus the model files it uses). A video is redone only when its key changes. Videos from the first long render are kept for the shots without people whose scene is unchanged (`legacy-scene-shas-5a0b878-20261220.json`).
+- **Waiting on Vic:** stop the old render (Control-C) and run the same command again (`auto`). Not yet re-tested in vork.
 
-- **`test`** (about 10 minutes): one small still for each of the 36 3D cuts, plus a speed test that says how long the full render will take. Results land in `~/cyd/strange-world/trailer-20261220/renders/test/`. Claude has read access to `~/cyd` and looks at them there.
-- **`film`** (hours; leave it running): every cut as video, 1280x720 and 32 samples unless changed. Safe to stop and start again.
+- **`auto`** (overnight): test stills and light check (about 5 minutes), then every cut as video, 1280x720 and 16 samples unless changed (up to about 7 hours). Safe to stop and start again.
+- **`test`**: only the stills and the light check. Results land in `~/cyd/strange-world/trailer-20261220/renders/test/`. Claude has read access to `~/cyd` and looks at them there.
+- **`film`**: only the videos. **`speed`**: times one frame at five settings.
 - **Then** Claude (or any chat) builds the trailer from the renders: `python3 make_storyboard_20261220.py REPO SCORE.wav OUT.mp4 --renders renders --final`. Any cut without a render keeps its stand-in.
 
-**The scene files are untested.** They were written without vork, from the two scene files that are known to work (the Crossroads pilot and the walk test). Expect the test stills to show things to fix: a figure facing the wrong way, a camera too close, lights too dim. That is what the test pass is for.
+Measured on the Mac mini (one 1280x720 frame of cut 11): path 32 samples 19.2 s, path 16 samples 10.8 s, path 960x540 16 samples 6.7 s, final 19.2 s, previs 1.6 s (grey clay, no fog: not usable for the film).
 
 | File in this folder | What it does |
 |---|---|
 | `gen_trailer_scenes_20261220.py` | Writes the 36 vork scene files into `scenes/` (the Crossroads pilot set, the real characters, a camera per cut) |
-| `render_trailer_mac_20261220.sh` | Runs vork on the Mac mini: `test` or `film` |
+| `render_trailer_mac_20261220.sh` | Runs vork on the Mac mini: `auto`, `test`, `film` or `speed` |
+| `lightcheck_20261220.py` | Measures the faces in the test stills and sets the four face lights (`renders/gains.json`) |
+| `legacy-scene-shas-5a0b878-20261220.json` | Which people-free scenes the first long render used, so those videos are kept |
 | `make_storyboard_20261220.py` | Builds the trailer video; uses real renders where they exist |
 | `bake_stand_20261220.py` | Made the standing-pose models (`strange-world/characters/SW-*/SW-*-stand-20261220.glb`): arms lowered, no skeleton needed |
 | `sw_char_20261220.py` | The quick character renderer used for the storyboard |
