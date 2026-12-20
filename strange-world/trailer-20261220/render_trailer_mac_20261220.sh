@@ -8,12 +8,16 @@
 #   bash render_trailer_mac_20261220.sh film    only the videos.
 #   bash render_trailer_mac_20261220.sh speed   one frame of shot 11 at five settings, to time them.
 #
+#   The Mac is kept awake while it runs. After a power cut or a restart, run the same command again: it picks up where it
+#   stopped (only the shot that was being rendered starts over).
 #   Safe to stop (Control-C) and run again: a finished shot is skipped unless its scene or a model file it uses changed
 #   (scenes/keys.txt, written by the scene generator). To force a shot again: delete renders/<id>.mp4.
 #   Other size or quality:  RES=1920x1080 SAMPLES=32 bash render_trailer_mac_20261220.sh film
 #
 # Everything is written to renders/ next to this script (test stills in renders/test/). Nothing is uploaded.
 set -u
+# Keep the Mac awake while this runs (caffeinate is part of macOS and lets go when the render ends; elsewhere this line does nothing).
+if [ -z "${SW_AWAKE:-}" ] && command -v caffeinate > /dev/null 2>&1; then export SW_AWAKE=1; exec caffeinate -i bash "$0" "$@"; fi
 cd "$(dirname "$0")"
 VORK=$(command -v vork || echo "$HOME/.local/bin/vork")
 [ -x "$VORK" ] || { echo "vork not found. Install: curl -fsSL https://vork.world/install | sh"; exit 1; }
