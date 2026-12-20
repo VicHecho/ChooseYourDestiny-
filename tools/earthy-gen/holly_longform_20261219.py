@@ -67,10 +67,10 @@ def cut_point(ep):
     norm = np.sqrt(np.convolve(seg ** 2, np.ones(len(ref)), 'valid')) * np.linalg.norm(ref) + 1e-9
     k = int(np.argmax(c / norm)); score = float((c / norm)[k])
     end = (st + k + len(ref)) / 8000.0
-    print('ep%d provisions line ends at %.2f s in the voice (match %.3f) -> cut %.2f s' % (ep, end, score, LEAD + end + 0.45))
+    print('ep%d provisions line ends at %.2f s in the voice (match %.3f) -> cut %.2f s' % (ep, end, score, LEAD + end + 0.7))
     if score < 0.9:
         sys.exit('ep%d: provisions line not found (match %.3f); check and pass CUTS' % (ep, score))
-    return LEAD + end + 0.45
+    return LEAD + end + 0.7
 
 
 def panel(ep, n):
