@@ -110,27 +110,28 @@ Sources: Câmara Municipal do Rio de Janeiro, postura of Oct 4, 1830 · Duvall, 
 
 ---
 
-## Ep 5 · Sat Dec 26 · The Planets
+## Ep 5 · Sat Dec 26 · The Planets (v2)
+v2 (Dec 20, 6:55 AM): checked against Vic's copy of Cunningham's Hemp entry and four things from it worked in (the folk names gallowgrass and neckweed, the hempseed love charm, China's hemp whips, hemp and mugwort before a magic mirror). About 15 words longer than v1 (ends near 2:48 at the draft's pace); still shorter than Ep 1 and Ep 3.
 
 **[COLD OPEN, 0:00]**
 In the old herbals, every plant answers to a planet. This one drew the slowest, coldest and most serious of them all: Saturn.
 
-**[SATURN'S ROPE, 0:15]**
-England's best-known herbal, in 1652, doesn't even bother describing hemp; every good housewife, it says, already knows it. Then one line: "It is a plant of Saturn, and good for something else, you see, than to make halters only." A halter is a rope, the hangman's included. Saturn rules rope and binding, limits and endings, and England grew its hemp for rope and the rigging of its ships.
+**[SATURN'S ROPE, 0:12]**
+England's best-known herbal, in 1652, doesn't even bother describing hemp; every good housewife, it says, already knows it. Then one line: "It is a plant of Saturn, and good for something else, you see, than to make halters only." A halter is a rope, the hangman's included. The old folk names say the same: gallowgrass, neckweed. Saturn rules binding, limits and endings.
 
-**[SATURN'S BODY, 0:50]**
-In medical astrology, each planet keeps its own part of the body, and the same herbal spells out the rule: Saturn's herbs answer for the spleen. Saturn also holds the bones and the joints. So it fits that the herbal lists hemp root, historically, for gout, for "the hard humours of knots in the joints," for the shrinking of the sinews and the pains of the hips. Saturn's plant, for Saturn's territory. That's how the old system reasoned.
+**[SATURN'S BODY, 0:46]**
+In medical astrology, each planet keeps its own part of the body. Saturn holds the bones, the joints and the spleen. So it fits that the same herbal lists hemp root, historically, for gout, for "the hard humours of knots in the joints," and for the pains of the hips. Saturn's plant, for Saturn's territory.
 
-**[THE MODERN HERBAL, 1:25]**
-Today's magical herbals keep Saturn, give hemp the element of water, and list its powers as healing, love, visions and meditation. Visions is the word Randolph would have underlined.
+**[FOUR POWERS, 1:16]**
+Today's magical herbals keep Saturn, call hemp feminine and watery, and give it four powers: healing, love, visions and meditation. Love: an old English charm had you walk around a church at midnight, sowing hemp seed and chanting "hempseed I sow," to see the one you would marry. Healing: in old China, hemp whips made to look like snakes were beaten against sickbeds to drive out the demons of illness. Visions: hemp burned with mugwort before a magic mirror. Remember that mirror. It comes back with Randolph.
 
-**[TWO SKIES, 1:45]**
-In India, the same plant answers to Shiva: the great ascetic of the mountains, and the god who drank the poison churned up from the cosmic ocean and held it in his throat so it couldn't destroy the world. Saturn's discipline in the West. Shiva's fire in the East. Two very different skies over one plant.
+**[TWO SKIES, 2:02]**
+In India, the same plant answers to Shiva, the ascetic god who drank the poison churned up from the cosmic ocean and held it in his throat to save the world. Saturn's discipline in the West, Shiva's fire in the East: two skies over one plant.
 
-**[SATURN'S DAY, 2:15]**
-Saturn is the hermit's planet: solitude, study, knowledge earned the hard way, a road you walk alone. Randolph walked most of his that way.
+**[SATURN'S DAY, 2:27]**
+Saturn is the hermit's planet: solitude, study, knowledge earned the hard way. Randolph walked most of his road that way.
 
-**[CLOSE, 2:30]**
+**[CLOSE, 2:38]**
 Tomorrow: Paris, a club of hashish eaters, and how Randolph found his road. Hashish. One of the Earth's provisions.
 
 Sources: Culpeper, The English Physitian (1652) / The Complete Herbal (1653; 1814 ed.) · Cunningham, Encyclopedia of Magical Herbs (1985) · the Bhagavata Purana (the churning of the ocean)
@@ -189,10 +190,10 @@ Sources: Toledo Daily Blade, "By His Own Hand" (July 29, 1875) · Hanegraaff, IJ
 - Culpeper's hemp lines ("plant of Saturn… halters only"; the root "eases the pains of the gout, the hard humours of knots in the joints, the pains and shrinking of the sinews, and the pains of the hips") and his rule "Saturn the Spleen": verified against the herbal's text.
 - Herodotus 4.75 in Godley (1920, public domain): "The Scythians howl in their joy at the vapor-bath."
 - Rio, Oct 4, 1830: seller fined 20$000; "escravos e mais pessoas" who used it, three days in jail.
+- Ep 5: Cunningham's Hemp entry checked against Vic's copy (Dec 20): Feminine, Saturn, Water; Healing, Love, Visions, Meditation; folk names include Gallowgrass and Neckweede; the hempseed love charm (church, midnight, Midsummer), hemp scourges shaped like snakes in China, hemp and mugwort burned before a magic mirror.
 - Dec 20, 6:45 AM (Hack The Matrix thread 2): Ep 4 said Randolph "was five" on Oct 4, 1830, but he was born Oct 8, 1825, so the line now says he turned five four days later. Ep 7: "the trance mediums he'd come up with" read as if he invented them; now "come up among".
 
 ## [CHECK] before recording
-- Ep 5: Cunningham's Hemp entry (water; healing, love, visions, meditation) against Vic's copy.
 - Ep 6: Cahagnet "testing hashish" (Hanegraaff 2016); Moreau's travels in Egypt and the Near East (1837–40).
 - Ep 7: Kate kept his books in print; HBofL teaching his methods with little credit (Godwin, Chanel & Deveney 1995); the later deathbed-confession story (Clymer); the date and wording of the Blade headline.
 - Ep 3: Pazyryk finds (Rudenko): tent frames, cauldrons with stones, charred hemp seed.
