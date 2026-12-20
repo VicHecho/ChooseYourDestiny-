@@ -1,6 +1,6 @@
 # Choosebot: MALLWORLD: Amenti · 8-hour sleep subliminal · release Wed Dec 23, 2026, 8:28 PM ET
 
-STATUS: WAITING FOR VIC'S OK on the title card, title and description (drafted Dec 20). Do not upload before Vic says go.
+STATUS: APPROVED by Vic, 7:42 AM Dec 20, 2026 ("Go for all approved"): title card, title and description. Build and upload now, scheduled PUBLIC for Wed Dec 23, 2026, 8:28 PM ET.
 
 Loop (330 s, 1920x1080, 30 fps, −22 LUFS, voice 37 dB under the bed, seamless bed with no fade; every bump carries the neon angel on top, the Choose Your Destiny glow logo at the bottom, and Vic's outline sword left and lily right of the words, layout approved by Vic 7:34 AM Dec 20), on branch `renders`
 at commit 7fec12c415aae9a5d18e107ae7e51d8040c6d100:
