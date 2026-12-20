@@ -17,7 +17,7 @@ GitHub: https://github.com/VicHecho/ChooseYourDestiny-/blob/main/handoffs/UPDATE
 - 35.3 s: everything stops on one sustained chord, left unresolved
 - 50.0 s: silence
 
-## Cue 02, added the same night (2:00 AM ET)
+## Cue 02, added the same night (about 1:45 AM ET)
 
 Vic sent a second, longer prompt asking for percussion up front. Cue 02 is two minutes, same key and tempo, with gated snare, kick and low toms, a ticking hat, timpani and a melody line.
 
