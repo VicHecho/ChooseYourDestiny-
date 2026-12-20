@@ -86,7 +86,7 @@ Sources: Herodotus, Histories 4.73–75 (tr. Godley, 1920) · Rudenko, Frozen To
 ## Ep 4 · Fri Dec 25 · Angola to Rio
 
 **[COLD OPEN, 0:00]**
-October 4, 1830. Rio de Janeiro's city council passes a law about a pipe: the pito do pango, the cannabis pipe. Selling it costs a fine of twenty mil-réis. Using it costs enslaved people, and anyone else caught with it, three days in jail. That year, in New York, Paschal Beverly Randolph was five years old.
+October 4, 1830. Rio de Janeiro's city council passes a law about a pipe: the pito do pango, the cannabis pipe. Selling it costs a fine of twenty mil-réis. Using it costs enslaved people, and anyone else caught with it, three days in jail. Four days later, in New York, Paschal Beverly Randolph turned five.
 
 **[ANGOLA, 0:25]**
 By the 1600s the plant grew in Angola, where people called it diamba, liamba, riamba.
@@ -170,7 +170,7 @@ July 29, 1875. Toledo, Ohio. Paschal Beverly Randolph is dead at forty-nine, fro
 Twenty years earlier, in Paris, he'd found what he called the royal road. In 1860 he told the Spiritualist paper Banner of Light that hashish was "the royal road to a kind of 'mediumship.'" Some Spiritualists answered with warnings about drugs. He kept going.
 
 **[THE BUSINESS, 0:40]**
-He made a living from it: hashish tonics, books with formulas attached, and dark magic mirrors for seeing at a distance. He founded what's called America's first Rosicrucian order. Then he turned on the trance mediums he'd come up with. Don't wait for the spirits, he taught. Train your own will. Train your own sight.
+He made a living from it: hashish tonics, books with formulas attached, and dark magic mirrors for seeing at a distance. He founded what's called America's first Rosicrucian order. Then he turned on the trance mediums he'd come up among. Don't wait for the spirits, he taught. Train your own will. Train your own sight.
 
 **[TWO STORIES, 1:10]**
 So how did he die? The record is the paper: by his own hand. Years later, the men who carried on his order told another story: that a former friend, dying, confessed to killing him out of jealousy. One is a newspaper. The other is a legend. Now you've heard both.
@@ -189,6 +189,7 @@ Sources: Toledo Daily Blade, "By His Own Hand" (July 29, 1875) · Hanegraaff, IJ
 - Culpeper's hemp lines ("plant of Saturn… halters only"; the root "eases the pains of the gout, the hard humours of knots in the joints, the pains and shrinking of the sinews, and the pains of the hips") and his rule "Saturn the Spleen": verified against the herbal's text.
 - Herodotus 4.75 in Godley (1920, public domain): "The Scythians howl in their joy at the vapor-bath."
 - Rio, Oct 4, 1830: seller fined 20$000; "escravos e mais pessoas" who used it, three days in jail.
+- Dec 20, 6:45 AM (Hack The Matrix thread 2): Ep 4 said Randolph "was five" on Oct 4, 1830, but he was born Oct 8, 1825, so the line now says he turned five four days later. Ep 7: "the trance mediums he'd come up with" read as if he invented them; now "come up among".
 
 ## [CHECK] before recording
 - Ep 5: Cunningham's Hemp entry (water; healing, love, visions, meditation) against Vic's copy.
