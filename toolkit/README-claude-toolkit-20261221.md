@@ -1,0 +1,147 @@
+# Claude toolkit · Choose Your Destiny
+
+Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
+extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
+
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 21, 2026 (Claude, main chat)
+- **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
+- **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
+- **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
+  tokens, wallet details or personal information in this file.
+
+Status words: **In use** · **Trying** (tested, not routine yet) · **Evaluated** (looked at, not installed) ·
+**On hold** · **Not connected** · **Expired**.
+
+---
+
+## 1. Where Claude works for us
+
+| Place | What happens there |
+|---|---|
+| Claude chats (claude.ai, in the browser) | Main workspace: scripts, renders, posting, Shopify, scheduled tasks. Each chat has a cloud workspace with Python, Node and ffmpeg (no graphics card). |
+| Mac mini (2020, M1) | Claude desktop app, Claude in Chrome (Vic's Chrome), the device bridge and computer use. Roblox Studio, vork 3D renders, project folders in Downloads. |
+| Nobara Linux PC | Terminal work, e.g. Cloudflare deploys with wrangler. |
+| Hostinger VPS | Choosebot (Vic's Hermes agent): renders, voices, posts Facebook and Discord, runs fal jobs and the trading bots. |
+| Claude Duet (early beta, Nov 2026) | Reminders, e.g. the weekly trading-bot check-ins. |
+
+## 2. Claude connectors (apps connected to Claude)
+
+| Connector | What we use it for | Status |
+|---|---|---|
+| Shopify (chooseyourdestiny.us) | Store, pages, News blog articles, Files for media and covers, products, theme edits. Its `cyd_bot` metafields are the mailbox between Choosebot and Claude. | In use |
+| Metricool | Scheduling and analytics for Instagram, Facebook, Threads, TikTok, YouTube and Pinterest. | In use |
+| Hostinger | The VPS that runs Choosebot. | In use |
+| Claude in Chrome | Vic's Chrome on the Mac mini, for sites without a connector: Roblox Creator Hub, Agensi, Cloudflare and other dashboards. | In use |
+| Built-in browser, device bridge, computer use | The Mac mini's apps and folders (Roblox Studio, project folders). | In use |
+| Claude Code Remote | Scheduled tasks, and GitHub repo access for chats. | In use |
+| Artifacts | Shareable pages, e.g. the Destiny Grid overview. | In use |
+| Claude Docs | Review documents, e.g. the hashish scripts. | In use |
+| Memory | Claude's memory of Vic's preferences and projects. | In use |
+| Gojiberry | Finding B2B leads for webmaster services, walking-billboard ads and Agensi skills (nothing sent without Vic's OK). | In use (Dec 2026) |
+| Canva | Connected, but images come from fal.ai instead. | Connected, not used |
+
+## 3. Claude skills
+
+**Our own skills** (saved in Vic's Claude account)
+
+| Skill | What it does |
+|---|---|
+| `cyd-sleep-subliminal` | 8-hour sleep subliminals: bumps, solfeggio bed, voice just below hearing, title card. |
+| `htm-daily-publish` | Publishes a Hack The Matrix day: Shopify Files, glitch covers, Facebook Reels, Daily Transmission article. |
+| `client-launch-kit` | New webmaster client: audit, price sheet, design system, promos, offline preview, go-live. |
+| `roblox-update-release` | Release checklist for every Roblox game update. |
+| `printful-embroidery-separator` | Printful-ready embroidery thread files (also free on Agensi). |
+
+**Skill bundles and plugins we use**
+
+- **Shopify skills** (come with the Shopify connector): Admin GraphQL, theme editing, admin pages.
+- **Hostinger plugin skills**: VPS audit, deploy, security and troubleshooting.
+- **Claude's built-in skills** used in our work: video-making, docs, xlsx, pptx, pdf, frontend-design,
+  computer-use, chrome-browser, built-in-browser, deep-research, skill-creator.
+
+**Skills we sell** (products, not tools): 25 skills on Agensi (creator "ChooseYourDestiny"), listings in
+`tools/agensi-skills-20261210/`. A BuySkills account exists too (Stripe payouts).
+
+## 4. GitHub projects we use
+
+| Project | What it does for us | Where | Status |
+|---|---|---|---|
+| [VicHecho/ChooseYourDestiny-](https://github.com/VicHecho/ChooseYourDestiny-) | Our main repo (public). Branches: `main` (scripts, posts, handoffs), `htm-daily` (Hack The Matrix day drops), `renders` (big media). | GitHub | In use |
+| Client-site repos (private, under vichecho) | One repo per client site, deployed free by Cloudflare Workers. | GitHub + Cloudflare | In use |
+| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | Analyses a finished video (cuts, voice timing). Found The Zodiac's late scene cards on Dec 19. Free offline mode. | Claude chat · `tools/rea-video/` | Trying |
+| [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Kokoro text-to-speech, run locally (Apache-2.0): the Brain Slug News host voice. | `tools/bsn/` | In use (show on hold) |
+| [voyager-so/vork](https://github.com/voyager-so/vork) | Headless 3D renderer: Strange World scenes and trailer. | Mac mini · `tools/vork/` | In use |
+| [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE), [sfzinstruments/virtuosity_drums](https://github.com/sfzinstruments/virtuosity_drums) | Free (CC0) orchestra and drum recordings for our own scores, e.g. A Strange World cue 04. | `tools/strange-world-music/` | In use |
+| [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | Claude Code plugin with 11 day-trading skills (MIT), copied into our repo. Paper trading and research only. | VPS · `trading/day-trader-skill/` | In use (paper only) |
+| [alpacahq/alpaca-mcp-server](https://github.com/alpacahq/alpaca-mcp-server) | Brokerage connector named by the day-trader broker skill. We don't connect a brokerage. | — | Not connected |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | HTML-to-MP4 video framework, named for the Strange World pipeline. Our own renderers do this job today. | — | Considered |
+| MPFB (MakeHuman for Blender) | Open-source character creator, chosen in Nov 2026 for rebuilding Matrix Guy. | Mac mini (Blender) | Chosen, not routine |
+
+**Open-source libraries our scripts use:** Pillow, NumPy, SciPy, OpenCV, Playwright (filming HTML scenes),
+PyEphem (THE SKY), psd-tools (Vic's PSD files), soundfile, fontTools, cairocffi, trimesh, pygltflib,
+fal_client (fal jobs), yfinance (trading research), kokoro-onnx; React, three.js and Babel (Hack The Matrix
+renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools: ffmpeg, git, Blender.
+
+## 5. Outside services in our pipeline
+
+| Service | What we use it for | Notes |
+|---|---|---|
+| fal.ai | Images (nano-banana-2, flux-pro/kontext), 3D models (trellis/multi), rigging (Meshy on fal), image-to-video (Kling, MiniMax). | Run by Choosebot on the VPS (Claude's workspace can't reach fal), or in Chrome on the Mac mini. Ask Vic before spending credits. |
+| Choosebot (Hermes agent) | Renders and voices videos, posts Facebook and Discord, uploads to Shopify Files, writes the Shopify mailbox, runs fal jobs and trading bots. | Gets work through `handoffs/CHOOSEBOT-*.md` files. |
+| Telegram | The paper-trading bot (@cyd_whale_paper_bot) on the VPS. | Paper only |
+| Cloudflare | Free hosting (Workers) and domains (Registrar) for client sites, deployed from GitHub. | See the client-launch-kit skill |
+| Agensi, BuySkills | Marketplaces where we sell our skills. | Vic signs in himself |
+| Printful | Merch production. | Via Shopify |
+| Roblox Creator Hub, Roblox Studio | Publishing and building our Roblox games. | Mac mini |
+| Base44 | The AURA DASH web version (contest entry, Dec 3). | |
+| Mixamo | Free character animations (`assets/3d-mixamo/`). | |
+| Sound sources | Tera Mangala 365 Solfeggio samples (purchased), vetted Bandcamp vendors, our show themes and the music pool (`music-pool/README-approved-music-20261220.md`). | Music rules in `CLAUDE.md` |
+
+## 6. Claude scheduled tasks (all times Eastern)
+
+| Task | When | What it does |
+|---|---|---|
+| Choose_bot social handoff | 7, 9, 11 AM; 1, 3, 5, 7, 9, 10, 11 PM (at :12) | Schedules Choosebot's Hack The Matrix handoffs from the Shopify mailbox in Metricool. Tracks handled handoffs by month (fixed Dec 20). |
+| Daily content guard | 9:47 AM, 4:47 PM | Checks today's Hack The Matrix, The Zodiac, Earthy Provisions and THE SKY; fills gaps; drafts THE SKY for approval. |
+| Earthy Provisions · Holly daily scheduling | Dec 15–21 | Schedules each Holly episode; ends Dec 21. |
+| Earthy Provisions · Hashish daily scheduling | Dec 22–28, 12:07 PM and 2:07 PM | Schedules each hashish episode. |
+| Pinterest weekly scheduling | Sundays 10:23 PM | Schedules the week's pins from Choosebot's images (Pinterest content on hold since Dec 7). |
+| Destiny Grid refresh | Daily 8:39 PM | Updates the Destiny Grid overview page. |
+| Daily wall check | Daily 7:43 PM | Moderates The Wall on the site and lists petitions. |
+| Whalebot weekly scorecard | Sundays about 7 PM | Turns Choosebot's weekly trading report into a scorecard. |
+| Trading bot weekly check reminder | Sundays 6:57 PM | Reminder to send /pnl and /astro to the paper bot. |
+| Whale wallet keep/drop reminder | 1st of the month, 8:37 AM | Monthly keep/drop reminder. |
+| Morning brief | Daily, morning | Vic's daily brief. |
+| Heartbeat | Several times a day | Check-ins between 9 AM and 10 PM. |
+| Aura Dash Thursday meme drop | Thursdays 3:37 PM | Drafts the week's AURA DASH meme pack. |
+| TikTok daily promo pick (Nov 8–12) | — | Expired; can be deleted. |
+
+## 7. Evaluated, not installed (Dec 21, 2026)
+
+| Project | What it is | Verdict for us |
+|---|---|---|
+| [dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) (MIT) | Posts to YouTube, TikTok, Instagram and Facebook Pages by driving Chrome with saved logins. | Free Metricool alternative in part, but against platform terms. Only test on a low-stakes account. No Threads or Pinterest; YouTube scheduling still in development. |
+| [sarpstar/cinecode](https://github.com/sarpstar/cinecode) (MIT) | Films made with code: shorts, long YouTube documentaries, ads, music videos. | **Top pick** for the long-form documentaries. 3D scenes need a graphics card (Mac mini). |
+| [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) (MIT) | Rules and building blocks for code-made motion graphics, with a pixel-art mode. | Usable in a Claude chat with no setup; fits The Zodiac's pixel look. |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache-2.0) | Site and product promos from real page captures (Remotion). | **Top pick** for the interactive-experience promos from Jan 2027. Page captures need the Mac mini. |
+| [mylxsw/cinematic-video-skill](https://github.com/mylxsw/cinematic-video-skill) (MIT) | Fact-checked history explainer films with a code-made score (Remotion). | Overlaps cinecode; skip. Related: [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill). |
+| [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) (MIT) | A 36-second film Claude made by driving Blender from Python. | Reference only: needs Windows, Blender and hours of graphics-card rendering. |
+| [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) (skill MIT; its builds free for own and client sites, no resale) | Websites that animate as you scroll. | Good for client sites and landing pages; has a zip for Claude.ai. |
+| [Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize) (MIT) | Interactive 3D cutaway and diagram lessons with narration. | Narrow; maybe a THE SKY "why planets look retrograde" explainer. |
+| [fahniazz/claude-shorts-skills](https://github.com/fahniazz/claude-shorts-skills) (MIT) | 3D cartoon story Shorts, word-synced captions, Minecraft videos. | Cartoon skill fits the animated series after Brain Slug News (tested on an M1 Mac). |
+| [danielwh2/ply2d](https://github.com/danielwh2/ply2d) (MIT) | Spinning fake-3D pixel objects with no graphics card; sprite-stacking skill. | **First to try:** The Zodiac, Earthy Provisions stones, light spinning items on the site. |
+| [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) (MIT) | Turns a website's own traffic into a typed API client. | Only for our own sites or with permission, never platforms' private APIs (account risk). Works with Hermes and local models. |
+
+## 8. Retired or replaced
+
+- Adobe Creative Cloud: cancelled (after the 8th subliminal).
+- galaxy.ai: earlier subliminal clips (Kling, MiniMax); new clips go through fal.ai.
+- Choosebot playlist music and stock music packs: not allowed under our music rules.
+- The old Hermes Telegram bot (Hermes_Nobara_Bot): deleted; replaced by @cyd_whale_paper_bot.
+
+## 9. Keeping this file current
+
+- When we adopt, try, evaluate, change or drop any GitHub project, plugin, skill, connector, scheduled task or
+  outside service, update this file in the same chat and change "Last updated".
+- Then replace the Shopify Files copy (same file name) so both copies match.
+- New candidates go in section 7 with a one-line verdict; move a row to section 4 or 5 once it's in use.
