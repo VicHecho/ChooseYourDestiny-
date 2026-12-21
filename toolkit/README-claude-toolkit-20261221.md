@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 21, 2026, 2 AM ET (Claude, main chat: added autoresearch, OpenEvolve, Reflexio)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 21, 2026, 2 AM ET (Claude, main chat: added autoresearch, OpenEvolve, Reflexio, Calibrain Harness)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -134,6 +134,7 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | An AI agent runs short AI-training experiments overnight on one NVIDIA GPU and keeps only the changes that improve one score. | Not for us as is (we don't train AI models or have that GPU). Borrow the pattern for trading backtests: one file to change, a fixed-length test, one score. |
 | [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) (Apache-2.0) | Evolves code with an AI against a score we define (an open AlphaEvolve). Runs on the Claude Code CLI or any AI API. | Later, for trading-strategy search once our backtest is trustworthy (a trading fork exists: tarsyang/quantevolve). Watch API costs and overfitting. |
 | [ReflexioAI/reflexio](https://github.com/ReflexioAI/reflexio) (Apache-2.0) | Turns an agent's conversations and corrections into lasting "playbooks"; benchmarked on a Hermes agent like Choosebot. Self-hosted is free apart from AI calls; a hosted version has a paid tier. | Only if Choosebot keeps repeating the same mistakes. Claude already keeps its lessons in CLAUDE.md, memory and skills. |
+| [zadescoxp/calibrain-harness](https://github.com/zadescoxp/calibrain-harness) (MIT) | Forward-tests fast prediction models on crypto perpetuals with demo money only, and scores every prediction (calibration, edge after costs, walk-forward checks). | Can't use as is: it only places orders on Bybit's demo and testnet, and Bybit doesn't serve US residents. It also needs a key for an outside prediction model (Kairos or Jev; prices not listed). Borrow its scoring ideas for our paper bot's weekly report. |
 
 ## 8. Retired or replaced
 
