@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 21, 2026 (Claude, main chat)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 21, 2026, 2 AM ET (Claude, main chat: added autoresearch, OpenEvolve, Reflexio)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -131,6 +131,9 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | [fahniazz/claude-shorts-skills](https://github.com/fahniazz/claude-shorts-skills) (MIT) | 3D cartoon story Shorts, word-synced captions, Minecraft videos. | Cartoon skill fits the animated series after Brain Slug News (tested on an M1 Mac). |
 | [danielwh2/ply2d](https://github.com/danielwh2/ply2d) (MIT) | Spinning fake-3D pixel objects with no graphics card; sprite-stacking skill. | **First to try:** The Zodiac, Earthy Provisions stones, light spinning items on the site. |
 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) (MIT) | Turns a website's own traffic into a typed API client. | Only for our own sites or with permission, never platforms' private APIs (account risk). Works with Hermes and local models. |
+| [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | An AI agent runs short AI-training experiments overnight on one NVIDIA GPU and keeps only the changes that improve one score. | Not for us as is (we don't train AI models or have that GPU). Borrow the pattern for trading backtests: one file to change, a fixed-length test, one score. |
+| [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) (Apache-2.0) | Evolves code with an AI against a score we define (an open AlphaEvolve). Runs on the Claude Code CLI or any AI API. | Later, for trading-strategy search once our backtest is trustworthy (a trading fork exists: tarsyang/quantevolve). Watch API costs and overfitting. |
+| [ReflexioAI/reflexio](https://github.com/ReflexioAI/reflexio) (Apache-2.0) | Turns an agent's conversations and corrections into lasting "playbooks"; benchmarked on a Hermes agent like Choosebot. Self-hosted is free apart from AI calls; a hosted version has a paid tier. | Only if Choosebot keeps repeating the same mistakes. Claude already keeps its lessons in CLAUDE.md, memory and skills. |
 
 ## 8. Retired or replaced
 
