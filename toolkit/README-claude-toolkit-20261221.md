@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 21, 2026, 2 AM ET (Claude, main chat: added autoresearch, OpenEvolve, Reflexio, Calibrain Harness)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 21, 2026, 3 AM ET (Claude, main chat: added autoresearch, OpenEvolve, Reflexio, Calibrain Harness, Estella)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -135,6 +135,7 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) (Apache-2.0) | Evolves code with an AI against a score we define (an open AlphaEvolve). Runs on the Claude Code CLI or any AI API. | Later, for trading-strategy search once our backtest is trustworthy (a trading fork exists: tarsyang/quantevolve). Watch API costs and overfitting. |
 | [ReflexioAI/reflexio](https://github.com/ReflexioAI/reflexio) (Apache-2.0) | Turns an agent's conversations and corrections into lasting "playbooks"; benchmarked on a Hermes agent like Choosebot. Self-hosted is free apart from AI calls; a hosted version has a paid tier. | Only if Choosebot keeps repeating the same mistakes. Claude already keeps its lessons in CLAUDE.md, memory and skills. |
 | [zadescoxp/calibrain-harness](https://github.com/zadescoxp/calibrain-harness) (MIT) | Forward-tests fast prediction models on crypto perpetuals with demo money only, and scores every prediction (calibration, edge after costs, walk-forward checks). | Can't use as is: it only places orders on Bybit's demo and testnet, and Bybit doesn't serve US residents. It also needs a key for an outside prediction model (Kairos or Jev; prices not listed). Borrow its scoring ideas for our paper bot's weekly report. |
+| [esengine/estella](https://github.com/esengine/estella) (Apache-2.0; the editor is a free download, not open source) | A 2D and 3D game engine whose editor Claude can drive directly (181 tools: scenes, scripts, sprites, sound, 3D models, scripted playtests). One project ships to the web, desktop apps (Windows, macOS, Linux), native iOS and Android, and single-file playable ads. Still pre-1.0 (v0.136). | Best fit so far for the app-store goal: the psychic games app, or AURA DASH beyond Roblox. The editor runs on the Mac mini and Claude connects through Claude Code. Doesn't replace Roblox Studio. |
 
 ## 8. Retired or replaced
 
