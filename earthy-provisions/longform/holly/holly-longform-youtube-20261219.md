@@ -6,6 +6,8 @@ Each episode is cut where its wallpaper scene starts (right after "Holly. One of
 wallpaper plug, "Next time" and end screen don't repeat. Ep 1's spoken berry warning gets its own card after File 1.
 Win95 chapter card between files, live chapter list on the right, intro and outro cards, loudness -14 LUFS.
 Test build with Eps 1–5 on Dec 19.
+Built Dec 21: earthy-provisions/longform/holly/ on branch renders (commit 6a6ca57), 12:58, 1920×1080, −14.3 LUFS.
+Chapters: the 6 s intro and 8.6 s outro are folded into chapters 1 and 7, because YouTube needs every chapter to be 10 s or longer.
 
 ## Schedule
 Mon Dec 21, 3:50 PM ET: the solstice moment, when the Sun enters Capricorn (Saturn's sign) and, in the modern
@@ -21,7 +23,13 @@ One plant, seven files. The full holly series from Earthy Provisions: American h
 History and lore only, every use credited to the people and the records that kept it. Holly berries are poisonous to people, dogs, cats and horses.
 
 Chapters:
-[filled from the build's chapters file]
+0:00 1 · Meet the Holly
+2:05 2 · The Black Drink
+3:55 3 · Cahokia
+5:40 4 · Southeast Medicine
+7:25 5 · The Planets
+9:18 6 · Carolina Tea
+10:52 7 · The Body
 
 New Earthy Provisions daily, plus The Zodiac, THE SKY and Hack The Matrix: https://chooseyourdestiny.us
 
