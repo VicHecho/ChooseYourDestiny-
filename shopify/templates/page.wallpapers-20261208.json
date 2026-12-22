@@ -1,0 +1,165 @@
+{
+ "sections": {
+  "main": {
+   "type": "cyd-wallpapers",
+   "blocks": {
+    "pack_1": {
+     "type": "pack",
+     "settings": {
+      "title": "Glow Logo",
+      "blurb": "The Choose Your Destiny wordmark in six neon glows, plus an animated pulse.",
+      "is_new": true,
+      "items": "Ice | cyd-wp-glow-ice-phone.jpg | cyd-wp-glow-ice-desktop.jpg\nViolet | cyd-wp-glow-violet-phone.jpg | cyd-wp-glow-violet-desktop.jpg\nGold | cyd-wp-glow-gold-phone.jpg | cyd-wp-glow-gold-desktop.jpg\nCode Green | cyd-wp-glow-code-phone.jpg | cyd-wp-glow-code-desktop.jpg\nRose | cyd-wp-glow-rose-phone.jpg | cyd-wp-glow-rose-desktop.jpg\nEmber | cyd-wp-glow-ember-phone.jpg | cyd-wp-glow-ember-desktop.jpg\nPulse (animated) | cyd-wp-glow-pulse-phone.gif | cyd-wp-glow-pulse-desktop.gif"
+     }
+    },
+    "pack_2": {
+     "type": "pack",
+     "settings": {
+      "title": "Earthy Provisions",
+      "blurb": "From the show: the Windows 95 desktop, Utah juniper specimens and the end screen. Art after C. S. Sargent, 1905.",
+      "is_new": true,
+      "items": "Windows 95 Desktop | cyd-wp-earthy-desktop95-phone.jpg | cyd-wp-earthy-desktop95-desktop.jpg\nSpecimen | cyd-wp-earthy-specimen-phone.jpg | cyd-wp-earthy-specimen-desktop.jpg\nNight Specimen | cyd-wp-earthy-night-phone.jpg | cyd-wp-earthy-night-desktop.jpg\nSeed Cones | cyd-wp-earthy-cones-phone.jpg | cyd-wp-earthy-cones-desktop.jpg\nSargent Plate | cyd-wp-earthy-plate-phone.jpg | cyd-wp-earthy-plate-desktop.jpg\nEnd Screen | cyd-wp-earthy-bsod-phone.jpg | cyd-wp-earthy-bsod-desktop.jpg\nDrawing In (animated) | utah-juniper-drawin-phone-v2-20261206.gif | utah-juniper-drawin-desktop-v2-20261206.gif"
+     }
+    },
+    "pack_3": {
+     "type": "pack",
+     "settings": {
+      "title": "The Zodiac · Sagittarius",
+      "blurb": "Pixel art for Sagittarius season, still and animated.",
+      "is_new": false,
+      "items": "Sagittarius Pixel | sagittarius-pixel-phone-20261201.png | sagittarius-pixel-desktop-20261201.png\nSagittarius Motion (animated) | sagittarius-motion-phone-20261204.gif | sagittarius-motion-desktop-20261204.gif"
+     }
+    },
+    "pack_4": {
+     "type": "pack",
+     "settings": {
+      "title": "Hack The Matrix · 31 Days",
+      "blurb": "A wallpaper for every day of the course, with that day’s codes.",
+      "is_new": false,
+      "items": "The Metaphysical Dayplanner | cyd-htm-title.png |\n31 Code Sequences | cyd-htm-31-codes.png |\nDay 1 | cyd-htm-day-01.jpg |\nDay 2 | cyd-htm-day-02.jpg |\nDay 3 | cyd-htm-day-03.jpg |\nDay 4 | cyd-htm-day-04.jpg |\nDay 5 | cyd-htm-day-05.jpg |\nDay 6 | cyd-htm-day-06.jpg |\nDay 7 | cyd-htm-day-07.jpg |\nDay 8 | cyd-htm-day-08.jpg |\nDay 9 | cyd-htm-day-09.jpg |\nDay 10 | cyd-htm-day-10.jpg |\nDay 11 | cyd-htm-day-11.jpg |\nDay 12 | cyd-htm-day-12.jpg |\nDay 13 | cyd-htm-day-13.jpg |\nDay 14 | cyd-htm-day-14.jpg |\nDay 15 | cyd-htm-day-15.jpg |\nDay 16 | cyd-htm-day-16.jpg |\nDay 17 | cyd-htm-day-17.jpg |\nDay 18 | cyd-htm-day-18.jpg |\nDay 19 | cyd-htm-day-19.jpg |\nDay 20 | cyd-htm-day-20.jpg |\nDay 21 | cyd-htm-day-21.jpg |\nDay 22 | cyd-htm-day-22.jpg |\nDay 23 | cyd-htm-day-23.jpg |\nDay 24 | cyd-htm-day-24.jpg |\nDay 25 | cyd-htm-day-25.jpg |\nDay 26 | cyd-htm-day-26.jpg |\nDay 27 | cyd-htm-day-27.jpg |\nDay 28 | cyd-htm-day-28.jpg |\nDay 29 | cyd-htm-day-29.jpg |\nDay 30 | cyd-htm-day-30.jpg |\nDay 31 | cyd-htm-day-31.jpg |"
+     }
+    },
+    "pack_5": {
+     "type": "pack",
+     "settings": {
+      "title": "Hack The Matrix · Code",
+      "blurb": "The original Hack The Matrix look: black, code green and mint.",
+      "is_new": false,
+      "items": "Code Rain | cyd-wp-htm-rain-phone.jpg | cyd-wp-htm-rain-desktop.jpg\nThe Vault | cyd-wp-htm-vault-phone.jpg | cyd-wp-htm-vault-desktop.jpg\nTerminal | cyd-wp-htm-terminal-phone.jpg | cyd-wp-htm-terminal-desktop.jpg\nBuild And Hold | cyd-wp-htm-loop-phone.jpg | cyd-wp-htm-loop-desktop.jpg\nGrid Floor | cyd-wp-htm-floor-phone.jpg | cyd-wp-htm-floor-desktop.jpg\nChoose Green | cyd-wp-htm-choose-phone.jpg | cyd-wp-htm-choose-desktop.jpg"
+     }
+    },
+    "pack_6": {
+     "type": "pack",
+     "settings": {
+      "title": "Choose Your Destiny · Gold",
+      "blurb": "The house colours: black, white and gold, with a touch of indigo.",
+      "is_new": false,
+      "items": "Gold Angel | cyd-wp-gold-angel-phone.jpg | cyd-wp-gold-angel-desktop.jpg\nSword And Lily | cyd-wp-gold-crossed-phone.jpg | cyd-wp-gold-crossed-desktop.jpg\nGold Plaque | cyd-wp-gold-pattern-phone.jpg | cyd-wp-gold-pattern-desktop.jpg\nIndigo Night | cyd-wp-gold-night-phone.jpg | cyd-wp-gold-night-desktop.jpg\nPaper | cyd-wp-gold-paper-phone.jpg | cyd-wp-gold-paper-desktop.jpg\nGold Seal | cyd-wp-gold-seal-phone.jpg | cyd-wp-gold-seal-desktop.jpg"
+     }
+    },
+    "pack_7": {
+     "type": "pack",
+     "settings": {
+      "title": "Wired",
+      "blurb": "The current site look: deep blue, glow and typewriter text.",
+      "is_new": false,
+      "items": "Wired Angel | cyd-wp-wired-angel-phone.jpg | cyd-wp-wired-angel-desktop.jpg\nTransmission | cyd-wp-wired-transmission-phone.jpg | cyd-wp-wired-transmission-desktop.jpg\nThe Oracle Orb | cyd-wp-wired-orb-phone.jpg | cyd-wp-wired-orb-desktop.jpg\nBuild And Hold | cyd-wp-wired-loop-phone.jpg | cyd-wp-wired-loop-desktop.jpg\nGoods And Services | cyd-wp-wired-goods-services-phone.jpg | cyd-wp-wired-goods-services-desktop.jpg\nStatic | cyd-wp-wired-static-phone.jpg | cyd-wp-wired-static-desktop.jpg"
+     }
+    },
+    "pack_8": {
+     "type": "pack",
+     "settings": {
+      "title": "Swords x Flowers",
+      "blurb": "Built from the original Swords x Flowers artwork and the angel.",
+      "is_new": false,
+      "items": "Swords x Flowers | cyd-wp-sxf-art-phone.jpg | cyd-wp-sxf-art-desktop.jpg\nPrint Black | cyd-wp-sxf-print-black-phone.jpg | cyd-wp-sxf-print-black-desktop.jpg\nPrint White | cyd-wp-sxf-print-white-phone.jpg | cyd-wp-sxf-print-white-desktop.jpg\nThe Angel | cyd-wp-sxf-angel-phone.jpg | cyd-wp-sxf-angel-desktop.jpg\nMotif | cyd-wp-sxf-motif-phone.jpg | cyd-wp-sxf-motif-desktop.jpg\nSplit | cyd-wp-sxf-split-phone.jpg | cyd-wp-sxf-split-desktop.jpg"
+     }
+    },
+    "pack_9": {
+     "type": "pack",
+     "settings": {
+      "title": "Purple · The Original Drip",
+      "blurb": "The original purple drip lettering with the colour angel, lime and gold.",
+      "is_new": false,
+      "items": "Purple Angel | cyd-wp-purple-angel-phone.jpg | cyd-wp-purple-angel-desktop.jpg\nDrip | cyd-wp-purple-drip-phone.jpg | cyd-wp-purple-drip-desktop.jpg\nSwords And Lilies | cyd-wp-purple-swords-phone.jpg | cyd-wp-purple-swords-desktop.jpg\nPurple Print | cyd-wp-purple-pattern-phone.jpg | cyd-wp-purple-pattern-desktop.jpg\nLime Split | cyd-wp-purple-split-phone.jpg | cyd-wp-purple-split-desktop.jpg\nHalo | cyd-wp-purple-halo-phone.jpg | cyd-wp-purple-halo-desktop.jpg"
+     }
+    },
+    "pack_10": {
+     "type": "pack",
+     "settings": {
+      "title": "The Purple-Haired Angel",
+      "blurb": "Our original angel with the sword and lily.",
+      "is_new": false,
+      "items": "The Angel | cyd-wp-angel-full-phone.jpg | cyd-wp-angel-full-desktop.jpg\nHalo | cyd-wp-angel-halo-phone.jpg | cyd-wp-angel-halo-desktop.jpg\nLime | cyd-wp-angel-lime-phone.jpg | cyd-wp-angel-lime-desktop.jpg\nPortrait | cyd-wp-angel-portrait-phone.jpg | cyd-wp-angel-portrait-desktop.jpg\nSwords And Lilies | cyd-wp-angel-print-phone.jpg | cyd-wp-angel-print-desktop.jpg\nSplit | cyd-wp-angel-split-phone.jpg | cyd-wp-angel-split-desktop.jpg"
+     }
+    },
+    "pack_11": {
+     "type": "pack",
+     "settings": {
+      "title": "Windows 95",
+      "blurb": "Teal, grey windows and a Matrix terminal.",
+      "is_new": false,
+      "items": "Desktop | cyd-wp-win95-desktop-phone.jpg | cyd-wp-win95-desktop-desktop.jpg\nTerminal | cyd-wp-win95-terminal-phone.jpg | cyd-wp-win95-terminal-desktop.jpg\nBreak The Cycle | cyd-wp-win95-dialog-phone.jpg | cyd-wp-win95-dialog-desktop.jpg\nPaint | cyd-wp-win95-paint-phone.jpg | cyd-wp-win95-paint-desktop.jpg\nCascade | cyd-wp-win95-cascade-phone.jpg | cyd-wp-win95-cascade-desktop.jpg\nScreensaver | cyd-wp-win95-screensaver-phone.jpg | cyd-wp-win95-screensaver-desktop.jpg"
+     }
+    },
+    "pack_12": {
+     "type": "pack",
+     "settings": {
+      "title": "Affirmations",
+      "blurb": "Affirmations from The Metaphysical Dayplanner.",
+      "is_new": false,
+      "items": "The Creator | cyd-wp-affirm-creator-phone.jpg | cyd-wp-affirm-creator-desktop.jpg\nEternity | cyd-wp-affirm-eternity-phone.jpg | cyd-wp-affirm-eternity-desktop.jpg\nKindness | cyd-wp-affirm-kind-phone.jpg | cyd-wp-affirm-kind-desktop.jpg\nTwo Levels | cyd-wp-affirm-two-levels-phone.jpg | cyd-wp-affirm-two-levels-desktop.jpg\nHelpers | cyd-wp-affirm-helper-phone.jpg | cyd-wp-affirm-helper-desktop.jpg\nBuild And Hold | cyd-wp-affirm-build-hold-phone.jpg | cyd-wp-affirm-build-hold-desktop.jpg"
+     }
+    },
+    "pack_13": {
+     "type": "pack",
+     "settings": {
+      "title": "Power Words",
+      "blurb": "One potent word each, with an affirmation underneath.",
+      "is_new": false,
+      "items": "Choose | cyd-wp-word-choose-phone.jpg | cyd-wp-word-choose-desktop.jpg\nCreate | cyd-wp-word-create-phone.jpg | cyd-wp-word-create-desktop.jpg\nHold | cyd-wp-word-hold-phone.jpg | cyd-wp-word-hold-desktop.jpg\nEvolve | cyd-wp-word-evolve-phone.jpg | cyd-wp-word-evolve-desktop.jpg\nEternal | cyd-wp-word-eternal-phone.jpg | cyd-wp-word-eternal-desktop.jpg\nNow | cyd-wp-word-now-phone.jpg | cyd-wp-word-now-desktop.jpg"
+     }
+    },
+    "pack_14": {
+     "type": "pack",
+     "settings": {
+      "title": "Signature Phrases",
+      "blurb": "The lines you hear in every Hack The Matrix transmission.",
+      "is_new": false,
+      "items": "Break The Cycle | cyd-wp-say-break-the-cycle-phone.jpg | cyd-wp-say-break-the-cycle-desktop.jpg\nNext Year | cyd-wp-say-next-year-phone.jpg | cyd-wp-say-next-year-desktop.jpg\nName One Thing | cyd-wp-say-name-one-thing-phone.jpg | cyd-wp-say-name-one-thing-desktop.jpg\nSoul’s Seat | cyd-wp-say-souls-seat-phone.jpg | cyd-wp-say-souls-seat-desktop.jpg\nVibrate High | cyd-wp-say-vibrate-high-phone.jpg | cyd-wp-say-vibrate-high-desktop.jpg\nSay Them | cyd-wp-say-say-them-phone.jpg | cyd-wp-say-say-them-desktop.jpg"
+     }
+    },
+    "pack_15": {
+     "type": "pack",
+     "settings": {
+      "title": "Brand & Original Art",
+      "blurb": "Our logos and the original cover art, for phone and desktop.",
+      "is_new": false,
+      "items": "Logo · Black | cyd-logo-black.png |\nLogo · White | cyd-logo-white.png |\nLogo · Green | cyd-logo-green.png |\nLogo · Mint | cyd-logo-mint.png |\nA New Door | cyd-a-new-door-phone.jpg | cyd-a-new-door.png\nAkashic | cyd-akashic-phone.jpg | cyd-akashic.jpg\nQuantum Healing | cyd-quantum-healing-phone.jpg | cyd-quantum-healing.png\nDogstar Forever | cyd-dogstar-forever-phone.jpg | cyd-dogstar-forever.png\nSubliminal 2 | cyd-subliminal-2-phone.jpg | cyd-subliminal-2.png\nSubliminal 4 Boost | cyd-subliminal-4-boost-phone.jpg | cyd-subliminal-4-boost.png\nChoose Fall 25 | cyd-choose-fall-25-phone.jpg | cyd-choose-fall-25.png\nFocus Split | cyd-gabby-focus-split-phone.jpg | cyd-gabby-focus-split.png\nSword x Flower | cyd-sword-x-flower-phone.jpg | "
+     }
+    }
+   },
+   "block_order": [
+    "pack_1",
+    "pack_2",
+    "pack_3",
+    "pack_4",
+    "pack_5",
+    "pack_6",
+    "pack_7",
+    "pack_8",
+    "pack_9",
+    "pack_10",
+    "pack_11",
+    "pack_12",
+    "pack_13",
+    "pack_14",
+    "pack_15"
+   ],
+   "settings": {}
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

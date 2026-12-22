@@ -1,0 +1,41 @@
+# Background music pool · music Vic has approved for use under any video
+
+Started Sun Dec 20, 2026 by Claude in the "Hack The Matrix thread 2" chat, when Vic said of the two A Strange World score cues:
+"These first two are good. Lets add them to the pool of usable background music."
+
+This file is the list. The audio stays where it already lives in the repo; nothing was moved or copied.
+Earlier entries come from the main ops handoff of Dec 11 ("Music Vic has approved for anything: our own show themes
+(The Zodiac themes, Earthy Provisions theme). Not Choosebot playlist music, not stock packs.").
+
+## In the pool
+
+| Track | File | Length | Sound | Approved |
+|---|---|---|---|---|
+| The Zodiac · Sagittarius theme (remix) | `the-zodiac/2026-12-19/sag-theme-remix-20261201.m4a` (the same file sits in each Sagittarius episode folder) | 1:48 | show theme | Dec 11 rule in the main ops handoff |
+| The Zodiac · Capricorn theme | `the-zodiac/2026-12-22/cap-theme-20261222.m4a` (same file in every dated folder Dec 22–Jan 19) | 2:00 | show theme | covered by the Dec 11 rule ("The Zodiac themes") |
+| Earthy Provisions theme | `earthy-provisions/pilot-turquoise-20261204/earthy-provisions-theme-20261204.m4a` | 1:36 | show theme | Dec 11 rule in the main ops handoff |
+| Earthy Provisions theme, 5-minute loop | `earthy-provisions/drops/2026-12-06/earthy-provisions-theme-loop-20261206.m4a` (same file in every drop folder) | 5:00 | show theme, loops | same |
+| A Strange World · score cue 01 | `strange-world/music/strange-world-score-cue01-20261220.mp3` | 0:50 | 1980s analog synth documentary score. A minor, 85 BPM. Eerie, no drums. Parts change at 9.9, 18.4, 29.6 and 35.3 s | Vic, Dec 20, 2026 |
+| A Strange World · score cue 02 | `strange-world/music/strange-world-score-cue02-20261220.mp3` | 2:00 | Same style with gated snare, toms, ticking hat, timpani and a melody. Parts change at 14.1, 45.2 and 90.4 s; ends on a held, unresolved chord | Vic, Dec 20, 2026 |
+
+Both Strange World cues are original and synthesized in code (no samples, no stock music, no music model), at -16 LUFS.
+Notes and rebuild steps: `strange-world/music/README-score-cue01-20261220.md` and `README-score-cue02-20261220.md`.
+
+## Approved for one show only
+
+| Track | File | Length | Sound | Approved |
+|---|---|---|---|---|
+| A Strange World · score cue 05 | `strange-world/music/strange-world-score-cue05-20261220.mp3` | 2:00 | The A Strange World score: real drums played sparsely (heavy thuds, one gated snare, low toms), a hook, fast bass. A minor, 85 BPM. Parts change at 2.8, 14.1, 33.9, 45.2, 67.8 and 90.4 s | Vic, Dec 20, 2026 ("I like it"). He chose "Strange World only": do not use it under anything else. |
+
+## Not in the pool
+
+- Choosebot playlist music and stock packs (Vic's rule).
+- A Strange World score cue 03, takes A and B: Vic heard them Dec 20 ("It's ok. About like the others... I don't like the percussion"). Not approved.
+- A Strange World score cue 04 (real recorded drums, starts at once, a hook): Vic heard it Dec 20 ("It's ok") and asked for sparser percussion. Not approved.
+- Anything else not listed above. Ask Vic first.
+
+## Using a track
+
+- Show-specific music rules still come first (for example THE SKY Short uses that date's The Zodiac theme).
+- Under a voice, bring the music down so the voice stays clear, and fade the ends (THE SKY recipe: 0.6 s in, 2 s out, loudnorm I=-16).
+- A track joins this list only when Vic says so. Add a row with the file path, the length and the date he approved it.
