@@ -13,6 +13,13 @@ One room for every informant, from Vic's direction: a dim wood-panel wall, a bro
 
 **The figure is a stand-in.** It is SW-P03, the River Woman, sitting in for both looks. She is a character made for the show and **not Julia**. Give Julia her own shape before the silhouette is used with Julia's words.
 
+**Her face:** the 3D model came back from Trellis with a soft, blank face that only worked at a distance. `sharpen_face_20261223.py` paints the approved front picture (`characters/SW-P03/SW-P03-front-20261212.png`) back onto the model, lined up by matching points in `SW-P03-face-marks-20261223.json`, and smooths the shading. It costs nothing and works on any character with a front picture. Each one needs its own list of points. The eyes, mouth and glasses are painted on, so they do not move or blink.
+
+```
+python3 sharpen_face_20261223.py RIGGED.glb FRONT.png MARKS.json SHARP.glb --check face.png
+python3 seat_character_20261223.py SHARP.glb elder-lean.glb --act lean
+```
+
 **How she sits:** `seat_character_20261223.py` writes a seated performance onto any of our rigged characters: breathing, small head and hand movement, and a slow lean. It costs nothing. The rigs have no finger bones, so keep hands small in the frame. Up close, small gaps show in her apron, so frame her from the waist up.
 
 **Rebuild the room:** `python3 gen_interview_20261223.py scene` (needs numpy, scipy and Pillow; the Mac does not). `setkit_20261223.py` holds the tools shared with the cabin.
