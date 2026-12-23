@@ -8,7 +8,7 @@ In Brazil, one of the oldest names for cannabis is fumo de Angola: Angola smoke.
 Cannabis isn't native to Africa. It came from Asia, across the Indian Ocean, to East Africa. The historian Chris Duvall traces how it then moved west into Central Africa, along trade and slave routes, and reached coastal Angola by the 1500s and 1600s. There it took a Bantu name, diamba, with the variants liamba and riamba.
 
 [THE CROSSING, 0:45]
-Brazil took in more enslaved Africans than any other country, around five and a half million between 1540 and the 1860s, most from the Bantu coast of Angola and the Congo. With them came diamba. The word survived in Brazil, alongside maconha and the blunt labels fumo de negro and fumo de Angola. The first recorded Brazilian name, pango, shows up in Rio de Janeiro in 1829.
+Enslaved Africans were carried to Brazil in great numbers, many of them from the Bantu coast of Angola and the Congo. With them came diamba. The word survived in Brazil, alongside maconha and the blunt labels fumo de negro and fumo de Angola. The first recorded Brazilian name, pango, shows up in Rio de Janeiro in 1829.
 
 [THE LAWS COME FIRST, 1:20]
 And so did the laws. In 1848 the city of Manaus banned planting maconha. In Angola itself, David Livingstone wrote in 1858 that the Portuguese thought it so harmful that when an enslaved person used it, that alone was "considered a crime." From the start, the rules about this plant were rules about who was using it.

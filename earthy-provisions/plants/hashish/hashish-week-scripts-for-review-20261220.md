@@ -92,7 +92,7 @@ October 4, 1830. Rio de Janeiro's city council passes a law about a pipe: the pi
 By the 1600s the plant grew in Angola, where people called it diamba, liamba, riamba.
 
 **[THE CROSSING, 0:35]**
-Brazil took in more enslaved Africans than anywhere else in the Americas: close to five million people, most of them from Angola and the Congo. Their words crossed with them. Diamba survived in Brazil, next to maconha and the name that says where Brazilians believed the plant came from: fumo de Angola. Angola smoke.
+Enslaved Africans were carried to Brazil in great numbers, many of them from Angola and the Congo. Their words crossed with them. Diamba survived in Brazil, next to maconha and the name that says where Brazilians believed the plant came from: fumo de Angola. Angola smoke.
 
 **[THE RULE, 1:05]**
 The law followed the people. In Rio, three days in jail. From the start, the rules about this plant were rules about who was holding it.
