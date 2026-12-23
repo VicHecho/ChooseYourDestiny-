@@ -1,0 +1,47 @@
+{
+ "lines": [
+  "There are places where two roads meet, and people have always said the same thing about them.",
+  "In the 1930s, people across the South told what they had seen there. Someone wrote it down.",
+  "What would you ask for, if someone was waiting?",
+  "These are the stories they told. Decide for yourself."
+ ],
+ "voices": [
+  {
+   "number": 1,
+   "file": "sw-narrator-voice-1-am_michael-20261223.mp3",
+   "label": "Michael: warm, steady American",
+   "seconds": 27.6
+  },
+  {
+   "number": 2,
+   "file": "sw-narrator-voice-2-am_fenrir-20261223.mp3",
+   "label": "Fenrir: rougher, grainier American",
+   "seconds": 25.7
+  },
+  {
+   "number": 3,
+   "file": "sw-narrator-voice-3-am_onyx-20261223.mp3",
+   "label": "Onyx: deep, low American",
+   "seconds": 27.5
+  },
+  {
+   "number": 4,
+   "file": "sw-narrator-voice-4-bm_george-20261223.mp3",
+   "label": "George: older British storyteller",
+   "seconds": 28.3
+  },
+  {
+   "number": 5,
+   "file": "sw-narrator-voice-5-blend-onyx-fenrir-20261223.mp3",
+   "label": "Blend: Onyx 60 + Fenrir 40, deep and rough",
+   "seconds": 27.1
+  },
+  {
+   "number": 6,
+   "file": "sw-narrator-voice-6-blend-michael-onyx-20261223.mp3",
+   "label": "Blend: Michael 50 + Onyx 50, warm and deep",
+   "seconds": 28.2
+  }
+ ],
+ "reel": "sw-narrator-voice-audition-reel-20261223.mp3"
+}
