@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 22, 2026, 11:45 PM ET (Claude, main chat: tried ply2d for the Capricorn sea-goat)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Wed Dec 23, 2026, 1:55 AM ET (Claude, main chat: Kokoro used for the A Strange World narrator audition)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -69,7 +69,7 @@ Status words: **In use** · **Trying** (tested, not routine yet) · **Evaluated*
 | [VicHecho/ChooseYourDestiny-](https://github.com/VicHecho/ChooseYourDestiny-) | Our main repo (public). Branches: `main` (scripts, posts, handoffs), `htm-daily` (Hack The Matrix day drops), `renders` (big media). | GitHub | In use |
 | Client-site repos (private, under vichecho) | One repo per client site, deployed free by Cloudflare Workers. | GitHub + Cloudflare | In use |
 | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | Analyses a finished video (cuts, voice timing). Found The Zodiac's late scene cards on Dec 19. Free offline mode. | Claude chat · `tools/rea-video/` | Trying |
-| [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Kokoro text-to-speech, run locally (Apache-2.0): the Brain Slug News host voice. | `tools/bsn/` | In use (show on hold) |
+| [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Kokoro text-to-speech, run locally (Apache-2.0): the Brain Slug News host voice; since Dec 23, 2026 also the A Strange World narrator voice audition (6 voices for the trailer). | `tools/bsn/`, `strange-world/voice-audition-20261223/` | In use (Brain Slug News on hold; Strange World audition waiting on Vic's pick) |
 | [voyager-so/vork](https://github.com/voyager-so/vork) | Headless 3D renderer: Strange World scenes and trailer. | Mac mini · `tools/vork/` | In use |
 | [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE), [sfzinstruments/virtuosity_drums](https://github.com/sfzinstruments/virtuosity_drums) | Free (CC0) orchestra and drum recordings for our own scores, e.g. A Strange World cue 04. | `tools/strange-world-music/` | In use |
 | [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | Claude Code plugin with 11 day-trading skills (MIT), copied into our repo. Paper trading and research only. | VPS · `trading/day-trader-skill/` | In use (paper only) |
