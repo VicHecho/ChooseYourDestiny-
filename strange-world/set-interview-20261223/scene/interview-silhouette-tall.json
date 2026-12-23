@@ -1,0 +1,261 @@
+{
+ "version": 2,
+ "render": {
+  "resolution": [
+   1080,
+   1920
+  ],
+  "fps": 24,
+  "duration": 8,
+  "camera": "cam"
+ },
+ "composition": {
+  "view": {
+   "program": "std/agx",
+   "inputs": {
+    "exposure": -0.55
+   }
+  }
+ },
+ "materials": {
+  "shade": {
+   "inputs": {
+    "base_color": [
+     0.75,
+     0.55,
+     0.33
+    ],
+    "specular_weight": 0.0,
+    "geometry_thin_walled": true,
+    "subsurface_weight": 0.5,
+    "emission_color": [
+     1.0,
+     0.5,
+     0.19
+    ],
+    "emission_luminance": 1.5
+   }
+  },
+  "black": {
+   "inputs": {
+    "base_color": [
+     0.002,
+     0.0015,
+     0.001
+    ],
+    "specular_weight": 0.22,
+    "specular_roughness": 0.45
+   }
+  }
+ },
+ "nodes": [
+  {
+   "type": "asset",
+   "name": "room",
+   "file": "room.glb",
+   "light_link_tags": [
+    "room"
+   ]
+  },
+  {
+   "type": "mesh",
+   "name": "shade",
+   "geometry": {
+    "std": "revolve",
+    "profile": [
+     [
+      0.215,
+      0.4
+     ],
+     [
+      0.2,
+      0.47
+     ],
+     [
+      0.175,
+      0.56
+     ],
+     [
+      0.14,
+      0.655
+     ]
+    ],
+    "segments": 64
+   },
+   "materials": [
+    "shade"
+   ],
+   "translation": [
+    1.35,
+    0.56,
+    0.44
+   ],
+   "light_link_tags": [
+    "room"
+   ]
+  },
+  {
+   "type": "light",
+   "name": "bulb",
+   "shape": "point",
+   "translation": [
+    1.35,
+    1.08,
+    0.44
+   ],
+   "energy": 24.0,
+   "radius": 0.03,
+   "color": [
+    1.0,
+    0.6,
+    0.28
+   ],
+   "illuminates": [
+    "room"
+   ]
+  },
+  {
+   "type": "light",
+   "name": "wash",
+   "shape": "rectangle",
+   "translation": [
+    -0.9,
+    2.75,
+    1.5
+   ],
+   "target": [
+    -0.15,
+    1.15,
+    0.0
+   ],
+   "size": 0.9,
+   "size_y": 0.4,
+   "spread": 1.5,
+   "energy": 9.0,
+   "color": [
+    1.0,
+    0.66,
+    0.38
+   ],
+   "illuminates": [
+    "room"
+   ]
+  },
+  {
+   "type": "light",
+   "name": "room_fill",
+   "shape": "environment",
+   "energy": 0.006,
+   "color": [
+    0.6,
+    0.55,
+    0.6
+   ],
+   "illuminates": [
+    "room"
+   ]
+  },
+  {
+   "type": "asset",
+   "name": "informant",
+   "file": "elder-still.glb",
+   "translation": [
+    0.37,
+    0,
+    0.6
+   ],
+   "rotation": {
+    "euler": [
+     0,
+     0.22,
+     0
+    ]
+   },
+   "light_link_tags": [
+    "person"
+   ],
+   "materials": {
+    "*": "black"
+   }
+  },
+  {
+   "type": "light",
+   "name": "edge",
+   "shape": "point",
+   "translation": [
+    0.99,
+    1.42,
+    0.1
+   ],
+   "energy": 16.0,
+   "radius": 0.06,
+   "color": [
+    1.0,
+    0.6,
+    0.28
+   ],
+   "illuminates": [
+    "person"
+   ]
+  },
+  {
+   "type": "camera",
+   "name": "cam",
+   "translation": [
+    0.74,
+    1.08,
+    3.35
+   ],
+   "target": [
+    0.8,
+    0.92,
+    0.4
+   ],
+   "material": {
+    "program": "std/camera",
+    "inputs": {
+     "lens": 41,
+     "use_dof": false
+    }
+   }
+  }
+ ],
+ "animation": [
+  {
+   "tracks": [
+    {
+     "path": [
+      "nodes",
+      "cam",
+      "translation"
+     ],
+     "interpolation": "CUBICSPLINE",
+     "keys": [
+      [
+       0,
+       [
+        0.74,
+        1.08,
+        3.35
+       ]
+      ],
+      [
+       8,
+       [
+        0.72,
+        1.07,
+        3.1
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "clip": {
+    "target": "informant",
+    "index": 0
+   }
+  }
+ ]
+}
