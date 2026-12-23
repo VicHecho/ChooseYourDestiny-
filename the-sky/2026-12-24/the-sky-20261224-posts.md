@@ -1,7 +1,7 @@
 # THE SKY · Daily · Thu Dec 24, 2026 · The Moon trines Venus
 Slides: the-sky-20261224-01…06.png (1080x1350) · 9x16/*.jpg (TikTok photo mode) · the-sky-20261224-short.mp4 (YouTube Short, 27 s)
 Proposed post time: 9:30 AM ET carousels; 10:30 AM Reels + YouTube Short. Also: website News blog + Discord.
-DRAFT · waiting for Vic's approval (built Dec 17 by Claude). Nothing is scheduled.
+APPROVED by Vic (Tue Dec 22, 11:08 PM ET: "The sky is approved"). Scheduled in Metricool by Claude: carousels + TikTok photo 9:30 AM, Reels + YouTube Short 10:30 AM; News blog article 9:30 AM; Discord via Choosebot (promos/discord/discord-feed-the-sky-20261223-27.md).
 
 ## Instagram (carousel)
 Christmas Eve: the Moon trines Venus ☽♀

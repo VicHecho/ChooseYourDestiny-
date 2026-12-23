@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 22, 2026, 9 PM ET (Claude, main chat: added 10 animation and graphics projects)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 22, 2026, 11:45 PM ET (Claude, main chat: tried ply2d for the Capricorn sea-goat)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -129,7 +129,7 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) (skill MIT; its builds free for own and client sites, no resale) | Websites that animate as you scroll. | Good for client sites and landing pages; has a zip for Claude.ai. |
 | [Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize) (MIT) | Interactive 3D cutaway and diagram lessons with narration. | Narrow; maybe a THE SKY "why planets look retrograde" explainer. |
 | [fahniazz/claude-shorts-skills](https://github.com/fahniazz/claude-shorts-skills) (MIT) | 3D cartoon story Shorts, word-synced captions, Minecraft videos. | Cartoon skill fits the animated series after Brain Slug News (tested on an M1 Mac). |
-| [danielwh2/ply2d](https://github.com/danielwh2/ply2d) (MIT) | Spinning fake-3D pixel objects with no graphics card; sprite-stacking skill. | **First to try:** The Zodiac, Earthy Provisions stones, light spinning items on the site. |
+| [danielwh2/ply2d](https://github.com/danielwh2/ply2d) (MIT) | Spinning fake-3D pixel objects with no graphics card; sprite-stacking skill. | **Tried Dec 22, 2026:** a spinning pixel Capricorn sea-goat for The Zodiac (the-zodiac/capricorn-seagoat-test-20261222/), built in the cloud with its sprite-stacking helpers, no install needed. Waiting on Vic's verdict. Other uses: Earthy Provisions stones, spinning items on the site. |
 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) (MIT) | Turns a website's own traffic into a typed API client. | Only for our own sites or with permission, never platforms' private APIs (account risk). Works with Hermes and local models. |
 | [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | An AI agent runs short AI-training experiments overnight on one NVIDIA GPU and keeps only the changes that improve one score. | Not for us as is (we don't train AI models or have that GPU). Borrow the pattern for trading backtests: one file to change, a fixed-length test, one score. |
 | [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) (Apache-2.0) | Evolves code with an AI against a score we define (an open AlphaEvolve). Runs on the Claude Code CLI or any AI API. | Later, for trading-strategy search once our backtest is trustworthy (a trading fork exists: tarsyang/quantevolve). Watch API costs and overfitting. |
