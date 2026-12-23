@@ -1,5 +1,7 @@
 # Choosebot: MALLWORLD: Amenti · 8-hour sleep subliminal · release Wed Dec 23, 2026, 8:28 PM ET
 
+> **CHANGED Wed Dec 23, 12:15 AM ET: Choosebot does nothing for Amenti.** Choosebot has no YouTube access, and YouTube only takes this from a browser upload (Metricool caps YouTube files at 500 MB). Vic builds the 8-hour file on his own computer with one command (upload-size loop: renders f1bf734, `subliminals/mallworld-amenti-loop-video-lite-20261223.mp4`; audio: renders 7fec12c FLAC; build tested in the cloud: 8:04:00, 1.97 GB, no gaps at the seams) and uploads it in YouTube Studio, scheduled public for 8:28 PM ET. The loop files had dropped off the renders tip on Dec 22 (restored, renders e156947); they were always at commit 7fec12c.
+
 STATUS: APPROVED by Vic, 7:42 AM Dec 20, 2026 ("Go for all approved"): title card, title and description. Build and upload now, scheduled PUBLIC for Wed Dec 23, 2026, 8:28 PM ET.
 
 Loop (330 s, 1920x1080, 30 fps, −22 LUFS, voice 37 dB under the bed, seamless bed with no fade; every bump carries the neon angel on top, the Choose Your Destiny glow logo at the bottom, and Vic's outline sword left and lily right of the words, layout approved by Vic 7:34 AM Dec 20), on branch `renders`
