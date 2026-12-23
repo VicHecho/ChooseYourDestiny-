@@ -18,6 +18,82 @@ Vic will paste this in. Please answer with the **reply template** at the bottom 
 - **Sets so far:** a moonlit crossroads in mist (code-built). The porch and the study are still stand-ins.
 - **Narration:** draft lines only (placeholders for Vic). A text-to-speech narrator audition is waiting for Vic's pick.
 
+## How to reach everything from the main chat
+
+Chats don't share their transcripts. The bridge between them is the **public GitHub repo**, plus the connectors on Vic's account.
+
+- **Repo:** https://github.com/VicHecho/ChooseYourDestiny- (no login needed to read it).
+  - In a chat with code tools (Claude Code, or a claude.ai chat with a workspace): add the repo (owner `VicHecho`, repo `ChooseYourDestiny-`) or run `git clone https://github.com/VicHecho/ChooseYourDestiny-.git`.
+  - In a plain chat: open files as `https://raw.githubusercontent.com/VicHecho/ChooseYourDestiny-/main/<path>`.
+  - Code, docs and handoffs are on `main`. Rendered videos are on the `renders` branch.
+- **Start with these files:**
+
+| What | Path (on `main` unless noted) |
+|---|---|
+| This handoff | `handoffs/HANDOFF-hoodoo-doc-strange-world-trailer-v2-20261223.md` |
+| Every tool, connector, skill, scheduled task and outside service we use, with its status | `toolkit/README-claude-toolkit-20261221.md` (backup copy: https://cdn.shopify.com/s/files/1/0664/8178/2959/files/README-claude-toolkit-20261221.md) |
+| Trailer shot list, timings, render status, narration drafts | `strange-world/trailer-20261220/TRAILER-shot-list-20261220.md` |
+| Trailer v1 video | `strange-world/trailer-20261220/strange-world-trailer-v1-20261223.mp4` on the **renders** branch |
+| Cast file (look, traits, voice, portrait scene per character) | `strange-world/characters/characters-20261211.json` |
+| How the 3D models and rigs were made, with fixes | `strange-world/characters/MODELS-20261212.md`, `strange-world/characters/README-characters-20261211.md` |
+| Score cues (music written in code) and the approved music pool | `strange-world/music/`, `music-pool/README-approved-music-20261220.md` |
+| Narrator voice audition (6 voices, waiting on Vic) | `strange-world/voice-audition-20261223/` |
+| The pilot crossroads set | `strange-world/pilot-crossroads-20261211/` |
+| Earlier capability handoffs (wider business view) | `handoffs/HANDOFF-market-demand-research-20261221.md`, `handoffs/HANDOFF-ai-model-project-20261216.md` |
+
+- **Connectors are account-wide:** Shopify, Metricool, Hostinger, Claude Docs, artifacts, Claude Code Remote (scheduled tasks), Gojiberry and Canva. Turn them on in that chat's tools menu if they're off.
+- **The Mac mini:**
+  - The repo is cloned at `~/cyd`, and trailer renders land in `~/cyd/strange-world/trailer-20261220/renders/`.
+  - A chat reaches the Mac only when it's linked to the Claude desktop app. To link one, Vic opens it in the desktop app on the Mac, uses + → Add folder and picks `~/cyd/strange-world`.
+  - Without that link, Vic runs the one-line commands the chat gives him.
+- **Choosebot** (Vic's Hermes agent on the Hostinger VPS) runs the fal jobs with its own key. It also renders voices, posts to Facebook and Discord, and swaps messages with Claude through the Shopify `cyd_bot` mailbox.
+
+## What the main chat can do now (Dec 23, 2026)
+
+Proven on Strange World:
+- **3D characters from two images:**
+  - front + back image → 3D model with fal Trellis (about $0.02)
+  - automatic fixes for legs hidden inside coats and see-through gaps in clothes
+  - auto-rig on a Mixamo skeleton with Meshy on fal ($0.20), with a walk and a run included
+- **Motion library:** Meshy's 697-clip library through fal "rigging/multi-animation": $0.20 plus $0.12 per clip, up to 10 clips a call, optional finger bones. It includes:
+  - slow, thoughtful and look-around walks
+  - turns
+  - talking with open hands, a raised hand, and Stand and Chat
+  - seated interview answers, chair idles, sit-to-stand
+  - elderly and limping walks, many runs and sprints
+  - wall climbing and hanging
+- **Sets built in code** and rendered in 3D with vork on the Mac mini's graphics card. Example: the moonlit crossroads with mist, fences, a signpost, a dead oak and a flickering lantern.
+  - An automatic light check measures each face and fixes the lighting before the long render.
+  - The overnight render script picks up where it left off after a stop.
+  - It renders a shot in pieces when vork refuses a single frame.
+  - About 11 seconds a frame at 1280x720.
+- **Trailer builder:**
+  - cuts timed to the score
+  - title cards and case-file character cards
+  - storyboard stand-ins for anything not rendered yet
+  - real renders dropped in when they're done
+  - builds the 2:00 trailer in about 2.5 minutes
+- **Original score** written in code (cues 01–05). **Voices:** Kokoro text-to-speech auditions, Choosebot's voice, Vic's own recordings mixed under or over music.
+- **Images:**
+  - fal image models: portraits and in-world shots, edited to stay true to each character's reference front
+  - pixel-art turntables
+- **Video pipelines:** HTML/canvas scenes filmed frame by frame, ffmpeg, 8-hour subliminal builds.
+- **Publishing:**
+  - YouTube Studio in Vic's Chrome (scheduling, Premieres, thumbnails)
+  - Metricool for Instagram, Facebook, Threads, TikTok, YouTube and Pinterest
+  - the Shopify blog and Files
+- **Planning and review:** Docs for scripts, Sheets, and shareable pages.
+
+The full, current list is the toolkit README above.
+
+**House rules:**
+- Ask Vic before spending fal credits.
+- The fal key never appears in chat or files.
+- The repo is public, so no personal info goes in it.
+- File names carry a numeric date.
+- Work is backed up to GitHub.
+- Nothing posts without Vic's yes.
+
 ## Vic's notes for v2 (Dec 23, 10:47 AM ET)
 
 1. Include **the scene from the story with the lady on the wall looking creepy**.

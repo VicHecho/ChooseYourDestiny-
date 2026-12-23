@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Wed Dec 23, 2026, 1:55 AM ET (Claude, main chat: Kokoro used for the A Strange World narrator audition)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Wed Dec 23, 2026, 11:35 AM ET (Claude, main chat: vork status, Meshy motion library evaluated)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -70,7 +70,7 @@ Status words: **In use** · **Trying** (tested, not routine yet) · **Evaluated*
 | Client-site repos (private, under vichecho) | One repo per client site, deployed free by Cloudflare Workers. | GitHub + Cloudflare | In use |
 | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | Analyses a finished video (cuts, voice timing). Found The Zodiac's late scene cards on Dec 19. Free offline mode. | Claude chat · `tools/rea-video/` | Trying |
 | [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Kokoro text-to-speech, run locally (Apache-2.0): the Brain Slug News host voice; since Dec 23, 2026 also the A Strange World narrator voice audition (6 voices for the trailer). | `tools/bsn/`, `strange-world/voice-audition-20261223/` | In use (Brain Slug News on hold; Strange World audition waiting on Vic's pick) |
-| [voyager-so/vork](https://github.com/voyager-so/vork) | Headless 3D renderer: Strange World scenes and trailer. | Mac mini · `tools/vork/` | In use |
+| [voyager-so/vork](https://github.com/voyager-so/vork) | Headless 3D renderer: Strange World scenes and trailer. Dec 23, 2026: trailer v1 rendered (35 of 36 shots); shot 10 gets a piece-by-piece fix script. Version 0.9.0 also installed in the main chat's cloud workspace (no graphics card; setup not finished). | Mac mini · `tools/vork/`, `strange-world/trailer-20261220/` | In use |
 | [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE), [sfzinstruments/virtuosity_drums](https://github.com/sfzinstruments/virtuosity_drums) | Free (CC0) orchestra and drum recordings for our own scores, e.g. A Strange World cue 04. | `tools/strange-world-music/` | In use |
 | [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | Claude Code plugin with 11 day-trading skills (MIT), copied into our repo. Paper trading and research only. | VPS · `trading/day-trader-skill/` | In use (paper only) |
 | [alpacahq/alpaca-mcp-server](https://github.com/alpacahq/alpaca-mcp-server) | Brokerage connector named by the day-trader broker skill. We don't connect a brokerage. | — | Not connected |
@@ -86,7 +86,7 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 
 | Service | What we use it for | Notes |
 |---|---|---|
-| fal.ai | Images (nano-banana-2, flux-pro/kontext), 3D models (trellis/multi), rigging (Meshy on fal), image-to-video (Kling, MiniMax). | Run by Choosebot on the VPS (Claude's workspace can't reach fal), or in Chrome on the Mac mini. Ask Vic before spending credits. |
+| fal.ai | Images (nano-banana-2, flux-pro/kontext), 3D models (trellis/multi), rigging (Meshy on fal), image-to-video (Kling, MiniMax). Evaluated Dec 23, 2026: Meshy "rigging/multi-animation" on fal (697-clip motion library, $0.20 + $0.12 a clip, up to 10 clips, optional finger bones) for Strange World walks, runs, talking gestures and seated interviews; waiting on Vic's OK to spend. | Run by Choosebot on the VPS (Claude's workspace can't reach fal), or in Chrome on the Mac mini. Ask Vic before spending credits. |
 | Choosebot (Hermes agent) | Renders and voices videos, posts Facebook and Discord, uploads to Shopify Files, writes the Shopify mailbox, runs fal jobs and trading bots. | Gets work through `handoffs/CHOOSEBOT-*.md` files. |
 | Telegram | The paper-trading bot (@cyd_whale_paper_bot) on the VPS. | Paper only |
 | Cloudflare | Free hosting (Workers) and domains (Registrar) for client sites, deployed from GitHub. | See the client-launch-kit skill |
