@@ -9,6 +9,7 @@ NAME="for-claude-$(date +%Y%m%d-%H%M)"; DEST="$HOME/Desktop/$NAME"; mkdir -p "$D
 take() {   # folder, name to put in front
   local n=0 f b
   for f in "$1"/*.mp4 "$1"/*.png "$1"/skipped.txt; do
+    [ -s "$f" ] || continue
     b=$(basename "$f"); case "$b" in _part-*|_p.mp4) continue;; esac
     if [ "${b##*.}" = png ] && command -v sips > /dev/null 2>&1; then sips -s format jpeg -s formatOptions 90 "$f" --out "$DEST/$2-${b%.png}.jpg" > /dev/null 2>&1 || cp "$f" "$DEST/$2-$b"; else cp "$f" "$DEST/$2-$b"; fi
     n=$((n + 1))
