@@ -2,7 +2,18 @@
 
 Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about 2:53 AM ET), after Vic approved score cue 05 and chose "Trailer" as the next step.
 
-**Status: storyboard approved by Vic (3:29 AM ET). Real renders are set up and wait for one command on the Mac mini (see "Rendering the real shots").** Length locked at 2:00 by Vic (Dec 20, 3:06 AM ET: "Go for 2:00 trailer"). A storyboard video of the whole trailer exists (about 3:20 AM ET). No final shot is rendered yet.**
+**Status (Wed Dec 23, 2026, about 5:40 AM ET): trailer v1 is built from the real renders.** 35 of the 36 rendered cuts are real; shot 10 ("Face to face", 0:50.8–0:56.5) is still the storyboard stand-in because vork refused one of its frames (see "Trailer v1" below). Music only: Vic skipped his live voice for now, and the narrator voice audition (`../voice-audition-20261223/`) is waiting on his pick. Length 2:00 (Vic, Dec 20). Storyboard approved by Vic (Dec 20, 3:29 AM ET).
+
+## Trailer v1 (Dec 23, 2026)
+
+- **File:** `strange-world-trailer-v1-20261223.mp4` on the **renders** branch (1920x1080, 24 fps, 2:00, 22.5 MB, about -16 LUFS). Sent to Vic in chat.
+- **Built with:** `python3 make_storyboard_20261220.py REPO score-cue05.wav OUT.mp4 --renders RENDERS --final` (no labels, captions or timecode), from the 35 renders staged from the Mac mini. About 2.5 minutes in the cloud workspace.
+- **The render:** Vic started `render_trailer_mac_20261220.sh auto` about 1:00 AM ET on Dec 23. The light check put the Man (29.6 of 30) and the Narrator (54.1 of 62) on target (gains: Man x2.16, Narrator x2.5), so their close-ups are brighter than on Dec 20. It finished about 4:48 AM ET.
+- **Shot 10 failed:** vork stopped at frame 106 of 136 with "world fog optical depth cannot be certified over this ray distance ... frame refused", and a refused frame throws away the whole shot. Fix: `render_shot10_fix_20261223.sh` renders the shot in pieces around a refused frame (and tries a refused single frame with three other seeds; if all are refused, that one frame is left out and filled with the frame before it). Vic runs, on the Mac mini (about 25 minutes):
+  `cd ~/cyd && git pull && bash strange-world/trailer-20261220/render_shot10_fix_20261223.sh`
+  Then Claude stages `renders/shot10/`, joins it with `python3 join_shot10_pieces_20261223.py renders/shot10 135 10.mp4` and rebuilds the trailer (about 3 minutes).
+- **Note for later `auto` runs:** the main script will try shot 10 again whole (and lose about 18 minutes if it is refused again). Run the fix script instead for shot 10.
+- **Still stand-ins in v1:** shot 10 (until the fix), the guitar (shot 13, a drawing), the Informant's porch (a warm empty space), the Narrator's study (a green empty space); standing figures do not move.
 
 ## Storyboard video (v1)
 
