@@ -27,3 +27,11 @@ Proposed: a rotation of short end-card promos, each a real screen capture of one
 - MyDestinySpace member profiles
 - Earthy Provisions site experience
 Open: which of these are live for January, the order, and whether the $49.99 book price still appears anywhere.
+
+## Decisions (Vic, Dec 22–23, 2026)
+- **Looks:** rotate the four looks week by week, and **Holo Chrome opens January (week 1, Jan 1–7)**, then green terminal (Phosphor), Blueprint and Gilded Codex. Order after week 1 is Claude's pick.
+- **Colour:** changes daily, following the day's planetary ruler (Sun gold, Mon Moon silver, Tue Mars red, Wed Mercury orange, Thu Jupiter blue, Fri Venus green, Sat Saturn indigo).
+- **Background:** keep the Wired background effect (panning code field + grid, turning Flower of Life, affirmations popping in), recoloured per look and day.
+- **Hooks:** new hooks every day from that day's pages, mixing questions and pattern breaks inside a 31-day challenge frame; the old opening lines become sign-offs; "Next year starts right now" is dropped.
+- **Promo slot:** the spinning book is retired (the 2026 hard copies are being phased out); a spinning pixel object cross-promotes another show, starting with The Zodiac (Capricorn sea-goat).
+- Examples: `example-20261222/` (Phosphor and Holo Chrome Day 1 Briefing; videos on the renders branch).
