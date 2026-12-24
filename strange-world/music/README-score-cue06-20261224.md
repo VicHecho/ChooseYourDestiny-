@@ -4,7 +4,7 @@
 
 **What we think was missing:** people. Cue 05 is all synthesizers and drums. Nothing in it says the South, or testimony. This cue puts a human tune in the middle: hummed, simple, new and our own.
 
-**Status: waiting for Vic to pick.** Two takes, 54 seconds each, same tune:
+**Status: turned down by Vic, Dec 24 ("I don't like these two"), except the slide guitar, which went into cue 07.** Two takes, 54 seconds each, same tune:
 
 | Take | What carries the tune |
 |---|---|
