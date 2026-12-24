@@ -2,7 +2,7 @@
 
 **Why:** Vic on cue 06, Dec 24, 3:30 AM ET: "I like the string portion. I want something like the unsolved mysteries theme but unique. I don't like these two you posted." So the humming and the claps are gone and the slide guitar leads.
 
-**Status: waiting for Vic to pick a tune.** Same band, three tunes, 27 seconds each:
+**Status: turned down by Vic, Dec 24 ("I hate them"). By "strings" he did not mean the guitar.** Same band, three tunes, 27 seconds each:
 
 | File | Tune |
 |---|---|
