@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""A Strange World · LOC-01, Milly's cabin · 2026-12-23
+"""A Strange World · LOC-01, Milly's cabin · 2026-12-24 (second version)
 
 A one-room plank cabin in Gaston County, North Carolina, 1892, on a stormy night. Built entirely in code, like the
 Crossroads set, but as a real textured model: every board is its own piece, and the wood grain is made here too.
 Look: the August picture of the cabin, s1_milly_cabin (rough horizontal boards, sash window, rain, worn floor).
 
-  python3 gen_cabin_20261223.py [OUT_DIR]      (default: scene)          needs numpy, scipy and Pillow
+  python3 gen_cabin_20261224.py [OUT_DIR]      (default: scene)          needs numpy, scipy and Pillow
 
 Writes into OUT_DIR
   cabin.glb       the room and its furniture
@@ -13,6 +13,9 @@ Writes into OUT_DIR
   milly.glb       STAND-IN: a plain figure on the wall, only for judging size and framing. Replace with the real CH-01
   rain.glb, storm.png
   cabin-*.json    one vork scene per camera
+
+Changed after Vic's Mac test of Dec 23: every strike of lightning finds her higher on the wall, there is more light between
+strikes, less of the frame is black bed, and the people standing in the room are no longer cut off at the waist.
 
 Units are metres. The back wall is at z = -2.4, the bed is against the front wall, +x is right as the camera sees it.
 What the book says: a stormy night, a house, a bed, people in the room, she starts to climb the wall. The rest is [DESIGN].
@@ -211,7 +214,7 @@ def write_glb(path, M, mats):
         acc.append({'bufferView': view(I.tobytes(), 34963), 'componentType': 5125, 'count': len(I), 'type': 'SCALAR'})
         prims.append({'attributes': {'POSITION': a[0], 'NORMAL': a[1], 'TEXCOORD_0': a[2]}, 'indices': len(acc) - 1, 'material': idx[name]})
     while len(buf) % 4: buf.append(0)
-    j = {'asset': {'version': '2.0', 'generator': 'gen_cabin_20261223.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': os.path.basename(path)[:-4]}],
+    j = {'asset': {'version': '2.0', 'generator': 'gen_cabin_20261224.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': os.path.basename(path)[:-4]}],
          'meshes': [{'primitives': prims}], 'materials': materials, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(buf)}]}
     if images: j.update(images=images, textures=textures, samplers=[{'wrapS': 10497, 'wrapT': 10497, 'magFilter': 9729, 'minFilter': 9987}])
     js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
@@ -300,7 +303,7 @@ sag = lambda u, v: 0.05 * math.sin(math.pi * u) * math.sin(math.pi * v)
 sheet('tick', lambda u, v: (BX0 + 0.03 + u * (BX1 - BX0 - 0.06), 0.455 - sag(u, v) + 0.006 * math.sin(23 * u + 5 * v), BZ0 + 0.03 + v * (BZ1 - BZ0 - 0.06)), 24, 28, (3, 4))      # the mattress seen from below
 sheet('quilt', lambda u, v: (BX0 - 0.02 + u * (BX1 - BX0 + 0.04), 0.66 - 0.6 * sag(u, v) + 0.02 * math.sin(9 * u + 3 * v) * math.sin(7 * v), BZ0 + v * (BZ1 - BZ0)), 24, 30, (1.5, 2))
 # the quilt hangs over the foot of the bed, dragged down on one side: a ragged edge across the top of the under-bed view
-hang = lambda u: 0.135 + 0.05 * math.sin(3.1 * u + 0.4) + 0.12 * u ** 3
+hang = lambda u: 0.195 + 0.04 * math.sin(3.1 * u + 0.4) + 0.12 * u ** 3
 sheet('quilt', lambda u, v: (BX0 - 0.03 + u * (BX1 - BX0 + 0.06), 0.665 - v * (0.665 - 0.665 + hang(u) + 0.06), BZ0 - 0.045 - 0.022 * math.sin(26 * u + 1.5 * math.sin(9 * u)) * (0.2 + v) - 0.012 * v), 90, 14, (1.6, 0.4))
 for sx, xx in ((-1, BX0 - 0.05), (1, BX1 + 0.05)):
     sheet('quilt', lambda u, v: (xx + sx * 0.02 * math.sin(31 * u) * (0.2 + v), 0.665 - v * (0.17 + 0.05 * math.sin(5 * u + sx)), BZ0 + u * (BZ1 - BZ0)), 80, 10, (2, 0.35))
@@ -334,13 +337,17 @@ S = Model()
 def skirt(x, z, r, mat, turn=0.0):
     tube(S, mat, [(x + 0.05 * t, 1.02 - 0.93 * t, z) for t in np.linspace(0, 1, 10)], [0.15 + (r - 0.15) * t ** 0.8 for t in np.linspace(0, 1, 10)], 72, folds=0.10, nfold=11)
     for s in (-1, 1): boot(x + 0.05 + s * 0.09, z - 0.10, turn + s * 0.15)
+def torso(x, z, mat):                                                                    # waist to shoulders, arms at the sides; heads are never in frame
+    tube(S, mat, [(x, 0.96, z), (x, 1.10, z), (x, 1.32, z), (x, 1.46, z)], [0.165, 0.155, 0.19, 0.13], 28, squash=(1.05, 0.68))
+    for s in (-1, 1): tube(S, mat, [(x + s * 0.18, 1.42, z), (x + s * 0.23, 1.15, z + 0.02), (x + s * 0.21, 0.90, z - 0.05)], [0.055, 0.045, 0.036], 14); ball(S, 'hand', (x + s * 0.21, 0.85, z - 0.06), 0.04, (0.7, 1.4, 0.9))
 def boot(x, z, a):
     d = np.array([math.sin(a), 0, -math.cos(a)]); p = np.array([x, 0, z]); tube(S, 'boot', [p + Y * 0.30, p + Y * 0.12, p + Y * 0.06], [0.05, 0.048, 0.052], 14)
     ball(S, 'boot', p + d * 0.07 + Y * 0.038, 0.05, (1.0, 0.75, 1.0)); ball(S, 'boot', p + d * 0.13 + Y * 0.032, 0.045, (1.0, 0.7, 1.1)); ball(S, 'boot', p + Y * 0.035, 0.05, (1, 0.7, 1))
 def trousers(x, z, a):
     for s in (-1, 1): tube(S, 'cloth_b', [(x + s * 0.11, 1.0, z), (x + s * 0.12, 0.5, z + 0.01), (x + s * 0.12, 0.10, z)], [0.10, 0.075, 0.075], 20); boot(x + s * 0.12, z - 0.02, a + s * 0.2)
 skirt(-1.42, -0.62, 0.36, 'cloth_a', 0.3); trousers(0.62, -0.95, -0.5); skirt(1.16, -0.30, 0.33, 'cloth_c', -0.6)
-tri['onlookers'] = write_glb(os.path.join(OUT, 'onlookers.glb'), S, {'cloth_a': dict(tint=(0.05, 0.045, 0.05), rough=0.95), 'cloth_b': dict(tint=(0.045, 0.04, 0.035), rough=0.95), 'cloth_c': dict(tint=(0.07, 0.05, 0.045), rough=0.95), 'boot': dict(tint=(0.02, 0.016, 0.013), rough=0.55)})
+torso(-1.42, -0.62, 'cloth_a'); torso(0.62, -0.95, 'cloth_b'); torso(1.16, -0.30, 'cloth_c')
+tri['onlookers'] = write_glb(os.path.join(OUT, 'onlookers.glb'), S, {'cloth_a': dict(tint=(0.05, 0.045, 0.05), rough=0.95), 'cloth_b': dict(tint=(0.045, 0.04, 0.035), rough=0.95), 'cloth_c': dict(tint=(0.07, 0.05, 0.045), rough=0.95), 'boot': dict(tint=(0.02, 0.016, 0.013), rough=0.55), 'hand': dict(tint=(0.10, 0.06, 0.042), rough=0.6)})
 
 G = Model(); mx, mz = MILLY_X, D0 + 0.02                                                # she faces the wall, climbing; the head has turned back over her left shoulder
 hip, chest = np.array([mx, 0.98, mz + 0.27]), np.array([mx + 0.02, 1.40, mz + 0.20])
@@ -372,18 +379,20 @@ Image.fromarray((np.clip(np.stack([lum * 0.80, lum * 0.93, lum], -1), 0, 1) * 25
 # ------------------------------------------------------------------------------------------------ vork scenes
 aim = lambda o, d: [round(o[i] + d[i], 4) for i in range(3)]
 wc = np.array([W, (SIDE_WIN['y0'] + SIDE_WIN['y1']) / 2, (SIDE_WIN['z0'] + SIDE_WIN['z1']) / 2]); hit = np.array([MILLY_X + 0.05, 1.12, D0]); ld = (hit - wc) / np.linalg.norm(hit - wc)
-FLASH = [(0.0, .0), (1.30, .0), (1.34, 1.0), (1.42, .25), (1.50, .9), (1.66, .12), (2.05, .0), (4.55, .0), (4.58, .6), (4.66, .1), (4.72, 1.0), (4.95, .3), (5.35, .0), (7.40, .0), (7.44, .8), (7.55, .15), (7.62, .55), (8.1, .0), (9.0, .0)]
-LIGHTNING, STORM_LOW, STORM_HIGH, LAMP, BOUNCE = 46.0, 0.14, 4.2, 14.0, (1.6, 22.0)
-EXPOSURE = 0.6
+FLASH = [(0.0, .0), (1.30, .0), (1.34, 1.0), (1.42, .25), (1.50, .9), (1.66, .12), (2.05, .0), (3.20, .0), (3.24, .35), (3.40, .0), (4.55, .0), (4.58, .6), (4.66, .1), (4.72, 1.0), (4.95, .3), (5.35, .0), (6.10, .0), (6.14, .3), (6.30, .0), (7.40, .0), (7.44, .8), (7.55, .15), (7.62, 1.0), (7.90, .35), (8.3, .0), (9.0, .0)]
+# how far up the wall she has climbed (metres): she waits through each strike and moves in the dark after it
+CLIMB = [(0.0, -0.11), (1.9, -0.11), (2.5, -0.02), (2.9, 0.00), (3.6, 0.16), (4.2, 0.26), (5.2, 0.27), (5.8, 0.42), (6.6, 0.60), (7.2, 0.74), (8.1, 0.75), (9.0, 0.98)]
+LIGHTNING, STORM_LOW, STORM_HIGH, LAMP, BOUNCE = 26.0, 0.22, 3.4, 26.0, (6.0, 26.0)
+EXPOSURE = 0.7
 
 
 def nodes(cast, aura=False):
     N = [{'type': 'asset', 'name': 'cabin', 'file': 'cabin.glb'}, {'type': 'asset', 'name': 'rain', 'file': 'rain.glb'},
          {'type': 'mesh', 'name': 'storm', 'geometry': {'std': 'grid', 'size': [9, 6.75], 'segments': [1, 1]}, 'materials': ['storm'], 'translation': [0.8, 2.0, -6.2], 'rotation': {'euler': [math.pi / 2, 0, 0]}},
          {'type': 'light', 'name': 'lightning', 'shape': 'sun', 'translation': aim(wc, -ld * 6), 'target': aim(wc, ld), 'energy': 0.0, 'angle': 0.03, 'color': [0.72, 0.84, 1.0]},
-         {'type': 'light', 'name': 'nightwash', 'shape': 'sun', 'translation': aim(wc, -ld * 6), 'target': aim(wc, ld), 'energy': 0.22, 'angle': 0.25, 'color': [0.45, 0.62, 1.0]},
+         {'type': 'light', 'name': 'nightwash', 'shape': 'sun', 'translation': aim(wc, -ld * 6), 'target': aim(wc, ld), 'energy': 1.1, 'angle': 0.25, 'color': [0.45, 0.62, 1.0]},
          {'type': 'light', 'name': 'bounce', 'shape': 'point', 'translation': [0.7, 1.95, -0.2], 'energy': BOUNCE[0], 'radius': 0.7, 'color': [0.55, 0.72, 1.0]},     # helps the flash fill the room
-         {'type': 'light', 'name': 'sky', 'shape': 'environment', 'energy': 0.004, 'color': [0.35, 0.5, 0.8]},
+         {'type': 'light', 'name': 'sky', 'shape': 'environment', 'energy': 0.02, 'color': [0.35, 0.5, 0.8]},
          {'type': 'mesh', 'name': 'flame', 'geometry': {'std': 'sphere', 'radius': 0.011, 'segments': 16, 'rings': 10}, 'materials': ['flame'], 'translation': [LX, 0.985, LZ], 'scale': [1, 2.4, 1]},
          {'type': 'mesh', 'name': 'chimney', 'geometry': {'std': 'revolve', 'profile': [[0.030, 0.935], [0.042, 0.98], [0.040, 1.02], [0.026, 1.08], [0.024, 1.18]], 'segments': 32}, 'materials': ['glass'], 'translation': [LX, 0, LZ], 'visible_shadow': False},
          {'type': 'light', 'name': 'lamp', 'shape': 'point', 'translation': [LX, 1.0, LZ], 'energy': LAMP, 'radius': 0.025, 'color': [1.0, 0.56, 0.22]}]
@@ -398,15 +407,17 @@ MATERIALS = {'storm': {'inputs': {'base_color': [0, 0, 0], 'specular_weight': 0.
              'glass': {'inputs': {'base_color': [1, 1, 1], 'transmission_weight': 1.0, 'geometry_thin_walled': True, 'specular_roughness': 0.05}}}
 fl = np.random.default_rng(3)
 CAMS = {  # name: position, look-at, lens, end position, size
-    'underbed': ((-0.34, 0.15, 1.22), (-0.44, 0.60, D0), 23, (-0.33, 0.145, 1.10), (1920, 1080)),
+    'underbed': ((-0.36, 0.15, 1.10), (-0.46, 0.66, D0), 23, (-0.35, 0.145, 1.00), (1920, 1080)),
     'wide': ((1.75, 1.45, 2.15), (-0.55, 1.05, D0), 24, (1.62, 1.42, 1.95), (1920, 1080)),
     'wall': ((0.55, 0.85, 0.05), (MILLY_X, 1.18, D0), 32, (0.42, 0.80, -0.15), (1920, 1080)),
-    'tall': ((-0.42, 0.16, 1.05), (-0.62, 0.86, D0), 20, (-0.42, 0.155, 0.98), (1080, 1920))}
+    'tall': ((-0.46, 0.16, 0.98), (-0.62, 0.86, D0), 20, (-0.46, 0.155, 0.92), (1080, 1920))}
 for cam, (p, t, lens, q, size) in CAMS.items():
     for tag, cast, aura in (('empty', [], False), ('standins', ['onlookers', 'milly'] if cam in ('underbed', 'tall') else ['milly'], True)):
         N = nodes(cast, aura); inp = {'lens': lens, 'use_dof': False}
         N.append({'type': 'camera', 'name': 'cam', 'translation': list(p), 'target': list(t), 'material': {'program': 'std/camera', 'inputs': inp}})
-        tracks = [{'path': ['nodes', 'lightning', 'energy'], 'keys': [[a, round(LIGHTNING * b, 3)] for a, b in FLASH]},
+        up = [] if 'milly' not in cast else [{'path': ['nodes', 'milly', 'translation'], 'interpolation': 'CUBICSPLINE', 'keys': [[a, [0, round(b, 3), 0]] for a, b in CLIMB]}] + \
+             [{'path': ['nodes', 'aura%d' % k, 'translation'], 'interpolation': 'CUBICSPLINE', 'keys': [[a, [MILLY_X, round(y + b, 3), D0 + 0.10]] for a, b in CLIMB]} for k, y in enumerate((1.35, 0.75))]
+        tracks = up + [{'path': ['nodes', 'lightning', 'energy'], 'keys': [[a, round(LIGHTNING * b, 3)] for a, b in FLASH]},
                   {'path': ['nodes', 'bounce', 'energy'], 'keys': [[a, round(BOUNCE[0] + (BOUNCE[1] - BOUNCE[0]) * b, 3)] for a, b in FLASH]},
                   {'path': ['materials', 'storm', 'inputs', 'emission_luminance'], 'keys': [[a, round(STORM_LOW + (STORM_HIGH - STORM_LOW) * b, 3)] for a, b in FLASH]},
                   {'path': ['nodes', 'lamp', 'energy'], 'keys': [[k / 6, round(LAMP * (0.86 + 0.26 * fl.random()), 3)] for k in range(DUR * 6 + 1)]},
