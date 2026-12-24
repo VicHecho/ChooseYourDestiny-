@@ -39,6 +39,7 @@ Chats don't share their transcripts. The bridge between them is the **public Git
 | Score cues (music written in code) and the approved music pool | `strange-world/music/`, `music-pool/README-approved-music-20261220.md` |
 | Narrator voice audition (6 voices, waiting on Vic) | `strange-world/voice-audition-20261223/` |
 | The pilot crossroads set | `strange-world/pilot-crossroads-20261211/` |
+| Plan for talking 3D characters (mouths, lip-sync), for the final version | `strange-world/plans/PLAN-talking-3d-characters-lipsync-20261224.md` |
 | Earlier capability handoffs (wider business view) | `handoffs/HANDOFF-market-demand-research-20261221.md`, `handoffs/HANDOFF-ai-model-project-20261216.md` |
 
 - **Connectors are account-wide:** Shopify, Metricool, Hostinger, Claude Docs, artifacts, Claude Code Remote (scheduled tasks), Gojiberry and Canva. Turn them on in that chat's tools menu if they're off.
