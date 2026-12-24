@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Wed Dec 23, 2026, 11:35 AM ET (Claude, main chat: vork status, Meshy motion library evaluated)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Thu Dec 24, 2026, 11:40 AM ET (Claude, main chat: evaluated lemo-opuscar, pixelfx, librosa, manim, react-three-fiber)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -116,7 +116,7 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | Aura Dash Thursday meme drop | Thursdays 3:37 PM | Drafts the week's AURA DASH meme pack. |
 | TikTok daily promo pick (Nov 8–12) | — | Expired; can be deleted. |
 
-## 7. Evaluated, not installed (Dec 21–22, 2026)
+## 7. Evaluated, not installed (Dec 21–24, 2026)
 
 | Project | What it is | Verdict for us |
 |---|---|---|
@@ -147,6 +147,11 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | [NatronGitHub/Natron](https://github.com/NatronGitHub/Natron) (GPL-2.0) | Node-based video compositor like Nuke, with Python scripting and a command-line renderer. | Only if we ever need heavy compositing; ffmpeg and Python cover our needs now. |
 | [theatre-js/theatre](https://github.com/theatre-js/theatre) (core Apache-2.0, editor AGPL-3.0) | Keyframe animation editor for web and three.js scenes. | Skip: the public repo hasn't changed since April 2024 (work moved to a private repo). |
 | [AcademySoftwareFoundation/openvdb](https://github.com/AcademySoftwareFoundation/openvdb) (Apache-2.0) | The industry library for smoke, cloud and fire volumes. | Nothing to install: it's already built into Blender. |
+| [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (code MIT; style guides and prompts CC BY-NC 4.0, with written permission to use them for your own and client films) | A Claude Code plugin with 99 film styles made in code (canvas and WebGL pages rendered frame by frame, scores built from free sample libraries, text-to-speech narration), plus a way to make a style your own. Films you make are yours, commercial ones included, and need no credit. | **Strong fit, try it first.** It's how we already make videos, with 99 ready looks: documentary, film and tape, evidence boards, screens, pixel games, 3D miniature and more. Uses: new show looks, client promo kits, Brain Slug News, long-form docs. Limits: don't put its guides or prompts into skills we sell on Agensi (that needs their commercial licence), and don't reuse its demo films that show Clawd or other brands. Needs ffmpeg 7+ (the cloud workspace has 6.1; the pip package imageio-ffmpeg ships a newer one). Install per chat by cloning, or `claude plugin install lemo-opuscar@lemolab` in a Claude Code terminal. |
+| [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) (MIT) | 244 pixel-art effects, each a small JavaScript file with no dependencies: fire, magic, lightning, weather, impacts, pickups, UI, transitions, critters. Exports sprite sheets for any engine, plus a Claude Code skill for making new ones. | **Strong fit.** The Zodiac (GBA pixel style: fire for Sagittarius and Aries, water for Cancer, auras and sigils), HTM Glitch pixel stills and CRT transitions, Roblox games (sprite sheets as flipbook textures and particles) and the AURA DASH web game. Free for commercial use. |
+| [librosa/librosa](https://github.com/librosa/librosa) (ISC) | Python audio analysis: beats, tempo, onsets, pitch, chroma, spectra. | **Adopt when needed (pip install).** Cut videos on the beat of the music, check that a subliminal's solfeggio tone is really in the mix (a step in our sleep-subliminal skill), and log the tempo and key of tracks in the music pool. |
+| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) (MIT; the original is [3b1b/manim](https://github.com/3b1b/manim), MIT) | The Python animation engine behind 3Blue1Brown: precise geometry, graphs and equations, rendered to video. | **Good fit for diagrams.** The Zodiac's degrees, geometric shapes and Platonic solids; THE SKY's orbits, aspects and moon phases; sacred geometry in HTM; charts in long-form docs. Installs with pip in the cloud workspace (LaTeX optional). Our HTML and canvas pipeline already covers simpler diagrams. |
+| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) (MIT), with [pmndrs/drei](https://github.com/pmndrs/drei) (MIT) | Writes three.js 3D scenes as React components, with a large set of helpers (orbit controls, text, environment lighting, glass and chrome materials). | **Use for the next big 3D site experience.** We already build with React and three.js (the Hack The Matrix web app), so it slots in: the 3D items menu, MyDestinySpace, the zodiac area, the psychic games app, and the Holo Chrome glass look on the site. Plain three.js stays fine for small scenes. |
 
 ## 8. Retired or replaced
 
