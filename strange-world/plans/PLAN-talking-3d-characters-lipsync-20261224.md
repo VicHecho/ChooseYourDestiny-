@@ -91,7 +91,21 @@ Decide this per shot, early, so effort goes only where the face is seen talking.
 3. The look: stylised puppet or as realistic as we can get.
 4. A spending cap for fal lip-sync fallbacks.
 
-## 7. Tools
+## 7. Walks, runs and other body motion (separate from mouths)
+
+Vic (Dec 23): the host walks slowly, and we need other walk and run animations, because the stock cycle is easy to recognise.
+Body motion is a clip played on the skeleton. It needs no face work, and every character shares the same Mixamo-style bone names, so one clip can play on any of them.
+
+| Source | What it gives | Cost and terms |
+|---|---|---|
+| **Meshy's motion library** on fal (`rigging/multi-animation`) | 697 clips. Walks: thoughtful, slow and looking around, casual, confident, quick, sneaky, cautious crouch, scan with a sudden look back, stumbling, unsteady, elderly shaky, a woman's walk. Runs: several runs, fast runs, a lean-forward sprint, a sprint with a sudden stop. Also turns, talking gestures, sitting. | $0.20 a call plus $0.12 a clip, up to 10 clips a call; Vic approves |
+| **Mixamo** (Adobe) | Hundreds of walks, runs and gestures on the same Mixamo skeleton, so they drop straight onto our rigs | Free with an Adobe sign-in (Vic signs in); usable royalty-free in our videos |
+| **Free motion-capture sets** (for example CMU's motion-capture database, the 100STYLE walking-styles set) | Real recorded walks in many styles | Free; check each set's terms before using it. vork can retarget a clip from another skeleton with a bone map |
+| **Changing a clip in code (vork)** | Slow a walk down without the feet sliding (foot plants and IK), add a hunch or a head-down posture on top, mix two walks | Free |
+
+At the final version: pick 2–3 walks and 1–2 runs per character so nobody shares the stock cycle. For the host, the Meshy thoughtful walk or slow look-around walk, slowed a little with planted feet. Get all of a character's clips in one Meshy call (up to 10), so they share one rig.
+
+## 8. Tools
 
 Already checked (see `toolkit/README-claude-toolkit-20261221.md`):
 - **vork:** blend shapes, bones, audio.
