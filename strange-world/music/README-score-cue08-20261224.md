@@ -2,7 +2,7 @@
 
 **Why:** Vic on cue 07, Dec 24: "I hate them. That's not what I meant when referring to strings. Please, take all the creative liberty and give me 3 good alternatives to our current theme." We now take "strings" to mean violins and cellos, not guitar.
 
-**Status: waiting for Vic to pick.**
+**Status: turned down by Vic, Dec 24 ("Terrible. I didn't even bother finishing them"). Back to cue 05, see cue 05b.**
 
 | File | Piece | Length |
 |---|---|---|
