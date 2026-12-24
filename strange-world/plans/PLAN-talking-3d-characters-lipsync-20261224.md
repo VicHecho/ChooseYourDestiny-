@@ -1,7 +1,8 @@
 # Plan · Talking 3D characters (mouths and lip-sync) · 20261224
 
 Vic (Dec 24, 2026): "Let's plan it out and save the execution until the final version."
-Nothing below is built or run yet, and nothing has been spent. Use it when the final version of A Strange World (or any of our 3D shows) starts.
+Nothing below is built or run yet, and nothing has been spent.
+**Rule (Vic, Dec 24, 2026): try the free options first.** Paid options (Meshy clips, fal lip-sync) are used only for what the free ones can't do, and only with Vic's OK. Use it when the final version of A Strange World (or any of our 3D shows) starts.
 Owner: whichever chat runs the final version. The story side lives in the "hoodoo doc" chat (see `handoffs/HANDOFF-hoodoo-doc-strange-world-trailer-v2-20261223.md`).
 
 ## 1. Where we start
@@ -62,10 +63,11 @@ Decide this per shot, early, so effort goes only where the face is seen talking.
    - Convert them to vork `morph_weights` tracks, with short blends between shapes (about 2 frames) so the mouth doesn't snap.
    - Layer the **jaw** on top from the loudness of the voice (librosa), so loud syllables open wider.
    - Add **life:** blinks every 3–6 s at random, a brow raise and a small head nod on stressed words.
-4. **Body:**
-   - Talking-gesture clips from Meshy's library for the host: open hands, a raised hand, Stand and Chat, with finger bones on.
+4. **Body (free sources first, see section 7):**
+   - Talking gestures for the host: open hands, a raised hand, standing and chatting.
    - Seated answers and leaning forward for interview subjects.
    - A slow walk-in for the host.
+   - Take these from Mixamo or the free motion-capture sets, tuned in code. Use Meshy's library only for gaps, for example if finger bones turn out to be needed.
 5. **Render** on the Mac mini as now, close-ups first.
 6. **Check every close-up at full size:**
    - Sync is within one frame (about 40 ms).
@@ -78,11 +80,13 @@ Decide this per shot, early, so effort goes only where the face is seen talking.
 
 ## 5. Tests to run when the final version starts (not now)
 
-- **One 5–10 second close-up of the Narrator:**
-  - B: built in code, free.
-  - A: the same shot through Kling LipSync, under $0.05; needs Vic's yes.
-  - Compare them side by side and pick the default look.
-- If B wins, build the mouths for the other speaking characters. If A wins, B still makes the mouth close and open in the base render, so the lip-sync model has less to fix.
+Free tests first:
+1. **Mouth (B):** one 5–10 second close-up of the Narrator with a mouth built in code, timed with Rhubarb Lip Sync.
+2. **Walk:** the Narrator's slow walk-in using a free walk (Mixamo or a motion-capture set), slowed in code with planted feet.
+
+Only if a free result falls short, and with Vic's yes:
+- The same close-up through Kling LipSync (under $0.05), compared side by side with B.
+- Meshy clips for whatever motion the free sources lack.
 
 ## 6. Open decisions for Vic
 
@@ -103,7 +107,9 @@ Body motion is a clip played on the skeleton. It needs no face work, and every c
 | **Free motion-capture sets** (for example CMU's motion-capture database, the 100STYLE walking-styles set) | Real recorded walks in many styles | Free; check each set's terms before using it. vork can retarget a clip from another skeleton with a bone map |
 | **Changing a clip in code (vork)** | Slow a walk down without the feet sliding (foot plants and IK), add a hunch or a head-down posture on top, mix two walks | Free |
 
-At the final version: pick 2–3 walks and 1–2 runs per character so nobody shares the stock cycle. For the host, the Meshy thoughtful walk or slow look-around walk, slowed a little with planted feet. Get all of a character's clips in one Meshy call (up to 10), so they share one rig.
+At the final version, free first: pick 2–3 walks and 1–2 runs per character from Mixamo and the motion-capture sets, and tune them in code, so nobody shares the stock cycle.
+- **The host:** a slow, thoughtful walk, slowed a little more with planted feet.
+- **Meshy:** only for gaps. Get all of a character's Meshy clips in one call (up to 10), so they share one rig.
 
 ## 8. Tools
 
