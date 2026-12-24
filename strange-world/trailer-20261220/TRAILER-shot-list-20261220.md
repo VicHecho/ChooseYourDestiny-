@@ -2,7 +2,7 @@
 
 Made by Claude in the "Hack The Matrix thread 2" chat on Sun Dec 20, 2026 (about 2:53 AM ET), after Vic approved score cue 05 and chose "Trailer" as the next step.
 
-**Status (Wed Dec 23, 2026, about 5:40 AM ET): trailer v1 is built from the real renders.** 35 of the 36 rendered cuts are real; shot 10 ("Face to face", 0:50.8–0:56.5) is still the storyboard stand-in because vork refused one of its frames (see "Trailer v1" below). Music only: Vic skipped his live voice for now, and the narrator voice audition (`../voice-audition-20261223/`) is waiting on his pick. Length 2:00 (Vic, Dec 20). Storyboard approved by Vic (Dec 20, 3:29 AM ET).
+**Status (Thu Dec 24, 2026): trailer v1 is complete.** All 36 rendered cuts are real. Shot 10 ("Face to face", 0:50.8-0:56.5) was rendered on the Mac on Dec 23 with the fix script, and no frame was refused. File: `strange-world-trailer-v1-complete-20261224.mp4` on the **renders** branch (1920x1080, 24 fps, 2:00, -16.1 LUFS). It replaces the Dec 23 version. Music only. Still drawn or empty: the guitar (shot 13), the porch and the study. Those are for v2.
 
 ## Trailer v1 (Dec 23, 2026)
 
