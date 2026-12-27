@@ -3102,7 +3102,7 @@
    "medium": {
     "program": "std/height_fog",
     "inputs": {
-     "density": 0.075,
+     "density": 0.06,
      "falloff": 0.9,
      "base_height": 0.0,
      "color": [
@@ -3149,7 +3149,7 @@
     2.15,
     6.27
    ],
-   "energy": 135,
+   "energy": 330,
    "radius": 0.22,
    "color": [
     1.0,
@@ -3166,7 +3166,7 @@
     1.42,
     3.57
    ],
-   "energy": 16,
+   "energy": 20,
    "radius": 0.2,
    "color": [
     0.42,

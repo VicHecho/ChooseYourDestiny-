@@ -7,7 +7,7 @@ he walks 4.2 m and stops where the file is placed.
 import copy, json, math, os, sys
 S = json.load(open(sys.argv[1])); OUT = sys.argv[2]; DUR = round(3 * 240 / 85, 4)
 END = [0.35, 0.0, 4.55]; FACE = [END[0], 1.68, END[2] + 0.17]
-MIST = 0.075                                                    # the set's own mist is 0.03
+MIST = 0.060                                                    # the set's own mist is 0.03
 
 
 def write(name, res, cam, to, aim, lens):
@@ -17,8 +17,8 @@ def write(name, res, cam, to, aim, lens):
         if n['name'] == 'moonlight': n['energy'] = 0.55
     N.append({'type': 'asset', 'name': 'host', 'file': 'SW-H01-arrives-20261227.glb', 'translation': END, 'rotation': {'euler': [0, -0.04, 0]}})
     # his lights: a warm one like a second lantern, high on his right; the faint green that is his alone, close behind him so his body hides the lamp
-    N.append({'type': 'light', 'name': 'host_key', 'shape': 'point', 'translation': [FACE[0] - 1.35, 2.15, FACE[2] + 1.55], 'energy': 135, 'radius': 0.22, 'color': [1.0, 0.72, 0.44]})
-    N.append({'type': 'light', 'name': 'host_edge', 'shape': 'point', 'translation': [FACE[0] + 0.12, 1.42, FACE[2] - 1.15], 'energy': 16, 'radius': 0.2, 'color': [0.42, 1.0, 0.62]})
+    N.append({'type': 'light', 'name': 'host_key', 'shape': 'point', 'translation': [FACE[0] - 1.35, 2.15, FACE[2] + 1.55], 'energy': 330, 'radius': 0.22, 'color': [1.0, 0.72, 0.44]})
+    N.append({'type': 'light', 'name': 'host_edge', 'shape': 'point', 'translation': [FACE[0] + 0.12, 1.42, FACE[2] - 1.15], 'energy': 20, 'radius': 0.2, 'color': [0.42, 1.0, 0.62]})
     N.append({'type': 'camera', 'name': 'cam', 'translation': cam, 'target': aim, 'material': {'program': 'std/camera', 'inputs': {'lens': lens, 'use_dof': False}}})
     fl = [k for k in S['flicker'] if k[0] <= DUR + 0.26]
     sc = {'version': 2, 'render': {'resolution': res, 'fps': 24, 'duration': DUR, 'camera': 'cam'}, 'materials': M, 'nodes': N,
