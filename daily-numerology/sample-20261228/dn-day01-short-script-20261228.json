@@ -1,0 +1,25 @@
+{
+ "show": "Daily Numerology",
+ "date": "2027-01-01",
+ "day": 1,
+ "format": "Short, 1080x1920, 59 s, Holo Chrome (Friday = Venus palette)",
+ "screen": {
+  "hook": "2027 is an 11 year. It opens on a 4.",
+  "read_big": "A 4 day carrying a 7 and an 8.",
+  "read_line": "Build quietly, then claim what you built.",
+  "book_label": "THE BOOK · DAY 1 · FOUNDATION",
+  "book_line": "From one anchored point, you can construct any reality.",
+  "exercise": ["Focus on the sole of your right foot", "See your result in your mind's eye", "Say the codes out loud or project them nearby"],
+  "sign": "BUILD IT<br>TODAY."
+ },
+ "scenes": [
+  {"id": "hook", "voice": "Twenty twenty-seven is an eleven year. And it opens on a four."},
+  {"id": "date", "voice": "Welcome to Daily Numerology, day one. Add up today's date: one, one, two, zero, two, seven. That's thirteen, and one plus three is four. Four is the foundation: structure and steady work."},
+  {"id": "code1", "voice": "Today's first code from the book: one, eight, four, five, four, two, one. It adds up to twenty-five, and reduces to seven. Seven is inner knowing."},
+  {"id": "code2", "voice": "The second code: eight, four, five, one, three, two, four, eight, nine. That's forty-four, which reduces to eight. Power and results."},
+  {"id": "read", "voice": "A four day carrying a seven and an eight. Build quietly, then claim what you built."},
+  {"id": "exercise", "voice": "Today's concentration exercise: focus on the sole of your right foot, and see your result in your mind's eye. Say the codes out loud, or project them nearby."},
+  {"id": "sign", "voice": "New numbers every day, at Choose Your Destiny dot U.S."},
+  {"id": "promo", "voice": ""}
+ ]
+}
