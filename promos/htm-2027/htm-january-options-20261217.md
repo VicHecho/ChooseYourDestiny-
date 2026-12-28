@@ -28,6 +28,9 @@ Proposed: a rotation of short end-card promos, each a real screen capture of one
 - Earthy Provisions site experience
 Open: which of these are live for January, the order, and whether the $49.99 book price still appears anywhere.
 
+## CANCELLED (Vic, Mon Dec 28, 2026)
+Hack The Matrix is retired after Dec 31, 2026, so none of the January plan below will be built. Kept for the record in case the program comes back.
+
 ## Decisions (Vic, Dec 22–23, 2026)
 - **Look: Holo Chrome for the whole of January (Jan 1–31).** CHANGED Wed Dec 23, 1:00 AM ET (Vic): no weekly rotation in January. Phosphor, Blueprint and Gilded Codex are not scheduled; whether they come back after January is Vic's call.
 - **Colour:** changes daily, following the day's planetary ruler (Sun gold, Mon Moon silver, Tue Mars red, Wed Mercury orange, Thu Jupiter blue, Fri Venus green, Sat Saturn indigo).

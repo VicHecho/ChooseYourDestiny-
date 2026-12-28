@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Sun Dec 27, 2026, 2:30 AM ET (Claude, trading chat: market data sources, Binance public data trial)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 28, 2026, 2:15 PM ET (Claude, main chat: Hack The Matrix retired after Dec 31; four scheduled tasks updated)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -47,7 +47,7 @@ Status words: **In use** · **Trying** (tested, not routine yet) · **Evaluated*
 | Skill | What it does |
 |---|---|
 | `cyd-sleep-subliminal` | 8-hour sleep subliminals: bumps, solfeggio bed, voice just below hearing, title card. |
-| `htm-daily-publish` | Publishes a Hack The Matrix day: Shopify Files, glitch covers, Facebook Reels, Daily Transmission article. |
+| `htm-daily-publish` | Publishes a Hack The Matrix day: Shopify Files, glitch covers, Facebook Reels, Daily Transmission article. Not needed after Dec 31, 2026 (Hack The Matrix retired). |
 | `client-launch-kit` | New webmaster client: audit, price sheet, design system, promos, offline preview, go-live. |
 | `roblox-update-release` | Release checklist for every Roblox game update. |
 | `printful-embroidery-separator` | Printful-ready embroidery thread files (also free on Agensi). |
@@ -102,11 +102,11 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 
 | Task | When | What it does |
 |---|---|---|
-| Choose_bot social handoff | 7, 9, 11 AM; 1, 3, 5, 7, 9, 10, 11 PM (at :12) | Schedules Choosebot's Hack The Matrix handoffs from the Shopify mailbox in Metricool. Tracks handled handoffs by month (fixed Dec 20). |
-| Daily content guard | 9:47 AM, 4:47 PM | Checks today's Hack The Matrix, The Zodiac, Earthy Provisions and THE SKY; fills gaps; drafts THE SKY for approval. |
+| Choose_bot social handoff | 7, 9, 11 AM; 1, 3, 5, 7, 9, 10, 11 PM (at :12) | Schedules Choosebot's Hack The Matrix handoffs from the Shopify mailbox in Metricool. Tracks handled handoffs by month (fixed Dec 20). Stops itself from Jan 1, 2027 (Hack The Matrix retired); pause or delete then. |
+| Daily content guard | 9:47 AM, 4:47 PM | Checks today's Hack The Matrix (through Dec 31, 2026 only), The Zodiac, Earthy Provisions and THE SKY; fills gaps; drafts THE SKY for approval. |
 | Earthy Provisions · Holly daily scheduling | Dec 15–21 | Schedules each Holly episode; ends Dec 21. |
 | Earthy Provisions · Hashish daily scheduling | Dec 22–28, 12:07 PM and 2:07 PM | Schedules each hashish episode. |
-| Pinterest weekly scheduling | Sundays 10:23 PM | Schedules the week's pins from Choosebot's images (Pinterest content on hold since Dec 7). |
+| Pinterest weekly scheduling | Sundays 10:23 PM | Schedules the week's pins from Choosebot's images (Pinterest content on hold since Dec 7). From 2027: no Hack The Matrix pins or day wallpapers. |
 | Destiny Grid refresh | Daily 8:39 PM | Updates the Destiny Grid overview page. |
 | Daily wall check | Daily 7:43 PM | Moderates The Wall on the site and lists petitions. |
 | Whalebot weekly scorecard | Sundays about 7 PM | Turns Choosebot's weekly trading report into a scorecard. |
