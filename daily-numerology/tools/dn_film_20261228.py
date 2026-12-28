@@ -23,10 +23,14 @@ with sync_playwright() as p:
             pg.evaluate('t => window.seek(t)', t); stage.screenshot(path='%s/still-%05.1f.jpg' % (OUT, t), type='jpeg', quality=92)
         print('stills', len(STILLS)); b.close(); sys.exit()
     scenes = [(s['s'], s['e']) for s in pg.evaluate('window.SCENES')]
-    tmp = tempfile.mkdtemp(); parts = []; done = 0
+    # --only 2,3 <parts_dir>: re-render just those scenes into parts_dir/sN.mp4 (same timings), then concat all parts
+    ONLY = [int(x) for x in sys.argv[sys.argv.index('--only') + 1].split(',')] if '--only' in sys.argv else None
+    tmp = sys.argv[sys.argv.index('--only') + 2] if ONLY else tempfile.mkdtemp(); parts = []; done = 0
     for si, (s, e) in enumerate(scenes):
-        fdir = os.path.join(tmp, 's%d' % si); os.makedirs(fdir)
         n = int(round(e * FPS)) - done  # frame-exact boundaries so the total is exactly 59 s
+        if ONLY and si not in ONLY:
+            parts.append(os.path.join(tmp, 's%d.mp4' % si)); done += n; continue
+        fdir = os.path.join(tmp, 's%d' % si); os.makedirs(fdir, exist_ok=True)
         for i in range(n):
             pg.evaluate('t => window.seek(t)', (done + i) / FPS)
             stage.screenshot(path='%s/f%05d.jpg' % (fdir, i), type='jpeg', quality=92)

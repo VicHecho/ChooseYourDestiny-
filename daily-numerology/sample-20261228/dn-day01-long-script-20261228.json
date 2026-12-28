@@ -6,38 +6,147 @@
  "pages": "5–7",
  "primary": "1845421",
  "secondary": "845132489",
- "numbers": {"date_sum": 13, "universal_day": 4, "universal_year": 11, "universal_month": 3, "primary_chain": [25, 7], "secondary_chain": [44, 8]},
+ "numbers": {
+  "date_sum": 13,
+  "universal_day": 4,
+  "universal_year": 11,
+  "universal_month": 3,
+  "primary_chain": [
+   25,
+   7
+  ],
+  "secondary_chain": [
+   44,
+   8
+  ]
+ },
  "segments": [
-  {"id": "intro", "chapter": "Intro", "kind": "title", "head": "JAN 01 · DAY 1", "sub": "FOUNDATION", "note": "FULL DAY · TODAY'S NUMBERS · BOOK PAGES 5–7 · 3-MINUTE CONCENTRATION EXERCISE",
-   "voice": "Twenty twenty-seven is an eleven year, and it opens on a four. Welcome to Daily Numerology, day one, the full day. We'll work out today's numbers, walk through the book's pages for day one, and do a three-minute concentration exercise together."},
-  {"id": "numbers", "chapter": "Today's numbers", "kind": "numbers", "title": "TODAY'S NUMBERS",
-   "lines": ["DAY · 1 + 1 + 2 + 0 + 2 + 7 = 13 → 4 · FOUNDATION", "YEAR · 2 + 0 + 2 + 7 = 11 · MASTER YEAR OF ILLUMINATION", "MONTH · JANUARY (1) + 11 = 12 → 3 · EXPRESSION"],
-   "voice": "Add up today's date: one, one, two, zero, two, seven. That's thirteen, and one plus three is four. Four is the foundation: structure, order and steady work. The year adds up to eleven, a master number, so we keep it whole: eleven is illumination, intuition, the inner voice. And January in an eleven year is a three month: expression. So this month asks you to speak, and today asks you to build."},
-  {"id": "codes", "chapter": "The two codes", "kind": "codes", "title": "TWO CODES FROM THE BOOK",
-   "lines": ["CODE 1 · 1845421 · 25 → 7 · INNER KNOWING", "CODE 2 · 845132489 · 44 → 8 · POWER"],
-   "voice": "Now the two codes from the book. The first: one, eight, four, five, four, two, one. It adds up to twenty-five, and two plus five is seven. Seven is inner knowing: study, quiet, trusting what you sense. The second: eight, four, five, one, three, two, four, eight, nine. That's forty-four, which reduces to eight. Eight is power: results, money and authority. A four day carrying a seven and an eight. Build quietly, then claim what you built."},
-  {"id": "brief", "chapter": "The book: Method A", "kind": "page", "page": "PAGE 6 · METHOD A (DEEP)", "title": "THE ANCHORED POINT",
-   "lines": ["Contemplate this principle: from this single, anchored point, you can construct any reality.", "You are building from the ground up, literally."],
-   "voice": "The book calls day one Foundation, and the calendar agrees. Method A, the deep version: contemplate the principle that from this single, anchored point, you can construct any reality. You are building from the ground up, literally."},
-  {"id": "primary", "chapter": "The book: Method B", "kind": "steps", "page": "PAGE 6 · METHOD B (QUICK)", "title": "THE QUICK VERSION",
-   "lines": ["1  Concentrate on the sole of your right foot", "2  At the same time, see your desired outcome in your mind's eye", "3  Run it as many times as you like today"],
-   "voice": "Method B, the quick version: concentrate on the sole of your right foot, and at the same time see your desired outcome in your mind's eye. You can run it as many times as you like today."},
-  {"id": "exercise", "chapter": "Today's exercise", "kind": "exercise", "seconds": 180, "title": "TODAY'S CONCENTRATION EXERCISE · DO IT WITH ME",
+  {
+   "id": "intro",
+   "chapter": "Intro",
+   "kind": "title",
+   "head": "JAN 01 · DAY 1",
+   "sub": "FOUNDATION",
+   "note": "FULL DAY · TODAY'S NUMBERS · BOOK PAGES 5–7 · 3-MINUTE CONCENTRATION EXERCISE",
+   "voice": "Twenty twenty-seven is an eleven year, and it opens on a four. Welcome to Daily Numerology, day one, the full day. We'll work out today's numbers, walk through the book's pages for day one, and do a three-minute concentration exercise together."
+  },
+  {
+   "id": "numbers",
+   "chapter": "Today's numbers",
+   "kind": "numbers",
+   "title": "TODAY'S NUMBERS",
+   "lines": [
+    "DAY · 1 + 1 + 2 + 0 + 2 + 7 = 13 → 4 · FOUNDATION",
+    "YEAR · 2 + 0 + 2 + 7 = 11 · MASTER YEAR OF ILLUMINATION",
+    "MONTH · JANUARY (1) + 11 = 12 → 3 · EXPRESSION"
+   ],
+   "voice": "Add up today's date: one, one, two, zero, two, seven. That's thirteen, and one plus three is four. Four is the foundation: structure, order and steady work. The year adds up to eleven, a master number, so we keep it whole: eleven is illumination, intuition, the inner voice. And January in an eleven year is a three month: expression. So this month asks you to speak, and today asks you to build."
+  },
+  {
+   "id": "codes",
+   "chapter": "Today's codes",
+   "kind": "codes",
+   "title": "TODAY'S TWO CODES",
+   "lines": [
+    "CODE 1 · 1845421 · 25 → 7 · INNER KNOWING",
+    "CODE 2 · 845132489 · 44 → 8 · POWER"
+   ],
+   "voice": "Now today's two codes. These number codes come from a concentration technique popularized in Russia. The first: one, eight, four, five, four, two, one. It adds up to twenty-five, and two plus five is seven. Seven is inner knowing: study, quiet, trusting what you sense. The second: eight, four, five, one, three, two, four, eight, nine. That's forty-four, which reduces to eight. Eight is power: results, money and authority. A four day carrying a seven and an eight. Build quietly, then claim what you built."
+  },
+  {
+   "id": "brief",
+   "chapter": "The book: Method A",
+   "kind": "page",
+   "page": "PAGE 6 · METHOD A (DEEP)",
+   "title": "THE ANCHORED POINT",
+   "lines": [
+    "Contemplate this principle: from this single, anchored point, you can construct any reality.",
+    "You are building from the ground up, literally."
+   ],
+   "voice": "The book calls day one Foundation, and the calendar agrees. Method A, the deep version: contemplate the principle that from this single, anchored point, you can construct any reality. You are building from the ground up, literally."
+  },
+  {
+   "id": "primary",
+   "chapter": "The book: Method B",
+   "kind": "steps",
+   "page": "PAGE 6 · METHOD B (QUICK)",
+   "title": "THE QUICK VERSION",
+   "lines": [
+    "1  Concentrate on the sole of your right foot",
+    "2  At the same time, see your desired outcome in your mind's eye",
+    "3  Run it as many times as you like today"
+   ],
+   "voice": "Method B, the quick version: concentrate on the sole of your right foot, and at the same time see your desired outcome in your mind's eye. You can run it as many times as you like today."
+  },
+  {
+   "id": "exercise",
+   "chapter": "Today's exercise",
+   "kind": "exercise",
+   "seconds": 180,
+   "title": "TODAY'S CONCENTRATION EXERCISE · DO IT WITH ME",
    "cues": [
-    {"at": 0, "text": "Begin. Bring your attention to the sole of your right foot, and let it rest there. Hold the first code: one, eight, four, five, four, two, one. Its number is seven, inner knowing."},
-    {"at": 60, "text": "One minute. Keep your focus on the sole of your foot, and see your result in your mind's eye. Say the code out loud, or in mind speak."},
-    {"at": 120, "text": "Two minutes. Switch to the second code: eight, four, five, one, three, two, four, eight, nine. Its number is eight, power and results. See your result already built."},
-    {"at": 165, "text": "Fifteen seconds. Make your wish."},
-    {"at": 178, "text": "Release."}],
-   "steps": ["0:00 – 2:00 · CODE 1 · 1845421 → 7 · anchor on the sole of your right foot, see your result", "2:00 – 3:00 · CODE 2 · 845132489 → 8 · see it already built"]},
-  {"id": "expansion", "chapter": "The book: Expansion", "kind": "page", "page": "PAGE 7 · ADVANCED EXPANSION", "title": "EVERY OBJECT HOLDS A PART OF YOU",
-   "lines": ["Concentrate on the World: every object and every being around you.", "Feel that each one holds a part of your own consciousness.", "Notice what comes back: a breath of wind carrying the hint of a solution."],
-   "voice": "The book's advanced expansion for day one. Concentrate on the World, on every object and every being around you, and feel that each one holds a part of your own consciousness. As that unity grows, notice what comes back to you: a breath of wind carrying the hint of a solution. Once every object feels like part of you, the book says you reach harmony, the default state given to us by The Creator."},
-  {"id": "recap", "chapter": "Recap", "kind": "recap", "title": "DAY 1 · RECAP",
-   "lines": ["Today is a 4: lay the foundation.", "Code 1 → 7: trust what you sense.", "Code 2 → 8: claim the result.", "Anchor on the sole of your right foot."],
-   "voice": "Quick recap. Today is a four, so lay the foundation. The first code reduces to seven: trust what you sense. The second reduces to eight: claim the result. And when you lose focus, anchor on the sole of your right foot."},
-  {"id": "outro", "chapter": "Outro", "kind": "outro",
-   "lines": ["DAILY NUMEROLOGY · CHOOSE YOUR DESTINY", "New numbers every day: chooseyourdestiny.us", "Free first reading: code CHOOSE30"],
-   "voice": "That's day one. New numbers every day at Choose Your Destiny dot U.S. And if you'd like a reading of your own, your first one is free with the code choose thirty."}
+    {
+     "at": 0,
+     "text": "Begin. Bring your attention to the sole of your right foot, and let it rest there. Hold the first code: one, eight, four, five, four, two, one. Its number is seven, inner knowing."
+    },
+    {
+     "at": 60,
+     "text": "One minute. Keep your focus on the sole of your foot, and see your result in your mind's eye. Say the code out loud, or in mind speak."
+    },
+    {
+     "at": 120,
+     "text": "Two minutes. Switch to the second code: eight, four, five, one, three, two, four, eight, nine. Its number is eight, power and results. See your result already built."
+    },
+    {
+     "at": 165,
+     "text": "Fifteen seconds. Make your wish."
+    },
+    {
+     "at": 178,
+     "text": "Release."
+    }
+   ],
+   "steps": [
+    "0:00 – 2:00 · CODE 1 · 1845421 → 7 · anchor on the sole of your right foot, see your result",
+    "2:00 – 3:00 · CODE 2 · 845132489 → 8 · see it already built"
+   ]
+  },
+  {
+   "id": "expansion",
+   "chapter": "The book: Expansion",
+   "kind": "page",
+   "page": "PAGE 7 · ADVANCED EXPANSION",
+   "title": "EVERY OBJECT HOLDS A PART OF YOU",
+   "lines": [
+    "Concentrate on the World: every object and every being around you.",
+    "Feel that each one holds a part of your own consciousness.",
+    "Notice what comes back: a breath of wind carrying the hint of a solution."
+   ],
+   "voice": "The book's advanced expansion for day one. Concentrate on the World, on every object and every being around you, and feel that each one holds a part of your own consciousness. As that unity grows, notice what comes back to you: a breath of wind carrying the hint of a solution. Once every object feels like part of you, the book says you reach harmony, the default state given to us by The Creator."
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "kind": "recap",
+   "title": "DAY 1 · RECAP",
+   "lines": [
+    "Today is a 4: lay the foundation.",
+    "Code 1 → 7: trust what you sense.",
+    "Code 2 → 8: claim the result.",
+    "Anchor on the sole of your right foot."
+   ],
+   "voice": "Quick recap. Today is a four, so lay the foundation. The first code reduces to seven: trust what you sense. The second reduces to eight: claim the result. And when you lose focus, anchor on the sole of your right foot."
+  },
+  {
+   "id": "outro",
+   "chapter": "Outro",
+   "kind": "outro",
+   "lines": [
+    "DAILY NUMEROLOGY · CHOOSE YOUR DESTINY",
+    "New numbers every day: chooseyourdestiny.us",
+    "Free first reading: code CHOOSE30"
+   ],
+   "voice": "That's day one. New numbers every day at Choose Your Destiny dot U.S. And if you'd like a reading of your own, your first one is free with the code choose thirty."
+  }
  ]
 }

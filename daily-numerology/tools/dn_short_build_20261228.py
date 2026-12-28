@@ -108,7 +108,7 @@ function codeScene(t, u, c, which) {
   const shown = clamp(Math.floor((u - t0) / step) + 1, 0, ds.length), run = ds.slice(0, shown).reduce((a, b) => a + (+b), 0);
   const done = t0 + ds.length * step, x0 = (1080 - gap * ds.length) / 2;
   const shine = `background-position:0 ${Math.sin(t * 1.3) * 18}px`;
-  return `<div class="abs lab" style="left:0;right:0;top:250px;text-align:center">${which} CODE · FROM THE BOOK</div>
+  return `<div class="abs lab" style="left:0;right:0;top:250px;text-align:center">TODAY'S ${which} CODE</div>
     ${ds.map((d, i) => `<div class="abs" style="left:${x0 + i * gap}px;top:340px;width:${gap}px;text-align:center;font:700 ${fs}px OutB;color:${i < shown ? '#2a2540' : 'rgba(42,37,64,.15)'};transform:translateY(${i < shown ? 0 : 20}px)">${d}</div>`).join('')}
     <div class="abs" style="left:0;right:0;top:530px;text-align:center"><span class="pill light" style="font-size:36px">running total · <b style="color:${D.acc};min-width:60px;display:inline-block">${run}</b></span></div>
     <div class="abs" style="left:0;right:0;top:625px;text-align:center;font:700 80px OutB;opacity:${k(u, done, .4)}">${c.chain.join('  →  ')}</div>
