@@ -1,4 +1,9 @@
 # Earthy Provisions · Hashish · full series (long-form YouTube) · for Mon Dec 28, 2026
+BUILT Dec 28, 12:30 PM ET: renders branch earthy-provisions/longform/hashish/earthy-provisions-hashish-full-20261228.mp4 (11:53, 1920×1080, 43 MB)
+at renders commit c8656dfd822e1bb63515165f573f962b7cc292c6. Cuts (s): 102.28 · 87.69 · 107.44 · 86.13 · 104.70 · 95.67 · 93.94 (Ep 7 set by hand:
+its "That's hashish..." line doesn't match Ep 1's audio, 0.21; the cut sits in the pause before the wallpaper line, like the others).
+Chapters below drop the 6 s intro and 9 s outro marks (YouTube needs each chapter to run 10 s or more); the full list is in the -chapters.txt.
+In Files 3–6 the HASHISH bump card comes in about 3 s late in the episode renders (the known scene-timing issue), so it falls after the cut.
 Build: tools/earthy-gen/hashish_longform_20261220.py (16:9, 1920×1080). Runs after Ep 7 renders on Dec 28 (Choosebot: by 11 AM ET).
   python3 tools/earthy-gen/hashish_longform_20261220.py <src> <work> earthy-provisions-hashish-full-20261228.mp4 1,2,3,4,5,6,7
   <src> = the 7 episode finals + voice wavs from the renders branch (earthy-provisions/2026-12-2x-epN-hashish/final/,
@@ -25,7 +30,13 @@ One plant, seven files. The full hashish series from Earthy Provisions: Paschal 
 History and lore only, every use credited to the people and records that kept it. Not advice to use any drug; cannabis laws differ from place to place. Dogbane, the other "Indian hemp," is poisonous to people and animals.
 
 Chapters:
-[filled from the build's chapters file]
+0:00 1 · The Royal Road
+1:51 2 · Meet the Plant
+3:22 3 · The Old World
+5:12 4 · Angola to Rio
+6:41 5 · The Planets
+8:29 6 · The Hashish Eaters
+10:08 7 · Toledo, 1875
 
 New Earthy Provisions daily, plus The Zodiac, THE SKY and Hack The Matrix: https://chooseyourdestiny.us
 
