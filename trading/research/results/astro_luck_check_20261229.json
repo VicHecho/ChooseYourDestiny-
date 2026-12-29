@@ -1,0 +1,531 @@
+{
+ "tests": 376,
+ "conditions": 47,
+ "holidays_included": true,
+ "real_passes": 19,
+ "shift_counts": [
+  23,
+  17,
+  18,
+  15,
+  12,
+  21,
+  16,
+  18,
+  19,
+  20,
+  20,
+  22,
+  23,
+  19,
+  18,
+  13,
+  16,
+  17,
+  22,
+  21,
+  18,
+  20,
+  15,
+  25,
+  22,
+  15,
+  31,
+  20,
+  19,
+  23,
+  18,
+  24,
+  14,
+  16,
+  26,
+  19,
+  16,
+  12,
+  20,
+  21,
+  17,
+  21,
+  20,
+  19,
+  23,
+  18,
+  16,
+  13,
+  19,
+  12,
+  23,
+  10,
+  15,
+  19,
+  24,
+  23,
+  21,
+  23,
+  18,
+  20,
+  16,
+  18,
+  12,
+  24,
+  21,
+  21,
+  26,
+  17,
+  29,
+  24,
+  26,
+  16,
+  19,
+  17,
+  19,
+  14,
+  29,
+  26,
+  29,
+  13,
+  17,
+  17,
+  12,
+  20,
+  22,
+  22,
+  15,
+  21,
+  18,
+  19,
+  16,
+  19,
+  28,
+  19,
+  26,
+  13,
+  20,
+  28,
+  25,
+  16
+ ],
+ "cutoff_95": 28,
+ "beats_luck": false,
+ "stand_out": [],
+ "passing": {
+  "breakout_20d|5|only|moon_phase=Waning Gibbous": {
+   "row": [
+    "breakout_20d",
+    5
+   ],
+   "mode": "only",
+   "key": "moon_phase=Waning Gibbous",
+   "label": "Moon phase Waning Gibbous",
+   "pass": true,
+   "kept": {
+    "early": 30,
+    "late": 34
+   },
+   "gain": {
+    "early": 0.02667453983790189,
+    "late": 0.031077990325045032
+   },
+   "fake_share": 0.17
+  },
+  "breakout_20d|5|skip|moon_sign=Aries": {
+   "row": [
+    "breakout_20d",
+    5
+   ],
+   "mode": "skip",
+   "key": "moon_sign=Aries",
+   "label": "Moon in Aries",
+   "pass": true,
+   "kept": {
+    "early": 211,
+    "late": 178
+   },
+   "gain": {
+    "early": 0.006496543174928357,
+    "late": 0.0025795393406161226
+   },
+   "fake_share": 0.04
+  },
+  "breakout_20d|5|only|day_ruler=Jupiter": {
+   "row": [
+    "breakout_20d",
+    5
+   ],
+   "mode": "only",
+   "key": "day_ruler=Jupiter",
+   "label": "Jupiter day",
+   "pass": true,
+   "kept": {
+    "early": 28,
+    "late": 26
+   },
+   "gain": {
+    "early": 0.022429583665113127,
+    "late": 0.03577390127589542
+   },
+   "fake_share": 0.16
+  },
+  "breakout_20d|5|skip|moon_jupiter=conjunction": {
+   "row": [
+    "breakout_20d",
+    5
+   ],
+   "mode": "skip",
+   "key": "moon_jupiter=conjunction",
+   "label": "Moon conjunction Jupiter",
+   "pass": true,
+   "kept": {
+    "early": 227,
+    "late": 186
+   },
+   "gain": {
+    "early": 0.0029095840351969007,
+    "late": 0.002733175755543212
+   },
+   "fake_share": 0.0
+  },
+  "breakout_20d|10|skip|moon_phase=New Moon": {
+   "row": [
+    "breakout_20d",
+    10
+   ],
+   "mode": "skip",
+   "key": "moon_phase=New Moon",
+   "label": "Moon phase New Moon",
+   "pass": true,
+   "kept": {
+    "early": 153,
+    "late": 125
+   },
+   "gain": {
+    "early": 0.003471989345968575,
+    "late": 0.008128532424896279
+   },
+   "fake_share": 0.14
+  },
+  "breakout_20d|10|only|moon_phase=Full Moon": {
+   "row": [
+    "breakout_20d",
+    10
+   ],
+   "mode": "only",
+   "key": "moon_phase=Full Moon",
+   "label": "Moon phase Full Moon",
+   "pass": true,
+   "kept": {
+    "early": 26,
+    "late": 21
+   },
+   "gain": {
+    "early": 0.02667102061856467,
+    "late": 0.02814299810987541
+   },
+   "fake_share": 0.07
+  },
+  "breakout_20d|10|skip|moon_phase=Waning Crescent": {
+   "row": [
+    "breakout_20d",
+    10
+   ],
+   "mode": "skip",
+   "key": "moon_phase=Waning Crescent",
+   "label": "Moon phase Waning Crescent",
+   "pass": true,
+   "kept": {
+    "early": 158,
+    "late": 125
+   },
+   "gain": {
+    "early": 0.008689920706749156,
+    "late": 0.004386721339669029
+   },
+   "fake_share": 0.05
+  },
+  "breakout_20d|10|skip|moon_sign=Aries": {
+   "row": [
+    "breakout_20d",
+    10
+   ],
+   "mode": "skip",
+   "key": "moon_sign=Aries",
+   "label": "Moon in Aries",
+   "pass": true,
+   "kept": {
+    "early": 156,
+    "late": 126
+   },
+   "gain": {
+    "early": 0.00563556475690441,
+    "late": 0.0043724515337173475
+   },
+   "fake_share": 0.12
+  },
+  "breakout_20d|10|skip|day_ruler=Mercury": {
+   "row": [
+    "breakout_20d",
+    10
+   ],
+   "mode": "skip",
+   "key": "day_ruler=Mercury",
+   "label": "Mercury day",
+   "pass": true,
+   "kept": {
+    "early": 150,
+    "late": 113
+   },
+   "gain": {
+    "early": 0.00524621822440223,
+    "late": 0.002856950680975674
+   },
+   "fake_share": 0.13
+  },
+  "breakout_20d|10|only|day_ruler=Venus": {
+   "row": [
+    "breakout_20d",
+    10
+   ],
+   "mode": "only",
+   "key": "day_ruler=Venus",
+   "label": "Venus day",
+   "pass": true,
+   "kept": {
+    "early": 26,
+    "late": 24
+   },
+   "gain": {
+    "early": 0.03900598324152433,
+    "late": 0.03367988073449438
+   },
+   "fake_share": 0.07
+  },
+  "breakout_20d|20|skip|moon_phase=Waxing Gibbous": {
+   "row": [
+    "breakout_20d",
+    20
+   ],
+   "mode": "skip",
+   "key": "moon_phase=Waxing Gibbous",
+   "label": "Moon phase Waxing Gibbous",
+   "pass": true,
+   "kept": {
+    "early": 103,
+    "late": 90
+   },
+   "gain": {
+    "early": 0.007127374933319414,
+    "late": 0.004966065775657126
+   },
+   "fake_share": 0.14
+  },
+  "breakout_20d|20|skip|moon_sign=Leo": {
+   "row": [
+    "breakout_20d",
+    20
+   ],
+   "mode": "skip",
+   "key": "moon_sign=Leo",
+   "label": "Moon in Leo",
+   "pass": true,
+   "kept": {
+    "early": 104,
+    "late": 97
+   },
+   "gain": {
+    "early": 0.005473242017690935,
+    "late": 0.0031566228927529614
+   },
+   "fake_share": 0.17
+  },
+  "breakout_20d|20|skip|moon_sign=Pisces": {
+   "row": [
+    "breakout_20d",
+    20
+   ],
+   "mode": "skip",
+   "key": "moon_sign=Pisces",
+   "label": "Moon in Pisces",
+   "pass": true,
+   "kept": {
+    "early": 104,
+    "late": 97
+   },
+   "gain": {
+    "early": 0.008658763364963684,
+    "late": 0.00406759930392424
+   },
+   "fake_share": 0.11
+  },
+  "breakout_20d|20|skip|day_ruler=Sun": {
+   "row": [
+    "breakout_20d",
+    20
+   ],
+   "mode": "skip",
+   "key": "day_ruler=Sun",
+   "label": "Sun day",
+   "pass": true,
+   "kept": {
+    "early": 98,
+    "late": 90
+   },
+   "gain": {
+    "early": 0.0034649142280775286,
+    "late": 0.006102933026840002
+   },
+   "fake_share": 0.2
+  },
+  "breakout_20d|20|skip|day_ruler=Moon": {
+   "row": [
+    "breakout_20d",
+    20
+   ],
+   "mode": "skip",
+   "key": "day_ruler=Moon",
+   "label": "Moon day",
+   "pass": true,
+   "kept": {
+    "early": 102,
+    "late": 82
+   },
+   "gain": {
+    "early": 0.009074639391556644,
+    "late": 0.009758563696532689
+   },
+   "fake_share": 0.13
+  },
+  "breakout_20d|20|skip|moon_jupiter=square": {
+   "row": [
+    "breakout_20d",
+    20
+   ],
+   "mode": "skip",
+   "key": "moon_jupiter=square",
+   "label": "Moon square Jupiter",
+   "pass": true,
+   "kept": {
+    "early": 113,
+    "late": 91
+   },
+   "gain": {
+    "early": 0.009170170147014184,
+    "late": 0.0030047118075505457
+   },
+   "fake_share": 0.11
+  },
+  "breakout_20d|20|skip|holiday": {
+   "row": [
+    "breakout_20d",
+    20
+   ],
+   "mode": "skip",
+   "key": "holiday",
+   "label": "Holiday window",
+   "pass": true,
+   "kept": {
+    "early": 101,
+    "late": 79
+   },
+   "gain": {
+    "early": 0.007719821525102116,
+    "late": 0.01162688498341337
+   },
+   "fake_share": 0.21
+  },
+  "bull_flag|5|skip|moon_phase=New Moon": {
+   "row": [
+    "bull_flag",
+    5
+   ],
+   "mode": "skip",
+   "key": "moon_phase=New Moon",
+   "label": "Moon phase New Moon",
+   "pass": true,
+   "kept": {
+    "early": 82,
+    "late": 94
+   },
+   "gain": {
+    "early": 0.005441112618004552,
+    "late": 0.004765669694027107
+   },
+   "fake_share": 0.15
+  },
+  "bull_flag|5|only|day_ruler=Moon": {
+   "row": [
+    "bull_flag",
+    5
+   ],
+   "mode": "only",
+   "key": "day_ruler=Moon",
+   "label": "Moon day",
+   "pass": true,
+   "kept": {
+    "early": 20,
+    "late": 22
+   },
+   "gain": {
+    "early": 0.03223499365505182,
+    "late": 0.0061681770701007
+   },
+   "fake_share": 0.01
+  }
+ },
+ "trades": {
+  "breakout_20d|5": 434,
+  "breakout_20d|10": 317,
+  "breakout_20d|20": 220,
+  "bull_flag|5": 203
+ },
+ "base": {
+  "breakout_20d|5": {
+   "early": {
+    "n": 236,
+    "edge": 0.02847287344405785,
+    "high": 0.02596332537536937
+   },
+   "late": {
+    "n": 198,
+    "edge": 0.011437285219487428,
+    "high": 0.010946935318561246
+   }
+  },
+  "breakout_20d|10": {
+   "early": {
+    "n": 176,
+    "edge": 0.036027519397273715,
+    "high": 0.0426794767989131
+   },
+   "late": {
+    "n": 141,
+    "edge": 0.01150101445602654,
+    "high": 0.02466773303167699
+   }
+  },
+  "breakout_20d|20": {
+   "early": {
+    "n": 118,
+    "edge": 0.06580569638279175,
+    "high": 0.0915338215979008
+   },
+   "late": {
+    "n": 102,
+    "edge": 0.014613405856603404,
+    "high": 0.04519776880024045
+   }
+  },
+  "bull_flag|5": {
+   "early": {
+    "n": 95,
+    "edge": 0.02624545172556952,
+    "high": 0.02162360054085382
+   },
+   "late": {
+    "n": 108,
+    "edge": 0.02484282738771117,
+    "high": 0.023204303571290684
+   }
+  }
+ },
+ "spans": "BTC-USD 2016-12-20 to 2026-12-18, ETH-USD 2017-11-09 to 2026-12-18, SOL-USD 2020-04-10 to 2026-12-18"
+}

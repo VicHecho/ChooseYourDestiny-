@@ -1,0 +1,34 @@
+Astro + holiday luck check on the momentum setups (BTC, ETH, SOL daily; BTC-USD 2016-12-20 to 2026-12-18, ETH-USD 2017-11-09 to 2026-12-18, SOL-USD 2020-04-10 to 2026-12-18)
+Filters: ONLY take / SKIP a trade when a sky or holiday condition is true at 00:00 UTC of the entry day.
+Pass = edge vs random days improves by >= +0.25 % a trade in BOTH halves (before / from 2023), >= 20 kept trades per half, still profitable at 0.6 % costs.
+376 filters tested (47 conditions x 2 modes x 4 rows).
+
+20-day breakout, 5 days: 434 trades · edge every time +2.85% / +1.14%
+20-day breakout, 10 days: 317 trades · edge every time +3.60% / +1.15%
+20-day breakout, 20 days: 220 trades · edge every time +6.58% / +1.46%
+Bull flag, 5 days: 203 trades · edge every time +2.62% / +2.48%
+
+REAL DATA: 19 filters passed
+  20-day breakout, 5 days · SKIP Moon conjunction Jupiter · kept 227 / 186 · gain +0.29% / +0.27% · passed in 0% of fake calendars
+  Bull flag, 5 days · ONLY Moon day · kept 20 / 22 · gain +3.22% / +0.62% · passed in 1% of fake calendars
+  20-day breakout, 5 days · SKIP Moon in Aries · kept 211 / 178 · gain +0.65% / +0.26% · passed in 4% of fake calendars
+  20-day breakout, 10 days · SKIP Moon phase Waning Crescent · kept 158 / 125 · gain +0.87% / +0.44% · passed in 5% of fake calendars
+  20-day breakout, 10 days · ONLY Moon phase Full Moon · kept 26 / 21 · gain +2.67% / +2.81% · passed in 7% of fake calendars
+  20-day breakout, 10 days · ONLY Venus day · kept 26 / 24 · gain +3.90% / +3.37% · passed in 7% of fake calendars
+  20-day breakout, 20 days · SKIP Moon in Pisces · kept 104 / 97 · gain +0.87% / +0.41% · passed in 11% of fake calendars
+  20-day breakout, 20 days · SKIP Moon square Jupiter · kept 113 / 91 · gain +0.92% / +0.30% · passed in 11% of fake calendars
+  20-day breakout, 10 days · SKIP Moon in Aries · kept 156 / 126 · gain +0.56% / +0.44% · passed in 12% of fake calendars
+  20-day breakout, 10 days · SKIP Mercury day · kept 150 / 113 · gain +0.52% / +0.29% · passed in 13% of fake calendars
+  20-day breakout, 20 days · SKIP Moon day · kept 102 / 82 · gain +0.91% / +0.98% · passed in 13% of fake calendars
+  20-day breakout, 10 days · SKIP Moon phase New Moon · kept 153 / 125 · gain +0.35% / +0.81% · passed in 14% of fake calendars
+  20-day breakout, 20 days · SKIP Moon phase Waxing Gibbous · kept 103 / 90 · gain +0.71% / +0.50% · passed in 14% of fake calendars
+  Bull flag, 5 days · SKIP Moon phase New Moon · kept 82 / 94 · gain +0.54% / +0.48% · passed in 15% of fake calendars
+  20-day breakout, 5 days · ONLY Jupiter day · kept 28 / 26 · gain +2.24% / +3.58% · passed in 16% of fake calendars
+  20-day breakout, 5 days · ONLY Moon phase Waning Gibbous · kept 30 / 34 · gain +2.67% / +3.11% · passed in 17% of fake calendars
+  20-day breakout, 20 days · SKIP Moon in Leo · kept 104 / 97 · gain +0.55% / +0.32% · passed in 17% of fake calendars
+  20-day breakout, 20 days · SKIP Sun day · kept 98 / 90 · gain +0.35% / +0.61% · passed in 20% of fake calendars
+  20-day breakout, 20 days · SKIP Holiday window · kept 101 / 79 · gain +0.77% / +1.16% · passed in 21% of fake calendars
+
+LUCK CHECK: on 100 fake calendars, 19.5 filters passed on average (most 31; 95th percentile 28). Real data: 19.
+VERDICT: real data passes no more filters than fake calendars do, so every pass above is luck. Keep tagging live trades, but don't trade on any astro or holiday filter.
+Not financial advice. A pass means 'worth paper trading', not 'will make money'.
