@@ -10,3 +10,5 @@ Vic restarted the Capricorn run from Ep 1 and posts two episodes a day until Jan
 6. Don't post anything. Claude schedules the posts in Metricool.
 
 **Update Dec 29, 4:30 PM:** the promo paragraph of Ep 3–29 changed (every episode now ends on two cards: the Zodiac page, then the Capricorn wallpapers). `git pull` again before rendering Ep 3 onward; if you already rendered any of Ep 3–14, render them again.
+
+**Update Dec 29, 5:00 PM (replaces the 4:30 PM note):** Ep 3–29 now end on the same three promo cards as every show (Sardonyx in the shop, The Metaphysical Dayplanner, the Zodiac page), and each episode folder has a new file, sardonyx-spin-pixel-sheet-20261229.webp. `git pull` again before rendering Ep 3 onward; if you already rendered any of Ep 3–14, render them again. Ep 2 (tonight 7 PM) stays as it is.

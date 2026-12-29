@@ -21,6 +21,6 @@ In Ptolemy's scheme, Saturn rules Capricorn, and it rules Aquarius next door too
 
 Know who rules. Know who struggles.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the third decan, ruled by the Sun. Tomorrow: Garnet. Vibrate high my friends. Only at Choose Your Destiny dot U.S

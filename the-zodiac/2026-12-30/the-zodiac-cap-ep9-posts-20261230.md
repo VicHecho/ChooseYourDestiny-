@@ -21,6 +21,6 @@ The Tropic of Capricorn circles the Earth about twenty-three and a half degrees 
 
 The Sun turns here. So can you.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the second decan, ruled by Mars. Up next: Ruby. Vibrate high my friends. Only at Choose Your Destiny dot U.S

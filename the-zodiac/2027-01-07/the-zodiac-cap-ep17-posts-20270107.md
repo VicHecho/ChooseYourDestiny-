@@ -21,6 +21,6 @@ In 1533, Agrippa listed the stones of Saturn, onyx, sapphire, brown jasper, chal
 
 Heavy stones. Steady hands.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the second decan, ruled by Mars. Today's new moon is in Capricorn. Tomorrow: The Devil. Vibrate high my friends. Only at Choose Your Destiny dot U.S

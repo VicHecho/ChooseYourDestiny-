@@ -21,6 +21,6 @@ John Ronald Reuel Tolkien was born in Bloemfontein, South Africa, on January thi
 
 Build the language. The world follows.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the second decan, ruled by Mars. Up next: Amalthea's horn. Vibrate high my friends. Only at Choose Your Destiny dot U.S

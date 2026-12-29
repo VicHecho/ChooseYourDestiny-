@@ -21,6 +21,6 @@ Around 400 AD, Macrobius wrote that souls travel through two gates where the zod
 
 Come down to learn. Climb back to remember.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the third decan, ruled by the Sun. Tomorrow: Legend, Muhammad Ali. Vibrate high my friends. Only at Choose Your Destiny dot U.S

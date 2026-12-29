@@ -21,6 +21,6 @@ Isaac Newton was born on Christmas Day, 1642, by the old calendar, and wrote tha
 
 Stand on giants. Then grow taller.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the first decan, ruled by Jupiter. Tomorrow: Earth and the cube. Vibrate high my friends. Only at Choose Your Destiny dot U.S

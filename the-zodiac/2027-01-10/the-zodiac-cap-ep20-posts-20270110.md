@@ -21,6 +21,6 @@ Joan of Arc was born in Domrémy around 1412, and tradition places her birth on 
 
 Hear your calling. Then ride.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 The third decan begins today, ruled by the Sun. Tomorrow: The stars. Vibrate high my friends. Only at Choose Your Destiny dot U.S

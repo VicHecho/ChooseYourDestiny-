@@ -21,6 +21,6 @@ Capricorn runs from 270 to 300 degrees of the zodiac, thirty degrees in three de
 
 Keep climbing. The light is growing.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 That's the season of the sea-goat. Tomorrow, Aquarius begins. Vibrate high my friends. Only at Choose Your Destiny dot U.S

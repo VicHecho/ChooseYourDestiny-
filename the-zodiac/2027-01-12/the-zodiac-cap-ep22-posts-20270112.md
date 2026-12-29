@@ -21,6 +21,6 @@ Culpeper called comfrey an herb of Saturn, and supposed it fell under the sign o
 
 Learn the old names. Check the new science.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the third decan, ruled by the Sun. Tomorrow: The planets. Vibrate high my friends. Only at Choose Your Destiny dot U.S

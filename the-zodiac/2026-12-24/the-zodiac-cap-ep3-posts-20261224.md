@@ -21,6 +21,6 @@ The alchemists gave each planet a metal, and Saturn, ruler of Capricorn, got lea
 
 Slow and heavy. Built to last.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the first decan, ruled by Jupiter. Up next: Voices. Vibrate high my friends. Only at Choose Your Destiny dot U.S

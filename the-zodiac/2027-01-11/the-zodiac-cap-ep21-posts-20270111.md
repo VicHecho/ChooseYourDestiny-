@@ -21,6 +21,6 @@ The horns are Algedi, Arabic for the kid, a pair that sharp eyes can split. Just
 
 Name the stars. Find your luck.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the third decan, ruled by the Sun. Tomorrow: Comfrey, knitbone. Vibrate high my friends. Only at Choose Your Destiny dot U.S

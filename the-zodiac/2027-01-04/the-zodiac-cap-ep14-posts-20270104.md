@@ -21,6 +21,6 @@ When Rhea hid the baby Zeus on Crete, a goat named Amalthea nursed him. One of h
 
 Feed what you love. It feeds you back.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the second decan, ruled by Mars. Tomorrow: Culpeper's Saturn herbs. Vibrate high my friends. Only at Choose Your Destiny dot U.S

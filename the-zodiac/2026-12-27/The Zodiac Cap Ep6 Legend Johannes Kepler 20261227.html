@@ -72,6 +72,10 @@ button:focus-visible,.menu li:focus-visible{outline:3px solid var(--e);outline-o
 .g12 span.nx{border-color:#A9B4C6;color:#A9B4C6}
 .phone{width:360px;height:740px;margin:0 auto;border:14px solid #F2F6F8;border-radius:36px;overflow:hidden;box-shadow:0 0 0 8px var(--p)}
 .phone img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.stone{width:600px;height:600px;margin:0 auto;background:url(sardonyx-spin-pixel-sheet-20261229.webp) 0 0/4800px 3600px no-repeat;image-rendering:pixelated}
+.cal{display:grid;grid-template-columns:repeat(7,104px);gap:12px;justify-content:center;margin:10px 0}
+.cal span{height:96px;border:5px solid #3A3747;display:grid;place-items:center;font:28px "Press Start 2P",monospace;color:#A9B4C6;background:#0C0B10}
+.cal span.on{border-color:var(--p);color:var(--p);background:#05090B;box-shadow:0 0 0 5px var(--g)}
 .stage{perspective:1400px;height:760px;display:grid;place-items:center}
 .book{width:440px;height:612px;position:relative;transform-style:preserve-3d}
 .book .f,.book .b,.book .sp{position:absolute;top:0;left:0;height:100%;backface-visibility:hidden}
@@ -114,6 +118,8 @@ button:focus-visible,.menu li:focus-visible{outline:3px solid var(--e);outline-o
   <div class="win scene promo" data-s="promo1"><div class="ph">NEW · INTERACTIVE</div><div class="pt">THE ZODIAC</div><div class="g12"><span class="">♈&#xFE0E;</span><span class="">♉&#xFE0E;</span><span class="">♊&#xFE0E;</span><span class="">♋&#xFE0E;</span><span class="">♌&#xFE0E;</span><span class="">♍&#xFE0E;</span><span class="">♎&#xFE0E;</span><span class="">♏&#xFE0E;</span><span class="">♐&#xFE0E;</span><span class="on">♑&#xFE0E;</span><span class="nx">♒&#xFE0E;</span><span class="">♓&#xFE0E;</span></div><div class="pd">Myth, stars, planets, codes and decans for every sign. Unlocks season by season.</div><div class="pu">CHOOSEYOURDESTINY.US/PAGES/ZODIAC</div></div>
   <div class="win scene promo" data-s="promo2"><div class="ph">NEW · WALLPAPERS</div><div class="pt">CAPRICORN</div><div class="phone"><img src="wall-phone.png" alt="Capricorn pixel wallpaper"></div><div class="pu">FREE · PHONE + DESKTOP · CHOOSEYOURDESTINY.US</div></div>
   <div class="win scene promo" data-s="promo3"><div class="ph">THE BOOK</div><div class="pt" style="font-size:40px">HACK THE MATRIX 2026</div><div class="stage"><div class="book" id="book"><div class="f"></div><div class="b"></div><div class="sp"></div></div></div><div class="pu">THE METAPHYSICAL DAYPLANNER · CHOOSEYOURDESTINY.US</div></div>
+  <div class="win scene promo" data-s="promo4"><div class="ph">IN THE SHOP</div><div class="pt">SARDONYX</div><div class="stone" id="zsard"></div><div class="pd">Tumbled sardonyx · $24.99</div><div class="pu">CHOOSEYOURDESTINY.US</div></div>
+  <div class="win scene promo" data-s="promo5"><div class="ph">MEMBERS · $3.33 A MONTH</div><div class="pt" style="font-size:40px">THE METAPHYSICAL DAYPLANNER</div><div class="cal" id="zcal"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div><div class="pd">Codes, loop, oracle orb, check-ins</div><div class="pu">CHOOSEYOURDESTINY.US/PAGES/DAYPLANNER</div></div>
   <div class="win scene endc" data-s="end" id="endTxt"></div>
  </div>
  <div class="win dlg scene" data-s="title codex myth" id="dlg" tabindex="0" aria-live="polite"><span class="who" id="who">EP 1 · MYTH</span><div id="txt"></div><div class="src" id="src"></div><span class="nx">▼</span></div>
@@ -149,10 +155,7 @@ window.EPV={
   "LEARN YOURS."
  ],
  "endHTML": "<span class=dec>NOW · DECAN II · ♂&#xFE0E; MARS · DEC 31–JAN 9</span><br><br>SOURCES<br>KEPLER · ASTRONOMIA NOVA (1609)<br>KEPLER · HARMONICES MUNDI (1619)<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>TOMORROW · PAN & TYPHON</b>",
- "promos": [
-   "promo1",
-   "promo2"
-  ]
+ "promos": ["promo4","promo5","promo1"]
 };
 </script>
 <script>
@@ -380,7 +383,8 @@ function typed(s,t0,t){return s.slice(0,Math.max(0,Math.floor((t-t0)*38)))}
 window.setT=function(t){
  T=t;const seg=TL.find(s=>t>=s[0]&&t<s[1])||TL[TL.length-1];scene=seg[2];window._segStart=seg[0];window._segDur=seg[1]-seg[0];
  {const bk=document.getElementById('book');if(bk)bk.style.transform='rotateY('+(-50+(((t-seg[0])*75)%360))+'deg) rotateX(-8deg)'}
- document.querySelectorAll('.scene').forEach(el=>el.classList.toggle('on',el.dataset.s.split(' ').includes(scene)));
+{const zs=document.getElementById('zsard');if(zs){const f=Math.floor(t*12)%48;zs.style.backgroundPosition=(-(f%8)*600)+'px '+(-Math.floor(f/8)*600)+'px'}const cc=document.querySelectorAll('#zcal span');if(cc.length){const k=Math.floor(Math.max(0,t-seg[0])*7)%cc.length;cc.forEach((e,i)=>e.classList.toggle('on',i===k))}}
+  document.querySelectorAll('.scene').forEach(el=>el.classList.toggle('on',el.dataset.s.split(' ').includes(scene)));
  const V=window.EPV,L=window.LINES||{};
  {const pm=/^promo(\d)$/.exec(scene);if(pm){const want=(V.promos||['promo1','promo2','promo3'])[+pm[1]-1]||'promo1';document.querySelectorAll('.scene.promo').forEach(el=>el.classList.toggle('on',el.dataset.s===want))}}
  if(scene==='title'){document.getElementById('titleTxt').innerHTML=V.titleHTML;who.textContent=V.titleWho;txt.textContent=typed(V.titleLine,L.t1||0.6,t);src.textContent=''}

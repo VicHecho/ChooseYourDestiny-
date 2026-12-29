@@ -21,6 +21,6 @@ Capricorn is an earth sign, the cardinal one, the earth that starts things and b
 
 Six faces. One foundation.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 The second decan begins today, ruled by Mars. Up next: Legend, Johannes Kepler. Vibrate high my friends. Only at Choose Your Destiny dot U.S

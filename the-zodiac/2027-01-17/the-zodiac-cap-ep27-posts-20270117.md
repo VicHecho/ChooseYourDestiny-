@@ -21,6 +21,6 @@ Cassius Clay was born in Louisville on January seventeenth, 1942, with the Sun i
 
 Float like a butterfly. Sting like a bee.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the third decan, ruled by the Sun. Tomorrow: Ea, the goat-fish. Vibrate high my friends. Only at Choose Your Destiny dot U.S

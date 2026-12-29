@@ -21,6 +21,6 @@ When the monster Typhon stormed the heavens, the gods fled to Egypt in animal sh
 
 Change shape. Keep your head.
 
-Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 We're in the second decan, ruled by Mars. Happy New Year. Up next: The body, the knees. Vibrate high my friends. Only at Choose Your Destiny dot U.S
