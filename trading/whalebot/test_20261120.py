@@ -565,6 +565,129 @@ bot.trend_update(dict(rx, date="2026-10-11", btc=80.0, sol=8.0))
 check(abs(tr["eq_btc_v"] - 1.0) < 1e-12 and tr["eq_btc"] < 0.81, f"overlay avoided the drop {tr}")
 print("Part C5 baseline + venus ok")
 
+# ---------------- Part C9: momentum paper desk = the backtest's rules, day by day ----------------
+import importlib.util as _ilu, random as _rnd
+_spec = _ilu.spec_from_file_location("swing_bt", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                                                                "stockdesk", "swing_backtest_20261220.py"))
+SB = _ilu.module_from_spec(_spec); _spec.loader.exec_module(SB)
+
+
+def synth_bars(seed, n=420, start="2025-01-01", p0=100.0):
+    """Made-up daily (date, open, close) with trends, surges and quiet flags so both setups fire."""
+    r = _rnd.Random(seed)
+    out, px, d = [], p0, W.date.fromisoformat(start)
+    while len(out) < n:
+        mode = r.choice(["walk", "walk", "surge_flag", "drop"])
+        steps = ([(0.016, 0.01)] * 11 + [(0.0, 0.004)] * 6) if mode == "surge_flag" else \
+                [(-0.01, 0.02)] * 8 if mode == "drop" else [(0.002, 0.03)] * 15
+        for mu, sd in steps:
+            o = px * (1 + r.gauss(0, 0.003))
+            px = o * (1 + r.gauss(mu, sd))
+            out.append((d.isoformat(), o, px))
+            d += W.timedelta(days=1)
+    return out[:n]
+
+
+bars = synth_bars(5)
+# 1. the bot's setup formulas give the pack scanner's answers on every day
+for t in range(62, len(bars)):
+    cl = [b[2] for b in bars[t - 62:t + 1]]
+    want = [k for k in SB.SC.find_setups(cl)[0] if k in ("breakout_20d", "bull_flag")]
+    if W.momo_setups(cl) != want:
+        check(False, f"setup mismatch day {t}: {W.momo_setups(cl)} vs {want}")
+        break
+else:
+    check(True, "")
+# 2. running the desk once a day reproduces the backtest's exact trade list and returns
+sig = SB.signals(bars)
+expected = []
+for setup, hold in W.MOMO_RULES:
+    busy = -1
+    for t in sorted(sig):
+        if setup not in sig[t] or t + hold >= len(bars) or t <= busy:
+            continue
+        busy = t + hold
+        expected.append((setup, hold, bars[t][0], round(SB.trade_return(bars, t, hold, SB.SLIP["crypto"]), 12)))
+mo = {"last": {}, "open": [], "closed": [], "busy": {}, "counter": 0}
+for k in range(62, len(bars)):
+    vis = bars[:k + 1] + ([(bars[k + 1][0], bars[k + 1][1], None)] if k + 1 < len(bars) else [])
+    W.momo_advance(mo, "BTC-USD", vis)
+got = sorted((p["setup"], p["hold"], p["signal_date"], round(p["ret"], 12)) for p in mo["closed"])
+check(got == sorted(expected) and len(got) > 20, f"desk trades = backtest trades ({len(got)} vs {len(expected)})")
+check(any(s == "bull_flag" for s, *_ in got) and any(s == "breakout_20d" for s, *_ in got), "both setups traded")
+p0 = mo["closed"][0]
+i0 = [b[0] for b in bars].index(p0["signal_date"])
+check(p0["entry_date"] == bars[i0 + 1][0] and abs(p0["entry"] - bars[i0 + 1][1] * 1.0025) < 1e-9
+      and p0["exit_date"] == bars[i0 + p0["hold"]][0] and abs(p0["exit"] - bars[i0 + p0["hold"]][2] * 0.9975) < 1e-9,
+      f"buy next open, sell close hold days later {p0}")
+# 3. a bot that was offline for 9 days catches up to the same answer
+mo2 = {"last": {}, "open": [], "closed": [], "busy": {}, "counter": 0}
+for k in list(range(62, 200)) + list(range(209, len(bars))):
+    vis = bars[:k + 1] + ([(bars[k + 1][0], bars[k + 1][1], None)] if k + 1 < len(bars) else [])
+    W.momo_advance(mo2, "BTC-USD", vis)
+check(sorted((p["setup"], p["hold"], p["signal_date"], round(p["ret"], 12)) for p in mo2["closed"]) == got,
+      "catch-up after downtime")
+print(f"Part C9 momentum rules match the backtest ok ({len(got)} trades)")
+
+# ---------------- Part C10: momentum desk in the bot ----------------
+coins = {"BTC-USD": synth_bars(5), "ETH-USD": synth_bars(6, p0=3000.0), "SOL-USD": synth_bars(7, p0=150.0)}
+def cb_rows(b):   # Coinbase shape, newest first; a partial candle's close is just its latest price
+    return [[int(W._day_ts(d)), 0, 0, o, (c if c is not None else o * 1.01), 1] for d, o, c in b][::-1]
+def show_day(k, partial=True):   # Coinbase as seen just after day k closed
+    for s, attr in (("BTC-USD", "btc"), ("ETH-USD", "eth"), ("SOL-USD", "sol")):
+        b = coins[s][:k + 1] + ([(coins[s][k + 1][0], coins[s][k + 1][1], None)] if partial else [])
+        setattr(S, attr, cb_rows(b))
+def at(k, minute):  # UTC time on day k+1
+    return W._day_ts(coins["BTC-USD"][k + 1][0]) + minute * 60
+bm = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state_momo.json"), log=lambda *a: None)
+k0 = 100
+show_day(k0)
+n7 = len(sent())
+bm.maybe_momo(at(k0, 5))
+check(len(sent()) == n7 and "start" not in bm.momo_state(), "no run before 00:15 UTC")
+bm.maybe_momo(at(k0, 20))
+m0 = sent()[n7:]
+check(len(m0) == 1 and "Momentum paper desk started" in m0[0]["text"], f"start message {m0}")
+check(bm.state["momo"]["start"] == coins["BTC-USD"][k0][0] and bm.state["momo"]["checked"] == coins["BTC-USD"][k0 + 1][0],
+      f"start/checked dates {bm.state['momo'].get('start')}")
+bm.next_momo_try = 0; bm.maybe_momo(at(k0, 40))
+check(len(sent()) == n7 + 1, "once per day")
+# Coinbase late with yesterday's candle: no post, not marked done, tries again later
+S.btc = cb_rows(coins["BTC-USD"][:k0 + 1])     # day k0+1 shown as finished? no: k0+1 missing entirely
+bm.state["momo"]["checked"] = None
+bm.next_momo_try = 0
+bm.maybe_momo(at(k0 + 1, 20))
+check(len(sent()) == n7 + 1 and bm.state["momo"]["checked"] is None and bm.next_momo_try > 0, "waits for the close")
+bm.state["momo"]["checked"] = coins["BTC-USD"][k0 + 1][0]
+for k in range(k0 + 1, k0 + 80):
+    show_day(k)
+    bm.next_momo_try = 0
+    bm.maybe_momo(at(k, 20))
+txt = "\n".join(p["text"] for p in sent()[n7 + 1:])
+mo = bm.state["momo"]
+check("🟢 Bought" in txt and ("✅ Sold" in txt or "🔻 Sold" in txt) and "Record:" in txt, f"trade messages {txt[:400]}")
+check(len(mo["closed"]) >= 5 and all(p["usd"] == 100 for p in mo["closed"]), f"closed trades {len(mo['closed'])}")
+check(all(p["astro"].get("moon_phase") and p["astro"].get("btc_mood") in ("up", "down") for p in mo["closed"]),
+      "astro + BTC mood saved at each buy")
+check({p["sym"] for p in mo["closed"] + mo["open"]} <= set(W.MOMO_SYMBOLS) and len({p["sym"] for p in mo["closed"]}) >= 2,
+      "several coins traded")
+check(all(abs(p["pnl"] - 100 * p["ret"]) < 1e-9 for p in mo["closed"]), "dollar P&L")
+upd("/momo"); n8 = len(sent()); bm.step()
+mt = sent()[n8]["text"]
+check("Momentum paper desk</b> since" in mt and "backtest +1.80%" in mt and "Just holding since the start" in mt,
+      f"/momo text {mt}")
+upd("/momo csv"); n9 = len(S.tg_sent); bm.step()
+check(any(m == "sendDocument" for m, _ in S.tg_sent[n9:]), "/momo csv sends the file")
+mpath = W.export_momo_csv(bm.state, out_dir=tmp)
+with open(mpath) as f:
+    mr = list(csv.DictReader(f))
+check(len(mr) == len(mo["closed"]) and mr[0]["coin"] in ("BTC", "ETH", "SOL") and mr[0]["moon_phase"], f"momo csv {mr[:1]}")
+bm.save(); bm2 = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state_momo.json"), log=lambda *a: None)
+check(len(bm2.momo_state()["closed"]) == len(mo["closed"]) and bm2.momo_state()["busy"] == mo["busy"], "desk persists")
+bm2.cfg["momo"] = False; nn = len(sent()); bm2.maybe_momo(at(k0 + 80, 20))
+check(len(sent()) == nn, "off switch")
+print(f"Part C10 momentum desk in the bot ok ({len(mo['closed'])} closed, {len(mo['open'])} open)")
+
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]
 py = [[W.longitude(n, ts) for n in ("Moon", "Sun", "Mars", "Venus", "Jupiter")] + [W.moon_angle(ts)] for ts in ts_list]
