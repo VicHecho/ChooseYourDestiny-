@@ -79,6 +79,7 @@ DEFAULTS = {
     "momo": True,               # momentum paper desk: crypto setups that passed the Dec 2026 tests (MOMO_RULES)
     "momo_usd": 100,            # paper $ per momentum trade
     "momo_minute": 15,          # minutes after the 00:00 UTC daily close to run the desk
+    "real_follow": "SOL-USD|bull_flag|5",   # the desk record Vic mirrors with real money ("" = off); bot never trades
 }
 
 
@@ -1320,6 +1321,8 @@ HELP = """<b>Whale paper-copy bot</b> (paper only, no real trades)
 /sells on|off  alerts when a whale sells
 /trend  daily BTC/SOL trend signal and its paper record
 /momo  momentum paper desk (crypto breakouts and bull flags); /momo csv for the file
+/real  your own real trades, logged by you (the bot never trades):
+  /real buy &lt;$ spent&gt; &lt;coins received&gt; · /real sell &lt;coins sold&gt; &lt;$ received&gt; · /real undo
 /pause  /resume
 """
 
@@ -1665,6 +1668,16 @@ class Bot:
             if kind == "close":
                 lines.append(f"{'✅' if p['ret'] > 0 else '🔻'} Sold <b>{p['sym'].split('-')[0]}</b> at "
                              f"${p['exit']:,.2f} · {momo_label(p)}: <b>{p['ret']:+.2%}</b> ({usd_signed(p['pnl'])})")
+        fk = self.real_follow_key()
+        for kind, p in events:
+            if fk and (p["sym"], p["setup"], p["hold"]) == fk:
+                coin = p["sym"].split("-")[0]
+                if kind == "open":
+                    lines.append(f"👉 <b>Your real money:</b> this is the trade you follow. Buy {coin} in your wallet now, "
+                                 f"then send /real buy &lt;$ spent&gt; &lt;{coin} received&gt;")
+                else:
+                    lines.append(f"👉 <b>Your real money:</b> time to sell your {coin}. Then send "
+                                 f"/real sell &lt;{coin} sold&gt; &lt;$ received&gt;")
         if any(k == "close" for k, _ in events):
             lines.append(self.momo_record_line())
         return "\n".join(lines)
@@ -1674,7 +1687,7 @@ class Bot:
         if not cl:
             return "No finished trades yet."
         wins = sum(1 for p in cl if p["ret"] > 0)
-        return (f"Record: {len(cl)} trades · {wins} winner{'' if wins == 1 else 's'} · avg {sum(p['ret'] for p in cl) / len(cl):+.2%} a trade · "
+        return (f"Record: {len(cl)} trade{'' if len(cl) == 1 else 's'} · {wins} winner{'' if wins == 1 else 's'} · avg {sum(p['ret'] for p in cl) / len(cl):+.2%} a trade · "
                 f"total {usd_signed(sum(p['pnl'] for p in cl))}")
 
     def momo_text(self):
@@ -1710,6 +1723,125 @@ class Bot:
             lines.append("Just holding since the start: " + " · ".join(held))
         lines.append("<i>Fewer than 30 trades per setup is mostly noise. Tests: trading/research/results/. "
                      "Not financial advice.</i>")
+        return "\n".join(lines)
+
+    # ---------- real-money log (Vic trades himself; the bot only records) ----------
+    def real_state(self):
+        rs = self.state.setdefault("real", {})
+        rs.setdefault("open", None)
+        rs.setdefault("closed", [])
+        rs.setdefault("counter", 0)
+        return rs
+
+    def real_follow_key(self):
+        try:
+            sym, setup, hold = (self.cfg.get("real_follow") or "").split("|")
+            return (sym, setup, int(hold)) if setup in MOMO_NAMES else None
+        except ValueError:
+            return None
+
+    def _paper_by_id(self, pid):
+        mo = self.momo_state()
+        for p in mo["closed"] + mo["open"]:
+            if p["id"] == pid:
+                return p
+        return None
+
+    def real_cmd(self, args):
+        rs = self.real_state()
+        fk = self.real_follow_key()
+        coin = fk[0].split("-")[0] if fk else "SOL"
+        sub = args[0].lower() if args else ""
+        nums = []
+        for a in args[1:]:
+            try:
+                nums.append(float(a.replace("$", "").replace(",", "")))
+            except ValueError:
+                pass
+        if sub == "buy":
+            if rs["open"]:
+                return (f"You already have a real {coin} trade open. Log the sale first: "
+                        f"/real sell &lt;{coin} sold&gt; &lt;$ received&gt; (or /real undo).")
+            if len(nums) < 2 or min(nums[:2]) <= 0:
+                return f"Usage: /real buy &lt;$ spent&gt; &lt;{coin} received&gt;\nExample: /real buy 20 0.1093"
+            usd, qty = nums[0], nums[1]
+            paper = None
+            if fk:
+                cands = [p for p in self.momo_state()["open"] if (p["sym"], p["setup"], p["hold"]) == fk
+                         and p["entry"] is not None]
+                paper = max(cands, key=lambda p: p["id"]) if cands else None
+            rs["counter"] += 1
+            rs["open"] = {"id": rs["counter"], "coin": coin, "usd_in": usd, "qty": qty, "opened": time.time(),
+                          "paper_id": paper["id"] if paper else None}
+            msg = f"📝 Logged real buy: ${usd:,.2f} for {qty:g} {coin} (${usd / qty:,.2f} each, fees included)."
+            if paper:
+                msg += f"\nThe paper trade bought at ${paper['entry']:,.2f}: you paid {usd / qty / paper['entry'] - 1:+.2%} vs paper."
+            else:
+                msg += "\nNo matching paper trade is open right now, so this one has no paper twin to compare with."
+            return msg + f"\nWhen you sell: /real sell &lt;{coin} sold&gt; &lt;$ received&gt;"
+        if sub == "sell":
+            o = rs["open"]
+            if not o:
+                return "No real trade is open. Log a buy first: /real buy &lt;$ spent&gt; &lt;coins received&gt;"
+            if len(nums) < 2 or min(nums[:2]) <= 0:
+                return f"Usage: /real sell &lt;{o['coin']} sold&gt; &lt;$ received&gt;\nExample: /real sell 0.1093 20.41"
+            qty, usd = nums[0], nums[1]
+            cost = o["usd_in"] * min(1.0, qty / o["qty"])     # dust left behind isn't counted as sold
+            c = dict(o, qty_out=qty, usd_out=usd, cost=cost, closed=time.time(), ret=usd / cost - 1, pnl=usd - cost)
+            rs["closed"].append(c)
+            rs["open"] = None
+            msg = (f"{'✅' if c['pnl'] >= 0 else '🔻'} Logged real sale: {qty:g} {o['coin']} for ${usd:,.2f} · "
+                   f"<b>{c['ret']:+.2%}</b> ({usd_signed(c['pnl'])}), fees included.")
+            p = self._paper_by_id(o["paper_id"]) if o.get("paper_id") else None
+            if p and p.get("ret") is not None:
+                msg += f"\nSame trade on paper: {p['ret']:+.2%}. Gap {c['ret'] - p['ret']:+.2%} (real fees and timing)."
+            return msg + "\n" + self.real_record_line()
+        if sub == "undo":
+            if rs["open"]:
+                rs["open"] = None
+                return "Removed the last real buy. Log it again if needed."
+            if rs["closed"]:
+                c = rs["closed"].pop()
+                rs["open"] = {k: c[k] for k in ("id", "coin", "usd_in", "qty", "opened", "paper_id")}
+                return "Removed the last real sale; the buy is open again."
+            return "Nothing to undo."
+        return self.real_text()
+
+    def real_record_line(self):
+        cl = self.real_state()["closed"]
+        if not cl:
+            return "Real record: no finished trades yet."
+        wins = sum(1 for c in cl if c["pnl"] >= 0)
+        return (f"Real record: {len(cl)} trade{'' if len(cl) == 1 else 's'} · {wins} won · "
+                f"total {usd_signed(sum(c['pnl'] for c in cl))} on ${sum(c['cost'] for c in cl):,.2f} traded")
+
+    def real_text(self):
+        rs = self.real_state()
+        fk = self.real_follow_key()
+        lines = ["💵 <b>Real money log</b> (you trade in your own wallet; the bot only records)"]
+        lines.append(f"Following: {fk[0].split('-')[0]} · {MOMO_NAMES[fk[1]]}, {fk[2]} days" if fk
+                     else "Not following a desk record.")
+        o = rs["open"]
+        if o:
+            now = self.momo_state().get("now", {}).get(f"{o['coin']}-USD")
+            val = f" · worth about ${o['qty'] * now:,.2f} at the last close" if now else ""
+            lines.append(f"Open: ${o['usd_in']:,.2f} for {o['qty']:g} {o['coin']} "
+                         f"(${o['usd_in'] / o['qty']:,.2f} each){val}")
+        lines.append(self.real_record_line())
+        pairs = []
+        for c in rs["closed"][-10:]:
+            p = self._paper_by_id(c["paper_id"]) if c.get("paper_id") else None
+            pr = p.get("ret") if p else None
+            if pr is not None:
+                pairs.append((c["ret"], pr))
+            zone = ZoneInfo(self.cfg["astro_tz"]) if ZoneInfo else timezone.utc
+            day = datetime.fromtimestamp(c["opened"], zone).strftime("%b %d")
+            lines.append(f"  {day}: real {c['ret']:+.2%}" + (f" · paper {pr:+.2%}" if pr is not None else ""))
+        if pairs:
+            gap = sum(r - q for r, q in pairs) / len(pairs)
+            lines.append(f"Real minus paper on the same trades: {gap:+.2%} a trade on average (fees and timing).")
+        lines.append("Log: /real buy &lt;$ spent&gt; &lt;coins received&gt; · /real sell &lt;coins sold&gt; "
+                     "&lt;$ received&gt; · /real undo\n<i>Not financial advice.</i>")
         return "\n".join(lines)
 
     # ---------- watching wallets ----------
@@ -2026,6 +2158,8 @@ class Bot:
             return (f"📊 <b>Trend signal</b> ({snap['date']} close): <b>{state}</b> for BTC and SOL\n"
                     f"BTC ${snap['btc']:,.0f} vs {cfg['trend_days']}-day avg ${snap['avg']:,.0f} · SOL ${snap['sol']:,.2f}\n"
                     + self.trend_record_line() + f"\nDaily post at {cfg['trend_hour']}:00 ({cfg['astro_tz']}).")
+        if cmd == "/real":
+            return self.real_cmd(args)
         if cmd == "/momo":
             if args and args[0].lower() == "csv":
                 if not self.momo_state()["closed"]:
