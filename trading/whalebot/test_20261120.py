@@ -735,6 +735,56 @@ check("Real money log" in sent()[n10]["text"], "/real over Telegram")
 check("/real buy" in W.HELP, "help lists /real")
 print("Part C11 real-money log ok")
 
+# ---------------- Part C12: holidays + big swings ----------------
+D = W.date
+h25, h26 = W.holidays_for_year(2025), W.holidays_for_year(2026)
+check(h25[D(2025, 4, 18)] == "Good Friday" and h25[D(2025, 11, 27)] == "Thanksgiving" and h25[D(2025, 5, 26)] == "Memorial Day"
+      and h25[D(2025, 9, 1)] == "Labor Day" and h25[D(2025, 1, 29)] == "Lunar New Year", "2025 holidays")
+check(h26[D(2026, 4, 3)] == "Good Friday" and h26[D(2026, 11, 26)] == "Thanksgiving" and h26[D(2026, 1, 19)] == "MLK Day"
+      and h26[D(2026, 2, 16)] == "Presidents' Day" and W.holidays_for_year(2024)[D(2024, 3, 29)] == "Good Friday", "2026 holidays")
+check(W.holiday_tag("2026-12-27") == ("Christmas", 2) and W.holiday_tag("2026-12-30") == ("New Year's Day", -2)
+      and W.holiday_tag("2027-01-04") == ("New Year's Day", 3) and W.holiday_tag("2026-03-10") == ("", None)
+      and W.holiday_tag("2026-12-25") == ("Christmas", 0), "holiday windows across the year end")
+check(W.holiday_label("Christmas", 2) == "Christmas +2d" and W.holiday_label("Christmas", 0) == "Christmas"
+      and W.holiday_label("", None) == "", "labels")
+xmas_noon_et = W.datetime(2026, 12, 25, 17, 0, tzinfo=W.timezone.utc).timestamp()
+tg_x = W.astro_tags(xmas_noon_et, 40.7069, -74.0113, "America/New_York")
+check(tg_x["holiday"] == "Christmas" and tg_x["holiday_day"] == 0, f"astro tags carry the holiday {tg_x}")
+# swing log: backfill quietly, then alert only big moves inside a holiday window
+def day_bars(pairs):   # [(date, close)] -> (date, open, close)
+    return [(d, c, c) for d, c in pairs]
+hist = day_bars([("2026-12-08", 100.0), ("2026-12-09", 100.0), ("2026-12-10", 94.0), ("2026-12-11", 94.5),
+                 ("2026-12-25", 95.0), ("2026-12-26", 103.0), ("2026-12-27", 103.5)])
+sw = {"last": {}, "days": []}
+check(W.swing_update(sw, "SOL-USD", hist, 5.0, 3, backfill=True) == [] and len(sw["days"]) == 6
+      and sw["last"]["SOL-USD"] == "2026-12-27", "backfill logs without alerts")
+big = [r for r in sw["days"] if r["big"]]
+check([(r["d"], r["hol"]) for r in big] == [("2026-12-10", ""), ("2026-12-26", "Christmas")], f"big days {big}")
+new_day = hist + [("2026-12-28", 103.5, 97.0), ("2026-12-29", 97.0, None)]
+al = W.swing_update(sw, "SOL-USD", new_day, 5.0, 3)
+check(len(al) == 1 and al[0]["d"] == "2026-12-28" and al[0]["off"] == 3 and al[0]["chg"] < -0.06 and len(sw["days"]) == 7,
+      f"live holiday alert {al}")
+check(W.swing_update(sw, "SOL-USD", new_day, 5.0, 3) == [] and len(sw["days"]) == 7, "no double logging")
+check("Holiday swing" in bm.swing_alert_text(al) and "Christmas +3d" in bm.swing_alert_text(al), "alert text")
+# the desk bot from Part C10 logged every day for every coin
+per = {s_: len([r for r in bm.state["swings"]["days"] if r["sym"] == s_]) for s_ in W.MOMO_SYMBOLS}
+check(set(per.values()) == {179}, f"swing rows per coin {per}")
+check(all("holiday" in p["astro"] for p in bm.state["momo"]["closed"]), "desk trades tagged with holidays")
+ht = bm.holidays_text()
+check("Holiday swings" in ht and "BTC</b> holiday windows" in ht and "other days" in ht and "Desk paper trades bought" in ht,
+      f"/holidays text {ht[:300]}")
+check("Memorial Day" in ht or "Independence Day" in ht or "Good Friday" in ht or "Juneteenth" in ht or "big 0" in ht,
+      "holiday names appear")
+mpath2 = W.export_momo_csv(bm.state, out_dir=tmp)
+with open(mpath2) as f:
+    hdr = next(csv.reader(f))
+check("holiday" in hdr and "holiday_day" in hdr, "csv has holiday columns")
+rb3 = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state_real3.json"), log=lambda *a: None)
+rb3.command("/real", ["buy", "20", "0.1"])
+check("holiday" in rb3.state["real"]["open"], "real trades tagged")
+check("/holidays" in W.HELP and "Holiday window" in bot.astro_text(), "help + /astro holiday group")
+print("Part C12 holidays + swings ok")
+
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]
 py = [[W.longitude(n, ts) for n in ("Moon", "Sun", "Mars", "Venus", "Jupiter")] + [W.moon_angle(ts)] for ts in ts_list]

@@ -80,6 +80,8 @@ DEFAULTS = {
     "momo_usd": 100,            # paper $ per momentum trade
     "momo_minute": 15,          # minutes after the 00:00 UTC daily close to run the desk
     "real_follow": "SOL-USD|bull_flag|5",   # the desk record Vic mirrors with real money ("" = off); bot never trades
+    "swing_pct": 5.0,           # a daily close-to-close move at least this big (%) counts as a big swing
+    "holiday_window": 3,        # days either side of a holiday that count as its window
 }
 
 
@@ -489,7 +491,8 @@ def momo_advance(mo, sym, bars, usd=100.0, astro=None, mood=None):
             nxt = _add_days(d, 1)
             mo["open"].append({"id": mo["counter"], "sym": sym, "setup": setup, "hold": hold, "signal_date": d,
                                "signal_close": c, "entry_date": nxt, "exit_date": _add_days(d, hold), "entry": None,
-                               "usd": usd, "astro": dict(astro(_day_ts(nxt)) if astro else {}, btc_mood=mood)})
+                               "usd": usd, "astro": dict(astro(_day_ts(nxt)) if astro else {}, btc_mood=mood,
+                                                         **dict(zip(("holiday", "holiday_day"), holiday_tag(nxt))))})
         mo["last"][sym] = d
     today = bars[-1] if bars[-1][2] is None else None
     if today:                              # today's open is already known: fill new buys now
@@ -498,6 +501,29 @@ def momo_advance(mo, sym, bars, usd=100.0, astro=None, mood=None):
                 p["entry"], p["entry_date"] = today[1] * (1 + MOMO_SLIP), today[0]
                 events.append(("open", p))
     return events
+
+
+def swing_update(sw, sym, bars, pct=5.0, window=3, backfill=False):
+    """Log every completed day's close-to-close move for one coin. Returns the big moves (>= pct %) that fall in a
+    holiday window, except while backfilling history on the first run."""
+    done = [b for b in bars if b[2] is not None]
+    last = sw["last"].get(sym)
+    alerts = []
+    for i in range(1, len(done)):
+        d = done[i][0]
+        if last is not None and d <= last:
+            continue
+        if last is None and not backfill and i < len(done) - 1:
+            continue
+        chg = done[i][2] / done[i - 1][2] - 1
+        name, off = holiday_tag(d, window)
+        row = {"d": d, "sym": sym, "chg": chg, "hol": name, "off": off, "big": abs(chg) * 100 >= pct}
+        sw["days"].append(row)
+        if row["big"] and name and not backfill:
+            alerts.append(row)
+    if done:
+        sw["last"][sym] = done[-1][0]
+    return alerts
 
 
 def usd_signed(x):
@@ -509,7 +535,8 @@ def momo_label(p):
 
 
 MOMO_FIELDS = ["id", "coin", "setup", "hold_days", "signal_date", "entry_date", "exit_date", "usd", "entry", "exit",
-               "ret_pct", "pnl_usd", "moon_phase", "moon_sign", "day_ruler", "mercury_rx", "venus_rx", "btc_mood"]
+               "ret_pct", "pnl_usd", "moon_phase", "moon_sign", "day_ruler", "mercury_rx", "venus_rx", "btc_mood",
+               "holiday", "holiday_day"]
 
 
 def export_momo_csv(state, out_dir=None):
@@ -525,7 +552,8 @@ def export_momo_csv(state, out_dir=None):
             w.writerow([p["id"], p["sym"].split("-")[0], p["setup"], p["hold"], p["signal_date"], p["entry_date"],
                         p["exit_date"], p["usd"], round(p["entry"], 6), round(p["exit"], 6),
                         f"{p['ret'] * 100:+.3f}", f"{p['pnl']:+.2f}", a.get("moon_phase"), a.get("moon_sign"),
-                        a.get("day_ruler"), a.get("mercury_rx"), a.get("venus_rx"), a.get("btc_mood")])
+                        a.get("day_ruler"), a.get("mercury_rx"), a.get("venus_rx"), a.get("btc_mood"),
+                        a.get("holiday"), a.get("holiday_day")])
     return path
 
 
@@ -1216,6 +1244,67 @@ def planetary_hour(ts, lat, lon, tz):
     return PLANETS[(PLANETS.index(dr) + min(k, 23)) % 7], dr
 
 
+# ---------------- holidays (US market holidays + Christmas/New Year + Lunar New Year) ----------------
+LUNAR_NEW_YEAR = {2015: (2, 19), 2016: (2, 8), 2017: (1, 28), 2018: (2, 16), 2019: (2, 5), 2020: (1, 25),
+                  2021: (2, 12), 2022: (2, 1), 2023: (1, 22), 2024: (2, 10), 2025: (1, 29), 2026: (2, 17),
+                  2027: (2, 6), 2028: (1, 26), 2029: (2, 13), 2030: (2, 3)}
+_HOL_CACHE = {}
+
+
+def _easter(y):
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    return date(y, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+
+
+def _nth_weekday(y, month, weekday, n):
+    """n-th weekday (Mon=0) of a month; n=-1 = the last one."""
+    if n > 0:
+        d = date(y, month, 1)
+        d += timedelta(days=(weekday - d.weekday()) % 7)
+        return d + timedelta(weeks=n - 1)
+    d = date(y + (month == 12), month % 12 + 1, 1) - timedelta(days=1)
+    return d - timedelta(days=(d.weekday() - weekday) % 7)
+
+
+def holidays_for_year(y):
+    """{date: name} for one year."""
+    if y not in _HOL_CACHE:
+        h = {date(y, 1, 1): "New Year's Day", _nth_weekday(y, 1, 0, 3): "MLK Day",
+             _nth_weekday(y, 2, 0, 3): "Presidents' Day", _easter(y) - timedelta(days=2): "Good Friday",
+             _nth_weekday(y, 5, 0, -1): "Memorial Day", date(y, 6, 19): "Juneteenth", date(y, 7, 4): "Independence Day",
+             _nth_weekday(y, 9, 0, 1): "Labor Day", _nth_weekday(y, 11, 3, 4): "Thanksgiving", date(y, 12, 25): "Christmas"}
+        if y in LUNAR_NEW_YEAR:
+            h[date(y, *LUNAR_NEW_YEAR[y])] = "Lunar New Year"
+        _HOL_CACHE[y] = h
+    return _HOL_CACHE[y]
+
+
+def holiday_tag(d, window=3):
+    """(holiday name, days from it) for the nearest holiday within `window` days of date d, else ("", None).
+    Days are negative before the holiday (the run-up) and positive after it."""
+    if isinstance(d, str):
+        d = date.fromisoformat(d[:10])
+    best = ("", None)
+    for off in sorted(range(-window, window + 1), key=abs):
+        name = holidays_for_year((d - timedelta(days=off)).year).get(d - timedelta(days=off))
+        if name:
+            return (name, off)
+    return best
+
+
+def holiday_label(name, off):
+    if not name:
+        return ""
+    return name if off == 0 else f"{name} {off:+d}d"
+
+
 def astro_tags(ts, lat, lon, tz):
     try:
         hr, dr = planetary_hour(ts, lat, lon, tz)
@@ -1225,7 +1314,13 @@ def astro_tags(ts, lat, lon, tz):
             "moon_sign": SIGNS[int(longitude("Moon", ts) // 30)], "hour_ruler": hr, "day_ruler": dr,
             "mercury_rx": is_retro("Mercury", ts), "venus_rx": is_retro("Venus", ts),
             "moon_mars": moon_aspect("Mars", ts), "moon_jupiter": moon_aspect("Jupiter", ts),
-            "moon_venus": moon_aspect("Venus", ts)}
+            "moon_venus": moon_aspect("Venus", ts), **_holiday_fields(ts, tz)}
+
+
+def _holiday_fields(ts, tz):
+    zone = ZoneInfo(tz) if ZoneInfo else timezone.utc
+    name, off = holiday_tag(datetime.fromtimestamp(ts, zone).date())
+    return {"holiday": name, "holiday_day": off}
 
 
 # ======================================================================================
@@ -1323,6 +1418,7 @@ HELP = """<b>Whale paper-copy bot</b> (paper only, no real trades)
 /momo  momentum paper desk (crypto breakouts and bull flags); /momo csv for the file
 /real  your own real trades, logged by you (the bot never trades):
   /real buy &lt;$ spent&gt; &lt;coins received&gt; · /real sell &lt;coins sold&gt; &lt;$ received&gt; · /real undo
+/holidays  BTC/ETH/SOL moves around holidays vs other days, and trades made near holidays
 /pause  /resume
 """
 
@@ -1368,7 +1464,7 @@ def cons_pnl(p, cfg):
 PAPER_FIELDS = ["pid", "label", "wallet", "symbol", "mint", "opened_utc", "closed_utc", "delay_s", "size_sol",
                 "entry", "whale_entry", "entry_vs_whale", "pnl_sol", "pnl_pct", "pnl_cons_sol", "cons_exact",
                 "whale_ret", "moon_phase", "moon_sign", "hour_ruler", "day_ruler", "moon_mars", "moon_jupiter",
-                "moon_venus", "btc_mood"]
+                "moon_venus", "btc_mood", "holiday", "holiday_day"]
 
 
 def export_paper_csv(state, cfg, out_dir=None):
@@ -1389,13 +1485,14 @@ def export_paper_csv(state, cfg, out_dir=None):
                         round(p["pnl"], 6), f"{p['pnl'] / p['size']:+.4f}", round(cons_pnl(p, cfg), 6),
                         "pnl_cons" in p, "" if p.get("whale_ret") is None else f"{p['whale_ret']:+.4f}",
                         a.get("moon_phase"), a.get("moon_sign"), a.get("hour_ruler"), a.get("day_ruler"),
-                        a.get("moon_mars"), a.get("moon_jupiter"), a.get("moon_venus"), a.get("btc_mood")])
+                        a.get("moon_mars"), a.get("moon_jupiter"), a.get("moon_venus"), a.get("btc_mood"),
+                        a.get("holiday"), a.get("holiday_day")])
     return path
 
 
 TWIN_FIELDS = ["pid", "rule", "label", "wallet", "symbol", "mint", "opened_utc", "closed_utc", "size_sol", "entry",
                "peak", "exit", "why", "pnl_sol", "pnl_pct", "moon_phase", "moon_sign", "hour_ruler", "day_ruler",
-               "btc_mood"]
+               "btc_mood", "holiday", "holiday_day"]
 
 
 def export_twins_csv(state, out_dir=None):
@@ -1412,7 +1509,8 @@ def export_twins_csv(state, out_dir=None):
             w.writerow([t["pid"], t["rule"], t.get("label"), t.get("wallet"), t.get("symbol"), t.get("mint"),
                         iso(t.get("opened")), iso(t.get("closed")), t["size"], t["entry"], t["peak"], t["exit"],
                         t["why"], round(t["pnl"], 6), f"{t['pnl'] / t['size']:+.4f}", a.get("moon_phase"),
-                        a.get("moon_sign"), a.get("hour_ruler"), a.get("day_ruler"), a.get("btc_mood")])
+                        a.get("moon_sign"), a.get("hour_ruler"), a.get("day_ruler"), a.get("btc_mood"),
+                        a.get("holiday"), a.get("holiday_day")])
     return path
 
 
@@ -1636,19 +1734,28 @@ class Bot:
         astro = lambda ts: astro_tags(ts, self.cfg["astro_lat"], self.cfg["astro_lon"], self.cfg["astro_tz"])
         first = "start" not in mo
         events = []
+        sw = self.swing_state()
+        swings = []
         for s in MOMO_SYMBOLS:
             events += momo_advance(mo, s, bars[s], usd=self.cfg["momo_usd"], astro=astro, mood=mood)
             done = [x for x in bars[s] if x[2] is not None]
             mo["start_close"].setdefault(s, done[-1][2])
             mo.setdefault("now", {})[s] = done[-1][2]
+            swings += swing_update(sw, s, bars[s], self.cfg["swing_pct"], self.cfg["holiday_window"],
+                                   backfill=s not in sw["last"])
+        swing_txt = self.swing_alert_text(swings)
         if first:
             mo["start"] = yday
             return ("📊 <b>Momentum paper desk started</b> (paper only)\n"
                     "Watching BTC, ETH and SOL daily closes for the setups that passed our tests: "
                     "20-day breakout (held 5, 10 or 20 days) and bull flag (held 5 days).\n"
                     + (self.momo_events_text(events) + "\n" if events else "No setup at the latest close.\n")
-                    + "I post here only when a paper trade opens or closes. /momo for the record.")
-        return self.momo_events_text(events) if events else ""
+                    + "I post here only when a paper trade opens or closes. /momo for the record."
+                    + ("\n" + swing_txt if swing_txt else ""))
+        out = [self.momo_events_text(events)] if events else []
+        if swing_txt:
+            out.append(swing_txt)
+        return "\n\n".join(out)
 
     def momo_events_text(self, events):
         lines = ["📊 <b>Momentum paper desk</b> (paper only, $%g a trade)" % self.cfg["momo_usd"]]
@@ -1725,6 +1832,58 @@ class Bot:
                      "Not financial advice.</i>")
         return "\n".join(lines)
 
+    # ---------- holiday swings (logged daily with the desk) ----------
+    def swing_state(self):
+        sw = self.state.setdefault("swings", {})
+        sw.setdefault("last", {})
+        sw.setdefault("days", [])
+        return sw
+
+    def swing_alert_text(self, rows):
+        if not rows:
+            return ""
+        lines = ["🎄 <b>Holiday swing</b> (logged for study, not a trade signal)"]
+        for r in rows:
+            lines.append(f"{'📈' if r['chg'] > 0 else '📉'} {r['sym'].split('-')[0]} {r['chg']:+.1%} on {r['d']} "
+                         f"({holiday_label(r['hol'], r['off'])})")
+        return "\n".join(lines)
+
+    def holidays_text(self):
+        sw = self.swing_state()
+        days = sw["days"]
+        if not days:
+            return "🎄 No price history logged yet. It starts with the desk's next daily run."
+        pct, win = self.cfg["swing_pct"], self.cfg["holiday_window"]
+        lines = [f"🎄 <b>Holiday swings</b> ({days[0]['d']} to {days[-1]['d']}; holiday window = {win} days either side; "
+                 f"big = {pct:g}%+ in a day)"]
+        for sym in MOMO_SYMBOLS:
+            rows = [r for r in days if r["sym"] == sym]
+            hol = [r for r in rows if r["hol"]]
+            rest = [r for r in rows if not r["hol"]]
+            if not rows:
+                continue
+            f = lambda rs: (f"{len(rs)} days · avg move {sum(abs(r['chg']) for r in rs) / len(rs):.1%} · "
+                            f"big {sum(r['big'] for r in rs)} ({sum(r['big'] for r in rs) / len(rs):.0%}) · "
+                            f"net {sum(r['chg'] for r in rs):+.1%}") if rs else "no days"
+            lines.append(f"<b>{sym.split('-')[0]}</b> holiday windows: {f(hol)}\n   other days: {f(rest)}")
+        big = [r for r in days if r["hol"] and r["big"]][-8:]
+        if big:
+            lines.append("Latest big holiday swings:")
+            lines += [f"  {r['d']} {r['sym'].split('-')[0]} {r['chg']:+.1%} ({holiday_label(r['hol'], r['off'])})"
+                      for r in big]
+        cl = self.momo_state()["closed"]
+        for label, ps in (("in holiday windows", [p for p in cl if (p.get("astro") or {}).get("holiday")]),
+                          ("other days", [p for p in cl if not (p.get("astro") or {}).get("holiday")])):
+            if ps:
+                lines.append(f"Desk paper trades bought {label}: {len(ps)} · avg {sum(p['ret'] for p in ps) / len(ps):+.2%}")
+        rc = self.real_state()["closed"]
+        rh = [c for c in rc if c.get("holiday")]
+        if rc:
+            lines.append(f"Your real trades in holiday windows: {len(rh)} of {len(rc)}")
+        lines.append("<i>A year has about 11 holidays, so this needs years of data before it means anything. "
+                     "The 10-year history check is the faster test.</i>")
+        return "\n".join(lines)
+
     # ---------- real-money log (Vic trades himself; the bot only records) ----------
     def real_state(self):
         rs = self.state.setdefault("real", {})
@@ -1771,8 +1930,9 @@ class Bot:
                          and p["entry"] is not None]
                 paper = max(cands, key=lambda p: p["id"]) if cands else None
             rs["counter"] += 1
+            hf = _holiday_fields(time.time(), self.cfg["astro_tz"])
             rs["open"] = {"id": rs["counter"], "coin": coin, "usd_in": usd, "qty": qty, "opened": time.time(),
-                          "paper_id": paper["id"] if paper else None}
+                          "paper_id": paper["id"] if paper else None, **hf}
             msg = f"📝 Logged real buy: ${usd:,.2f} for {qty:g} {coin} (${usd / qty:,.2f} each, fees included)."
             if paper:
                 msg += f"\nThe paper trade bought at ${paper['entry']:,.2f}: you paid {usd / qty / paper['entry'] - 1:+.2%} vs paper."
@@ -1802,7 +1962,8 @@ class Bot:
                 return "Removed the last real buy. Log it again if needed."
             if rs["closed"]:
                 c = rs["closed"].pop()
-                rs["open"] = {k: c[k] for k in ("id", "coin", "usd_in", "qty", "opened", "paper_id")}
+                rs["open"] = {k: c.get(k) for k in ("id", "coin", "usd_in", "qty", "opened", "paper_id", "holiday",
+                                                     "holiday_day")}
                 return "Removed the last real sale; the buy is open again."
             return "Nothing to undo."
         return self.real_text()
@@ -1836,7 +1997,9 @@ class Bot:
                 pairs.append((c["ret"], pr))
             zone = ZoneInfo(self.cfg["astro_tz"]) if ZoneInfo else timezone.utc
             day = datetime.fromtimestamp(c["opened"], zone).strftime("%b %d")
-            lines.append(f"  {day}: real {c['ret']:+.2%}" + (f" · paper {pr:+.2%}" if pr is not None else ""))
+            hol = holiday_label(c.get("holiday"), c.get("holiday_day"))
+            lines.append(f"  {day}: real {c['ret']:+.2%}" + (f" · paper {pr:+.2%}" if pr is not None else "")
+                         + (f" · 🎄 {hol}" if hol else ""))
         if pairs:
             gap = sum(r - q for r, q in pairs) / len(pairs)
             lines.append(f"Real minus paper on the same trades: {gap:+.2%} a trade on average (fees and timing).")
@@ -2160,6 +2323,8 @@ class Bot:
                     + self.trend_record_line() + f"\nDaily post at {cfg['trend_hour']}:00 ({cfg['astro_tz']}).")
         if cmd == "/real":
             return self.real_cmd(args)
+        if cmd == "/holidays":
+            return self.holidays_text()
         if cmd == "/momo":
             if args and args[0].lower() == "csv":
                 if not self.momo_state()["closed"]:
@@ -2260,7 +2425,8 @@ class Bot:
             return "No closed paper trades yet."
         lines = ["<b>Paper results by sky conditions</b> (closed trades, conservative P&L)"]
         for key, title in (("moon_phase", "Moon phase"), ("hour_ruler", "Planetary hour"),
-                           ("moon_mars", "Moon–Mars"), ("moon_jupiter", "Moon–Jupiter"), ("btc_mood", "Bitcoin mood")):
+                           ("moon_mars", "Moon–Mars"), ("moon_jupiter", "Moon–Jupiter"), ("btc_mood", "Bitcoin mood"),
+                           ("holiday", "Holiday window")):
             groups = {}
             for p in cl:
                 v = (p.get("astro") or {}).get(key) or "none"
