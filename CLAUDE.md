@@ -40,3 +40,7 @@
 ## The Zodiac · Capricorn catch-up (Vic, 2026-12-29)
 - Ep 2–8 never rendered or posted, so the Capricorn run restarts at Ep 1 and posts two episodes a day (6:00 PM and 7:00 PM ET) from Dec 29 until it catches up on Jan 4 (Ep 13 + 14). Normal one-a-day from Jan 5.
 - Schedule and paths: the-zodiac/CATCHUP-capricorn-20261229.md. Choosebot renders: handoffs/CHOOSEBOT-zodiac-capricorn-catchup-20261229.md.
+
+## Promos after every show (Vic, 2026-12-29)
+- One shared lineup, the same every day on every show and platform "for a while": Sardonyx $24.99 (spinning stone), The Metaphysical Dayplanner $3.33 a month, the interactive Zodiac page. CHOOSE30 is retired for now.
+- Details, spoken lines and where each show gets them: promos/PROMO-LINEUP-20261229.md.

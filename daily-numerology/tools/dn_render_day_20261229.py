@@ -24,7 +24,7 @@ for speed in (1.1, 1.16, 1.22):
     for s in scenes:
         if not s['voice']: durs[s['id']] = 0.0; continue
         a, sr = say(s['voice'], speed); sf.write('%s/v-%s.wav' % (W, s['id']), a, sr); durs[s['id']] = round(len(a) / sr, 2)
-    if sum(max(3.0, v + 0.6) for k, v in durs.items() if k != 'promo') <= 54.0: break
+    if sum(max(3.0, v + 0.6) for k, v in durs.items() if k != 'promo') <= 53.0: break   # 6 s left for the three promo cards
 else:
     sys.exit('Short voice is too long even at speed 1.22: shorten hook_voice or read_line in the notes')
 json.dump(durs, open(W + '/durs.json', 'w'))

@@ -94,8 +94,8 @@ seg = [
  {"id": "recap", "chapter": "Recap", "kind": "recap", "title": "DAY %d · RECAP" % nd,
   "lines": ["Today is %s %d: %s." % (a_an(ud), ud, N['day_word'].lower()), "Code 1 → %d: %s." % (c1['root'], c1['word'].lower()), "Code 2 → %d: %s." % (c2['root'], c2['word'].lower()), nt['recap_last']],
   "voice": "Quick recap. Today is %s %s: %s. The first code reduces to %s, %s. The second reduces to %s, %s. %s" % (a_an(ud), w(ud), N['day_word'].lower(), w(c1['root']), c1['word'].lower(), w(c2['root']), c2['word'].lower(), nt['recap_last'])},
- {"id": "outro", "chapter": "Outro", "kind": "outro", "lines": ["DAILY NUMEROLOGY · CHOOSE YOUR DESTINY", "New numbers every day: chooseyourdestiny.us", "Free first reading: code CHOOSE30"],
-  "voice": "That's day %s. New numbers every day at Choose Your Destiny dot U.S. And if you'd like a reading of your own, your first one is free with the code choose thirty." % w(nd)}]
+ {"id": "outro", "chapter": "Outro", "kind": "outro", "lines": ["New numbers every day: chooseyourdestiny.us", "Sardonyx · $24.99 · in the shop now", "The Metaphysical Dayplanner · $3.33 a month", "The Zodiac · every sign, free"],
+  "voice": "That's day %s. New numbers every day at Choose Your Destiny dot U.S. Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. And explore every sign in our new interactive Zodiac experience." % w(nd)}]
 long = {"show": "Daily Numerology", "date": ISO, "day": nd, "module": nt['module'], "pages": pages, "primary": c1['code'], "secondary": c2['code'],
         "numbers": {"date_sum": N['date_sum'], "universal_day": ud, "universal_year": yr, "universal_month": um, "primary_chain": code_chain(c1), "secondary_chain": code_chain(c2)},
         "segments": seg}

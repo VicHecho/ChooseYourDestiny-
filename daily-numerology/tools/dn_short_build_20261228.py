@@ -15,6 +15,9 @@ fonts = {'Bold': FD + 'Boldonse-Regular.ttf', 'Out': FD + 'Outfit-Regular.ttf', 
          'PlexI': FD + 'IBMPlexSerif-Italic.ttf', 'P2P': REPO + '/tools/sky-gen/PressStart2P-Regular.ttf'}
 ff = ''.join("@font-face{font-family:%s;src:url(data:font/ttf;base64,%s)}" % (k, b64(v)) for k, v in fonts.items())
 SLICES = REPO + '/the-zodiac/capricorn-seagoat-test-20261222/capricorn-seagoat-slices-20261222.png'
+# shared promo lineup after every show (Vic, Dec 29, 2026): Sardonyx in the shop · The Metaphysical Dayplanner · The Zodiac
+SARD = REPO + '/earthy-provisions/stones/sardonyx/spin/sardonyx-spin-sheet-20261229.webp'
+ORB = REPO + '/promos/cards/promo-dayplanner-orb-20261229.jpg'
 # Holo Chrome palette per planetary day (Sun..Sat), same as the January 2027 plan
 DAYS = [
   dict(day='SUN', ruler='SUN', stops=['#fff0b8', '#ffd6f1', '#ffe7c2', '#fffbe8'], blobs=['#ffd84a', '#ffb3d9', '#ffcf8a'], acc='#b77c00'),
@@ -61,6 +64,8 @@ canvas{image-rendering:pixelated}
 <script>
 const CFG = %CFG%, D = CFG.d, N = CFG.N, SCR = CFG.scr, S = CFG.S;
 const SLICES = 'data:image/png;base64,%SLICES%';
+const SARD = 'data:image/webp;base64,%SARD%';
+const ORB = 'data:image/jpeg;base64,%ORB%';
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -88,7 +93,9 @@ function pops(t) { const step = .62, life = 2.1; let h = '';
   $('pops').innerHTML = h; }
 // spinning pixel sea-goat (The Zodiac cross-promo)
 const GOAT = { img: null, n: 66, w: 88, ready: false };
-(() => { const im = new Image(); im.onload = () => { GOAT.img = im; GOAT.ready = true; window.__ready = true; }; im.src = SLICES; })();
+let LOADS = 0; const loaded = () => { if (++LOADS === 3) window.__ready = true; };
+(() => { const im = new Image(); im.onload = () => { GOAT.img = im; GOAT.ready = true; loaded(); }; im.src = SLICES; })();
+[SARD, ORB].forEach(src => { const im = new Image(); im.onload = loaded; im.src = src; });
 const art = document.createElement('canvas'); art.width = 132; art.height = 166; const ag = art.getContext('2d');
 function goat(turn) {
   ag.setTransform(1, 0, 0, 1, 0, 0); ag.clearRect(0, 0, art.width, art.height); ag.imageSmoothingEnabled = false;
@@ -169,16 +176,27 @@ function scene(t) {
     h = `<div class="abs chrome" style="left:40px;right:40px;top:560px;text-align:center;font-size:120px;line-height:1.5;${shine}">${SCR.sign}</div>
       <div class="abs" style="left:0;right:0;top:1130px;display:flex;justify-content:center;gap:22px;opacity:${k(u, .4, .4)}"><span class="pill dark">new numbers daily ✦</span><span class="pill light">chooseyourdestiny.us</span></div>`;
   } else if (c.n === 'promo') {
+    // three cards, the same after every show: Sardonyx · The Metaphysical Dayplanner · The Zodiac
+    const len = c.e - c.s, part = len / 3, q = Math.min(2, Math.floor(u / part)), v = u - q * part;
     h = `<div class="abs" style="left:0;right:0;top:250px;text-align:center"><span class="pill light" style="font-size:26px">✧ also on Choose Your Destiny</span></div>
-      <div class="glass" style="left:60px;right:60px;top:370px;height:1260px;background:rgba(8,12,18,.78);border-color:rgba(255,255,255,.55)"></div>
-      <div class="abs" style="left:0;right:0;top:440px;text-align:center;font:44px P2P;color:#dbd9d1;opacity:${k(u, .2, .4)}">THE ZODIAC</div>
-      <div class="abs" style="left:0;right:0;top:520px;text-align:center;font:26px P2P;color:#8a96aa;opacity:${k(u, .4, .4)}">CAPRICORN · THE SEA-GOAT</div>
-      <canvas id="gc" class="abs" style="left:${(1080 - 132 * 6) / 2}px;top:560px;width:${132 * 6}px;height:${166 * 6}px;opacity:${k(u, .1, .4)}" width="132" height="166"></canvas>
-      <div class="abs" style="left:0;right:0;top:1500px;text-align:center;font:26px P2P;color:#dbd9d1;opacity:${k(u, .8, .4)}">NEW EPISODE DAILY · 6 PM ET</div>
-      <div class="abs" style="left:0;right:0;top:1680px;text-align:center;opacity:${k(u, 1, .4)}"><span class="pill dark">chooseyourdestiny.us</span></div>`;
+      <div class="glass" style="left:60px;right:60px;top:370px;height:1260px;background:rgba(8,12,18,.78);border-color:rgba(255,255,255,.55)"></div>`;
+    if (q === 0) h += `<div class="abs chrome" style="left:0;right:0;top:420px;text-align:center;font-size:96px;opacity:${k(v, .05, .3)}">SARDONYX</div>
+      <div class="abs" style="left:0;right:0;top:590px;text-align:center;font:30px P2P;color:#7fffff;opacity:${k(v, .15, .3)}">IN THE SHOP NOW</div>
+      <div id="sst" class="abs" style="left:250px;top:660px;width:580px;height:580px;background:url(${SARD}) 0 0/4640px 3480px no-repeat;opacity:${k(v, .05, .3)}"></div>
+      <div class="abs" style="left:0;right:0;top:1290px;text-align:center;font:700 64px OutB;color:#fff;opacity:${k(v, .25, .3)}">$24.99 · tumbled sardonyx</div>`;
+    else if (q === 1) h += `<div class="abs chrome" style="left:0;right:0;top:420px;text-align:center;font-size:66px;line-height:1.35;opacity:${k(v, .05, .3)}">THE METAPHYSICAL<br>DAYPLANNER</div>
+      <img class="abs" src="${ORB}" style="left:90px;top:720px;width:900px;border-radius:28px;border:4px solid #fff;opacity:${k(v, .15, .3)}">
+      <div class="abs" style="left:0;right:0;top:1250px;text-align:center;font:700 60px OutB;color:#fff;opacity:${k(v, .25, .3)}">$3.33 a month · members</div>
+      <div class="abs" style="left:0;right:0;top:1350px;text-align:center;font:400 40px Out;color:#cfd3e6;opacity:${k(v, .35, .3)}">codes · the loop · the oracle orb · check-ins</div>`;
+    else h += `<div class="abs" style="left:0;right:0;top:440px;text-align:center;font:44px P2P;color:#dbd9d1;opacity:${k(v, .05, .3)}">THE ZODIAC</div>
+      <div class="abs" style="left:0;right:0;top:520px;text-align:center;font:26px P2P;color:#8a96aa;opacity:${k(v, .15, .3)}">EVERY SIGN · INTERACTIVE · FREE</div>
+      <canvas id="gc" class="abs" style="left:${(1080 - 132 * 6) / 2}px;top:560px;width:${132 * 6}px;height:${166 * 6}px;opacity:${k(v, .05, .3)}" width="132" height="166"></canvas>
+      <div class="abs" style="left:0;right:0;top:1500px;text-align:center;font:26px P2P;color:#dbd9d1;opacity:${k(v, .3, .3)}">NEW EPISODE DAILY · 6 PM ET</div>`;
+    h += `<div class="abs" style="left:0;right:0;top:1680px;text-align:center"><span class="pill dark">chooseyourdestiny.us</span></div>`;
   }
   const sc = $('scenes'); sc.innerHTML = h; sc.style.opacity = c.n === 'promo' && t > DUR - .4 ? 1 : o;
-  if (c.n === 'promo' && GOAT.ready) { const g = $('gc').getContext('2d'); g.clearRect(0, 0, 132, 166); g.drawImage(goat(t * 0.75 + 0.6), 0, 0); }
+  if (c.n === 'promo' && $('sst')) { const f = Math.floor(t * 16) % 48; $('sst').style.backgroundPosition = (-(f % 8) * 580) + 'px ' + (-Math.floor(f / 8) * 580) + 'px'; }
+  if (c.n === 'promo' && GOAT.ready && $('gc')) { const g = $('gc').getContext('2d'); g.clearRect(0, 0, 132, 166); g.drawImage(goat(t * 0.75 + 0.6), 0, 0); }
   $('pops').style.opacity = c.n === 'promo' ? 0 : 1;
 }
 function chrome(t) {
@@ -202,6 +220,6 @@ window.seek = seek; window.cover = cover; window.DUR = DUR; window.SCENES = S;
 if (!/film/.test(location.hash)) { let t0 = null; const loop = ts => { if (t0 === null) t0 = ts; seek(((ts - t0) / 1000) % DUR); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 else seek(0);
 </script></body></html>'''
-html = html.replace('%FONTS%', ff).replace('%CFG%', json.dumps(cfg)).replace('%SLICES%', b64(SLICES)).replace('%DAY%', str(N['day']))
+html = html.replace('%FONTS%', ff).replace('%CFG%', json.dumps(cfg)).replace('%SLICES%', b64(SLICES)).replace('%SARD%', b64(SARD)).replace('%ORB%', b64(ORB)).replace('%DAY%', str(N['day']))
 tmp = OUT + '.tmp'; open(tmp, 'w').write(html); os.replace(tmp, OUT)
 print('ok', len(html) // 1024, 'KB', [(s['n'], s['s'], s['e']) for s in S])

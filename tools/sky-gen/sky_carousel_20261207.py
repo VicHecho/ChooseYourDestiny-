@@ -159,7 +159,38 @@ def slide_cta(s, meta, n, total):
         put(d, (W / 2, by + 27), s['button'], PS, 26, BG, 'c')
     return im
 
-KIND = dict(cover=slide_cover, grid=slide_grid, text=slide_text, cta=slide_cta)
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+def _art(path, box, size):
+    try:
+        im = Image.open(os.path.join(REPO, path)).convert('RGBA')
+    except FileNotFoundError:
+        return None
+    if box: im = im.crop(box)
+    im.thumbnail(size, Image.NEAREST if 'pixel' in path else Image.LANCZOS); return im
+
+def slide_promos(s, meta, n, total):
+    """Shared promo lineup after every show (Vic, Dec 29, 2026): Sardonyx · The Metaphysical Dayplanner · The Zodiac."""
+    im, d = backdrop(n + 50); chrome(d, meta, n, total)
+    put(d, (W / 2, 170), 'ALSO AT CHOOSE YOUR DESTINY', PS, 24, VIOLET, 'c')
+    rows = [('SARDONYX', '$24.99 · in the shop now', 'earthy-provisions/stones/sardonyx/spin/sardonyx-spin-pixel-sheet-20261229.webp', (0, 0, 120, 120), 'SHOP.EXE'),
+            ('THE METAPHYSICAL DAYPLANNER', '$3.33 a month · members', 'promos/cards/promo-dayplanner-orb-20261229.jpg', (10, 50, 330, 370), 'MEMBERS.EXE'),
+            ('THE ZODIAC', 'every sign · interactive · free', 'promos/cards/promo-zodiac-capricorn-wall-20261229.png', (0, 300, 520, 820), 'FREE.EXE')]
+    y = 240
+    for title, sub, art, box, wt in rows:
+        window(d, (80, y, W - 80, y + 290), wt)
+        a = _art(art, box, (200, 200))
+        if a is not None:
+            a = a.resize((200, 200), Image.NEAREST); im.paste(a, (120, y + 80), a)
+        tx = 360
+        lines = wrap(title, PS, 34, W - 80 - tx - 30)
+        yy = y + 96
+        for ln in lines:
+            put(d, (tx, yy), ln, PS, 34 if len(lines) == 1 else 28, GOLD); yy += 50 if len(lines) == 1 else 44
+        put(d, (tx, yy + 18), sub, PX, 40, INK)
+        y += 330
+    return im
+
+KIND = dict(cover=slide_cover, grid=slide_grid, text=slide_text, cta=slide_cta, promos=slide_promos)
 
 def tall(im):
     t = Image.new('RGB', (1080, 1920), BG)
@@ -168,6 +199,8 @@ def tall(im):
 if __name__ == '__main__':
     c = json.load(open(sys.argv[1])); out = sys.argv[2]
     os.makedirs(os.path.join(out, '9x16'), exist_ok=True)
+    if not c.get('nopromo') and not any(x.get('kind') == 'promos' for x in c['slides']):
+        c['slides'].append({'kind': 'promos'})   # every carousel ends on the shared promo slide
     total = len(c['slides'])
     for i, s in enumerate(c['slides'], 1):
         im = KIND[s['kind']](s, c, i, total)
