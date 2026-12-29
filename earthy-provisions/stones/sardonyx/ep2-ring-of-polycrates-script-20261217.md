@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Sardonyx · Ep 2 of 7: The Ring of Polycrates
-Draft v1, 2026-12-17 · target under 3:00 · airs Wed Dec 30, 12:30 PM (Herodotus 3.41 smaragdos checked Dec 29) · WAITING FOR VIC'S APPROVAL
+Draft v1, 2026-12-17 · target under 3:00 · airs Wed Dec 30, 12:30 PM (Herodotus 3.41 smaragdos checked Dec 29) · approved per Vic (Dec 29: "Script is fine for now"; he may send changes later)
 
 [COLD OPEN, 0:00]
 The luckiest man in the Greek world once tried to throw his luck away. He threw it into the sea, and the sea sent it back.
