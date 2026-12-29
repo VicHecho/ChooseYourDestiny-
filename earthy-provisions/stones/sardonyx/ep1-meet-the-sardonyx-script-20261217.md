@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Sardonyx · Ep 1 of 7: Meet the Sardonyx
-Draft v1, 2026-12-17 · target under 3:00 (~330 words) · airs Tue Dec 22, 12:30 PM · WAITING FOR VIC'S APPROVAL
+Draft v1, 2026-12-17 · target under 3:00 (~330 words) · airs Tue Dec 29, 12:30 PM · airing per Vic (Dec 29: "First episode goes out today")
 
 [COLD OPEN, 0:00]
 A stone striped like a sunset sliced in layers: red, then white, then red again. Emperors cut their faces into it. A high priest wore it on his shoulders. And the Book of Revelation sets it into the walls of heaven. This is sardonyx.

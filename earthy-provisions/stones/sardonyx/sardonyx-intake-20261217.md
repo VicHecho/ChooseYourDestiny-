@@ -1,5 +1,5 @@
 # Sardonyx: intake and source notes, 2026-12-17
-**SHELVED 2026-12-17:** Vic replaced the Sardonyx run with Hashish (see earthy-provisions/plants/hashish/). Keep these scripts for a later stone run.
+**SHELVED 2026-12-17, BACK ON 2026-12-29:** Vic replaced Sardonyx with Hashish on Dec 17; on Dec 29 he made Sardonyx the next run, Ep 1 airing that day (Dec 29 – Jan 4, 12:30 PM ET). Art: The Met Open Access photos (sardonyx_art_20261229.py).
 
 Series: Earthy Provisions, first stone run since the turquoise pilot. 7 episodes, same formula as juniper and holly.
 Vic: "Sardonyx" (Dec 17), after Holly Ep 7 on Dec 21. History and lore only, never health advice.
