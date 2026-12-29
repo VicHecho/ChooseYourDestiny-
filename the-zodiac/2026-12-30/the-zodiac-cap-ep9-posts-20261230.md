@@ -23,4 +23,4 @@ The Sun turns here. So can you.
 
 Pick up The Metaphysical Dayplanner, Hack The Matrix.
 
-We're in the first decan, ruled by Jupiter. Tomorrow: Ruby. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the second decan, ruled by Mars. Up next: Ruby. Vibrate high my friends. Only at Choose Your Destiny dot U.S

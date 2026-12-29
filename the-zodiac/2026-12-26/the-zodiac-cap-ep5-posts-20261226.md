@@ -23,4 +23,4 @@ Six faces. One foundation.
 
 Grab the free Capricorn wallpapers.
 
-We're in the first decan, ruled by Jupiter. Tomorrow: Legend, Johannes Kepler. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+The second decan begins today, ruled by Mars. Up next: Legend, Johannes Kepler. Vibrate high my friends. Only at Choose Your Destiny dot U.S

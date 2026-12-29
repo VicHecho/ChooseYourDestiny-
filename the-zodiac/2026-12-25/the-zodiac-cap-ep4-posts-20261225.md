@@ -23,4 +23,4 @@ Stand on giants. Then grow taller.
 
 Explore every sign in our new interactive Zodiac experience.
 
-We're in the first decan, ruled by Jupiter. Merry Christmas. Tomorrow: Earth and the cube. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the first decan, ruled by Jupiter. Tomorrow: Earth and the cube. Vibrate high my friends. Only at Choose Your Destiny dot U.S

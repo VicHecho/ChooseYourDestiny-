@@ -10,6 +10,8 @@ The Zodiac is the daily sign series (formerly "Sign Season"): one new episode ev
 - covers live in `the-zodiac/covers/` (one per episode, built on the sign's wallpaper)
 - `READY` — written last; only pick up a folder once this file exists
 
+**Capricorn catch-up (Dec 29, 2026 – Jan 4, 2027):** two episodes a day, see CATCHUP-capricorn-20261229.md. Normal daily rhythm again from Jan 5.
+
 ## Choose_bot steps
 Render each episode at **6:00 AM ET on its air day** (the folder date), push it to `renders` and send Vic the MP4. (Claude posts the preview text and cover to Vic at 6:20 AM, so you don't need to.) Vic has until 3:30 PM to reject it; if he does not, Claude schedules it for 6:00 PM that day on Instagram, TikTok, YouTube and Threads. If Vic rejects it, fix and re-render as he asks.
 

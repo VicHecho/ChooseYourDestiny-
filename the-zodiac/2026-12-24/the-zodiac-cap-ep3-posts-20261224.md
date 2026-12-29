@@ -23,4 +23,4 @@ Slow and heavy. Built to last.
 
 Pick up The Metaphysical Dayplanner, Hack The Matrix.
 
-We're in the first decan, ruled by Jupiter. Tomorrow: Voices. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the first decan, ruled by Jupiter. Up next: Voices. Vibrate high my friends. Only at Choose Your Destiny dot U.S

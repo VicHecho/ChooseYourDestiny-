@@ -23,4 +23,4 @@ Build the language. The world follows.
 
 Explore every sign in our new interactive Zodiac experience.
 
-We're in the second decan, ruled by Mars. Tomorrow: Amalthea's horn. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the second decan, ruled by Mars. Up next: Amalthea's horn. Vibrate high my friends. Only at Choose Your Destiny dot U.S

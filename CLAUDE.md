@@ -36,3 +36,7 @@
 - toolkit/README-claude-toolkit-20261221.md lists every GitHub project, plugin, skill, connector, scheduled task and outside service we use with Claude, with its status.
 - When a chat adopts, tries, evaluates, changes or drops one of these, update that file in the same chat (change "Last updated"), push it, and replace the backup copy in Shopify Files (same file name, README-claude-toolkit-20261221.md).
 - No passwords, keys, tokens, wallet details or personal info in it: the repo is public and the Shopify copy has a public link.
+
+## The Zodiac · Capricorn catch-up (Vic, 2026-12-29)
+- Ep 2–8 never rendered or posted, so the Capricorn run restarts at Ep 1 and posts two episodes a day (6:00 PM and 7:00 PM ET) from Dec 29 until it catches up on Jan 4 (Ep 13 + 14). Normal one-a-day from Jan 5.
+- Schedule and paths: the-zodiac/CATCHUP-capricorn-20261229.md. Choosebot renders: handoffs/CHOOSEBOT-zodiac-capricorn-catchup-20261229.md.

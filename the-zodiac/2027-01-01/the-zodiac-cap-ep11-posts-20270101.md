@@ -23,4 +23,4 @@ Change, then build. Then hold it.
 
 Grab the free Capricorn wallpapers.
 
-We're in the second decan, ruled by Mars. Happy New Year. Tomorrow: Saturn's square. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the second decan, ruled by Mars. Up next: Saturn's square. Vibrate high my friends. Only at Choose Your Destiny dot U.S

@@ -23,4 +23,4 @@ Bend your knees. Then climb.
 
 Grab the free Capricorn wallpapers.
 
-We're in the first decan, ruled by Jupiter. Tomorrow: The Tropic of Capricorn. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the second decan, ruled by Mars. Tomorrow: The Tropic of Capricorn. Vibrate high my friends. Only at Choose Your Destiny dot U.S

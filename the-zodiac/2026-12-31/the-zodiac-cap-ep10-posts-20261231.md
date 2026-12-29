@@ -23,4 +23,4 @@ Red under pressure. Hard as it gets.
 
 Explore every sign in our new interactive Zodiac experience.
 
-The second decan begins today, ruled by Mars. Happy New Year's Eve. Tomorrow: Decans and tarot. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the second decan, ruled by Mars. Tomorrow: Decans and tarot. Vibrate high my friends. Only at Choose Your Destiny dot U.S
