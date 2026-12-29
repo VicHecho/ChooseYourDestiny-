@@ -1,0 +1,46 @@
+{%- style -%}
+#cyd-eb{--ebi:var(--ink,#24213f);--eba:var(--acc-ink,#3d31a8);--ebc:var(--acc,#4d40c0);max-width:780px;margin:0 auto;padding:0 16px 88px;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;color:var(--ebi)}
+#cyd-eb .eb{border:1.5px dashed rgba(36,33,63,.28);background:rgba(255,255,255,.5);border-radius:28px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(90,79,138,.16);padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+#cyd-eb .eb-k{font-weight:600;font-size:12px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;color:var(--eba)}
+#cyd-eb h2{margin:0;font-family:inherit;text-shadow:none;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.01em;color:var(--ebi);text-wrap:balance}
+#cyd-eb p{margin:0;max-width:62ch;font-size:17px;line-height:1.6;color:var(--ebi)}
+#cyd-eb .eb-ok{font-weight:600;color:#0f7a55}
+#cyd-eb .eb-col{display:flex;flex-direction:column;gap:12px}
+#cyd-eb .eb-row{display:flex;flex-wrap:wrap;gap:10px}
+#cyd-eb .eb-in{flex:1 1 220px;min-width:0;background:rgba(255,255,255,.75);border:1.5px solid rgba(36,33,63,.18);color:var(--ebi);font-family:inherit;font-weight:400;font-size:16px;line-height:1.4;padding:12px 16px;border-radius:999px}
+#cyd-eb .eb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;background:var(--ebi);color:#fff;border:1.5px solid var(--ebi);padding:13px 20px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px color-mix(in srgb,var(--ebc) 35%,transparent)}
+#cyd-eb .eb-btn.ghost{background:linear-gradient(180deg,#ffffff 0%,#e9ebf7 46%,#ffffff 54%,#d7dbee 100%);color:var(--ebi);border-color:#fff;box-shadow:0 6px 16px rgba(90,79,138,.18)}
+#cyd-eb .eb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#cyd-eb a:focus-visible,#cyd-eb button:focus-visible,#cyd-eb input:focus-visible{outline:2px solid var(--ebi);outline-offset:3px}
+{%- endstyle -%}
+<div id="cyd-eb">
+  <section class="eb">
+    <div class="eb-k">free · not ready to join?</div>
+    <h2>Get the Hack The Matrix ebook free</h2>
+    <p>Leave your email and get the free ebook, today’s wallpaper and the daily codes. No spam, unsubscribe anytime.</p>
+    {%- form 'customer', id: 'cyd-eb-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,free-ebook,dayplanner-lead">
+      {%- if form.posted_successfully? or form.errors -%}
+        <div role="status" class="eb-col">
+          <p class="eb-ok">{% if form.posted_successfully? %}You’re in. Here’s your free stuff:{% else %}You’re already on the list. Here’s your free stuff:{% endif %}</p>
+          <div class="eb-row">
+            <a class="eb-btn" href="https://discord.gg/dgXjGTa7Q" target="_blank" rel="noopener">get the ebook in the discord</a>
+            <a class="eb-btn ghost" href="/pages/hack-the-matrix#htm-walls">today’s wallpaper</a>
+            <a class="eb-btn ghost" href="/blogs/hack-the-matrix">today’s codes</a>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="eb-row">
+          <label for="cyd-eb-email" class="eb-sr">Email</label>
+          <input id="cyd-eb-email" class="eb-in" type="email" name="contact[email]" required autocomplete="email" placeholder="your@email.com">
+          <button type="submit" class="eb-btn">send me the ebook</button>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </section>
+</div>
+{%- endunless -%}
+
+{% schema %}
+{"name":"CYD Free ebook","settings":[],"templates":["page"]}
+{% endschema %}

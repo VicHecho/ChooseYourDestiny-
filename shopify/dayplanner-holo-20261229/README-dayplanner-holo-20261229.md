@@ -1,0 +1,16 @@
+# The Metaphysical Dayplanner · Holo Chrome restyle (Dec 29, 2026)
+
+Vic: "That subscription can remain The Metaphysical Dayplanner interactive experience. Update the aesthetic to holo chrome."
+
+Theme: live theme "CYD · Nov 4 · face reading 1–3 photos" (gid://shopify/OnlineStoreTheme/167927021743), page /pages/dayplanner.
+
+What changed in the theme
+- snippets/cyd-dp-css.liquid: full rewrite (copy here: cyd-dp-css-20261229.liquid). Pastel aurora per planetary weekday on the page body, glass panels, chrome display type (Boldonse), Outfit text, ink pill buttons, chrome ghost buttons. Loads Boldonse + Outfit from Google Fonts (the theme already uses Google Fonts in other sections).
+- sections/cyd-dayplanner.liquid: #cyd-dp gets data-orb="holo" and data-dow (weekday from Liquid), the title is wrapped in span.chrome, the flat fallback die is white (edits: cyd-dayplanner-edits-20261229.sed).
+- snippets/cyd-dp-js.liquid: the loop canvas reads the day colours from CSS, Outfit text, and picking a day in the strip switches the palette to that day's planet (edits: cyd-dp-js-edits-20261229.sed).
+- assets/cyd-orb-3d.js: a pearl/iridescent chrome orb with a dark window, only when the orb sits inside data-orb="holo". The home carousel slide and the Earthy Provisions page keep the old blue orb (edits: cyd-orb-3d-edits-20261229.sed).
+- sections/cyd-dp-ebook.liquid: the free ebook box restyled to match (lines 20 onward: cyd-dp-ebook-tail-20261229.liquid). Same form, tags and wording.
+
+Not changed (waiting on Vic): the Hack The Matrix wording on the page and in the ebook box, the /blogs/hack-the-matrix links, the "free until January 1" period, and the $3.33 shown on the page vs the $3.36 product price.
+
+Palettes: same as daily-numerology/tools/dn_short_build_20261228.py (Sun..Sat).

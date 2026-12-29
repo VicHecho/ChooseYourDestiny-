@@ -2,15 +2,16 @@
 
 ## Hack The Matrix: RETIRED after Dec 31, 2026 (Vic, 2026-12-28)
 - Days 28–31 of December 2026 post as normal, then Hack The Matrix ends "for now". Build, render, schedule or promote no Hack The Matrix content for Jan 1, 2027 or later. The January Holo Chrome rework is cancelled.
-- The site's Hack The Matrix pages (hub, day wallpapers, codes, interactive Dayplanner, Daily Transmission articles) stay up as an archive. Already-posted videos stay up.
-- Store products (the book and The Metaphysical Dayplanner monthly subscription) are to be rebranded to Daily Numerology; details pending from Vic. Don't change them until he confirms.
+- The site's Hack The Matrix pages (hub, day wallpapers, codes, Daily Transmission articles) stay up as an archive. The interactive Dayplanner page stays live as the subscription (see below). Already-posted videos stay up.
+- The book product is to be rebranded to Daily Numerology; details pending from Vic. Don't change it until he confirms.
+- The Metaphysical Dayplanner monthly subscription stays The Metaphysical Dayplanner (Vic, 2026-12-29). It is not rebranded.
 - The access rules below are kept for the record only.
 
 ## Daily Numerology (from Jan 1, 2027; Vic approved Day 1 on 2026-12-29)
 - Replaces Hack The Matrix: the book's daily codes worked out through numerology, Holo Chrome look, 1 Short (8:00 AM ET) + 1 Full Day video (8:30 PM ET) a day. Built and scheduled by the "Daily Numerology build & schedule" scheduled task the afternoon before.
 - Process, wording rules and tools: daily-numerology/README-daily-numerology-20261229.md. Never call the codes "from the book"; exercise line is always "Hold the codes in your mind's eye, say them out loud or project them nearby".
 - Voice: Kokoro af_heart via daily-numerology/tools/dn_tts_20261229.py (says "project" as the verb). No music. Covers: the 9x16 card and the 16:9 title frame the tools make.
-- The $3.36 Metaphysical Dayplanner subscription is to become the Daily Numerology subscription; what members get is pending from Vic.
+- The $3.36 subscription stays The Metaphysical Dayplanner interactive experience (/pages/dayplanner), restyled in the Holo Chrome look (Vic, 2026-12-29). Its Hack The Matrix wording is unchanged until Vic says otherwise.
 
 ## Hack The Matrix course access rules (historical)
 - Price: $33 for the 30/31-day course (length follows the month).
