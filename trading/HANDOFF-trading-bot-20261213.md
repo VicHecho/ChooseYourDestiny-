@@ -1,4 +1,4 @@
-# Handoff: Vic's trading bot project (as of 2026-12-13, updated 2026-12-14)
+# Handoff: Vic's trading bot project (as of 2026-12-13, updated 2026-12-29)
 
 Paste this into a new chat to continue the trading work. Paper only. Not financial advice.
 
@@ -32,7 +32,8 @@ Paste this into a new chat to continue the trading work. Paper only. Not financi
 - PR #10: `/check` copies never buy cheaper or sell higher than the whale (same rule as `/pnl`).
 - PR #11: **own exit rules** next to mirroring the whale: "stop −30% / target +100% / 24 h" and "trailing stop 30% / 3 days". `/check` tests them on past trades (prices sampled at 14 moments, rough); every live paper copy gets two twins checked every minute; `/pnl` shows an "Exit styles" block; `export` writes `paper_twins_<date>.csv`.
 - PR #9: `/check` looks up copy prices starting at the copy time, so busy tokens get priced; no more "Try --days 90" when the transaction limit already cut the window short.
-- Commands: `/add /remove /wallets /check <wallet> [days] /open /pnl /astro /trend /auto /size /sells /pause /resume /help`. Send `/check` one at a time (one audit at a time, a few minutes each).
+- PR #12 (opened Dec 29, **waiting for Vic's OK**, then merge and ChooseBot redeploy): **momentum paper desk** `/momo`. 20-day breakout (hold 5/10/20 days) and bull flag (hold 5 days) on BTC/ETH/SOL Coinbase daily candles, exactly the backtest rules (signal at the UTC close, buy next open +0.25 %, sell the close after the hold −0.25 %, $100 paper a trade). Runs 15 min after 00:00 UTC, posts only on opens/closes, `/momo csv` and `export` write `momentum_paper_<date>.csv` with astro tags and BTC mood.
+- Commands: `/add /remove /wallets /check <wallet> [days] /open /pnl /astro /trend /momo /auto /size /sells /pause /resume /help`. Send `/check` one at a time (one audit at a time, a few minutes each).
 
 ## Results so far
 - **Whale copying fails.** Week 2 (Dec 13) conservative: 5sNK 184 trades, 28% wins, −10.73 SOL; 4E4W 24 trades, 21% wins, −2.25 SOL; total −12.97 SOL. All mood-tagged trades so far were in a BTC downtrend. Plan: keep both on paper to get an uptrend comparison; no real money; remove 5sNK if it still loses after BTC turns up.
@@ -55,6 +56,9 @@ Vic: copying is getting us nowhere. Two paper tracks using Jake Schincariol's da
 
 ## Dec 27 2026: order flow and options (Vic asked; then "go make us some money")
 Order flow (crypto) is testable free: Binance daily candles carry taker-buy volume. Built `trading/stockdesk/orderflow_backtest_20261227.py` (buy pressure alone, and as a filter on the Dec 20 setups) with a shuffle-based luck check. Options: Deribit's public trade history is free (BTC/ETH), not built yet; stock options history is paid. ChooseBot jobs (stress test + order flow) in `handoffs/CHOOSEBOT-trading-tests-20261227.md`; results go to `trading/research/results/`. Nothing goes live or uses real money; Vic decides any real money himself after months of paper.
+
+## Dec 29 2026: stress test + order-flow results (ChooseBot, commit 517ae11)
+Summary: `research/CRYPTO_MOMENTUM_RESULTS_20261229.md`. **Ready for paper:** 20-day breakout held 5, 10 and 20 days, and bull flag held 5 days (all five checks). Not ready: bull flag 10 days (5 of 10 years) and 20 days (no edge beyond BTC's trend). The breakout edge is shrinking (5-day: 2023 +2.9 %, 2024 +1.2 %, 2025 +0.4 %, 2026 +0.1 %). **Order flow failed** the luck check (1 row passed vs 0.8 on shuffled data), so it's not used. Built the momentum paper desk (PR #12). About 35 trades expected across the four records in 3 months: a first look then, judge each record at 30+ trades. Possible next test: the same fixed rules on 10–15 other large coins (Binance public data).
 
 ## Open next steps (Vic picks)
 - ORB backtest done Dec 20 (ChooseBot, VPS): **nothing passed** (stocks −0.09R to −0.18R a trade, no edge over random-day entries; crypto unstable). See `research/ORB_BACKTEST_20261220.md`. Not going live. Next: daily setups on ~10 years of data: `trading/stockdesk/swing_backtest_20261220.py` (the pack's 5 daily setups held 5/10/20 days, random-day control, split at 2023-01-01). **Result Dec 20:** stocks nothing; **crypto 20-day breakout (5, 10 days) and bull flag (5, 10, 20 days) passed** (`research/SWING_BACKTEST_20261220.md`). Next: stress test `trading/stockdesk/crypto_momentum_check_20261220.py` (5 checks fixed in advance) on ChooseBot's cached daily data; only rows passing all five go on paper in the crypto bot.

@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 29, 2026, 2:55 PM ET (Claude, main chat: The Zodiac Capricorn catch-up scheduled task; content guard leaves The Zodiac to it Dec 29 – Jan 4)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 29, 2026, 3:00 PM ET (Claude, trading chat: Binance public data evaluated; momentum paper desk added to the Telegram bot)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -88,8 +88,8 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 |---|---|---|
 | fal.ai | Images (nano-banana-2, flux-pro/kontext), 3D models (trellis/multi), rigging (Meshy on fal), image-to-video (Kling, MiniMax). Evaluated Dec 23, 2026: Meshy "rigging/multi-animation" on fal (697-clip motion library, $0.20 + $0.12 a clip, up to 10 clips, optional finger bones) for Strange World walks, runs, talking gestures and seated interviews; waiting on Vic's OK to spend. | Run by Choosebot on the VPS (Claude's workspace can't reach fal), or in Chrome on the Mac mini. Ask Vic before spending credits. |
 | Choosebot (Hermes agent) | Renders and voices videos, posts Facebook and Discord, uploads to Shopify Files, writes the Shopify mailbox, runs fal jobs and trading bots. | Gets work through `handoffs/CHOOSEBOT-*.md` files. |
-| Telegram | The paper-trading bot (@cyd_whale_paper_bot) on the VPS. | Paper only |
-| Market data for trading research | Free public data only, paper trading only. Yahoo Finance (stock and crypto prices for the `trading/stockdesk/` backtests), Coinbase public candles (the daily `/trend` signal), Helius (Solana RPC) and DexScreener (whale bot). Trying since Dec 27, 2026: Binance public data (data.binance.vision daily candles with taker-buy volume, for the order-flow test). Considered, not used yet: Deribit's public options trade history (free) and paid options data (ORATS, QuantConnect). | Run by Choosebot on the VPS (Claude's workspace can't reach these sites). |
+| Telegram | The paper-trading bot (@cyd_whale_paper_bot) on the VPS: whale paper-copies, daily `/trend` signal, and (from PR #12, Dec 29) the `/momo` momentum paper desk on BTC/ETH/SOL. | Paper only |
+| Market data for trading research | Free public data only, paper trading only. Yahoo Finance (stock and crypto prices for the `trading/stockdesk/` backtests), Coinbase public candles (the daily `/trend` signal), Helius (Solana RPC) and DexScreener (whale bot). Binance public data (data.binance.vision daily candles with taker-buy volume): tried Dec 27–29, 2026; downloads work from the VPS, but the order-flow (buy pressure) signal failed our luck check, so it isn't used in the bot. Kept for future crypto tests. Considered, not used yet: Deribit's public options trade history (free) and paid options data (ORATS, QuantConnect). | Run by Choosebot on the VPS (Claude's workspace can't reach these sites). |
 | Cloudflare | Free hosting (Workers) and domains (Registrar) for client sites, deployed from GitHub. | See the client-launch-kit skill |
 | Agensi, BuySkills | Marketplaces where we sell our skills. | Vic signs in himself |
 | Printful | Merch production. | Via Shopify |
