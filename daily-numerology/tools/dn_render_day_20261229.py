@@ -19,12 +19,12 @@ SS = os.path.join(OUTD, 'dn-day%02d-short-script-%s.json' % (nd, ymd)); LS = os.
 PO = os.path.join(OUTD, 'dn-day%02d-posts-%s.md' % (nd, ymd))
 # ---- Short: voices -> page -> film -> voice track -> cover
 scenes = json.load(open(SS))['scenes']
-for speed in (1.1, 1.16, 1.22):
+for speed, cap in ((1.1, 53.0), (1.16, 53.0), (1.22, 53.0), (1.22, 54.0)):   # 6 s for the three promo cards, or 5 s at worst
     durs = {}
     for s in scenes:
         if not s['voice']: durs[s['id']] = 0.0; continue
         a, sr = say(s['voice'], speed); sf.write('%s/v-%s.wav' % (W, s['id']), a, sr); durs[s['id']] = round(len(a) / sr, 2)
-    if sum(max(3.0, v + 0.6) for k, v in durs.items() if k != 'promo') <= 53.0: break   # 6 s left for the three promo cards
+    if sum(max(3.0, v + 0.6) for k, v in durs.items() if k != 'promo') <= cap: break
 else:
     sys.exit('Short voice is too long even at speed 1.22: shorten hook_voice or read_line in the notes')
 json.dump(durs, open(W + '/durs.json', 'w'))
