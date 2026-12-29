@@ -11,6 +11,9 @@ What changed in the theme
 - assets/cyd-orb-3d.js: a pearl/iridescent chrome orb with a dark window, only when the orb sits inside data-orb="holo". The home carousel slide and the Earthy Provisions page keep the old blue orb (edits: cyd-orb-3d-edits-20261229.sed).
 - sections/cyd-dp-ebook.liquid: the free ebook box restyled to match (lines 20 onward: cyd-dp-ebook-tail-20261229.liquid). Same form, tags and wording.
 
+- On this page only, the site-wide Wired scanline overlay is switched off (body:has(#cyd-dp)::after).
+- Saved to the live theme as commit 09de6131 ("Restyle The Metaphysical Dayplanner page in Holo Chrome"), waiting for Vic's OK to publish.
+
 Not changed (waiting on Vic): the Hack The Matrix wording on the page and in the ebook box, the /blogs/hack-the-matrix links, the "free until January 1" period, and the $3.33 shown on the page vs the $3.36 product price.
 
 Palettes: same as daily-numerology/tools/dn_short_build_20261228.py (Sun..Sat).

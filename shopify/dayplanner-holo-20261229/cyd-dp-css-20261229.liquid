@@ -24,6 +24,7 @@ main:has(#cyd-dp[data-dow="3"]){--s1:#ffe2c2;--s2:#fff0c4;--s3:#ffd6e6;--s4:#fff
 main:has(#cyd-dp[data-dow="4"]){--s1:#cfe6ff;--s2:#d8d0ff;--s3:#bff3ff;--s4:#eef8ff;--b1:#7fb8ff;--b2:#b9a8ff;--b3:#8ae8ff;--acc:#2a68c8;--acc-ink:#1d4f9e}
 main:has(#cyd-dp[data-dow="5"]){--s1:#ccffe6;--s2:#ffd6f1;--s3:#bff3ff;--s4:#fff4d6;--b1:#7dffc0;--b2:#ffb3e6;--b3:#9ff0ff;--acc:#16935f;--acc-ink:#0d6b44}
 main:has(#cyd-dp[data-dow="6"]){--s1:#d9d3ff;--s2:#c9ccff;--s3:#ead9ff;--s4:#f5f2ff;--b1:#9d8cff;--b2:#b7a3ff;--b3:#c9b8ff;--acc:#4d40c0;--acc-ink:#3d31a8}
+body:has(#cyd-dp)::after{content:none!important;background:none!important}
 @media (prefers-reduced-motion:no-preference){main:has(#cyd-dp){transition:background .6s ease}}
 #cyd-dp{max-width:780px;margin:0 auto;padding:48px 16px 72px;display:flex;flex-direction:column;gap:28px;color:var(--ink);font:400 17px/1.6 var(--sans);letter-spacing:0}
 #cyd-dp *{box-sizing:border-box}
