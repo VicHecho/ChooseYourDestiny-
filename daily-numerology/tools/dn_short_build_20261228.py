@@ -144,7 +144,13 @@ function scene(t) {
       <div class="abs" style="left:90px;right:90px;top:1360px;opacity:${k(u, 2.6, .6)}"><div class="lab" style="font-size:22px">${SCR.book_label}</div>
         <div style="font:italic 46px/1.35 PlexI;color:#2a2540;margin-top:16px">“${SCR.book_line}”</div></div>`;
   } else if (c.n === 'exercise') {
-    const pulse = .5 + .5 * Math.sin(t * 5);
+    const pulse = .5 + .5 * Math.sin(t * 5), anc = SCR.anchor || 'the sole of your right foot';
+    const ring = `<svg class="abs" style="left:340px;top:330px" width="400" height="400" viewBox="0 0 40 40">
+        <defs><linearGradient id="ch2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9aa3c7"/><stop offset=".52" stop-color="#ffffff"/><stop offset="1" stop-color="#6f789e"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="17" fill="none" stroke="url(#ch2)" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="none" stroke="url(#ch2)" stroke-width="2.4"/>
+        <circle cx="20" cy="20" r="${2.2 + pulse}" fill="${D.acc}"/><circle cx="20" cy="20" r="${4 + pulse * 12}" fill="none" stroke="${D.acc}" stroke-width=".7" opacity="${1 - pulse}"/></svg>
+      <div class="abs" style="left:80px;right:80px;top:745px;text-align:center;font:700 40px OutB;color:${D.acc};opacity:${k(u, .6, .4)}">anchor · ${anc}</div>`;
+    if (!/foot/i.test(anc)) { h = `<div class="abs lab" style="left:80px;top:250px">TODAY'S CONCENTRATION EXERCISE</div>` + ring; } else
     h = `<div class="abs lab" style="left:80px;top:250px">TODAY'S CONCENTRATION EXERCISE</div>
       <svg class="abs" style="left:380px;top:320px" width="300" height="430" viewBox="0 0 32 46">
         <defs><linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9aa3c7"/><stop offset=".52" stop-color="#ffffff"/><stop offset="1" stop-color="#6f789e"/></linearGradient></defs>
@@ -154,8 +160,8 @@ function scene(t) {
         <ellipse cx="22.4" cy="8.9" rx="1.7" ry="2.0"/><ellipse cx="25.2" cy="11.6" rx="1.5" ry="1.7"/></g>
         <circle cx="14.5" cy="38" r="${1.6 + pulse * .8}" fill="${D.acc}"/><circle cx="14.5" cy="38" r="${3 + pulse * 8}" fill="none" stroke="${D.acc}" stroke-width=".6" opacity="${1 - pulse}"/>
       </svg>
-      <div class="abs" style="left:690px;top:700px;font:700 30px OutB;color:${D.acc};opacity:${k(u, .6, .4)}">← anchor point</div>
-      ${SCR.exercise.map((s, i) => `<div class="glass" style="left:70px;right:70px;top:${860 + i * 230}px;padding:34px 40px;display:flex;align-items:center;gap:30px;${panelIn(u, .8 + i * 2.2)}">
+      <div class="abs" style="left:690px;top:700px;font:700 30px OutB;color:${D.acc};opacity:${k(u, .6, .4)}">← anchor point</div>`;
+    h += `${SCR.exercise.map((s, i) => `<div class="glass" style="left:70px;right:70px;top:${860 + i * 230}px;padding:34px 40px;display:flex;align-items:center;gap:30px;${panelIn(u, .8 + i * 2.2)}">
         <div style="flex:none;width:84px;height:84px;border-radius:50%;background:#2a2540;color:#fff;font:700 44px/84px OutB;text-align:center">${i + 1}</div>
         <div style="font:700 48px/1.2 OutB">${s}</div></div>`).join('')}
       <div class="abs" style="left:0;right:0;top:1580px;text-align:center;font:700 40px OutB;letter-spacing:.1em;color:#5a4f8a;opacity:${k(u, 6.0, .5)}">${N.codes[0].code} · ${N.codes[1].code}</div>`;
