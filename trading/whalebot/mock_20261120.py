@@ -98,6 +98,7 @@ class State:
         self.fail_once = set()
         self.btc = []          # Coinbase daily candles [time, low, high, open, close, vol]
         self.sol = []
+        self.eth = []
 
 
 def make_handler(S):
@@ -124,6 +125,8 @@ def make_handler(S):
                 return self._json(S.btc)
             if self.path.startswith("/cb/products/SOL-USD/candles"):
                 return self._json(S.sol)
+            if self.path.startswith("/cb/products/ETH-USD/candles"):
+                return self._json(S.eth)
             self._json({"error": "nope"}, 404)
 
         def do_POST(self):

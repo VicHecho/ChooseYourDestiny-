@@ -76,6 +76,9 @@ DEFAULTS = {
     "dca_usd": 100,             # weekly-buying baseline: paper $ per coin each Monday
     "own_exits": True,          # paper "twins" of every copy that exit by our own rules (EXIT_RULES)
     "twin_check_seconds": 60,   # how often twins check live prices
+    "momo": True,               # momentum paper desk: crypto setups that passed the Dec 2026 tests (MOMO_RULES)
+    "momo_usd": 100,            # paper $ per momentum trade
+    "momo_minute": 15,          # minutes after the 00:00 UTC daily close to run the desk
 }
 
 
@@ -391,6 +394,138 @@ def trend_snapshot(days=50):
 
 def mood_label(m):
     return {"up": "BTC uptrend (above 50-day avg)", "down": "BTC downtrend (below 50-day avg)"}.get(m, "BTC mood unknown")
+
+
+# ======================================================================================
+# Momentum paper desk (Dec 29 2026): the crypto setups that passed every test
+# ======================================================================================
+# Rules exactly as tested in trading/stockdesk/swing_backtest_20261220.py and crypto_momentum_check_20261220.py
+# (results: trading/research/results/crypto_momentum_check_20261229.txt):
+#   signal at a daily close (UTC day) -> buy the next day's open + 0.25 % -> sell the close `hold` days later
+#   (entry day counts as day 1) - 0.25 %. No stop. One trade at a time per coin, setup and holding period;
+#   a signal on or before the previous trade's exit day is skipped.
+MOMO_SYMBOLS = ("BTC-USD", "ETH-USD", "SOL-USD")
+MOMO_RULES = (("breakout_20d", 5), ("breakout_20d", 10), ("breakout_20d", 20), ("bull_flag", 5))
+MOMO_NAMES = {"breakout_20d": "20-day breakout", "bull_flag": "Bull flag"}
+MOMO_SLIP = 0.0025
+MOMO_LOOKBACK = 63
+# backtest average per trade from 2023 on, same costs (trading/research/swing_backtest_20261220.txt)
+MOMO_REF = {("breakout_20d", 5): 0.0180, ("breakout_20d", 10): 0.0319, ("breakout_20d", 20): 0.0525,
+            ("bull_flag", 5): 0.0304}
+
+
+def momo_setups(closes):
+    """The two passing setups, same formulas as the day-trader-skill pack's find_setups (closes oldest first)."""
+    c = closes
+    if len(c) < 21:
+        return []
+    tags = []
+    if c[-1] > max(c[-21:-1]):
+        tags.append("breakout_20d")
+    run = c[-6] / c[-16] - 1
+    rng5 = (max(c[-5:]) - min(c[-5:])) / c[-1]
+    if run > 0.10 and rng5 < 0.05:
+        tags.append("bull_flag")
+    return tags
+
+
+def cb_daily_bars(product, today=None):
+    """Coinbase daily candles as [(utc_date, open, close)] oldest first. Today's unfinished candle is kept with
+    close None (its open is final once the day has started)."""
+    res = http(f"{CB_BASE}/products/{product}/candles?granularity=86400", timeout=20, tries=2)
+    today = today or datetime.now(timezone.utc).date()
+    out = []
+    for c in sorted(res or [], key=lambda c: c[0]):      # [time, low, high, open, close, volume]
+        d = datetime.fromtimestamp(c[0], timezone.utc).date()
+        if d < today:
+            out.append((d.isoformat(), float(c[3]), float(c[4])))
+        elif d == today:
+            out.append((d.isoformat(), float(c[3]), None))
+    return out
+
+
+def _day_ts(d):
+    return datetime.fromisoformat(d + "T00:00:00+00:00").timestamp()
+
+
+def _add_days(d, n):
+    return (date.fromisoformat(d) + timedelta(days=n)).isoformat()
+
+
+def momo_advance(mo, sym, bars, usd=100.0, astro=None, mood=None):
+    """Move one coin's paper record forward through every completed day not yet processed.
+    Returns events: ("open", pos) when a buy fills, ("close", pos) when a trade ends. Pure apart from `mo`."""
+    done = [b for b in bars if b[2] is not None]
+    if not done:
+        return []
+    last = mo["last"].get(sym)
+    if last is None:                       # first run: start with the latest close, no backfill
+        last = done[-2][0] if len(done) > 1 else ""
+    events = []
+    for i, (d, o, c) in enumerate(done):
+        if d <= last:
+            continue
+        for p in mo["open"]:               # fill buys at this day's open
+            if p["sym"] == sym and p["entry"] is None and p["entry_date"] <= d:
+                p["entry"], p["entry_date"] = o * (1 + MOMO_SLIP), d
+                events.append(("open", p))
+        for p in list(mo["open"]):         # sell at this day's close
+            if p["sym"] == sym and p["entry"] is not None and p["exit_date"] <= d:
+                p["exit"], p["exit_date"] = c * (1 - MOMO_SLIP), d
+                p["ret"] = p["exit"] / p["entry"] - 1
+                p["pnl"] = p["usd"] * p["ret"]
+                mo["open"].remove(p)
+                mo["closed"].append(p)
+                events.append(("close", p))
+        closes = [b[2] for b in done[max(0, i - MOMO_LOOKBACK + 1):i + 1]]
+        tags = momo_setups(closes)
+        for setup, hold in MOMO_RULES:
+            key = f"{sym}|{setup}|{hold}"
+            if setup not in tags or (mo["busy"].get(key) and d <= mo["busy"][key]):
+                continue
+            mo["busy"][key] = _add_days(d, hold)
+            mo["counter"] += 1
+            nxt = _add_days(d, 1)
+            mo["open"].append({"id": mo["counter"], "sym": sym, "setup": setup, "hold": hold, "signal_date": d,
+                               "signal_close": c, "entry_date": nxt, "exit_date": _add_days(d, hold), "entry": None,
+                               "usd": usd, "astro": dict(astro(_day_ts(nxt)) if astro else {}, btc_mood=mood)})
+        mo["last"][sym] = d
+    today = bars[-1] if bars[-1][2] is None else None
+    if today:                              # today's open is already known: fill new buys now
+        for p in mo["open"]:
+            if p["sym"] == sym and p["entry"] is None and p["entry_date"] <= today[0]:
+                p["entry"], p["entry_date"] = today[1] * (1 + MOMO_SLIP), today[0]
+                events.append(("open", p))
+    return events
+
+
+def usd_signed(x):
+    return f"{'+' if x >= 0 else '-'}${abs(x):,.2f}"
+
+
+def momo_label(p):
+    return f"{MOMO_NAMES[p['setup']]}, {p['hold']} days"
+
+
+MOMO_FIELDS = ["id", "coin", "setup", "hold_days", "signal_date", "entry_date", "exit_date", "usd", "entry", "exit",
+               "ret_pct", "pnl_usd", "moon_phase", "moon_sign", "day_ruler", "mercury_rx", "venus_rx", "btc_mood"]
+
+
+def export_momo_csv(state, out_dir=None):
+    """Write closed momentum paper trades to whale_reports/momentum_paper_<YYYYMMDD>.csv."""
+    out_dir = out_dir or REPORT_DIR
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"momentum_paper_{time.strftime('%Y%m%d', time.gmtime())}.csv")
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(MOMO_FIELDS)
+        for p in (state.get("momo") or {}).get("closed", []):
+            a = p.get("astro") or {}
+            w.writerow([p["id"], p["sym"].split("-")[0], p["setup"], p["hold"], p["signal_date"], p["entry_date"],
+                        p["exit_date"], p["usd"], round(p["entry"], 6), round(p["exit"], 6),
+                        f"{p['ret'] * 100:+.3f}", f"{p['pnl']:+.2f}", a.get("moon_phase"), a.get("moon_sign"),
+                        a.get("day_ruler"), a.get("mercury_rx"), a.get("venus_rx"), a.get("btc_mood")])
+    return path
 
 
 def sol_usd():
@@ -1184,6 +1319,7 @@ HELP = """<b>Whale paper-copy bot</b> (paper only, no real trades)
 /size &lt;SOL&gt;  paper size per copy (now: {size})
 /sells on|off  alerts when a whale sells
 /trend  daily BTC/SOL trend signal and its paper record
+/momo  momentum paper desk (crypto breakouts and bull flags); /momo csv for the file
 /pause  /resume
 """
 
@@ -1285,6 +1421,7 @@ class Bot:
         self.cfg.update(self.state.get("settings", {}))
         self.next_poll = 0.0
         self.next_twin_check = 0.0
+        self.next_momo_try = 0.0
         self.busy_check = False
 
     # ---------- state ----------
@@ -1345,6 +1482,7 @@ class Bot:
         for u in self.tg.updates(timeout=tg_timeout):
             self.handle_update(u)
         self.maybe_trend()
+        self.maybe_momo()
         if self.state["twins"] and time.time() >= self.next_twin_check:
             self.next_twin_check = time.time() + self.cfg["twin_check_seconds"]
             try:
@@ -1450,6 +1588,129 @@ class Bot:
             line += (f"\nWeekly buying (${self.cfg['dca_usd']:,.0f}/coin each Monday, ${tr['dca_in']:,.0f} per coin so far): "
                      f"BTC worth ${vb:,.0f} ({vb / tr['dca_in'] - 1:+.1%}) · SOL worth ${vs:,.0f} ({vs / tr['dca_in'] - 1:+.1%})")
         return line
+
+    # ---------- momentum paper desk ----------
+    def momo_state(self):
+        mo = self.state.setdefault("momo", {})
+        for k, v in (("last", {}), ("open", []), ("closed", []), ("busy", {}), ("counter", 0), ("start_close", {})):
+            mo.setdefault(k, v)
+        return mo
+
+    def maybe_momo(self, now=None):
+        """Once per UTC day, `momo_minute` minutes after the 00:00 UTC daily close."""
+        if not self.cfg.get("momo"):
+            return
+        now = now or time.time()
+        utc = datetime.fromtimestamp(now, timezone.utc)
+        mo = self.momo_state()
+        if now < self.next_momo_try or mo.get("checked") == utc.date().isoformat():
+            return
+        if utc.hour * 60 + utc.minute < self.cfg["momo_minute"]:
+            return
+        self.next_momo_try = now + 600     # on any failure, try again in 10 minutes
+        try:
+            msg = self.momo_run(utc.date())
+        except HTTPFail as e:
+            self.log(f"[warn] momentum desk: {e}")
+            return
+        if msg is None:                     # yesterday's candle not out yet
+            return
+        mo["checked"] = utc.date().isoformat()
+        if msg:
+            self.tg.send(msg)
+        self.save()
+
+    def momo_run(self, today):
+        """Fetch candles for every coin and advance the record. Returns the message ('' if nothing happened),
+        or None if Coinbase doesn't have yesterday's close yet."""
+        mo = self.momo_state()
+        bars = {s: cb_daily_bars(s, today) for s in MOMO_SYMBOLS}
+        yday = (today - timedelta(days=1)).isoformat()
+        if any(not b or max(x[0] for x in b if x[2] is not None) < yday for b in bars.values()):
+            return None
+        btc = [x[2] for x in bars["BTC-USD"] if x[2] is not None]
+        mood = ("up" if btc[-1] > sum(btc[-50:]) / 50 else "down") if len(btc) >= 50 else None
+        astro = lambda ts: astro_tags(ts, self.cfg["astro_lat"], self.cfg["astro_lon"], self.cfg["astro_tz"])
+        first = "start" not in mo
+        events = []
+        for s in MOMO_SYMBOLS:
+            events += momo_advance(mo, s, bars[s], usd=self.cfg["momo_usd"], astro=astro, mood=mood)
+            done = [x for x in bars[s] if x[2] is not None]
+            mo["start_close"].setdefault(s, done[-1][2])
+            mo.setdefault("now", {})[s] = done[-1][2]
+        if first:
+            mo["start"] = yday
+            return ("📊 <b>Momentum paper desk started</b> (paper only)\n"
+                    "Watching BTC, ETH and SOL daily closes for the setups that passed our tests: "
+                    "20-day breakout (held 5, 10 or 20 days) and bull flag (held 5 days).\n"
+                    + (self.momo_events_text(events) + "\n" if events else "No setup at the latest close.\n")
+                    + "I post here only when a paper trade opens or closes. /momo for the record.")
+        return self.momo_events_text(events) if events else ""
+
+    def momo_events_text(self, events):
+        lines = ["📊 <b>Momentum paper desk</b> (paper only, $%g a trade)" % self.cfg["momo_usd"]]
+        buys = {}                           # one line per coin and setup; the holding periods are separate trades
+        for kind, p in events:
+            if kind == "open":
+                buys.setdefault((p["sym"], p["setup"], p["entry"]), []).append(p)
+        for (sym, setup, entry), ps in buys.items():
+            ps.sort(key=lambda p: p["hold"])
+            if len(ps) == 1:
+                when = f"sells after {ps[0]['hold']} days, at the {ps[0]['exit_date']} daily close"
+            else:
+                when = (f"{len(ps)} paper trades, selling after "
+                        + ", ".join(f"{p['hold']} days ({p['exit_date']})" for p in ps) + " at the daily close")
+            lines.append(f"🟢 Bought <b>{sym.split('-')[0]}</b> at ${entry:,.2f} · {MOMO_NAMES[setup]} · {when}")
+        for kind, p in events:
+            if kind == "close":
+                lines.append(f"{'✅' if p['ret'] > 0 else '🔻'} Sold <b>{p['sym'].split('-')[0]}</b> at "
+                             f"${p['exit']:,.2f} · {momo_label(p)}: <b>{p['ret']:+.2%}</b> ({usd_signed(p['pnl'])})")
+        if any(k == "close" for k, _ in events):
+            lines.append(self.momo_record_line())
+        return "\n".join(lines)
+
+    def momo_record_line(self):
+        cl = self.momo_state()["closed"]
+        if not cl:
+            return "No finished trades yet."
+        wins = sum(1 for p in cl if p["ret"] > 0)
+        return (f"Record: {len(cl)} trades · {wins} winner{'' if wins == 1 else 's'} · avg {sum(p['ret'] for p in cl) / len(cl):+.2%} a trade · "
+                f"total {usd_signed(sum(p['pnl'] for p in cl))}")
+
+    def momo_text(self):
+        mo = self.momo_state()
+        if "start" not in mo:
+            return ("📊 Momentum paper desk hasn't run yet. It runs daily "
+                    f"{self.cfg['momo_minute']} min after the 00:00 UTC close." if self.cfg.get("momo")
+                    else "📊 Momentum paper desk is off.")
+        lines = [f"📊 <b>Momentum paper desk</b> since {mo['start']} (paper only, ${self.cfg['momo_usd']:g} a trade)"]
+        for setup, hold in MOMO_RULES:
+            ps = [p for p in mo["closed"] if p["setup"] == setup and p["hold"] == hold]
+            ref = MOMO_REF[(setup, hold)]
+            if ps:
+                avg = sum(p["ret"] for p in ps) / len(ps)
+                lines.append(f"• {MOMO_NAMES[setup]}, {hold} days: {len(ps)} trades · "
+                             f"{sum(1 for p in ps if p['ret'] > 0)} won · avg {avg:+.2%} (backtest {ref:+.2%})")
+            else:
+                lines.append(f"• {MOMO_NAMES[setup]}, {hold} days: no finished trades yet (backtest {ref:+.2%})")
+        lines.append(self.momo_record_line())
+        if mo["open"]:
+            lines.append("Open:")
+            for p in mo["open"]:
+                coin = p["sym"].split("-")[0]
+                if p["entry"] is None:
+                    lines.append(f"  {coin} {momo_label(p)}: buys at the {p['entry_date']} open")
+                else:
+                    last = mo.get("now", {}).get(p["sym"])
+                    val = f" · now {last * (1 - MOMO_SLIP) / p['entry'] - 1:+.2%}" if last else ""
+                    lines.append(f"  {coin} {momo_label(p)}: in at ${p['entry']:,.2f}{val} · sells {p['exit_date']}")
+        held = [f"{s.split('-')[0]} {mo['now'][s] / mo['start_close'][s] - 1:+.1%}"
+                for s in MOMO_SYMBOLS if mo.get("now", {}).get(s) and mo["start_close"].get(s)]
+        if held:
+            lines.append("Just holding since the start: " + " · ".join(held))
+        lines.append("<i>Fewer than 30 trades per setup is mostly noise. Tests: trading/research/results/. "
+                     "Not financial advice.</i>")
+        return "\n".join(lines)
 
     # ---------- watching wallets ----------
     def poll_wallet(self, w):
@@ -1765,6 +2026,13 @@ class Bot:
             return (f"📊 <b>Trend signal</b> ({snap['date']} close): <b>{state}</b> for BTC and SOL\n"
                     f"BTC ${snap['btc']:,.0f} vs {cfg['trend_days']}-day avg ${snap['avg']:,.0f} · SOL ${snap['sol']:,.2f}\n"
                     + self.trend_record_line() + f"\nDaily post at {cfg['trend_hour']}:00 ({cfg['astro_tz']}).")
+        if cmd == "/momo":
+            if args and args[0].lower() == "csv":
+                if not self.momo_state()["closed"]:
+                    return "No finished momentum trades yet."
+                self.tg.send_file(export_momo_csv(self.state), "Momentum paper trades")
+                return "Sent the momentum paper file."
+            return self.momo_text()
         if cmd == "/check":
             if not args:
                 return "Usage: /check &lt;wallet&gt; [days]"
@@ -1897,6 +2165,7 @@ def main(argv=None):
         cfg.update(st.get("settings", {}))
         print(export_paper_csv(st, cfg))
         print(export_twins_csv(st))
+        print(export_momo_csv(st))
         return
     rpc_url = os.environ.get("SOLANA_RPC_URL")
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
