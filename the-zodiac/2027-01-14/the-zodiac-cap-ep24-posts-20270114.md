@@ -4,7 +4,7 @@ Garnet · Stones & metals (Thursday · Jupiter) · 2027-01-14
 ## Text posts
 
 **24 · Garnet**
-January's stone is named for a fruit. The Zodiac · Capricorn, Episode 24: Garnet. Garnet is the birthstone of January on the list American jewelers adopted in 1912. Its name is traced to the Latin for pomegranate, for the red seeds. Garnet is not one mineral but a family, and it comes in nearly every color. An old verse in Kunz promised January's children constancy, true friendship and fidelity. Stay true. Stay red. New episode every day. Pick up The Metaphysical Dayplanner, Hack The Matrix. Only at Choose Your Destiny dot U.S
+January's stone is named for a fruit. The Zodiac · Capricorn, Episode 24: Garnet. Garnet is the birthstone of January on the list American jewelers adopted in 1912. Its name is traced to the Latin for pomegranate, for the red seeds. Garnet is not one mineral but a family, and it comes in nearly every color. An old verse in Kunz promised January's children constancy, true friendship and fidelity. Stay true. Stay red. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #zodiac #crystals #garnet #thezodiac
 
 ---
@@ -21,6 +21,6 @@ Garnet is the birthstone of January on the list American jewelers adopted in 191
 
 Stay true. Stay red.
 
-Pick up The Metaphysical Dayplanner, Hack The Matrix.
+Explore every sign in our new interactive Zodiac experience.
 
 We're in the third decan, ruled by the Sun. Tomorrow: Voices, part two. Vibrate high my friends. Only at Choose Your Destiny dot U.S
