@@ -688,6 +688,53 @@ bm2.cfg["momo"] = False; nn = len(sent()); bm2.maybe_momo(at(k0 + 80, 20))
 check(len(sent()) == nn, "off switch")
 print(f"Part C10 momentum desk in the bot ok ({len(mo['closed'])} closed, {len(mo['open'])} open)")
 
+# ---------------- Part C11: real-money log (/real) ----------------
+rb = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state_real.json"), log=lambda *a: None)
+check(rb.cfg["real_follow"] == "SOL-USD|bull_flag|5" and rb.real_follow_key() == ("SOL-USD", "bull_flag", 5), "default follow")
+st = rb.command("/real", [])
+check("Real money log" in st and "Following: SOL · Bull flag, 5 days" in st and "no finished trades" in st, f"status {st}")
+check("Usage" in rb.command("/real", ["buy", "20"]) and "No real trade is open" in rb.command("/real", ["sell", "1", "2"]),
+      "usage and sell-without-buy")
+mo = rb.momo_state()
+mo["start"] = "2026-12-28"
+paper = {"id": 7, "sym": "SOL-USD", "setup": "bull_flag", "hold": 5, "signal_date": "2026-12-29", "signal_close": 190.0,
+         "entry_date": "2026-12-30", "exit_date": "2027-01-03", "entry": 200.0, "usd": 100, "astro": {}}
+mo["open"].append(paper)
+other = dict(paper, id=8, setup="breakout_20d", entry=150.0)
+mo["open"].append(other)
+r1 = rb.command("/real", ["buy", "$20", "0.0995"])
+o = rb.state["real"]["open"]
+check("Logged real buy" in r1 and o["paper_id"] == 7 and abs(o["usd_in"] - 20) < 1e-9 and "+0.50% vs paper" in r1,
+      f"buy linked to the followed paper trade {r1}")
+check("already have a real SOL trade open" in rb.command("/real", ["buy", "20", "0.1"]), "one real trade at a time")
+paper.update(exit=210.0, ret=0.05, pnl=5.0); mo["open"].remove(paper); mo["closed"].append(paper)
+r2 = rb.command("/real", ["sell", "0.0995", "20.80"])
+c = rb.state["real"]["closed"][0]
+check(abs(c["ret"] - 0.04) < 1e-9 and abs(c["pnl"] - 0.8) < 1e-9 and "+4.00%" in r2 and "paper: +5.00%" in r2
+      and "Gap -1.00%" in r2 and rb.state["real"]["open"] is None, f"sell {r2}")
+check("Removed the last real sale" in rb.command("/real", ["undo"]) and rb.state["real"]["open"]["paper_id"] == 7
+      and not rb.state["real"]["closed"], "undo sale")
+rb.command("/real", ["sell", "0.09", "18.9"])        # sold a bit less than bought: cost scales down
+c = rb.state["real"]["closed"][0]
+check(abs(c["cost"] - 20 * 0.09 / 0.0995) < 1e-9, f"partial cost basis {c['cost']}")
+st2 = rb.command("/real", [])
+check("Real record: 1 trade" in st2 and "paper +5.00%" in st2 and "Real minus paper" in st2, f"status after {st2}")
+# desk messages nudge only for the followed record
+ev_follow = rb.momo_events_text([("open", dict(paper, entry=200.0))])
+ev_other = rb.momo_events_text([("open", other)])
+check("Your real money" in ev_follow and "/real buy" in ev_follow and "Your real money" not in ev_other, "nudge on followed trade only")
+ev_close = rb.momo_events_text([("close", paper)])
+check("time to sell your SOL" in ev_close and "/real sell" in ev_close, "nudge on close")
+rb.cfg["real_follow"] = ""
+check(rb.real_follow_key() is None and "Your real money" not in rb.momo_events_text([("open", dict(paper, entry=200.0))]),
+      "follow off")
+rb.save(); rb2 = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state_real.json"), log=lambda *a: None)
+check(len(rb2.real_state()["closed"]) == 1 and rb2.cfg["real_follow"] == "", "real log persists")
+upd("/real"); n10 = len(sent()); rb2.step()
+check("Real money log" in sent()[n10]["text"], "/real over Telegram")
+check("/real buy" in W.HELP, "help lists /real")
+print("Part C11 real-money log ok")
+
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]
 py = [[W.longitude(n, ts) for n in ("Moon", "Sun", "Mars", "Venus", "Jupiter")] + [W.moon_angle(ts)] for ts in ts_list]
