@@ -11,7 +11,7 @@
 - Replaces Hack The Matrix: the book's daily codes worked out through numerology, Holo Chrome look, 1 Short (8:00 AM ET) + 1 Full Day video (8:30 PM ET) a day. Built and scheduled by the "Daily Numerology build & schedule" scheduled task the afternoon before.
 - Process, wording rules and tools: daily-numerology/README-daily-numerology-20261229.md. Never call the codes "from the book"; exercise line is always "Hold the codes in your mind's eye, say them out loud or project them nearby".
 - Voice: Kokoro af_heart via daily-numerology/tools/dn_tts_20261229.py (says "project" as the verb). No music. Covers: the 9x16 card and the 16:9 title frame the tools make.
-- The $3.36 subscription stays The Metaphysical Dayplanner interactive experience (/pages/dayplanner), restyled in the Holo Chrome look (Vic, 2026-12-29). Its Hack The Matrix wording is unchanged until Vic says otherwise.
+- The subscription ($3.33/month: $3.36 list price minus the plan's 1% off; it can only be bought as a subscription) stays The Metaphysical Dayplanner interactive experience (/pages/dayplanner), restyled in Holo Chrome and published 2026-12-29. Vic asked for new wording to replace its Hack The Matrix lines; a draft is waiting for his approval.
 
 ## Hack The Matrix course access rules (historical)
 - Price: $33 for the 30/31-day course (length follows the month).

@@ -12,8 +12,8 @@ What changed in the theme
 - sections/cyd-dp-ebook.liquid: the free ebook box restyled to match (lines 20 onward: cyd-dp-ebook-tail-20261229.liquid). Same form, tags and wording.
 
 - On this page only, the site-wide Wired scanline overlay is switched off (body:has(#cyd-dp)::after).
-- Saved to the live theme as commit 09de6131 ("Restyle The Metaphysical Dayplanner page in Holo Chrome"), waiting for Vic's OK to publish.
+- Saved to the live theme as commit 09de6131 ("Restyle The Metaphysical Dayplanner page in Holo Chrome") and published Dec 29, 2026 with Vic's OK.
 
-Not changed (waiting on Vic): the Hack The Matrix wording on the page and in the ebook box, the /blogs/hack-the-matrix links, the "free until January 1" period, and the $3.33 shown on the page vs the $3.36 product price.
+Not changed (waiting on Vic): the Hack The Matrix wording on the page and in the ebook box, the /blogs/hack-the-matrix links, the "free until January 1" period. Price check: the page's $3.33 is right (the $3.36 list price minus the subscription plan's 1% off).
 
 Palettes: same as daily-numerology/tools/dn_short_build_20261228.py (Sun..Sat).
