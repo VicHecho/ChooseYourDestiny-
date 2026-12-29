@@ -1,0 +1,34 @@
+{
+"slug": "the-sky-20261229",
+"date_label": "TUE · DEC 29",
+"slides": [
+{"kind": "cover", "kicker": "TODAY · 6:19 PM ET", "glyph": "♄",
+ "title": ["THE SUN", "SQUARES", "SATURN"],
+ "sub": ["☉ □ ♄ · 8°15′ ♑ / ♈"]},
+{"kind": "grid", "title": "TODAY'S SKY",
+ "rows": [
+  ["MOON", "☽ waning gibbous · ♍ Virgo", "about 63% lit · rises ~11:44 PM"],
+  ["SUN DECAN", "♑ I · ruled by ♃ Jupiter", "2 of Pentacles · Dec 21–30"],
+  ["LUNAR MANSION", "14 of 28 · Azimeth", "Agrippa: 'the spike of Virgo'"],
+  ["DAY", "Tuesday · ♂ Mars", "drive · courage · cutting"],
+  ["SUNSET", "~5:05 PM in Greenville NC", "sunrise 7:18 AM"]
+ ]},
+{"kind": "text", "title": "THE EVENT", "head": "The Sun squares Saturn.",
+ "body": ["At 6:19 PM ET the Sun at 8°15′ Capricorn squares Saturn at 8°15′ Aries. The Sun stands in Saturn's own sign, while Saturn sits in Aries, the sign of his fall.",
+          "Earlier, at 5:18 AM, the Moon in Virgo sextiled Venus in Scorpio. At 9:26 PM she enters Libra."],
+ "source": "Times: ephemeris, Eastern Time · Lilly, Christian Astrology (1647)"},
+{"kind": "text", "title": "OLD BOOK LORE", "head": "Agrippa's 14th mansion: \"the spike of Virgo.\"",
+ "body": ["Since 10:37 PM last night the Moon walks Azimeth, which Agrippa calls the spike of Virgo, or the flying spike.",
+          "He says it helps heal the sick and is profitable to sailors. At 9:26 PM she moves on to the 15th."],
+ "quote": "the spike of Virgo",
+ "source": "Agrippa, Three Books of Occult Philosophy (1533; Eng. 1651) Bk II ch. 33"},
+{"kind": "text", "title": "THE BODY", "head": "Knees and bones.",
+ "body": ["Capricorn rules the knees, and Saturn, its ruler, the bones. Today the Sun in Capricorn squares Saturn.",
+          "Bend before you climb, and warm up before you lift."],
+ "source": "Medical astrology · Lilly, Christian Astrology (1647)"},
+{"kind": "cta", "kicker": "OUT TODAY", "title": ["THE BODY"],
+ "sub": ["The Zodiac · Capricorn Ep 8", "Body & herbs · 6 PM ET"],
+ "more": ["Hack The Matrix · Day 29", "The Eternal Platform", "Earthy Provisions · Sardonyx Ep 1"],
+ "button": "LINK IN BIO"}
+]
+}
