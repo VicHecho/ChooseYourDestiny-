@@ -4,7 +4,7 @@ The Tropic of Capricorn · The Sky (Wednesday · Mercury) · 2026-12-30
 ## Text posts
 
 **9 · The Tropic of Capricorn**
-A line on every globe is named for this sign. The Zodiac · Capricorn, Episode 9: The Tropic of Capricorn. The Tropic of Capricorn circles the Earth about twenty-three and a half degrees south of the equator. At the December solstice, the noon Sun stands straight overhead there, and then it turns back north. The line got its name about two thousand years ago, when the solstice Sun stood in the stars of Capricornus. Earth's slow wobble has since moved that point into Sagittarius, but the old name stuck. The Sun turns here. So can you. New episode every day. Pick up The Metaphysical Dayplanner, Hack The Matrix. Only at Choose Your Destiny dot U.S
+A line on every globe is named for this sign. The Zodiac · Capricorn, Episode 9: The Tropic of Capricorn. The Tropic of Capricorn circles the Earth about twenty-three and a half degrees south of the equator. At the December solstice, the noon Sun stands straight overhead there, and then it turns back north. The line got its name about two thousand years ago, when the solstice Sun stood in the stars of Capricornus. Earth's slow wobble has since moved that point into Sagittarius, but the old name stuck. The Sun turns here. So can you. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #zodiac #astronomy #geography #thezodiac
 
 ---
@@ -21,6 +21,6 @@ The Tropic of Capricorn circles the Earth about twenty-three and a half degrees 
 
 The Sun turns here. So can you.
 
-Pick up The Metaphysical Dayplanner, Hack The Matrix.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Up next: Ruby. Vibrate high my friends. Only at Choose Your Destiny dot U.S

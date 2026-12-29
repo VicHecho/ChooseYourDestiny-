@@ -21,6 +21,6 @@ Garnet is the birthstone of January on the list American jewelers adopted in 191
 
 Stay true. Stay red.
 
-Explore every sign in our new interactive Zodiac experience.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the third decan, ruled by the Sun. Tomorrow: Voices, part two. Vibrate high my friends. Only at Choose Your Destiny dot U.S

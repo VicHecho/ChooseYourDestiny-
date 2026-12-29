@@ -4,7 +4,7 @@ The Planets · The Sky (Wednesday · Mercury) · 2027-01-13
 ## Text posts
 
 **23 · The Planets**
-Every sign has a ruler, a guest of honor, and two that struggle. The Zodiac · Capricorn, Episode 23: The Planets. In Ptolemy's scheme, Saturn rules Capricorn, and it rules Aquarius next door too. Mars is exalted here, at its strongest in the sign of the patient climb. The Moon, ruler of the opposite sign Cancer, is in detriment. Jupiter falls here, because it is exalted in Cancer across the wheel. Know who rules. Know who struggles. New episode every day. Grab the free Capricorn wallpapers. Only at Choose Your Destiny dot U.S
+Every sign has a ruler, a guest of honor, and two that struggle. The Zodiac · Capricorn, Episode 23: The Planets. In Ptolemy's scheme, Saturn rules Capricorn, and it rules Aquarius next door too. Mars is exalted here, at its strongest in the sign of the patient climb. The Moon, ruler of the opposite sign Cancer, is in detriment. Jupiter falls here, because it is exalted in Cancer across the wheel. Know who rules. Know who struggles. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #zodiac #astrology #planets #thezodiac
 
 ---
@@ -21,6 +21,6 @@ In Ptolemy's scheme, Saturn rules Capricorn, and it rules Aquarius next door too
 
 Know who rules. Know who struggles.
 
-Grab the free Capricorn wallpapers.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the third decan, ruled by the Sun. Tomorrow: Garnet. Vibrate high my friends. Only at Choose Your Destiny dot U.S

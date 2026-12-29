@@ -21,6 +21,6 @@ In 1533, Cornelius Agrippa printed a magic square for each planet, and Saturn's 
 
 Small square. Perfect balance.
 
-Explore every sign in our new interactive Zodiac experience.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Tomorrow: Legend, J.R.R. Tolkien. Vibrate high my friends. Only at Choose Your Destiny dot U.S

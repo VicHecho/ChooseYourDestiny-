@@ -21,6 +21,6 @@ In the Golden Dawn system, Capricorn belongs to trump fifteen, the Devil. In the
 
 The chain is loose. Lift it off.
 
-Explore every sign in our new interactive Zodiac experience.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Tomorrow: Sound, tone and solfeggio. Vibrate high my friends. Only at Choose Your Destiny dot U.S

@@ -4,7 +4,7 @@ Legend, Johannes Kepler · Legend (Sunday · Sun) · 2026-12-27
 ## Text posts
 
 **6 · Legend, Johannes Kepler**
-He was born in Capricorn, and he found the laws of the planets. The Zodiac · Capricorn, Episode 6: Legend, Johannes Kepler. Johannes Kepler was born in Weil der Stadt on December twenty-seventh, 1571, with the Sun in Capricorn. He cast horoscopes for a living and inherited the careful records of Tycho Brahe. From them he worked out that the planets move in ellipses, not circles. In 1619, in The Harmony of the World, he gave each planet its own melody. The sky has laws. Learn yours. New episode every day. Pick up The Metaphysical Dayplanner, Hack The Matrix. Only at Choose Your Destiny dot U.S
+He was born in Capricorn, and he found the laws of the planets. The Zodiac · Capricorn, Episode 6: Legend, Johannes Kepler. Johannes Kepler was born in Weil der Stadt on December twenty-seventh, 1571, with the Sun in Capricorn. He cast horoscopes for a living and inherited the careful records of Tycho Brahe. From them he worked out that the planets move in ellipses, not circles. In 1619, in The Harmony of the World, he gave each planet its own melody. The sky has laws. Learn yours. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #zodiac #kepler #thezodiac #legend
 
 ---
@@ -21,6 +21,6 @@ Johannes Kepler was born in Weil der Stadt on December twenty-seventh, 1571, wit
 
 The sky has laws. Learn yours.
 
-Pick up The Metaphysical Dayplanner, Hack The Matrix.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Happy New Year's Eve. Tomorrow: Pan and Typhon. Vibrate high my friends. Only at Choose Your Destiny dot U.S

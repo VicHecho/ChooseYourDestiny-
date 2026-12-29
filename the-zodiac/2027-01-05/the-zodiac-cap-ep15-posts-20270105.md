@@ -21,6 +21,6 @@ In 1653, Nicholas Culpeper gave every plant in his herbal a ruling planet. Under
 
 Stay green. In the cold.
 
-Explore every sign in our new interactive Zodiac experience.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Tomorrow: Saturn, the planet. Vibrate high my friends. Only at Choose Your Destiny dot U.S

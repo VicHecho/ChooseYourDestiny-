@@ -4,7 +4,7 @@ Decans and Tarot · Voices & tarot (Friday · Venus) · 2027-01-01
 ## Text posts
 
 **11 · Decans and Tarot**
-A new year, and three faces of the sea-goat. The Zodiac · Capricorn, Episode 11: Decans and Tarot. Each sign splits into three decans of ten degrees, each with its own ruler. The first Capricorn decan belongs to Jupiter, the Two of Pentacles, Harmonious Change. The second belongs to Mars, the Three of Pentacles, Material Works, and we're in it now. The third belongs to the Sun, the Four of Pentacles, Earthly Power, and it begins January tenth. Change, then build. Then hold it. New episode every day. Grab the free Capricorn wallpapers. Only at Choose Your Destiny dot U.S
+A new year, and three faces of the sea-goat. The Zodiac · Capricorn, Episode 11: Decans and Tarot. Each sign splits into three decans of ten degrees, each with its own ruler. The first Capricorn decan belongs to Jupiter, the Two of Pentacles, Harmonious Change. The second belongs to Mars, the Three of Pentacles, Material Works, and we're in it now. The third belongs to the Sun, the Four of Pentacles, Earthly Power, and it begins January tenth. Change, then build. Then hold it. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #zodiac #tarot #decans #thezodiac
 
 ---
@@ -21,6 +21,6 @@ Each sign splits into three decans of ten degrees, each with its own ruler. The 
 
 Change, then build. Then hold it.
 
-Grab the free Capricorn wallpapers.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Up next: Saturn's square. Vibrate high my friends. Only at Choose Your Destiny dot U.S

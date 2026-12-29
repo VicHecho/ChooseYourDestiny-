@@ -8,3 +8,5 @@ Vic restarted the Capricorn run from Ep 1 and posts two episodes a day until Jan
 4. Ep 1 is already rendered; don't redo it.
 5. From Tue Jan 5 back to normal: render each day's episode at 6:00 AM ET on its folder date (Ep 15 on Jan 5 … Ep 29 on Jan 19). Your 6 AM Zodiac render job has produced nothing since Dec 22: check it is running.
 6. Don't post anything. Claude schedules the posts in Metricool.
+
+**Update Dec 29, 4:30 PM:** the promo paragraph of Ep 3–29 changed (every episode now ends on two cards: the Zodiac page, then the Capricorn wallpapers). `git pull` again before rendering Ep 3 onward; if you already rendered any of Ep 3–14, render them again.

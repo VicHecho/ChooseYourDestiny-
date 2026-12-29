@@ -21,6 +21,6 @@ Martin Luther King Jr., born January fifteenth, 1929, wrote, darkness cannot dri
 
 Bring light. Don't waste time.
 
-Explore every sign in our new interactive Zodiac experience.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the third decan, ruled by the Sun. Today is Dr. King's birthday. Tomorrow: The gate of the gods. Vibrate high my friends. Only at Choose Your Destiny dot U.S

@@ -4,7 +4,7 @@ The Body · Body & herbs (Tuesday · Mars) · 2026-12-29
 ## Text posts
 
 **8 · The Body**
-The old astrologers gave Capricorn the knees. The Zodiac · Capricorn, Episode 8: The Body. They ran the zodiac from head to foot, Aries at the head and Pisces at the feet. Capricorn took the knees, between Sagittarius at the thighs and Aquarius at the ankles. Ptolemy gave Saturn, its ruler, the bones. The sign of the climb, the joints that bend so you can rise. This is history, not medical advice. Bend your knees. Then climb. New episode every day. Grab the free Capricorn wallpapers. Only at Choose Your Destiny dot U.S
+The old astrologers gave Capricorn the knees. The Zodiac · Capricorn, Episode 8: The Body. They ran the zodiac from head to foot, Aries at the head and Pisces at the feet. Capricorn took the knees, between Sagittarius at the thighs and Aquarius at the ankles. Ptolemy gave Saturn, its ruler, the bones. The sign of the climb, the joints that bend so you can rise. This is history, not medical advice. Bend your knees. Then climb. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #zodiac #medicalastrology #thezodiac
 
 ---
@@ -21,6 +21,6 @@ They ran the zodiac from head to foot, Aries at the head and Pisces at the feet.
 
 Bend your knees. Then climb.
 
-Grab the free Capricorn wallpapers.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Tomorrow: The Tropic of Capricorn. Vibrate high my friends. Only at Choose Your Destiny dot U.S

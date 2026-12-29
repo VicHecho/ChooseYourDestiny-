@@ -4,7 +4,7 @@ Saturn's Stones · Stones & metals (Thursday · Jupiter) · 2027-01-07
 ## Text posts
 
 **17 · Saturn's Stones**
-Saturn likes its stones dark and heavy. The Zodiac · Capricorn, Episode 17: Saturn's Stones. In 1533, Agrippa listed the stones of Saturn, onyx, sapphire, brown jasper, chalcedony and the loadstone. He added all dark, weighty, earthy things. The loadstone is natural magnetite, a stone that pulls iron to itself. In India's navaratna, the nine-gem setting for the nine planets, Saturn wears the blue sapphire. Heavy stones. Steady hands. New episode every day. Grab the free Capricorn wallpapers. Only at Choose Your Destiny dot U.S
+Saturn likes its stones dark and heavy. The Zodiac · Capricorn, Episode 17: Saturn's Stones. In 1533, Agrippa listed the stones of Saturn, onyx, sapphire, brown jasper, chalcedony and the loadstone. He added all dark, weighty, earthy things. The loadstone is natural magnetite, a stone that pulls iron to itself. In India's navaratna, the nine-gem setting for the nine planets, Saturn wears the blue sapphire. Heavy stones. Steady hands. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #zodiac #crystals #newmoon #thezodiac
 
 ---
@@ -21,6 +21,6 @@ In 1533, Agrippa listed the stones of Saturn, onyx, sapphire, brown jasper, chal
 
 Heavy stones. Steady hands.
 
-Grab the free Capricorn wallpapers.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Today's new moon is in Capricorn. Tomorrow: The Devil. Vibrate high my friends. Only at Choose Your Destiny dot U.S

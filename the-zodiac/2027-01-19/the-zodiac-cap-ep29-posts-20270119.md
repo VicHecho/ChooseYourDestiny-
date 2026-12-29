@@ -4,7 +4,7 @@ The Last Degree · Season finale (Tuesday · Mars) · 2027-01-19
 ## Text posts
 
 **29 · The Last Degree**
-Every season has a last degree. The Zodiac · Capricorn, Episode 29: The Last Degree. Capricorn runs from 270 to 300 degrees of the zodiac, thirty degrees in three decans of ten. It began at the winter solstice, the longest night in the north. Since then the days have been growing, a little more light each morning. Tonight the Sun crosses 300 degrees, and the season of the sea-goat ends. Keep climbing. The light is growing. New episode every day. Grab the free Capricorn wallpapers. Only at Choose Your Destiny dot U.S
+Every season has a last degree. The Zodiac · Capricorn, Episode 29: The Last Degree. Capricorn runs from 270 to 300 degrees of the zodiac, thirty degrees in three decans of ten. It began at the winter solstice, the longest night in the north. Since then the days have been growing, a little more light each morning. Tonight the Sun crosses 300 degrees, and the season of the sea-goat ends. Keep climbing. The light is growing. New episode every day. Explore every sign in our new interactive Zodiac experience. Only at Choose Your Destiny dot U.S
 #capricorn #aquarius #zodiac #thezodiac
 
 ---
@@ -21,6 +21,6 @@ Capricorn runs from 270 to 300 degrees of the zodiac, thirty degrees in three de
 
 Keep climbing. The light is growing.
 
-Grab the free Capricorn wallpapers.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 That's the season of the sea-goat. Tomorrow, Aquarius begins. Vibrate high my friends. Only at Choose Your Destiny dot U.S

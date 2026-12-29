@@ -21,6 +21,6 @@ Hans Cousto took the length of Saturn's year and raised it octave by octave unti
 
 Listen under the music. Saturn is humming.
 
-Explore every sign in our new interactive Zodiac experience.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Tomorrow: Legend, Joan of Arc. Vibrate high my friends. Only at Choose Your Destiny dot U.S

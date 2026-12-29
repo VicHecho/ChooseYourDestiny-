@@ -21,6 +21,6 @@ Saturn was the farthest planet the ancients could see, and the slowest, so it be
 
 Time is the teacher. Saturn keeps time.
 
-Explore every sign in our new interactive Zodiac experience.
+Explore every sign in our new interactive Zodiac experience. Grab the free Capricorn wallpapers.
 
 We're in the second decan, ruled by Mars. Tomorrow: Saturn's stones. Vibrate high my friends. Only at Choose Your Destiny dot U.S
