@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 29, 2026, 9:10 AM ET (Claude, main chat: Daily Numerology pipeline and scheduled task; Sardonyx run and its scheduled task; content guard checks Daily Numerology)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 29, 2026, 2:55 PM ET (Claude, main chat: The Zodiac Capricorn catch-up scheduled task; content guard leaves The Zodiac to it Dec 29 – Jan 4)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -103,9 +103,10 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | Task | When | What it does |
 |---|---|---|
 | Choose_bot social handoff | 7, 9, 11 AM; 1, 3, 5, 7, 9, 10, 11 PM (at :12) | Schedules Choosebot's Hack The Matrix handoffs from the Shopify mailbox in Metricool. Tracks handled handoffs by month (fixed Dec 20). Stops itself from Jan 1, 2027 (Hack The Matrix retired); pause or delete then. |
-| Daily content guard | 9:47 AM, 4:47 PM | Checks today's Hack The Matrix (through Dec 31, 2026 only), Daily Numerology (from Jan 2, 2027: builds the day if the daily task missed it), The Zodiac, Earthy Provisions and THE SKY; fills gaps; drafts THE SKY for approval. |
+| Daily content guard | 9:47 AM, 4:47 PM | Checks today's Hack The Matrix (through Dec 31, 2026 only), Daily Numerology (from Jan 2, 2027: builds the day if the daily task missed it), The Zodiac (skipped Dec 29 – Jan 4 during the Capricorn catch-up), Earthy Provisions and THE SKY; fills gaps; drafts THE SKY for approval. |
 | Daily Numerology build & schedule | 3:43 PM, 9:43 PM | Builds tomorrow's Daily Numerology day in the cloud (notes from the book pages, Short + Full Day, voice, covers), pushes it and schedules the Short (8:00 AM) and Full Day (8:30 PM). Starts with Jan 2, 2027 (Jan 1 was booked by hand on Dec 29). |
 | Earthy Provisions · Sardonyx daily scheduling | Dec 29 – Jan 4, 12:07 PM and 2:07 PM | Schedules each Sardonyx episode at 12:30 PM once Choosebot's render is on the renders branch. |
+| The Zodiac · Capricorn catch-up scheduling | Dec 29 – Jan 4, 4:17, 5:17, 7:17 and 9:17 PM | Books two Capricorn episodes a day (6:00 PM and 7:00 PM ET) from Ep 1 until the series catches up on Jan 4 (the-zodiac/CATCHUP-capricorn-20261229.md), once Choosebot's renders are on the renders branch. |
 | Earthy Provisions · Holly daily scheduling | Dec 15–21 | Schedules each Holly episode; ends Dec 21. |
 | Earthy Provisions · Hashish daily scheduling | Dec 22–28, 12:07 PM and 2:07 PM | Schedules each hashish episode. |
 | Pinterest weekly scheduling | Sundays 10:23 PM | Schedules the week's pins from Choosebot's images (Pinterest content on hold since Dec 7). From 2027: no Hack The Matrix pins or day wallpapers. |
