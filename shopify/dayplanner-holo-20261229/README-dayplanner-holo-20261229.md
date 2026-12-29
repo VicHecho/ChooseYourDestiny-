@@ -17,3 +17,10 @@ What changed in the theme
 Not changed (waiting on Vic): the Hack The Matrix wording on the page and in the ebook box, the /blogs/hack-the-matrix links, the "free until January 1" period. Price check: the page's $3.33 is right (the $3.36 list price minus the subscription plan's 1% off).
 
 Palettes: same as daily-numerology/tools/dn_short_build_20261228.py (Sun..Sat).
+
+## Wording update (Vic approved, Dec 29, 2026, ~12:00 PM ET; published as theme commit 17f0c853)
+- Hack The Matrix wording replaced: top line, day-strip label ("dayplanner · Month Year"), vault line ("Then hold the codes in your mind’s eye, say them out loud or project them nearby."), panel 04 is now "today’s numerology" with a "watch today’s Daily Numerology" button to the CYD YouTube channel (https://www.youtube.com/channel/UCqZCChEl5RupHnHEFtI1KyQ), and the "what members get" list.
+- The page no longer pulls Hack The Matrix blog posts, wallpapers or the book briefs for days 21–23 (snippets/cyd-dp-js.liquid: t=null,p=null). Day titles come from the module names in the CODES list.
+- Ebook box: "Get the free ebook"; only the Discord button stays after signup.
+- CSS: panel 04 goes one column when there is no wallpaper image.
+- Edit scripts: *-wording-edits-20261229.sed. The CSS copy here includes the one-column fix.

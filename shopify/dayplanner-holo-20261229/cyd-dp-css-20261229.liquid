@@ -93,6 +93,7 @@ body:has(#cyd-dp)::after{content:none!important;background:none!important}
 #cyd-dp .clock{font:400 44px/1.35 var(--display);font-variant-numeric:tabular-nums;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 rgba(60,50,110,.5)) drop-shadow(0 0 1.5px rgba(60,50,110,.75))}
 /* media */
 #cyd-dp .media{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+#cyd-dp .media:has(> img[hidden]){grid-template-columns:1fr}
 #cyd-dp .media img{width:100%;height:auto;border:3px solid #fff;border-radius:22px;box-shadow:0 14px 34px rgba(90,79,138,.25)}
 /* oracle orb */
 #cyd-dp .orbwrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:center}
