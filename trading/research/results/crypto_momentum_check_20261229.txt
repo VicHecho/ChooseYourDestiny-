@@ -1,0 +1,47 @@
+Crypto momentum stress test (BTC, ETH, SOL daily; BTC-USD 2016-12-20 to 2026-12-18, ETH-USD 2017-11-09 to 2026-12-18, SOL-USD 2020-04-10 to 2026-12-18)
+Ready for paper only if all 5 checks pass: one decision per day, 0.6% costs, beyond the trend rule, neighbors, most years.
+
+20-day breakout, 5 days: 434 trades, edge +2.20% · READY FOR PAPER
+  1 one decision per day: 211 / 148 signal days, edge +3.39% / +1.33% · ok
+  2 at 0.6% costs: avg +2.60% / +1.09% · ok
+  3 beyond the trend rule (BTC above its 50-day average): 392 trades, edge +1.33% · ok
+  4 neighbors: n=15 +1.59%, n=25 +2.72% · ok
+  5 years with a positive edge: 8 of 10 (17 +5.52% 18 -4.43% 19 +6.13% 20 +4.47% 21 +6.68% 22 -4.39% 23 +2.89% 24 +1.20% 25 +0.38% 26 +0.14%) · ok
+
+20-day breakout, 10 days: 317 trades, edge +2.51% · READY FOR PAPER
+  1 one decision per day: 159 / 112 signal days, edge +3.05% / +1.13% · ok
+  2 at 0.6% costs: avg +4.27% / +2.47% · ok
+  3 beyond the trend rule (BTC above its 50-day average): 282 trades, edge +1.68% · ok
+  4 neighbors: n=15 +1.68%, n=25 +2.99% · ok
+  5 years with a positive edge: 6 of 10 (17 +12.85% 18 -7.13% 19 +0.64% 20 +5.33% 21 +5.92% 22 -6.20% 23 +1.45% 24 +2.65% 25 -0.04% 26 -0.38%) · ok
+
+20-day breakout, 20 days: 220 trades, edge +3.90% · READY FOR PAPER
+  1 one decision per day: 110 / 86 signal days, edge +5.60% / +1.40% · ok
+  2 at 0.6% costs: avg +9.15% / +4.52% · ok
+  3 beyond the trend rule (BTC above its 50-day average): 200 trades, edge +0.76% · ok
+  4 neighbors: n=15 +1.67%, n=25 +5.62% · ok
+  5 years with a positive edge: 7 of 10 (17 +15.09% 18 -12.29% 19 +4.63% 20 +15.44% 21 +15.00% 22 -17.78% 23 +3.91% 24 +0.92% 25 +1.76% 26 -2.94%) · ok
+
+Bull flag, 5 days: 203 trades, edge +2.67% · READY FOR PAPER
+  1 one decision per day: 86 / 95 signal days, edge +2.50% / +2.44% · ok
+  2 at 0.6% costs: avg +2.16% / +2.32% · ok
+  3 beyond the trend rule (BTC above its 50-day average): 174 trades, edge +1.70% · ok
+  4 neighbors: run=0.08/rng=0.05 +2.09%, run=0.12/rng=0.05 +2.63%, run=0.1/rng=0.04 +1.70%, run=0.1/rng=0.06 +2.09% · ok
+  5 years with a positive edge: 7 of 10 (17 +6.33% 18 -2.69% 19 -2.17% 20 +6.14% 21 +1.48% 22 +1.19% 23 +3.99% 24 +1.96% 25 +2.91% 26 -0.12%) · ok
+
+Bull flag, 10 days: 161 trades, edge +2.00% · not ready
+  1 one decision per day: 74 / 71 signal days, edge +2.78% / +1.03% · ok
+  2 at 0.6% costs: avg +3.23% / +2.22% · ok
+  3 beyond the trend rule (BTC above its 50-day average): 134 trades, edge +0.94% · ok
+  4 neighbors: run=0.08/rng=0.05 +2.00%, run=0.12/rng=0.05 +2.92%, run=0.1/rng=0.04 +0.93%, run=0.1/rng=0.06 +3.12% · ok
+  5 years with a positive edge: 5 of 10 (17 +16.46% 18 -15.19% 19 -2.92% 20 +9.03% 21 +3.50% 22 -4.62% 23 +5.84% 24 +1.82% 25 -0.70% 26 -5.03%) · FAIL
+
+Bull flag, 20 days: 137 trades, edge +3.91% · not ready
+  1 one decision per day: 63 / 60 signal days, edge +3.25% / +5.08% · ok
+  2 at 0.6% costs: avg +6.09% / +6.04% · ok
+  3 beyond the trend rule (BTC above its 50-day average): 116 trades, edge -0.18% · FAIL
+  4 neighbors: run=0.08/rng=0.05 +2.19%, run=0.12/rng=0.05 +5.10%, run=0.1/rng=0.04 +3.96%, run=0.1/rng=0.06 +3.98% · ok
+  5 years with a positive edge: 6 of 10 (17 +29.26% 18 -13.59% 19 -8.99% 20 +8.09% 21 +9.63% 22 -6.34% 23 +10.80% 24 +7.08% 25 +4.70% 26 -4.64%) · ok
+
+Ready for paper: 20-day breakout, 5 days; 20-day breakout, 10 days; 20-day breakout, 20 days; Bull flag, 5 days
+Not financial advice. A pass means 'worth paper trading', not 'will make money'.

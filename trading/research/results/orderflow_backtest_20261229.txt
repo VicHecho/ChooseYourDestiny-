@@ -1,0 +1,26 @@
+Order-flow backtest: Binance daily buy pressure on BTC, ETH, SOL (BTC 2017-08-17 to 2026-11-30, ETH 2017-08-17 to 2026-11-30, SOL 2020-08-11 to 2026-11-30)
+Buy pressure = share of each day's volume bought by buyers who paid the asking price, ranked against the previous 90 days.
+Pass = beats random days by >= +0.25% a trade in both halves (before / from 2023-01-01) counting same-day signals once, >= 30 signal days per half, and still profitable at 0.6% costs.
+
+A. BUY PRESSURE ALONE
+  Strong buyers (rank 80+), 5 days: 836 trades · 365 / 337 signal days · edge +0.84% / -0.55% · at 0.6% costs +0.24% / -0.89% · fails
+  Strong sellers (rank 20 or less), 5 days: 825 trades · 355 / 345 signal days · edge +0.05% / -0.39% · at 0.6% costs -0.39% / -0.73% · fails
+  Strong buyers (rank 80+), 10 days: 564 trades · 249 / 241 signal days · edge +0.66% / -1.40% · at 0.6% costs +1.16% / -0.39% · fails
+  Strong sellers (rank 20 or less), 10 days: 554 trades · 252 / 253 signal days · edge -0.16% / -0.64% · at 0.6% costs -0.22% / +0.37% · fails
+  Strong buyers (rank 80+), 20 days: 341 trades · 163 / 156 signal days · edge +2.05% / -1.09% · at 0.6% costs +5.08% / +1.47% · fails
+  Strong sellers (rank 20 or less), 20 days: 334 trades · 154 / 155 signal days · edge +2.37% / -1.97% · at 0.6% costs +4.10% / +0.68% · fails
+
+B. AS A FILTER ON THE SETUPS THAT PASSED ON DEC 20 (take the setup only when buyers are in control)
+  20-day breakout, 5 days: every time +3.03% / +1.33% edge (409 trades) · buyers in control +2.85% / +1.66% edge (375 trades) · filter adds -0.14% / +0.32% · fails
+  Bull flag, 5 days: every time +1.58% / +2.29% edge (199 trades) · buyers in control +1.25% / +2.31% edge (144 trades) · filter adds -0.32% / -0.10% · fails
+  20-day breakout, 10 days: every time +3.92% / +1.45% edge (295 trades) · buyers in control +4.99% / +1.67% edge (273 trades) · filter adds +0.92% / +0.44% · PASSES
+  Bull flag, 10 days: every time +3.07% / +1.61% edge (156 trades) · buyers in control +1.07% / +1.31% edge (120 trades) · filter adds -1.84% / -0.79% · fails
+  20-day breakout, 20 days: every time +5.08% / +0.22% edge (207 trades) · buyers in control +6.80% / +0.44% edge (198 trades) · filter adds +1.24% / +0.19% · fails
+  Bull flag, 20 days: every time +6.19% / +5.39% edge (135 trades) · buyers in control +6.21% / +2.68% edge (104 trades) · filter adds -0.33% / -0.99% · fails
+
+LUCK CHECK: with buy pressure shuffled at random 20 times, 0.8 rows passed on average (most: 5). Real data: 1 rows.
+  20-day breakout, 10 days also passed in 25% of shuffles — could be luck
+VERDICT: real data passed no more rows than shuffled (random) data can, so treat every pass above as luck until paper trading says otherwise.
+
+Passing: 20-day breakout + buyers in control, 10 days
+Not financial advice. A pass means 'worth paper trading', not 'will make money'.

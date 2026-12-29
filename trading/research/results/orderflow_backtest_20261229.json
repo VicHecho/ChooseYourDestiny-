@@ -1,0 +1,426 @@
+{
+ "spans": {
+  "BTCUSDT": [
+   "2017-08-17",
+   "2026-11-30",
+   3393
+  ],
+  "ETHUSDT": [
+   "2017-08-17",
+   "2026-11-30",
+   3393
+  ],
+  "SOLUSDT": [
+   "2020-08-11",
+   "2026-11-30",
+   2303
+  ]
+ },
+ "table": [
+  {
+   "test": "A",
+   "signal": "strong_buyers",
+   "hold": 5,
+   "trades": 836,
+   "early": {
+    "days": 365,
+    "edge": 0.008355026291615287,
+    "avg": 0.009250288574093343,
+    "avg_high_cost": 0.0023900971148233937
+   },
+   "late": {
+    "days": 337,
+    "edge": -0.005549457155205527,
+    "avg": -0.00016078626588037176,
+    "avg_high_cost": -0.008934434093271463
+   },
+   "passes": false
+  },
+  {
+   "test": "A",
+   "signal": "strong_sellers",
+   "hold": 5,
+   "trades": 825,
+   "early": {
+    "days": 355,
+    "edge": 0.0005463896644225726,
+    "avg": 0.001178976886349445,
+    "avg_high_cost": -0.003933324904229595
+   },
+   "late": {
+    "days": 345,
+    "edge": -0.003892881439192621,
+    "avg": 0.0013591256955278145,
+    "avg_high_cost": -0.007318107720630649
+   },
+   "passes": false
+  },
+  {
+   "test": "B",
+   "setup": "breakout_20d",
+   "hold": 5,
+   "every_time": {
+    "trades": 409,
+    "early": {
+     "days": 185,
+     "edge": 0.030333756814823695,
+     "avg": 0.031620762155308256,
+     "avg_high_cost": 0.022254839687914075
+    },
+    "late": {
+     "days": 151,
+     "edge": 0.013287363022324649,
+     "avg": 0.01679011934673113,
+     "avg_high_cost": 0.010453162473491954
+    },
+    "passes": true
+   },
+   "buyers_in_control": {
+    "trades": 375,
+    "early": {
+     "days": 161,
+     "edge": 0.02846573525842262,
+     "avg": 0.03020861017629349,
+     "avg_high_cost": 0.022113936817396516
+    },
+    "late": {
+     "days": 145,
+     "edge": 0.01659492182122888,
+     "avg": 0.02002897742337034,
+     "avg_high_cost": 0.012818569764043618
+    },
+    "passes": true
+   },
+   "filter_gain": {
+    "early": -0.0014121519790147655,
+    "late": 0.0032388580766392096
+   },
+   "passes": false
+  },
+  {
+   "test": "B",
+   "setup": "bull_flag",
+   "hold": 5,
+   "every_time": {
+    "trades": 199,
+    "early": {
+     "days": 79,
+     "edge": 0.01576425027026268,
+     "avg": 0.018202474360345604,
+     "avg_high_cost": 0.01230055687904054
+    },
+    "late": {
+     "days": 96,
+     "edge": 0.022943114263430407,
+     "avg": 0.029036473386331182,
+     "avg_high_cost": 0.021763473814043057
+    },
+    "passes": true
+   },
+   "buyers_in_control": {
+    "trades": 144,
+    "early": {
+     "days": 64,
+     "edge": 0.01253486329132242,
+     "avg": 0.015046352080516672,
+     "avg_high_cost": 0.004869018201297399
+    },
+    "late": {
+     "days": 70,
+     "edge": 0.02305022457952825,
+     "avg": 0.028085687183599918,
+     "avg_high_cost": 0.0190675306287761
+    },
+    "passes": true
+   },
+   "filter_gain": {
+    "early": -0.0031561222798289316,
+    "late": -0.0009507862027312644
+   },
+   "passes": false
+  },
+  {
+   "test": "A",
+   "signal": "strong_buyers",
+   "hold": 10,
+   "trades": 564,
+   "early": {
+    "days": 249,
+    "edge": 0.006624681935032062,
+    "avg": 0.01753313578890835,
+    "avg_high_cost": 0.011639636191636691
+   },
+   "late": {
+    "days": 241,
+    "edge": -0.014014698545030995,
+    "avg": 0.0008572173357761585,
+    "avg_high_cost": -0.0038973356809195647
+   },
+   "passes": false
+  },
+  {
+   "test": "A",
+   "signal": "strong_sellers",
+   "hold": 10,
+   "trades": 554,
+   "early": {
+    "days": 252,
+    "edge": -0.0015970824955877307,
+    "avg": 0.009521788101612085,
+    "avg_high_cost": -0.002240407539106323
+   },
+   "late": {
+    "days": 253,
+    "edge": -0.0063626007456503994,
+    "avg": 0.008075280037492383,
+    "avg_high_cost": 0.00374522129939326
+   },
+   "passes": false
+  },
+  {
+   "test": "B",
+   "setup": "breakout_20d",
+   "hold": 10,
+   "every_time": {
+    "trades": 295,
+    "early": {
+     "days": 138,
+     "edge": 0.03918963034395184,
+     "avg": 0.05312311198414972,
+     "avg_high_cost": 0.04421130042436007
+    },
+    "late": {
+     "days": 114,
+     "edge": 0.014480101610734292,
+     "avg": 0.027867093394975017,
+     "avg_high_cost": 0.02386184195064525
+    },
+    "passes": true
+   },
+   "buyers_in_control": {
+    "trades": 273,
+    "early": {
+     "days": 123,
+     "edge": 0.049892907880059935,
+     "avg": 0.062356962221766926,
+     "avg_high_cost": 0.05118175407874844
+    },
+    "late": {
+     "days": 110,
+     "edge": 0.016711639963125895,
+     "avg": 0.032242779950648795,
+     "avg_high_cost": 0.026317209718081866
+    },
+    "passes": true
+   },
+   "filter_gain": {
+    "early": 0.009233850237617205,
+    "late": 0.004375686555673778
+   },
+   "passes": true
+  },
+  {
+   "test": "B",
+   "setup": "bull_flag",
+   "hold": 10,
+   "every_time": {
+    "trades": 156,
+    "early": {
+     "days": 67,
+     "edge": 0.03073574368616681,
+     "avg": 0.03892301481315583,
+     "avg_high_cost": 0.022407099914452305
+    },
+    "late": {
+     "days": 71,
+     "edge": 0.01612047869570203,
+     "avg": 0.02917051695563885,
+     "avg_high_cost": 0.023723154050631207
+    },
+    "passes": true
+   },
+   "buyers_in_control": {
+    "trades": 120,
+    "early": {
+     "days": 54,
+     "edge": 0.010654675096723526,
+     "avg": 0.02053377721673834,
+     "avg_high_cost": 0.009242846074717903
+    },
+    "late": {
+     "days": 58,
+     "edge": 0.01309825409819458,
+     "avg": 0.021246387604578476,
+     "avg_high_cost": 0.017138245552268592
+    },
+    "passes": true
+   },
+   "filter_gain": {
+    "early": -0.018389237596417495,
+    "late": -0.007924129351060374
+   },
+   "passes": false
+  },
+  {
+   "test": "A",
+   "signal": "strong_buyers",
+   "hold": 20,
+   "trades": 341,
+   "early": {
+    "days": 163,
+    "edge": 0.020544922548918338,
+    "avg": 0.05346935152011759,
+    "avg_high_cost": 0.050818057394347076
+   },
+   "late": {
+    "days": 156,
+    "edge": -0.010905283188001014,
+    "avg": 0.022405387105154426,
+    "avg_high_cost": 0.014711355450291116
+   },
+   "passes": false
+  },
+  {
+   "test": "A",
+   "signal": "strong_sellers",
+   "hold": 20,
+   "trades": 334,
+   "early": {
+    "days": 154,
+    "edge": 0.023722051011091108,
+    "avg": 0.05359296449437427,
+    "avg_high_cost": 0.04098718905144944
+   },
+   "late": {
+    "days": 155,
+    "edge": -0.01965231830568663,
+    "avg": 0.01707143809595265,
+    "avg_high_cost": 0.006808249173672773
+   },
+   "passes": false
+  },
+  {
+   "test": "B",
+   "setup": "breakout_20d",
+   "hold": 20,
+   "every_time": {
+    "trades": 207,
+    "early": {
+     "days": 96,
+     "edge": 0.05084511475089865,
+     "avg": 0.08689258511307642,
+     "avg_high_cost": 0.08862798473366786
+    },
+    "late": {
+     "days": 88,
+     "edge": 0.00223612569103013,
+     "avg": 0.05094966904780694,
+     "avg_high_cost": 0.042746182604988164
+    },
+    "passes": false
+   },
+   "buyers_in_control": {
+    "trades": 198,
+    "early": {
+     "days": 90,
+     "edge": 0.06798128842629945,
+     "avg": 0.09934079476224875,
+     "avg_high_cost": 0.09676660686173777
+    },
+    "late": {
+     "days": 86,
+     "edge": 0.004351233509783508,
+     "avg": 0.052878780862368524,
+     "avg_high_cost": 0.04157321623595975
+    },
+    "passes": true
+   },
+   "filter_gain": {
+    "early": 0.012448209649172329,
+    "late": 0.001929111814561582
+   },
+   "passes": false
+  },
+  {
+   "test": "B",
+   "setup": "bull_flag",
+   "hold": 20,
+   "every_time": {
+    "trades": 135,
+    "early": {
+     "days": 56,
+     "edge": 0.0619127356260513,
+     "avg": 0.08908186659499917,
+     "avg_high_cost": 0.06940423842288189
+    },
+    "late": {
+     "days": 61,
+     "edge": 0.05393871770921092,
+     "avg": 0.08125612476582059,
+     "avg_high_cost": 0.062214852671200416
+    },
+    "passes": true
+   },
+   "buyers_in_control": {
+    "trades": 104,
+    "early": {
+     "days": 49,
+     "edge": 0.06214517798444216,
+     "avg": 0.08573339981151092,
+     "avg_high_cost": 0.07328012506053316
+    },
+    "late": {
+     "days": 49,
+     "edge": 0.026848354357637966,
+     "avg": 0.07136821852496883,
+     "avg_high_cost": 0.06909620162923297
+    },
+    "passes": true
+   },
+   "filter_gain": {
+    "early": -0.0033484667834882548,
+    "late": -0.009887906240851757
+   },
+   "passes": false
+  }
+ ],
+ "luck": {
+  "shuffles": 20,
+  "passes_per_shuffle": [
+   0,
+   2,
+   0,
+   5,
+   2,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "row_pass_share": {
+   "A|strong_buyers|5": 0.0,
+   "A|strong_sellers|5": 0.0,
+   "B|breakout_20d|5": 0.1,
+   "B|bull_flag|5": 0.0,
+   "A|strong_buyers|10": 0.0,
+   "A|strong_sellers|10": 0.0,
+   "B|breakout_20d|10": 0.25,
+   "B|bull_flag|10": 0.2,
+   "A|strong_buyers|20": 0.0,
+   "A|strong_sellers|20": 0.0,
+   "B|breakout_20d|20": 0.2,
+   "B|bull_flag|20": 0.05
+  }
+ }
+}
