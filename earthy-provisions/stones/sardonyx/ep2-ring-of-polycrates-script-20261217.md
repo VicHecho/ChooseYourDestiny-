@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Sardonyx · Ep 2 of 7: The Ring of Polycrates
-Draft v1, 2026-12-17 · target under 3:00 · airs Wed Dec 23, 12:30 PM · WAITING FOR VIC'S APPROVAL
+Draft v1, 2026-12-17 · target under 3:00 · airs Wed Dec 30, 12:30 PM (Herodotus 3.41 smaragdos checked Dec 29) · WAITING FOR VIC'S APPROVAL
 
 [COLD OPEN, 0:00]
 The luckiest man in the Greek world once tried to throw his luck away. He threw it into the sea, and the sea sent it back.
@@ -14,7 +14,7 @@ Polycrates chose his seal ring, a stone set in gold, the work of the Samian craf
 When Amasis heard, Herodotus says, he broke off the friendship. A man whose luck can't even be thrown away, he reasoned, is headed for a terrible end. And Polycrates was: lured to the mainland by the Persian governor Oroetes and put to death.
 
 [WHICH STONE, 1:35]
-Herodotus calls the stone an emerald. Pliny, five hundred years later, says "it is generally agreed" it was a sardonyx, and that a stone said to be it sat "enclosed in a horn of gold," placed by the Emperor Augustus in the Temple of Concord in Rome. [CHECK: Herodotus 3.41 "smaragdos"]
+Herodotus calls the stone an emerald. Pliny, five hundred years later, says "it is generally agreed" it was a sardonyx, and that a stone said to be it sat "enclosed in a horn of gold," placed by the Emperor Augustus in the Temple of Concord in Rome.
 
 [THE SEAL, 1:55]
 Why a sardonyx on a seal ring? A seal was a signature pressed into hot wax. Pliny says sardonyx stones are "nearly the only ones" among engraved gems "that do not bring away the wax" when the impression is made. The mark stays clean.

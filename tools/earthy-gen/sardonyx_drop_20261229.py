@@ -41,6 +41,19 @@ E[1] = dict(script='ep1-meet-the-sardonyx-script-20261217.md', date='2026-12-29'
  threads='Earthy Provisions, Episode 1: Meet the Sardonyx. The red-and-white stone of emperors, priests and the walls of heaven. Only at Choose Your Destiny dot U.S #earthyprovisions #sardonyx #crystals',
  srcline='SOURCES · PLINY 37.23 · MFA CAMEO · AMERICAN GEM SOCIETY · GIA · NATIONAL JEWELER 2016 · THE MET (ART)',
  srcfull='Pliny, Natural History 37.23 (tr. Bostock & Riley, 1857) · MFA Boston CAMEO: Sardonyx · American Gem Society, "Sardonyx" · GIA, "Gem Cutters Reveal Beauty of Chalcedony" · National Jeweler (2016), spinel added to the birthstone list · Art: The Metropolitan Museum of Art, Open Access (42.11.30, 26.60.59, 29.175.4, 48.12.3)')
+E[2] = dict(script='ep2-ring-of-polycrates-script-20261217.md', date='2026-12-30', name='THE RING OF POLYCRATES', fname='The Ring of Polycrates', cover='rs', stop='RING_RETURNED',
+ pages=[pg('VIEW', 'The luckiest man', 'rs', [['Episode', '2 of 7'], ['Story', 'the ring of Polycrates'], ['Told by', 'Herodotus'], ['Island', 'Samos'], ['Around', '530 BC']], ME, ['samos']),
+        pg('MAP', 'Polycrates', 'au', [['Ruled', 'Samos'], ['Around', '530 BC'], ['Ally', 'Pharaoh Amasis'], ['Amasis ruled from', 'Sais, Nile Delta'], ['Advice', 'throw away what you love']], ME, ['samos', 'sais']),
+        pg('LORE', 'The ring', 'rs', [['Ring', 'a seal ring'], ['Setting', 'gold'], ['Made by', 'Theodorus of Samos'], ['Thrown', 'into the sea'], ['Came back', 'inside a fish']], ME, ['samos']),
+        pg('CULTURES', 'The Pharaoh’s answer', 'ar', [['Amasis', 'ends the friendship'], ['His reason', 'luck that can’t be lost'], ['Lured by', 'Oroetes'], ['Oroetes', 'Persian governor'], ['The end', 'put to death']], ME, ['sais', 'sardis', 'samos']),
+        pg('LORE', 'Which stone', 'cp', [['Herodotus', 'an emerald'], ['Pliny', 'a sardonyx'], ['Pliny wrote', 'about AD 77'], ['Shown in', 'the Temple of Concord'], ['Set in', 'a horn of gold']], ME, ['rome']),
+        pg('VIEW', 'The seal', 'rs', [['A seal', 'a signature in wax'], ['Sardonyx', 'leaves the wax clean'], ['Source', 'Pliny 37.23'], ['Used for', 'signet rings'], ['Hardness', '6.5 – 7']], ME, ['rome']),
+        pg('MAP', 'Next: the Ptolemies’ bowl', 'au', [['Ep 3', 'the stone bowl'], ['Where', 'Egypt'], ['Made for', 'the Ptolemies'], ['Stone', 'sardonyx'], ['Airs', 'tomorrow · 12:30 PM']], ME, ['alexandria'])],
+ nextline='We’re just collecting the sources. Next time: Episode 3, the stone bowl of the Ptolemies.',
+ text='The luckiest man in the Greek world tried to throw his luck into the sea, and the sea sent it back. Earthy Provisions, Episode 2: The Ring of Polycrates. Herodotus tells how the ruler of Samos threw away his seal ring and found it again inside a fish. Pliny says the stone was a sardonyx, the gem that leaves a clean seal in wax. History and lore only. Only at Choose Your Destiny dot U.S\n#earthyprovisions #sardonyx #crystals #history #herodotus',
+ threads='Earthy Provisions, Episode 2: The Ring of Polycrates. A ruler threw his luckiest ring into the sea, and a fish brought it back. Only at Choose Your Destiny dot U.S #earthyprovisions #sardonyx #crystals',
+ srcline='SOURCES · HERODOTUS 3.39–43, 3.120–125 · PLINY 37.2, 37.23 · THE MET (ART)',
+ srcfull='Herodotus, Histories 3.39–43, 3.120–125 (tr. Macaulay, 1890) · Pliny, Natural History 37.2, 37.23 (tr. Bostock & Riley, 1857) · Art: The Metropolitan Museum of Art, Open Access (42.11.30, 26.60.59, 29.175.4, 48.12.3)')
 C = E[EP]
 DATE = C['date']; SD = DATE.replace('-', '')
 OUTNAME = '%s-ep%d-sardonyx' % (DATE, EP)
