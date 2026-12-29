@@ -1,0 +1,154 @@
+{
+ "show": "Daily Numerology",
+ "date": "2027-01-02",
+ "day": 2,
+ "module": "Precision Focus",
+ "pages": "11–13",
+ "primary": "1853125",
+ "secondary": "849995120",
+ "numbers": {
+  "date_sum": 14,
+  "universal_day": 5,
+  "universal_year": 11,
+  "universal_month": 3,
+  "primary_chain": [
+   25,
+   7
+  ],
+  "secondary_chain": [
+   47,
+   11
+  ]
+ },
+ "segments": [
+  {
+   "id": "intro",
+   "chapter": "Intro",
+   "kind": "title",
+   "head": "JAN 02 · DAY 2",
+   "sub": "PRECISION FOCUS",
+   "note": "FULL DAY · TODAY'S NUMBERS · BOOK PAGES 11–13 · 3-MINUTE CONCENTRATION EXERCISE",
+   "voice": "Today adds up to a five. And one of today's codes lands on a master eleven. Welcome to Daily Numerology, day two, the full day. We'll work out today's numbers, walk through the book's pages for day two, and do a three-minute concentration exercise together."
+  },
+  {
+   "id": "numbers",
+   "chapter": "Today's numbers",
+   "kind": "numbers",
+   "title": "TODAY'S NUMBERS",
+   "lines": [
+    "DAY · 1 + 2 + 2 + 0 + 2 + 7 = 14 → 5 · CHANGE",
+    "YEAR · 2 + 0 + 2 + 7 = 11 · MASTER YEAR OF ILLUMINATION",
+    "MONTH · JANUARY (1) + 11 = 12 → 3"
+   ],
+   "voice": "Add up today's date: one, two, two, zero, two, seven. That's fourteen, and one plus four is five. Five is change: freedom and movement. The year adds up to eleven, a master number, so we keep it whole. And January in an eleven year is a three month."
+  },
+  {
+   "id": "codes",
+   "chapter": "Today's codes",
+   "kind": "codes",
+   "title": "TODAY'S TWO CODES",
+   "lines": [
+    "CODE 1 · 1853125 · 25 → 7 · INNER KNOWING",
+    "CODE 2 · 849995120 · 47 → 11 · ILLUMINATION"
+   ],
+   "voice": "Now today's two codes. These number codes come from a concentration technique popularized in Russia. The first: one, eight, five, three, one, two, five. It adds up to twenty-five, and reduces to seven. Seven is inner knowing: study, quiet and trusting what you sense. The second: eight, four, nine, nine, nine, five, one, two, zero. It adds up to forty-seven, and reduces to eleven. Eleven is illumination: intuition and the inner voice."
+  },
+  {
+   "page": "PAGE 11 · THE BRIEF",
+   "title": "FROM THE BIG PICTURE TO ONE POINT",
+   "lines": [
+    "Yesterday was the foundation. Today your focus moves to a single point of precise control.",
+    "Concentrating on the little finger of your right hand trains your mind to give fine, exact commands.",
+    "This is where big-picture creation meets small, precise control."
+   ],
+   "voice": "The book calls day two Precision Focus. Yesterday was the foundation; today your focus moves from the big picture to a single point of precise control. Concentrating on the little finger of your right hand trains your mind to give fine, exact commands. This is where big-picture creation meets small, precise control.",
+   "id": "brief",
+   "chapter": "The book: the brief",
+   "kind": "page"
+  },
+  {
+   "page": "PAGES 11–12 · TODAY'S METHOD",
+   "title": "THE CALIBRATION POINT",
+   "lines": [
+    "1  Put all your attention on the little finger of your right hand",
+    "2  At the same time, hold the result you want clearly in mind",
+    "3  Move it, touch with it, feel with it: you don't have to stay still",
+    "4  Once, twice or ten times today, as long as feels right"
+   ],
+   "voice": "Today's method. Put all your attention on the little finger of your right hand, and at the same time, hold the result you want clearly in your mind. You don't have to stay still: move the finger, touch with it, feel with it. Run it once, twice or ten times today, for as long as feels right, and trust your gut. The book calls your gut feeling your internal navigation system.",
+   "id": "primary",
+   "chapter": "The book: today's method",
+   "kind": "steps"
+  },
+  {
+   "id": "exercise",
+   "chapter": "Today's exercise",
+   "kind": "exercise",
+   "seconds": 180,
+   "title": "TODAY'S CONCENTRATION EXERCISE · DO IT WITH ME",
+   "cues": [
+    {
+     "at": 0,
+     "text": "Begin. Bring your attention to the little finger of your right hand, and let it rest there. Hold the first code: one, eight, five, three, one, two, five. Its number is seven, inner knowing."
+    },
+    {
+     "at": 60,
+     "text": "One minute. Keep your focus on the little finger of your right hand, and see your result in your mind's eye. Hold the code in your mind's eye, say it out loud, or project it nearby."
+    },
+    {
+     "at": 120,
+     "text": "Two minutes. Switch to the second code: eight, four, nine, nine, nine, five, one, two, zero. Its number is eleven, illumination. See your result already done."
+    },
+    {
+     "at": 165,
+     "text": "Fifteen seconds. Make your wish."
+    },
+    {
+     "at": 178,
+     "text": "Release."
+    }
+   ],
+   "steps": [
+    "0:00 – 2:00 · CODE 1 · 1853125 → 7 · focus on the little finger of your right hand, see your result",
+    "2:00 – 3:00 · CODE 2 · 849995120 → 11 · see it already done"
+   ]
+  },
+  {
+   "page": "PAGE 13 · ADVANCED EXPANSION",
+   "title": "THE CREATOR'S VIEWPOINT",
+   "lines": [
+    "Look at the World and see the image of what was.",
+    "Look at the World and see the image of what will be.",
+    "Look at the World and see your own portrait: what you are now."
+   ],
+   "voice": "The book's advanced expansion for day two: the Creator's viewpoint. Look at the World and see the image of what was. Look again and see the image of what will be. Then look and see your own portrait, what you are now. In this state you're not just watching the World; you're helping to create it, moment by moment.",
+   "id": "expansion",
+   "chapter": "The book: expansion",
+   "kind": "page"
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "kind": "recap",
+   "title": "DAY 2 · RECAP",
+   "lines": [
+    "Today is a 5: change.",
+    "Code 1 → 7: inner knowing.",
+    "Code 2 → 11: illumination.",
+    "Anchor on the little finger of your right hand."
+   ],
+   "voice": "Quick recap. Today is a five: change. The first code reduces to seven, inner knowing. The second reduces to eleven, illumination. Anchor on the little finger of your right hand."
+  },
+  {
+   "id": "outro",
+   "chapter": "Outro",
+   "kind": "outro",
+   "lines": [
+    "DAILY NUMEROLOGY · CHOOSE YOUR DESTINY",
+    "New numbers every day: chooseyourdestiny.us",
+    "Free first reading: code CHOOSE30"
+   ],
+   "voice": "That's day two. New numbers every day at Choose Your Destiny dot U.S. And if you'd like a reading of your own, your first one is free with the code choose thirty."
+  }
+ ]
+}

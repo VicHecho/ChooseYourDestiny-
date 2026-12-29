@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Mon Dec 28, 2026, 2:15 PM ET (Claude, main chat: Hack The Matrix retired after Dec 31; four scheduled tasks updated)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Tue Dec 29, 2026, 9:10 AM ET (Claude, main chat: Daily Numerology pipeline and scheduled task; Sardonyx run and its scheduled task; content guard checks Daily Numerology)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -69,7 +69,7 @@ Status words: **In use** · **Trying** (tested, not routine yet) · **Evaluated*
 | [VicHecho/ChooseYourDestiny-](https://github.com/VicHecho/ChooseYourDestiny-) | Our main repo (public). Branches: `main` (scripts, posts, handoffs), `htm-daily` (Hack The Matrix day drops), `renders` (big media). | GitHub | In use |
 | Client-site repos (private, under vichecho) | One repo per client site, deployed free by Cloudflare Workers. | GitHub + Cloudflare | In use |
 | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | Analyses a finished video (cuts, voice timing). Found The Zodiac's late scene cards on Dec 19. Free offline mode. | Claude chat · `tools/rea-video/` | Trying |
-| [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Kokoro text-to-speech, run locally (Apache-2.0): the Brain Slug News host voice; since Dec 23, 2026 also the A Strange World narrator voice audition (6 voices for the trailer). | `tools/bsn/`, `strange-world/voice-audition-20261223/` | In use (Brain Slug News on hold; Strange World audition waiting on Vic's pick) |
+| [thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Kokoro text-to-speech, run locally (Apache-2.0): the Brain Slug News host voice; since Dec 23, 2026 also the A Strange World narrator voice audition (6 voices for the trailer); since Dec 29, 2026 the Daily Numerology voice (af_heart, with a phoneme fix so "project" is said as the verb). | `tools/bsn/`, `strange-world/voice-audition-20261223/`, `daily-numerology/tools/dn_tts_20261229.py` | In use (Daily Numerology daily from Jan 1, 2027; Brain Slug News on hold; Strange World audition waiting on Vic's pick) |
 | [voyager-so/vork](https://github.com/voyager-so/vork) | Headless 3D renderer: Strange World scenes and trailer. Dec 23, 2026: trailer v1 rendered (35 of 36 shots); shot 10 gets a piece-by-piece fix script. Version 0.9.0 also installed in the main chat's cloud workspace (no graphics card; setup not finished). | Mac mini · `tools/vork/`, `strange-world/trailer-20261220/` | In use |
 | [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE), [sfzinstruments/virtuosity_drums](https://github.com/sfzinstruments/virtuosity_drums) | Free (CC0) orchestra and drum recordings for our own scores, e.g. A Strange World cue 04. | `tools/strange-world-music/` | In use |
 | [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | Claude Code plugin with 11 day-trading skills (MIT), copied into our repo. Paper trading and research only. | VPS · `trading/day-trader-skill/` | In use (paper only) |
@@ -103,7 +103,9 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | Task | When | What it does |
 |---|---|---|
 | Choose_bot social handoff | 7, 9, 11 AM; 1, 3, 5, 7, 9, 10, 11 PM (at :12) | Schedules Choosebot's Hack The Matrix handoffs from the Shopify mailbox in Metricool. Tracks handled handoffs by month (fixed Dec 20). Stops itself from Jan 1, 2027 (Hack The Matrix retired); pause or delete then. |
-| Daily content guard | 9:47 AM, 4:47 PM | Checks today's Hack The Matrix (through Dec 31, 2026 only), The Zodiac, Earthy Provisions and THE SKY; fills gaps; drafts THE SKY for approval. |
+| Daily content guard | 9:47 AM, 4:47 PM | Checks today's Hack The Matrix (through Dec 31, 2026 only), Daily Numerology (from Jan 2, 2027: builds the day if the daily task missed it), The Zodiac, Earthy Provisions and THE SKY; fills gaps; drafts THE SKY for approval. |
+| Daily Numerology build & schedule | 3:43 PM, 9:43 PM | Builds tomorrow's Daily Numerology day in the cloud (notes from the book pages, Short + Full Day, voice, covers), pushes it and schedules the Short (8:00 AM) and Full Day (8:30 PM). Starts with Jan 2, 2027 (Jan 1 was booked by hand on Dec 29). |
+| Earthy Provisions · Sardonyx daily scheduling | Dec 29 – Jan 4, 12:07 PM and 2:07 PM | Schedules each Sardonyx episode at 12:30 PM once Choosebot's render is on the renders branch. |
 | Earthy Provisions · Holly daily scheduling | Dec 15–21 | Schedules each Holly episode; ends Dec 21. |
 | Earthy Provisions · Hashish daily scheduling | Dec 22–28, 12:07 PM and 2:07 PM | Schedules each hashish episode. |
 | Pinterest weekly scheduling | Sundays 10:23 PM | Schedules the week's pins from Choosebot's images (Pinterest content on hold since Dec 7). From 2027: no Hack The Matrix pins or day wallpapers. |

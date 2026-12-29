@@ -1,0 +1,54 @@
+{
+ "show": "Daily Numerology",
+ "date": "2027-01-02",
+ "day": 2,
+ "format": "Short, 1080x1920, 59 s, Holo Chrome",
+ "screen": {
+  "hook": "Today adds up to a 5. One code lands on 11.",
+  "read_big": "A 5 day carrying a 7 and an 11.",
+  "read_line": "Change is in the air: keep your focus small and exact, and trust your gut.",
+  "book_label": "THE BOOK · DAY 2 · PRECISION FOCUS",
+  "book_line": "By mastering focus on a single, precise point, you learn to issue commands to reality.",
+  "exercise": [
+   "Focus on the little finger of your right hand",
+   "See your result",
+   "Hold the codes in your mind's eye, say them out loud or project them nearby"
+  ],
+  "sign": "SMALL POINT.<br>BIG SHIFT.",
+  "anchor": "the little finger of your right hand"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "voice": "Today adds up to a five. And one of today's codes lands on a master eleven."
+  },
+  {
+   "id": "date",
+   "voice": "Welcome to Daily Numerology, day two. Add up today's date: one, two, two, zero, two, seven. That's fourteen, and one plus four is five. Five is change: freedom and movement."
+  },
+  {
+   "id": "code1",
+   "voice": "Today's first code: one, eight, five, three, one, two, five. It adds up to twenty-five, and reduces to seven. Seven is inner knowing."
+  },
+  {
+   "id": "code2",
+   "voice": "The second code: eight, four, nine, nine, nine, five, one, two, zero. It adds up to forty-seven, and reduces to eleven. Eleven is illumination."
+  },
+  {
+   "id": "read",
+   "voice": "A five day carrying a seven and an eleven. Change is in the air: keep your focus small and exact, and trust your gut."
+  },
+  {
+   "id": "exercise",
+   "voice": "Today's concentration exercise: focus on the little finger of your right hand and see your result. Hold the codes in your mind's eye, say them out loud, or project them nearby."
+  },
+  {
+   "id": "sign",
+   "voice": "New numbers every day, at Choose Your Destiny dot U.S."
+  },
+  {
+   "id": "promo",
+   "voice": ""
+  }
+ ]
+}
