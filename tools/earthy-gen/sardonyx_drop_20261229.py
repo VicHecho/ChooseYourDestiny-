@@ -44,7 +44,7 @@ E[1] = dict(script='ep1-meet-the-sardonyx-script-20261217.md', date='2026-12-29'
 C = E[EP]
 DATE = C['date']; SD = DATE.replace('-', '')
 OUTNAME = '%s-ep%d-sardonyx' % (DATE, EP)
-OUT = R0 + '/drops/' + OUTNAME
+OUT = os.environ.get('SARD_OUT') or (R0 + '/drops/' + OUTNAME)   # SARD_OUT: build a preview somewhere else
 os.makedirs(OUT, exist_ok=True)
 for f in ['cyd-qr-20261204.png', 'vic-doodle-20261204.png', 'cyd-wordmark-glow-20261201.png']:
     shutil.copy(R0 + '/pilot-turquoise-20261204/' + f, OUT)
@@ -77,7 +77,7 @@ t = 12.0
 for c in CH:
     c.append(round(t, 2)); t += len(c[1]) / 14.5 + 0.6
 MYTH_END = round(t + 0.6, 2)
-TL = [[0, 12, 'title'], [12, MYTH_END, 'myth'], [MYTH_END, MYTH_END + 3, 'bump'], [MYTH_END + 3, MYTH_END + 6, 'promo1'], [MYTH_END + 6, MYTH_END + 16, 'end']]
+TL = [[0, 12, 'title'], [12, MYTH_END, 'myth'], [MYTH_END, MYTH_END + 3, 'bump'], [MYTH_END + 3, MYTH_END + 6, 'promo1'], [MYTH_END + 6, MYTH_END + 10, 'promo2'], [MYTH_END + 10, MYTH_END + 20, 'end']]
 TOTAL = TL[-1][1]
 esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace("'", '’')
 
@@ -89,7 +89,9 @@ EPV = dict(palette=['#2a1512', '#7a3527', '#d8a184'], matrix=['#3d2f22', '#5a463
            imgs=IMGS, pages=C['pages'], chunks=CH, places=PLACES,
            views={'me': [-10, 50, 18, 54], 'world': [-130, 150, -40, 62]},
            src=C['srcline'], bump=['SARDONYX.', 'ONE OF THE EARTH’S PROVISIONS.'],
-           promos=[{'t': 'WALLPAPER.EXE · chooseyourdestiny.us', 'kind': 'walls', 'img': ['wp-sardonyx-spec-20261229.jpg', 'wp-sardonyx-desk-20261229.jpg', 'wp-sardonyx-phone-20261229.jpg'], 'h': 'Free sardonyx wallpapers', 'sub': 'Desktop and phone'}],
+           promos=[{'t': 'WALLPAPER.EXE · chooseyourdestiny.us', 'kind': 'walls', 'img': ['wp-sardonyx-spec-20261229.jpg', 'wp-sardonyx-desk-20261229.jpg', 'wp-sardonyx-phone-20261229.jpg'], 'h': 'Free sardonyx wallpapers', 'sub': 'Desktop and phone'},
+                   # Vic, Dec 29: spinning "sardonyx for sale" promo after the shows this week (product: chooseyourdestiny.us/products/sardonyx, $24.99 on Dec 29)
+                   {'t': 'SARDONYX.STN · chooseyourdestiny.us', 'kind': 'spin', 'sheet': 'sardonyx-spin-sheet-20261229.webp', 'h': 'Sardonyx', 'price': '$24.99', 'sub': 'Tumbled sardonyx stones · in the shop now', 'url': 'chooseyourdestiny.us/products/sardonyx'}],
            shop0={'title': '“Choose Your Destiny” Engraved Crystal Rings', 'price': '$12.99', 'rows': [['Item', 'engraved crystal ring'], ['Stones', 'lapis lazuli & more'], ['Also', 'Shiva’s Eye · $12.99'], ['Where', 'chooseyourdestiny.us']], 'note': 'Carry your stone with you. Each ring is engraved with Choose Your Destiny.'},
            endMsg='Your mind ran into something old and needs to restart.',
            endSub=C['nextline'],
@@ -122,14 +124,17 @@ R("const step=view==='world'?15:1;", "const step=view==='world'?15:5;")
 R("s.slice(0,Math.floor((t-t0)*40))", "s.slice(0,Math.floor((t-t0)*26))")
 R("$('spk').textContent='PROVISIONS · '+P.ptitle.toUpperCase();", "$('spk').textContent='SARDONYX · '+P.ptitle.toUpperCase();")
 R("$('big').innerHTML='EP '+V.ep+' · '+V.name;", "$('big').innerHTML='EP '+V.ep+' · '+V.name;$('big').style.fontSize=Math.min(84,Math.floor(990/(('EP '+V.ep+' · '+V.name).length*0.64)))+'px';")
-R("$('hdrT').textContent=", "Object.values(V.imgs).forEach(s=>{const im=new Image();im.src=s});$('hdrT').textContent=")
+R("$('hdrT').textContent=", "Object.values(V.imgs).forEach(s=>{const im=new Image();im.src=s});(V.promos||[]).forEach(q=>{if(q.sheet){const im=new Image();im.src=q.sheet}});$('hdrT').textContent=")
 R("""let ci=0;V.chunks.forEach((c,i)=>{if(t>=c[2]-0.2)ci=i});""", """const CT=(L.ms&&L.ms.length===V.chunks.length)?L.ms:V.chunks.map(c=>c[2]);let ci=0;CT.forEach((x,i)=>{if(t>=x-0.2)ci=i});""")
 R("""$('line').textContent=typed(C[1],C[2],t)""", """$('line').textContent=typed(C[1],CT[ci],t)""")
 R("""<div class="t"><i class="ic"></i>SHOP.EXE · chooseyourdestiny.us<span class="bx">""", """<div class="t"><i class="ic"></i><span id="shopT">SHOP.EXE</span><span class="bx">""")
 R("""if(/^promo/.test(scene)){""", """if(/^promo/.test(scene)){const k=+scene.slice(5)-1,Q=V.promos[k];$('oShop').classList.add('on');setCmd('SHOP');$('shopT').textContent=Q.t;
   if($('shopBody').dataset.k!==String(k)){$('shopBody').dataset.k=k;
-   const m='<div style="height:760px;position:relative;background:#001c1c;overflow:hidden">'+Q.img.map((s,i)=>'<img class="pw" src="'+s+'" style="position:absolute;'+(i<2?'width:600px;left:'+(30+i*200)+'px;top:'+(60+i*260)+'px':'height:600px;right:40px;top:90px')+';border:6px solid #fff;box-shadow:10px 10px 0 rgba(0,0,0,.45)">').join('')+'</div>';
-   $('shopBody').innerHTML=m+'<div class="shopNote sunk" style="margin-top:16px"><b style="font-size:40px;color:#000080">'+Q.h+'</b><br>'+Q.sub+'</div>'}
+   if(Q.kind==='spin'){$('shopBody').innerHTML='<div style="height:640px;position:relative;background:radial-gradient(circle at 50% 46%,#0b4a4a,#001c1c 68%);overflow:hidden"><div id="spinS" style="position:absolute;left:50%;top:50%;width:580px;height:580px;margin:-290px 0 0 -290px;background:url('+Q.sheet+') 0 0/4640px 3480px no-repeat"></div><div style="position:absolute;left:24px;top:18px;font:bold 26px Tahoma,sans-serif;color:#7fffff">360° VIEW</div></div><div class="sb" style="align-items:center;padding:18px 24px"><div class="info"><h2>'+Q.h+'</h2><div class="price">'+Q.price+'</div></div><div class="cart">ADD TO CART</div></div><div class="shopNote sunk">'+Q.sub+'<br><b>'+Q.url+'</b></div>'}
+   else{const m='<div style="height:760px;position:relative;background:#001c1c;overflow:hidden">'+Q.img.map((s,i)=>'<img class="pw" src="'+s+'" style="position:absolute;'+(i<2?'width:600px;left:'+(30+i*200)+'px;top:'+(60+i*260)+'px':'height:600px;right:40px;top:90px')+';border:6px solid #fff;box-shadow:10px 10px 0 rgba(0,0,0,.45)">').join('')+'</div>';
+   $('shopBody').innerHTML=m+'<div class="shopNote sunk" style="margin-top:16px"><b style="font-size:40px;color:#000080">'+Q.h+'</b><br>'+Q.sub+'</div>'}}
+  if(Q.kind==='spin'){const f=Math.floor(t*16)%48,e=$('spinS'),d=Math.min(1,sp/0.15);e.style.backgroundPosition=(-(f%8)*580)+'px '+(-Math.floor(f/8)*580)+'px';e.style.transform='scale('+(0.6+0.4*d)+')';e.style.opacity=d;
+   $('spk').textContent='IN THE SHOP AT CHOOSE YOUR DESTINY';$('line').textContent=Q.h+' · '+Q.price+' · chooseyourdestiny.us';return}
   document.querySelectorAll('.pw').forEach((e,i)=>{const d=Math.max(0,Math.min(1,(sp-i*0.18)/0.3));e.style.transform='translateX('+((1-d)*900)+'px)';e.style.opacity=d});
   $('spk').textContent='FREE AT CHOOSE YOUR DESTINY';$('line').textContent=Q.h+' · chooseyourdestiny.us';return}
  if(false){""")
@@ -144,6 +149,7 @@ for src, dst, size in [('sardonyx-specimen-desktop-20261229.png', 'wp-sardonyx-s
                        ('sardonyx-specimen-phone-20261229.png', 'wp-sardonyx-phone-20261229.jpg', (338, 600))]:
     Image.open(W + src).convert('RGB').resize(size).save(OUT + '/' + dst, quality=88)
 shutil.copy(R0 + '/drops/2026-12-12-ep7/earthy-provisions-theme-loop-20261206.m4a', OUT)
+shutil.copy(R0 + '/stones/sardonyx/spin/sardonyx-spin-sheet-20261229.webp', OUT)   # spinning stone for the shop promo
 
 # cover (standing rule: every post gets a cover)
 cover = OUT + '/earthy-provisions-sardonyx-ep%d-cover-%s.jpg' % (EP, SD)
@@ -181,7 +187,7 @@ One continuous narration in the regular Hack The Matrix voice. Keep a full breat
 
 {TAG}
 
-Grab the free sardonyx wallpapers.
+Grab the free sardonyx wallpapers. Sardonyx stones are in the shop now.
 
 {CLOSE}
 """
