@@ -19,14 +19,16 @@ Earlier entries come from the main ops handoff of Dec 11 ("Music Vic has approve
 | A Strange World · score cue 02 | `strange-world/music/strange-world-score-cue02-20261220.mp3` | 2:00 | Same style with gated snare, toms, ticking hat, timpani and a melody. Parts change at 14.1, 45.2 and 90.4 s; ends on a held, unresolved chord | Vic, Dec 20, 2026 |
 | Don Toliver — "Deluxe" (TikTok clip, @1daniboi) | `music-pool/tiktok-1daniboi-deluxe-20261228.mp3` | 0:38 | Third-party commercial track. TikTok clip titled "Deluxe? #nitrous #dontoliver", 37 s, no speech, 128 kbps, no embedded artist/title tags | Vic, Dec 28, 2026 |
 | Beat clip by @Thtboizeke (TikTok, @callmequis93) | `music-pool/tiktok-callmequis93-beat-20261229.mp3` | 0:44 | Third-party commercial beat (instrumental). TikTok clip "I love stuff like this" crediting @Thtboizeke, 43 s, no speech, 128 kbps, no embedded tags | Vic, Dec 29, 2026 |
+| Chord sample by @prodessential1 (TikTok) | `music-pool/tiktok-prodessential1-chords-20261230.mp3` | 0:13 | Third-party chord/melody sample. TikTok clip "steal these chords" (FL Studio producer content), 13 s, no speech, 128 kbps, no embedded tags | Vic, Dec 30, 2026 |
 
 Both Strange World cues are original and synthesized in code (no samples, no stock music, no music model), at -16 LUFS.
 Notes and rebuild steps: `strange-world/music/README-score-cue01-20261220.md` and `README-score-cue02-20261220.md`.
 
-The two files under `music-pool/` (`tiktok-1daniboi-deluxe-20261228.mp3` and
-`tiktok-callmequis93-beat-20261229.mp3`) are **third-party** entries — external TikTok clips Vic asked
-to add (Dec 28–29, 2026). Unlike the tracks above they are not our own music — heed the usual
-copyright / Content-ID caution before using them under monetized video.
+The three files under `music-pool/` (`tiktok-1daniboi-deluxe-20261228.mp3`,
+`tiktok-callmequis93-beat-20261229.mp3` and `tiktok-prodessential1-chords-20261230.mp3`) are
+**third-party** entries — external TikTok clips Vic asked to add (Dec 28–30, 2026). Unlike the tracks
+above they are not our own music — heed the usual copyright / Content-ID caution before using them
+under monetized video.
 
 ## Approved for one show only
 
