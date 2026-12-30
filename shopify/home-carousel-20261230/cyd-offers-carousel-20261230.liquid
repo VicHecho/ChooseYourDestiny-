@@ -1,0 +1,367 @@
+{%- comment -%}
+  CYD offers carousel · Windows 95 window running a Matrix terminal (Oct 27). Each slide is a program window; the taskbar switches slides. Auto-advances every 7 s; respects reduced motion.
+  Dec 30, 2026 (Vic): shows and experiences lead. Order: The Zodiac (wallpaper follows the sun-sign season), Earthy Provisions (spinning Sardonyx), Daily Numerology (visitor's date as a universal day, same math as the show),
+  The Metaphysical Dayplanner, then Transmissions and the HTM class (both shown only until Jan 1, 2027 00:00 New York), Sleep Subliminals, Featured (3D tee, sweatpants, Shiva's Eye, ring), the oracle orb (free for all visitors)
+  and The Wall (snippets/cyd-wall.liquid, snippets/cyd-wall-js.liquid). The 3D scripts load one slide before the first slide that needs them. Slide labels ("N of M") are counted in Liquid.
+{%- endcomment -%}
+{%- assign feat = collections['frontpage'] -%}
+<style>
+#cyd-w95{--g:#39ff6a;--gd:#1fa83f;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#0a0a0a;--ttl:#000080;--ttl2:#1084d0;position:relative;overflow:hidden;padding:28px 16px 0;font-family:'MS Sans Serif','Microsoft Sans Serif',Tahoma,Geneva,sans-serif;background:radial-gradient(ellipse 65% 50% at 50% 40%,#1fb5ad 0%,#0c8c88 32%,#05605f 60%,#02302f 85%,#011a1c 100%) #02302f}
+#cyd-w95::before{content:'';position:absolute;left:-50%;right:-50%;bottom:0;height:46%;pointer-events:none;background:linear-gradient(to top,rgba(57,255,106,.16),transparent 85%),repeating-linear-gradient(90deg,rgba(57,255,106,.32) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(57,255,106,.32) 0 1px,transparent 1px 40px);transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 95%);mask-image:linear-gradient(to top,#000 10%,transparent 95%)}
+#cyd-w95::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 78%,rgba(0,0,0,.4))}
+#cyd-w95 *{box-sizing:border-box}
+#cyd-w95 .rain{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+#cyd-w95 .trk{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#cyd-w95 .trk::-webkit-scrollbar{display:none}
+#cyd-w95 .sl{flex:0 0 100%;scroll-snap-align:start;display:flex;justify-content:center;align-items:center;padding:0 0 28px}
+#cyd-w95 .win{width:min(1080px,100%);background:var(--face);padding:3px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px #dfdfdf,inset -2px -2px var(--sh),inset 2px 2px var(--hi),6px 6px 0 rgba(0,0,0,.35),0 30px 60px -10px rgba(0,0,0,.55)}
+#cyd-w95 .tb{display:flex;align-items:center;gap:6px;height:26px;padding:0 3px 0 6px;background:linear-gradient(90deg,var(--ttl),var(--ttl2));color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em}
+#cyd-w95 .tb .ic{width:16px;height:16px;flex:0 0 16px;background:#000;border:1px solid var(--g);box-shadow:inset 0 0 0 2px #000,inset 0 0 0 4px var(--gd)}
+#cyd-w95 .tb .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cyd-w95 .tb .bt{display:flex;gap:2px}
+#cyd-w95 .tb .bt span{width:18px;height:16px;background:var(--face);color:#000;font:700 11px/14px Tahoma,sans-serif;text-align:center;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh)}
+#cyd-w95 .mb{display:flex;gap:14px;padding:4px 8px;font-size:13px;color:#000}
+#cyd-w95 .mb u{text-decoration:underline}
+#cyd-w95 .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3px;padding:3px}
+#cyd-w95 .pane{background:#000;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px #dfdfdf;padding:6px}
+#cyd-w95 .im{display:grid;place-items:center;height:min(56vh,500px);background:#000;overflow:hidden}
+#cyd-w95 .im3d{height:auto;min-height:min(56vh,500px);overflow:visible}
+#cyd-w95 .im3d .cyd-b3{padding:10px 0 6px}
+#cyd-w95 .sl:first-child .im3d{background:radial-gradient(ellipse at 50% 60%,#062a10,#000 70%);box-shadow:inset 0 0 0 1px #1fa83f,inset 1px 1px var(--sh),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px #dfdfdf}
+#cyd-w95 .vt{place-items:stretch;background:#000}
+#cyd-w95 .vt pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:400 15px/1.6 'Courier New',ui-monospace,monospace;color:#39ff6a;text-shadow:0 0 6px rgba(57,255,106,.55);overflow:hidden}
+#cyd-w95 .vt pre b{font-weight:700;font-size:28px;letter-spacing:.12em;color:#c8ffd6;text-shadow:0 0 12px rgba(57,255,106,.9)}
+#cyd-w95 .vt pre i{font-style:normal;color:#1fa83f}
+#cyd-w95 .ph3{background:radial-gradient(ellipse at 50% 60%,#06106e,#000 72%)}
+#cyd-w95 .ph{position:relative;height:min(440px,92%);aspect-ratio:9/17;border:3px solid #9fd4ff;border-radius:22px;background:#020730;box-shadow:0 0 40px rgba(18,56,255,.7),inset 0 0 0 6px #01041a;overflow:hidden;font-family:'Courier New',monospace;color:#9fd4ff}
+#cyd-w95 .ph__bar{display:flex;justify-content:space-between;padding:12px 14px 8px;font-size:11px;border-bottom:2px solid #1238ff}
+#cyd-w95 .ph__s{position:absolute;left:0;right:0;top:36px;bottom:0;padding:12px;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .35s}
+#cyd-w95 .ph__s.on{opacity:1}
+#cyd-w95 .ph__h{font-size:11px;letter-spacing:.06em;background:#9fd4ff;color:#030a3a;padding:6px 8px}
+#cyd-w95 .ph__g{border:2px solid #9fd4ff;padding:8px;display:flex;flex-direction:column;gap:6px}
+#cyd-w95 .ph__g small{font-size:9px;letter-spacing:.2em}
+#cyd-w95 .ph__g div{font-size:clamp(13px,4.6vw,20px);letter-spacing:.08em;word-break:break-all}
+#cyd-w95 .ph__g span{color:rgba(159,212,255,.4)}#cyd-w95 .ph__g span.ok{color:#7dffc4;text-shadow:0 0 8px #7dffc4}
+#cyd-w95 .ph__g.done{border-color:#7dffc4}
+#cyd-w95 .ph__t{font-size:clamp(26px,9vw,40px);color:#9fd4ff;text-shadow:0 0 12px #1238ff;margin-top:auto;text-align:center;padding-bottom:10px}
+#cyd-w95 .ph__o{position:relative;width:78%;aspect-ratio:1;margin:8px auto 0}
+#cyd-w95 .ph__o svg{width:100%;height:100%;overflow:visible}
+#cyd-w95 .ph__m{text-align:center;font:700 15px/1.3 Georgia,serif;color:#f2f4ff}
+#cyd-w95 #cyd-dp{--deep:#030a3a;--blue:#1238ff;--glow:#9fd4ff;--ice:#e8f2ff;--dim:#8fa9e6;--ok:#7dffc4;--type:'Courier New',ui-monospace,monospace}
+#cyd-w95 .orbp{background:radial-gradient(ellipse at 50% 55%,#06106e,#000 72%);overflow:visible}
+#cyd-w95 .orb{position:relative;width:min(300px,78%);aspect-ratio:1;border-radius:50%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background:radial-gradient(circle at 34% 28%,rgba(232,242,255,.55),rgba(159,212,255,.12) 18%,transparent 30%),radial-gradient(circle at 50% 55%,#0a1a8a,#030a3a 62%,#01020c);
+  box-shadow:0 0 0 2px #9fd4ff,0 0 50px #1238ff,inset 0 -30px 60px rgba(0,0,0,.7)}
+#cyd-w95 .orb .ring{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+#cyd-w95 .orb .ring circle{fill:none;stroke:#7dffc4;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 4px #7dffc4)}
+#cyd-w95 .orb.ready{cursor:pointer}
+#cyd-w95 .orb .win{position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#06125a,#01020c 70%);box-shadow:inset 0 0 0 3px rgba(159,212,255,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#cyd-w95 .orb .idle{font:400 40px/1 'Courier New',monospace;color:#9fd4ff;text-shadow:0 0 14px #1238ff}
+#cyd-w95 .orb .die{position:absolute;inset:3%;opacity:0;transition:opacity .6s}#cyd-w95 .orb .die.on{opacity:1}
+#cyd-w95 .orb .die svg{width:100%;height:100%;display:block}#cyd-w95 .orb .die text{font-family:'Courier New',monospace;fill:#030a3a}
+#cyd-w95 .orb canvas.orb3d{background:transparent;border:0}
+#cyd-w95 .ost{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);text-shadow:none;margin-top:6px}
+#cyd-w95 .opr{font:700 clamp(20px,2.4vw,26px)/1.3 'Courier New',monospace;color:#c8ffd6;margin:6px 0 4px}
+#cyd-w95 .osu{font-size:15px;color:#b8ffc9;opacity:.8;min-height:1.4em;margin-bottom:14px}
+#cyd-w95 .orow{display:flex;gap:10px;flex-wrap:wrap}
+#cyd-w95 .b[hidden]{display:none}
+#cyd-w95 .b.ghost{background:#000;color:#39ff6a !important;box-shadow:inset 0 0 0 2px #39ff6a;outline:0}
+#cyd-w95 .onote{font-size:13px;color:#1fa83f;margin-top:14px;text-shadow:none}
+#cyd-w95 .onote a{color:#39ff6a}
+#cyd-w95 .m3g{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:520px}
+#cyd-w95 .m3{overflow:hidden;position:relative;display:block;aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 60%,#062a10,#000 70%);border:1px solid #1fa83f;text-decoration:none}
+#cyd-w95 .m3 .cyd-t3{position:absolute;inset:0;max-width:none;aspect-ratio:auto}
+#cyd-w95 .m3 span{position:absolute;left:6px;bottom:5px;font:400 12px/1 'Courier New',monospace;color:#39ff6a;text-shadow:0 0 6px rgba(57,255,106,.6);pointer-events:none}
+#cyd-w95 .m3 .cyd-s3{position:absolute;inset:0}
+#cyd-w95 .m3 canvas{display:block;width:100%;height:100%}
+#cyd-w95 .m3--ring{display:grid;place-items:center}
+#cyd-w95 .m3--ring .cyd-r3{width:96%}
+#cyd-w95 .m3--ring canvas{height:auto}
+#cyd-w95 .se3{position:absolute;inset:0;display:grid;place-items:center;perspective:700px}
+#cyd-w95 .se3__c{width:78%;aspect-ratio:1/1;transform-style:preserve-3d;animation:cydse 7s ease-in-out infinite;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 55%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 55%,transparent 72%)}
+#cyd-w95 .se3__c img{width:100%;height:100%;object-fit:contain;display:block}
+@keyframes cydse{0%,100%{transform:rotateY(-32deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(32deg) rotateX(-4deg) translateY(-6px)}}
+#cyd-w95 .m3:hover{border-color:#39ff6a;box-shadow:0 0 14px rgba(57,255,106,.45)}
+#cyd-w95 .im img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;image-rendering:auto}
+#cyd-w95 .term{position:relative;color:var(--g);font:400 16px/1.55 'Courier New',ui-monospace,monospace;padding:20px 22px;text-shadow:0 0 6px rgba(57,255,106,.55);display:flex;flex-direction:column;justify-content:center;min-height:min(56vh,500px)}
+#cyd-w95 .term::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+#cyd-w95 .pr{color:var(--gd)}
+#cyd-w95 .k{font-size:14px;letter-spacing:.04em;color:var(--gd);text-shadow:none}
+#cyd-w95 h2{font:700 clamp(28px,4.2vw,50px)/1.05 'Courier New',ui-monospace,monospace;color:var(--g);text-shadow:0 0 10px rgba(57,255,106,.7);margin:10px 0 14px;letter-spacing:-.01em;text-transform:none}
+#cyd-w95 p{margin:0 0 22px;max-width:46ch;color:#b8ffc9;font-size:16px}
+#cyd-w95 .cur{display:inline-block;width:.6em;height:1.05em;vertical-align:-.15em;background:var(--g);margin-left:2px;animation:w95b 1s steps(1) infinite}
+@keyframes w95b{50%{opacity:0}}
+#cyd-w95 .b{position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;background:var(--face);color:#000 !important;font:700 14px/1 Tahoma,'MS Sans Serif',sans-serif;text-decoration:none;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px #dfdfdf;outline:1px solid #000;outline-offset:0}
+#cyd-w95 .b:active{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--sh)}
+#cyd-w95 .b:focus-visible{outline:2px dotted #000;outline-offset:-6px}
+#cyd-w95 .sb{display:flex;gap:3px;padding:2px 0 0;font-size:12px;color:#000}
+#cyd-w95 .sb span{flex:1;padding:2px 6px;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cyd-w95 .sb span:last-child{flex:0 0 auto}
+#cyd-w95 .task{position:relative;z-index:2;display:flex;align-items:center;gap:4px;height:40px;margin:0 -16px;padding:4px 4px;background:var(--face);box-shadow:inset 0 1px #dfdfdf,inset 0 2px var(--hi)}
+#cyd-w95 .task button{height:30px;border:0;background:var(--face);color:#000;font:400 13px/1 Tahoma,'MS Sans Serif',sans-serif;padding:0 10px;cursor:pointer;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px #dfdfdf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cyd-w95 .task .st{font-weight:700;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#cyd-w95 .task .st i{width:16px;height:16px;background:conic-gradient(#e8202a 0 25%,#39ff6a 0 50%,#1238ff 0 75%,#f0c93e 0)}
+#cyd-w95 .task .ts{display:flex;gap:4px;flex:1;min-width:0}
+#cyd-w95 .task .ts button{flex:1 1 0;min-width:0;max-width:170px;text-align:left}
+#cyd-w95 .task .ts button[aria-current=true]{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--sh);background:repeating-conic-gradient(#fff 0 25%,var(--face) 0 50%) 0 0/2px 2px;font-weight:700}
+#cyd-w95 .task .sh{display:none}
+#cyd-w95 .task .clk{flex:0 0 auto;padding:0 10px;height:30px;display:flex;align-items:center;font-size:13px;color:#000;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi)}
+#cyd-w95 .ep{position:relative;background:radial-gradient(ellipse at 50% 58%,#3a1d0c,#120703 58%,#000 82%)}
+#cyd-w95 .ep-a{display:block;width:min(340px,80%);aspect-ratio:1}
+#cyd-w95 .ep-stone{display:block;width:100%;height:100%;background-repeat:no-repeat;background-size:800% 600%;background-position:0 0;filter:drop-shadow(0 18px 22px rgba(0,0,0,.65))}
+#cyd-w95 .ep-tag{position:absolute;left:10px;bottom:8px;font:400 12px/1 'Courier New',monospace;color:#f0c08a;text-shadow:0 0 6px rgba(240,160,90,.6)}
+#cyd-w95 .dnh{--s1:#ccffe6;--s2:#ffd6f1;--s3:#bff3ff;--s4:#fff4d6;--b1:#7dffc0;--b2:#ffb3e6;--b3:#9ff0ff;--acc:#16935f;--ink:#24213f;--ink2:#4b4870;
+  background:radial-gradient(42% 30% at 10% 8%,color-mix(in srgb,var(--b1) 55%,transparent),transparent 72%),radial-gradient(40% 34% at 92% 20%,color-mix(in srgb,var(--b2) 50%,transparent),transparent 72%),radial-gradient(50% 34% at 6% 88%,color-mix(in srgb,var(--b3) 45%,transparent),transparent 72%),linear-gradient(170deg,var(--s1) 0%,var(--s2) 30%,var(--s3) 64%,var(--s4) 100%)}
+#cyd-w95 .dnh[data-dow="0"]{--s1:#fff0b8;--s2:#ffd6f1;--s3:#ffe7c2;--s4:#fffbe8;--b1:#ffd84a;--b2:#ffb3d9;--b3:#ffcf8a;--acc:#b77c00}
+#cyd-w95 .dnh[data-dow="1"]{--s1:#eef3fb;--s2:#dfe6f2;--s3:#f3eefe;--s4:#ffffff;--b1:#c9d6ea;--b2:#e3d9ff;--b3:#d6eef7;--acc:#5d6b86}
+#cyd-w95 .dnh[data-dow="2"]{--s1:#ffd3d3;--s2:#ffd6f1;--s3:#ffe4d6;--s4:#fff4ea;--b1:#ff8a8a;--b2:#ffb3d9;--b3:#ffc1a1;--acc:#c8333b}
+#cyd-w95 .dnh[data-dow="3"]{--s1:#ffe2c2;--s2:#fff0c4;--s3:#ffd6e6;--s4:#fff8ec;--b1:#ffb066;--b2:#ffe08a;--b3:#ffb3cf;--acc:#c8620f}
+#cyd-w95 .dnh[data-dow="4"]{--s1:#cfe6ff;--s2:#d8d0ff;--s3:#bff3ff;--s4:#eef8ff;--b1:#7fb8ff;--b2:#b9a8ff;--b3:#8ae8ff;--acc:#2a68c8}
+#cyd-w95 .dnh[data-dow="6"]{--s1:#d9d3ff;--s2:#c9ccff;--s3:#ead9ff;--s4:#f5f2ff;--b1:#9d8cff;--b2:#b7a3ff;--b3:#c9b8ff;--acc:#4d40c0}
+#cyd-w95 .dn-c{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink);padding:22px 30px 24px;min-width:min(340px,88%);background:rgba(255,255,255,.46);border:1px solid rgba(255,255,255,.92);border-radius:24px;box-shadow:0 20px 44px -20px rgba(60,50,110,.5),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cyd-w95 .dn-d{font:600 12px/1.2 'Outfit',system-ui,sans-serif;letter-spacing:.2em;color:var(--ink2)}
+#cyd-w95 .dn-n{margin-top:10px;font:400 clamp(84px,10vw,128px)/1.3 'Boldonse','Outfit',system-ui,sans-serif;background:linear-gradient(180deg,#ffffff 0%,#9aa3c7 45%,#ffffff 52%,#6f789e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 rgba(60,50,110,.5)) drop-shadow(0 0 1.5px rgba(60,50,110,.75));padding:0 .12em}
+#cyd-w95 .dn-w{font:400 clamp(16px,1.8vw,21px)/1.5 'Boldonse','Outfit',system-ui,sans-serif;color:var(--acc)}
+#cyd-w95 .dn-k{font:500 15px/1.4 'Outfit',system-ui,sans-serif;color:var(--ink2)}
+#cyd-w95 .dn-s{margin-top:4px;font:600 13px/1 'Outfit',system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.72);border-radius:99px;padding:8px 14px}
+#cyd-w95 .dph a{display:block;max-width:92%}
+#cyd-w95 .dph img{border-radius:18px;box-shadow:0 22px 46px -18px rgba(60,50,110,.55),0 0 0 1px rgba(255,255,255,.9)}
+#cyd-w95 .sb span{min-width:0}
+#cyd-w95 .b .cydob-free,#cyd-w95 .sb .cydob-free{color:#0b6b2e;text-shadow:none}
+@media(max-width:800px){#cyd-w95 .im.dnh{height:auto;min-height:38vh;padding:18px 8px}#cyd-w95 .ep-a{width:min(300px,80%,34vh)}}
+@media(max-width:800px){
+  #cyd-w95{padding:16px 10px 0}
+  #cyd-w95 .body{grid-template-columns:minmax(0,1fr)}
+  #cyd-w95 .im{height:38vh}
+  #cyd-w95 .im3d{height:auto;min-height:0}
+  #cyd-w95 .ph3{height:auto;padding:18px 6px}
+  #cyd-w95 .ph{height:400px}
+  #cyd-w95 .orbp{height:auto;padding:40px 6px}
+  #cyd-w95 .term{min-height:0;padding:16px}
+  #cyd-w95 .mb{display:none}
+  #cyd-w95 .task{margin:0 -10px}
+  #cyd-w95 .task .ts button{padding:0 6px;font-size:12px}
+  #cyd-w95 .task .clk{display:none}
+  #cyd-w95 .task .lg{display:none}#cyd-w95 .task .sh{display:inline}
+  #cyd-w95 .task .st{padding:0 8px}
+}
+@media (prefers-reduced-motion:reduce){#cyd-w95 .se3__c{animation:none}#cyd-w95 .cur{animation:none}#cyd-w95 .rain{display:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boldonse&family=Outfit:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<div id="cyd-w95" data-tee="{{ 'cyd-tee-3d.js' | asset_url }}" data-orb="{{ 'cyd-orb-3d.js' | asset_url }}" aria-roledescription="carousel" aria-label="Featured offers">
+<canvas class="rain" aria-hidden="true"></canvas>
+<div class="trk">
+{%- liquid
+  assign ex = 'HACK_THE_MATRIX_2026.EXE|DAILY_TRANSMISSIONS.EXE|HTM_CLASS.EXE|SLEEP_SUBLIMINALS.EXE|FEATURED_ITEMS.EXE|ORACLE_ORB.EXE|THE_WALL.EXE' | split: '|'
+-%}
+{%- liquid
+  assign md = 'now' | date: '%m%d' | plus: 0
+  if md >= 1222 or md < 120
+    assign zs = 'capricorn'
+  elsif md < 219
+    assign zs = 'aquarius'
+  elsif md < 321
+    assign zs = 'pisces'
+  elsif md < 420
+    assign zs = 'aries'
+  elsif md < 521
+    assign zs = 'taurus'
+  elsif md < 621
+    assign zs = 'gemini'
+  elsif md < 723
+    assign zs = 'cancer'
+  elsif md < 823
+    assign zs = 'leo'
+  elsif md < 923
+    assign zs = 'virgo'
+  elsif md < 1023
+    assign zs = 'libra'
+  elsif md < 1122
+    assign zs = 'scorpio'
+  else
+    assign zs = 'sagittarius'
+  endif
+  assign zkey = 'cyd-wp-zodiac-' | append: zs | append: '-desktop.png'
+  assign zw_desk = images[zkey]
+  if zw_desk == blank
+    assign zw_desk = images['sagittarius-pixel-desktop-20261201.png']
+    assign zs = 'sagittarius'
+  endif
+  assign zs_name = zs | capitalize
+  assign cyd_now = 'now' | date: '%s' | plus: 0
+  assign htm_on = false
+  if cyd_now < 1798779600
+    assign htm_on = true
+  endif
+  assign sn = 0
+  assign stotal = 8
+  if htm_on
+    assign stotal = 10
+  endif
+  assign ep_prod = all_products['sardonyx']
+  assign ep_url = '/products/sardonyx'
+  if ep_prod
+    assign ep_url = ep_prod.url
+  endif
+  assign ep_sheet = images['sardonyx-spin-sheet-300-20261230.webp']
+  assign dp_img = images['promo-dayplanner-orb-20261229.jpg']
+-%}
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">THE_ZODIAC.EXE</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im">{%- if zw_desk -%}<a href="/pages/zodiac"><img src="{{ zw_desk | image_url: width: 900 }}" alt="The Zodiac: {{ zs_name }} pixel artwork" width="900" height="506" loading="lazy"></a>{%- endif -%}</div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> run the_zodiac --now</div><h2>The Zodiac</h2><p>Twelve signs, one season at a time: myth, stars, stones, codes and old medicine. A new episode every day, and free wallpapers each season.<span class="cur"></span></p><a class="b" href="/pages/zodiac">Enter The Zodiac</a></div></div><div class="sb"><span>New episode every day · free</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">EARTHY_PROVISIONS.EXE</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im ep">{%- if ep_sheet -%}<a class="ep-a" href="{{ ep_url }}"><span class="ep-stone" role="img" aria-label="A sardonyx stone spinning" style="background-image:url({{ ep_sheet | image_url: width: 2400 }})"></span></a>{%- endif -%}<span class="ep-tag" aria-hidden="true">SARDONYX.STN</span></div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> run earthy_provisions --today</div><h2>Earthy Provisions</h2><p>A daily show on stones and herbs: the myths, the history and the lore behind each one. Sardonyx is in the shop now.<span class="cur"></span></p><div class="orow"><a class="b" href="{{ ep_url }}">Shop Sardonyx{% if ep_prod %} · {{ ep_prod.price | money }}{% endif %}</a><a class="b ghost" href="/pages/provisions">Watch the show</a></div></div></div><div class="sb"><span>New episode daily · 12:30 PM ET</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">DAILY_NUMEROLOGY.EXE</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im dnh" data-dow="5"><div class="dn-c"><div class="dn-d" data-dn="date">DAY 1 · FRI · JAN 01 2027</div><div class="dn-n" data-dn="n">4</div><div class="dn-w" data-dn="w">FOUNDATION</div><div class="dn-k" data-dn="k">structure, order, steady work</div><div class="dn-s" data-dn="s">1+1+2+0+2+7 = 13 → 4</div></div></div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> run daily_numerology --today</div><h2>Daily Numerology</h2><p>Today's numbers, worked out: the universal day, two daily codes and a short concentration exercise. A Short every morning, the full day every night.<span class="cur"></span></p><a class="b" href="https://www.youtube.com/channel/UCqZCChEl5RupHnHEFtI1KyQ" target="_blank" rel="noopener">Watch on YouTube</a></div></div><div class="sb"><span data-dn="sb">New numbers daily · 8:00 AM ET</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">DAYPLANNER.EXE</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im dnh dph" data-dow="5">{%- if dp_img -%}<a href="/pages/dayplanner"><img src="{{ dp_img | image_url: width: 747 }}" alt="The Metaphysical Dayplanner: the oracle orb panel" width="747" height="382" loading="lazy"></a>{%- endif -%}</div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> open dayplanner</div><h2>The Metaphysical Dayplanner</h2><p>Your day as a live page: today's two codes, the loop, the vault, the oracle orb and your check-ins.<span class="cur"></span></p><a class="b" href="/pages/dayplanner">Join · $3.33 a month</a></div></div><div class="sb"><span>Members · $3.33 a month</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- if htm_on -%}
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">{{ ex[1] }}</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im vt" role="img" aria-label="Today's two vault codes typing out in a terminal"><pre aria-hidden="true"></pre></div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> free --today</div><h2>Daily transmissions and wallpapers</h2><p>Today's code, the practice, six posts a day and a phone wallpaper for every day of the month.<span class="cur"></span></p><a class="b" href="/pages/hack-the-matrix">Start free</a></div></div><div class="sb"><span>Free</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">{{ ex[2] }}</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im ph3" role="img" aria-label="Phone showing the Dayplanner members area: the vault with a three-minute timer, then the oracle orb answering"><div class="ph" aria-hidden="true"><div class="ph__bar"><span>chooseyourdestiny.us</span><span>☰</span></div><div class="ph__s ph__v on"><div class="ph__h">the vault · two gates</div><div class="ph__g"><small>GATE ONE</small><div data-g="0"></div></div><div class="ph__g"><small>GATE TWO</small><div data-g="1"></div></div><div class="ph__t">3:00</div></div><div class="ph__s ph__r"><div class="ph__h">divination · the oracle orb</div><div class="ph__o"><svg viewBox="0 0 200 200"><defs><radialGradient id="w95orb" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#0a1a8a"/><stop offset=".62" stop-color="#030a3a"/><stop offset="1" stop-color="#01020c"/></radialGradient></defs><circle cx="100" cy="100" r="84" fill="url(#w95orb)" stroke="#9fd4ff" stroke-width="2"/><circle class="ph__ring" cx="100" cy="100" r="94" fill="none" stroke="#7dffc4" stroke-width="5" stroke-dasharray="0 600" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="50" fill="#01020c" stroke="rgba(159,212,255,.5)" stroke-width="2"/><g class="ph__a" opacity="0"><polygon points="100,58 140,128 60,128" fill="#9fd4ff"/><text x="100" y="108" text-anchor="middle" font-size="11" fill="#030a3a" font-family="Courier New">the code</text><text x="100" y="121" text-anchor="middle" font-size="11" fill="#030a3a" font-family="Courier New">says yes</text></g></svg></div><div class="ph__m">Hold it in mind.</div></div></div></div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> enroll htm_class</div><h2>Hack The Matrix class</h2><p>Full access to the 30/31-day course. Days follow the calendar: Day 1 is the 1st.<span class="cur"></span></p><a class="b" href="/pages/2027-bookings">Book a session</a></div></div><div class="sb"><span>Class · $33</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- endif -%}
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">{{ ex[3] }}</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im"><img src="{{ 'subliminal_6_art_copy.jpg' | file_img_url: '900x' }}" alt="Sleep Subliminals" width="900" height="900" loading="lazy"></div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> play sleep_subliminals</div><h2>Sleep Subliminals</h2><p>Our sleep subliminal videos, all in one place.<span class="cur"></span></p><a class="b" href="/pages/sleep-subliminals">Check it out</a></div></div><div class="sb"><span>Listen</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">{{ ex[4] }}</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body"><div class="pane im im3d"><div class="m3g"><a class="m3" href="/products/choose-oversized-faded-t-shirt" aria-label="Choose oversized faded tee, 3D view"><div class="cyd-t3" role="img" aria-label="Choose oversized faded tee in 3D" data-print="{{ 'cyd-choose-drip-purple.png' | file_url }}" data-color="#d8cfbe" data-style="tee" data-width=".5" data-aspect=".897"></div><span>shirt.obj</span></a><a class="m3" href="/products/choose-unisex-fleece-sweatpants" aria-label="Choose fleece sweatpants, 3D view"><div class="cyd-s3" role="img" aria-label="Choose fleece sweatpants in 3D" data-print="{{ 'cyd-choose-drip-purple.png' | file_url }}"></div><span>sweats.obj</span></a><a class="m3" href="/products/shivas-eye" aria-label="Shiva's Eye, 3D view"><div class="se3" role="img" aria-label="Shiva's Eye"><div class="se3__c"><img src="{{ 'cyd-card-shivas-eye.png' | file_img_url: '500x' }}" alt="" width="500" height="500" loading="lazy"></div></div><span>shivas_eye.obj</span></a><a class="m3 m3--ring" href="/products/choose-your-destiny-engraved-lapis-lazuli-crystal-rings" aria-label="Engraved crystal ring, 3D view">{% render 'cyd-ring-3d', title: 'Choose Your Destiny engraved crystal ring' %}<span>ring.obj</span></a></div></div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> dir featured_items</div><h2>Featured Items</h2><p>Shirts, sweats, crystals and rings. Tap any model to open it.<span class="cur"></span></p><a class="b" href="/collections/frontpage">Shop now</a></div></div><div class="sb"><span>Apparel · live 3D</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">{{ ex[5] }}</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body" id="cyd-dp"><div class="pane im orbp"><div class="orb" id="dpOrb" role="button" tabindex="0" aria-label="The oracle orb. Press and hold to channel." aria-disabled="true"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" id="dpRing"/></svg><span class="win"><span class="idle" id="dpIdle">∞</span><span class="die" id="dpDie" aria-hidden="true"><svg viewBox="0 0 200 200"><polygon points="100,22 182,166 18,166" fill="#9fd4ff" stroke="#e8f2ff" stroke-width="3"/><text id="dpT1" x="100" y="112" text-anchor="middle" font-size="16"></text><text id="dpT2" x="100" y="134" text-anchor="middle" font-size="16"></text><text id="dpT3" x="100" y="156" text-anchor="middle" font-size="16"></text></svg></span></span></div></div><div class="pane term"><div class="k"><span class="pr">C:\CYD&gt;</span> run oracle_orb --free</div><h2>The Oracle Orb</h2><div class="ost" id="dpStepK">step 1 of 3</div><div class="opr" id="dpPrompt" aria-live="polite">Hold your target or query in mind.</div><div class="osu" id="dpSub">Nothing is typed or saved. The question stays with you.</div><div class="orow"><button type="button" class="b" id="dpBegin">I’m ready</button><button type="button" class="b" id="dpView" hidden>View your answer</button><button type="button" class="b ghost" id="dpAgain" hidden>Ask again</button></div><div class="onote">Free to try. Members get it every day in <a href="/pages/dayplanner">The Dayplanner</a>, $3.33 a month.</div></div></div><div class="sb"><span>Free · try it now</span><span>chooseyourdestiny.us</span></div></div></div>
+{%- assign sn = sn | plus: 1 -%}<div class="sl" role="group" aria-label="{{ sn }} of {{ stotal }}"><div class="win"><div class="tb"><i class="ic"></i><span class="nm">{{ ex[6] }}</span><span class="bt"><span>_</span><span>□</span><span>×</span></span></div><div class="mb"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div><div class="body">{% render 'cyd-wall' %}</div><div class="sb"><span>Free · public</span><span>{{ articles['the-wall/wall'].comments_count | default: 0 }} messages</span></div></div></div>
+</div>
+<div class="task"><button type="button" class="st" data-st aria-label="Start: go to the first window"><i></i>Start</button><div class="ts" role="tablist">
+<button type="button" role="tab"><span class="lg">The Zodiac</span><span class="sh">Zodiac</span></button><button type="button" role="tab"><span class="lg">Earthy Provisions</span><span class="sh">Earthy</span></button><button type="button" role="tab"><span class="lg">Daily Numerology</span><span class="sh">Numbers</span></button><button type="button" role="tab"><span class="lg">Dayplanner</span><span class="sh">Planner</span></button>{%- if htm_on -%}<button type="button" role="tab"><span class="lg">Transmissions</span><span class="sh">Free</span></button><button type="button" role="tab"><span class="lg">HTM Class</span><span class="sh">Class</span></button>{%- endif -%}<button type="button" role="tab"><span class="lg">Subliminals</span><span class="sh">Sleep</span></button><button type="button" role="tab"><span class="lg">Featured</span><span class="sh">Shop</span></button><button type="button" role="tab"><span class="lg">Oracle Orb</span><span class="sh">Orb</span></button><button type="button" role="tab"><span class="lg">The Wall</span><span class="sh">Wall</span></button>
+</div><span class="clk" aria-hidden="true"></span></div>
+</div>
+<script>
+(function(){var $=function(id){return document.getElementById(id)};
+var ANSWERS=['The code says yes','Signal clear. Proceed','Locked in','Written in the stream','Yes. Build and hold it','The loop confirms it','Gate open','Static. Ask again','Recalibrating. Try later','Hold your intention, then ask','The pattern is still forming','Look within first','Signal blocked','Not on this timeline','The code says no','Rewind and rethink','Gate closed for now','Choose your destiny'];
+var FOCUS_MS=4000,CHANNEL_MS=3500,orb=$('dpOrb'),arc=$('dpRing'),phase='idle',hold0=0,raf=0,pick='',ac=null;
+function wrapWords(s){var w=s.split(' '),L=['','',''],i=0;w.forEach(function(x){if((L[i]+' '+x).trim().length>12&&i<2&&L[i])i++;L[i]=(L[i]+' '+x).trim()});return L}
+function say(k,p,s){$('dpStepK').textContent=k;$('dpPrompt').textContent=p;$('dpSub').textContent=s||''}
+function setArc(f){arc.style.strokeDashoffset=1-f;arc.style.opacity=f>0?1:0}
+function jingle(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime;
+  [784,988,1175,1568].forEach(function(f,i){var o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=f;gn.gain.setValueAtTime(0,t+i*.13);gn.gain.linearRampToValueAtTime(.18,t+i*.13+.02);gn.gain.exponentialRampToValueAtTime(.001,t+i*.13+.9);o.connect(gn);gn.connect(ac.destination);o.start(t+i*.13);o.stop(t+i*.13+1)})}catch(e){}}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate([60,40,60,40,180])}catch(e){}}
+function cls(c){var keep=orb.classList.contains('is3d')?' is3d':'';orb.className='orb'+(c?' '+c:'')+keep}
+function orbReset(){phase='idle';cancelAnimationFrame(raf);setArc(0);cls('');orb.setAttribute('aria-disabled','true');$('dpDie').classList.remove('on');$('dpIdle').hidden=false;$('dpIdle').textContent='∞';
+  say('step 1 of 3','Hold your target or query in mind.','Nothing is typed or saved. The question stays with you.');$('dpBegin').hidden=false;$('dpView').hidden=true;$('dpAgain').hidden=true}
+$('dpBegin').onclick=function(){window.cydOrbBusy=true;if(ac===null){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=false}}
+  phase='focus';$('dpBegin').hidden=true;cls('focus');say('step 2 of 3','Keep holding it in mind…','Breathe. Let the question settle.');var s=performance.now();
+  (function tick(n){var f=Math.min(1,(n-s)/FOCUS_MS);$('dpIdle').textContent=Math.ceil((1-f)*4)||'∞';if(f<1&&phase==='focus'){raf=requestAnimationFrame(tick);return}if(phase!=='focus')return;
+    phase='ready';$('dpIdle').textContent='∞';cls('ready');orb.setAttribute('aria-disabled','false');say('step 3 of 3','Place your finger on the orb to channel.','Keep it there until the orb answers.')})(s)};
+function startHold(e){if(phase!=='ready')return;if(e&&e.preventDefault)e.preventDefault();phase='channel';hold0=performance.now();cls('channel');say('step 3 of 3','Channeling…','Keep your finger on the orb.');
+  (function tick(n){if(phase!=='channel')return;var f=Math.min(1,(n-hold0)/CHANNEL_MS);setArc(f);if(f<1){raf=requestAnimationFrame(tick);return}
+    phase='done';cls('done');orb.setAttribute('aria-disabled','true');buzz();jingle();pick=ANSWERS[Math.floor(Math.random()*ANSWERS.length)];say('received','The orb has an answer.','');$('dpView').hidden=false;$('dpView').focus({preventScroll:true})})(hold0)}
+function endHold(){if(phase!=='channel')return;cancelAnimationFrame(raf);setArc(0);phase='ready';cls('ready');say('step 3 of 3','Keep your finger on the orb.','The channel needs a few seconds. Place it again and hold.')}
+orb.addEventListener('pointerdown',function(e){try{orb.setPointerCapture(e.pointerId)}catch(x){}startHold(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){orb.addEventListener(ev,endHold)});
+orb.addEventListener('contextmenu',function(e){e.preventDefault()});
+orb.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)startHold(e)});
+orb.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')endHold()});
+$('dpView').onclick=function(){var L=wrapWords(pick);['dpT1','dpT2','dpT3'].forEach(function(id,i){$(id).textContent=L[i]});
+  $('dpIdle').hidden=true;$('dpDie').classList.add('on');cls('');say('your answer',pick+'.','');$('dpView').hidden=true;$('dpAgain').hidden=false;setTimeout(function(){window.cydOrbBusy=false},12000)};
+$('dpAgain').onclick=function(){orbReset();window.cydOrbBusy=false};orbReset();})();
+</script>
+<script type="text/plain" id="cydSweatSrc">
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+  var LEGX0=.42,LEGX1=.4,HEM=-2.3;
+  function hip(t){return{cx:0,rx:.97-.02*t,rz:.58}}
+  function leg(t,s){return{cx:s*(LEGX0+(LEGX1-LEGX0)*t),rx:.52-.26*t,rz:.55-.27*t}}
+  function tube(fn,y0,y1,a0,a1,off,seg,rows,open){
+  var pos=[],uv=[],idx=[];
+  for(var j=0;j<=rows;j++){var v=j/rows,y=y0+(y1-y0)*v,p=fn(v);
+  for(var i=0;i<=seg;i++){var u=i/seg,a=a0+(a1-a0)*u;pos.push(p.cx+(p.rx+off)*Math.sin(a),y,(p.rz+off)*Math.cos(a));uv.push(u,v)}}
+  for(j=0;j<rows;j++)for(i=0;i<seg;i++){var a=j*(seg+1)+i,b=a+seg+1;idx.push(a,a+1,b,a+1,b+1,b)}
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
+  function fleeceTex(){var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,256,256);
+  for(var k=0;k<9000;k++){var v=100+Math.random()*60|0;g.fillStyle='rgb('+v+','+v+','+v+')';g.fillRect(Math.random()*256,Math.random()*256,1.5,1.5)}
+  var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,6);return t}
+  function ribTex(){var c=document.createElement('canvas');c.width=256;c.height=16;var g=c.getContext('2d');for(var x=0;x<256;x+=4){g.fillStyle=x%8?'#0d0d0f':'#050506';g.fillRect(x,0,4,16)}var t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.repeat.set(10,1);return t}
+  function build(src){
+  var grp=new THREE.Group(),bump=fleeceTex();
+  var cloth=new THREE.MeshStandardMaterial({color:0x26262b,roughness:.9,metalness:0,bumpMap:bump,bumpScale:.6,side:THREE.DoubleSide});
+  var inside=new THREE.MeshStandardMaterial({color:0x050506,roughness:1,side:THREE.BackSide});
+  grp.add(new THREE.Mesh(tube(function(v){return hip(1-v)},.3,.98,0,2*Math.PI,0,72,12),cloth));
+  var cuff=new THREE.MeshStandardMaterial({map:ribTex(),color:0x9a9a9a,roughness:.9,side:THREE.DoubleSide});
+  [-1,1].forEach(function(s){grp.add(new THREE.Mesh(tube(function(v){return leg(1-v,s)},HEM,.42,0,2*Math.PI,0,56,28),cloth));
+  grp.add(new THREE.Mesh(tube(function(){var p=leg(1,s);p.rx-=.015;p.rz-=.015;return p},HEM-.02,HEM+.2,0,2*Math.PI,.006,56,1),cuff))});
+  var band=new THREE.Mesh(tube(function(){return{cx:0,rx:.98,rz:.58}},.94,1.12,0,2*Math.PI,0,72,2),new THREE.MeshStandardMaterial({map:ribTex(),color:0x9a9a9a,roughness:.9,side:THREE.DoubleSide}));grp.add(band);
+  var cap=new THREE.Mesh(new THREE.CircleGeometry(1,48),inside);cap.rotation.x=-Math.PI/2;cap.scale.set(.97,.57,1);cap.position.y=1.0;cap.material.side=THREE.DoubleSide;grp.add(cap);
+  var cord=new THREE.MeshStandardMaterial({color:0x0b0b0c,roughness:.7});
+  function string(pts){var cv=new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2])}));grp.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.018,8),cord))}
+  string([[-.05,1.03,.585],[-.12,.95,.6],[-.16,.78,.61],[-.14,.6,.6]]);string([[.05,1.03,.585],[.1,.94,.6],[.07,.76,.61],[.1,.58,.6]]);
+  string([[-.05,1.03,.585],[-.14,1.0,.6],[-.18,.92,.6],[-.06,.95,.6]]);string([[.05,1.03,.585],[.15,1.0,.6],[.17,.92,.6],[.06,.95,.6]]);
+  var L=new THREE.TextureLoader();L.setCrossOrigin('anonymous');
+  var t=L.load(src);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  var m=new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.8,alphaTest:.05,polygonOffset:true,polygonOffsetFactor:-2});
+  grp.add(new THREE.Mesh(tube(function(v){var y=.46+.43*v;return hip(1-(y-.3)/.68)},.46,.89,.28,.78,.008,24,4),m));
+  grp.scale.setScalar(.72);grp.position.y=.36;return grp}
+  function mount(root){
+  if(root.dataset.ready)return;root.dataset.ready='1';
+  var r=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+  root.appendChild(r.domElement);
+  var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,.9,6.6);cam.lookAt(0,0,0);
+  sc.add(new THREE.HemisphereLight(0xcfe8ff,0x05082a,1.1));
+  var key=new THREE.DirectionalLight(0xffffff,2.8);key.position.set(2.5,3,4);sc.add(key);
+  var rim=new THREE.DirectionalLight(0x3b6bff,3.2);rim.position.set(-3,1.5,-3);sc.add(rim);
+  var rim2=new THREE.DirectionalLight(0x9fd4ff,1.6);rim2.position.set(3.5,.5,-2.5);sc.add(rim2);
+  var obj=build(root.getAttribute('data-print'));sc.add(obj);
+  var sh=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshBasicMaterial({color:0x1238ff,transparent:true,opacity:.28}));sh.rotation.x=-Math.PI/2;sh.scale.set(1,.55,1);sh.position.y=-1.38;sc.add(sh);
+  function size(){var w=root.clientWidth,h=root.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();window.addEventListener('resize',size);
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,prev=0,ry=-.5;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(root);
+  function frame(now){var dt=prev?Math.min(64,now-prev)/1000:0;prev=now;if(!still)ry+=dt*.55;obj.rotation.y=ry;if(vis)r.render(sc,cam);requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('#cyd-w95 .cyd-s3').forEach(function(root){try{mount(root)}catch(e){console.warn('cyd carousel sweatpants: 3D unavailable',e);root.parentNode.remove()}});
+</script>
+<script>
+(function(){var r=document.getElementById('cyd-w95');if(!r)return;
+var L3=0;function load3d(){if(L3)return;L3=1;var a=document.createElement('script');a.type='module';a.src=r.dataset.tee;document.body.appendChild(a);var sw=document.getElementById('cydSweatSrc');if(sw){var m=document.createElement('script');m.type='module';m.textContent=sw.textContent;document.body.appendChild(m)}var o=document.createElement('script');o.src=r.dataset.orb;document.body.appendChild(o)}
+var S3=[].slice.call(r.querySelector('.trk').children),F3=S3.findIndex(function(s){return !!s.querySelector('.cyd-t3,.cyd-s3,#dpOrb')});if(F3<0)F3=S3.length;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load3d();io.disconnect()}})},{root:r.querySelector('.trk'),threshold:.01});S3.slice(Math.max(0,F3-1)).forEach(function(el){io.observe(el)})}
+var t=r.querySelector('.trk'),n=t.children.length,tabs=r.querySelectorAll('.ts button'),i=0,tm,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function on(){if(i>=F3-1)load3d();tabs.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false');b.setAttribute('aria-selected',j===i?'true':'false')})}
+function go(j){i=(j+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:rm?'auto':'smooth'});on()}
+function auto(){clearInterval(tm);if(!rm)tm=setInterval(function(){if(window.cydOrbBusy||window.cydWallBusy)return;go(i+1)},7000)}
+tabs.forEach(function(b,j){b.onclick=function(){go(j);auto()}});r.querySelector('[data-st]').onclick=function(){go(0);auto()};
+t.addEventListener('scroll',function(){var j=Math.round(t.scrollLeft/t.clientWidth);if(j!==i){i=j;on()}},{passive:true});
+t.addEventListener('touchstart',function(){clearInterval(tm)},{passive:true});t.addEventListener('touchend',auto);
+var c=r.querySelector('.clk');function clk(){var d=new Date(),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2);c.textContent=((h%12)||12)+':'+m+' '+(h<12?'AM':'PM')}clk();setInterval(clk,30000);
+on();auto();
+
+var VC=[["1845421","845132489","Foundation"],["1853125","849995120","Precision Focus · Reality Molding"],["5142587","421954321","Reflected Reality · World Selection"],["5194726","715043769","Data Sphere · Unified Worldconstruct"],["1084321","194321054","Network Resonance · Co-Creator Sync"],["1954837","194321099","Remote Rendering · Null Zone Protocol"],["1485321","991843288","Cloud Compute · Universal Alignment"],["1543218","984301267","Causal Chain Rewrite · Eternity Creation"],["1843210","918921452","Range Compression · Unified Impulse"],["1854312","894153210","Batch Processing · The Tenfold Action"],["1852348","561432001","Interspecies Bridge · The Embodied World"],["1854321","485321489","Restore Point · Holistic Integrity"],["1538448","154321915","Structural Analysis · Creator's Blueprint"],["5831421","999888776","Causality Analysis · The Light of Source"],["7788001","532145891","Precision Calibration · The Love Protocol"],["1843212","123567091","Sensory Immersion · The Harmony of Change"],["1045421","891000111","Macro Cosmic Alignment · The Path of Eternity"],["1854212","185321945","Objective Meaning · Transcending Resistance"],["1254312","158431985","Entropy Reversal · The Eternal Instant"],["1538416","891543219","Distant Awakening · The Steward"],["8153517","589148542","Reverse Temporal Stream · The Architect's Hand"],["8153485","198516789","Perpetual Creation · The Architecture of Love"],["8154574","581974321","Divine Actualization · The Unified Field"],["5184325","189543210","Form Transmutation · The Love Imperative"],["1890000","012459999","Combinatorial Logic · The Eternal Observer"],["1584321","485617891","Holonic Perception · The Eternity Engine"],["1854342","185431201","Dynamic Evolution · The Ecology of Help"],["1854512","195814210","Recursive Evolution · The Creator's Gaze"],["1852142","512942180","Synthesis Sphere · The Eternal Platform"],["1852143","185219351","Harmonic Foundation · The Unity Cycle"],["1532106","185214321","Volumetric Unity · The Eternal Affirmation"]],dd=new Date().getDate(),dc=VC[Math.min(31,dd)-1];
+(function(){var p=r.querySelector('.vt pre');if(!p)return;
+var L=[['i','C:\\CYD> transmit --day '+dd],['s','> '+dc[2]],['i','> gate one'],['b',dc[0]],['i','> gate two'],['b',dc[1]],['s','> say them out loud. project them nearby.'],['s','> use them in mind speak. hold for 3:00']];
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ln(l,n){var x=esc(n==null?l[1]:l[1].slice(0,n));return l[0]==='s'?x:'<'+l[0]+'>'+x+'</'+l[0]+'>'}
+function paint(k,c){var h=[];for(var j=0;j<k;j++)h.push(ln(L[j]));if(k<L.length)h.push(ln(L[k],c)+'\u2588');else h.push('<i>\u2588</i>');p.innerHTML=h.join('\n')}
+if(rm){paint(L.length,0);return}
+var k=0,c=0;function tick(){paint(k,c);if(k>=L.length){setTimeout(function(){k=0;c=0;tick()},4500);return}c++;if(c>L[k][1].length){k++;c=0;setTimeout(tick,280)}else setTimeout(tick,L[k][0]==='b'?90:32)}tick()})();
+(function(){var ph=r.querySelector('.ph');if(!ph)return;var g=ph.querySelectorAll('[data-g]'),cs=[dc[0],dc[1]],all=cs[0]+cs[1];g.forEach(function(e,j){e.innerHTML=cs[j].split('').map(function(d){return '<span>'+d+'</span>'}).join('')});
+var sp=ph.querySelectorAll('[data-g] span'),gs=ph.querySelectorAll('.ph__g'),tm3=ph.querySelector('.ph__t'),v=ph.querySelector('.ph__v'),o=ph.querySelector('.ph__r'),ring=ph.querySelector('.ph__ring'),ans=ph.querySelector('.ph__a'),msg=ph.querySelector('.ph__m'),C=2*Math.PI*94,t0=performance.now();
+function f(now){var t=((now-t0)/1000)%12;if(t<6.5){v.classList.add('on');o.classList.remove('on');var n=Math.floor(Math.max(0,t-.4)/.16);sp.forEach(function(e,j){e.className=j<n?'ok':''});gs[0].classList.toggle('done',n>=cs[0].length);gs[1].classList.toggle('done',n>=all.length);var left=Math.max(0,180-Math.max(0,t-3.4)*40|0);tm3.textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2)}
+else{v.classList.remove('on');o.classList.add('on');var u=t-6.5,q=Math.min(1,Math.max(0,(u-.8)/2.2));ring.setAttribute('stroke-dasharray',(C*q)+' 600');ans.setAttribute('opacity',u>3.2?Math.min(1,(u-3.2)/.4):0);msg.textContent=u>3.2?'The code says yes.':q>0?'Channeling\u2026':'Hold it in mind.'}
+if(!rm)requestAnimationFrame(f)}if(rm){sp.forEach(function(e){e.className='ok'})}else requestAnimationFrame(f)})();
+if(rm)return;var cv=r.querySelector('.rain'),x=cv.getContext('2d'),cols=[],fs=16,ch='01ｱｲｳｴｵｶｷｸｹｺ0123456789';
+function size(){cv.width=r.clientWidth;cv.height=r.clientHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(function(){return Math.random()*cv.height/fs|0})}
+size();addEventListener('resize',size);
+var last=0;function draw(ts){requestAnimationFrame(draw);if(ts-last<70)return;last=ts;x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='source-over';x.fillStyle='#39ff6a';x.font=fs+'px monospace';cols.forEach(function(y,k){x.fillText(ch[Math.random()*ch.length|0],k*fs,y*fs);cols[k]=(y*fs>cv.height&&Math.random()>.975)?0:y+1})}
+requestAnimationFrame(draw);
+})();
+</script>
+<script>
+(function(){var r=document.getElementById('cyd-w95');if(!r)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var st=r.querySelector('.ep-stone');
+if(st&&!rm){var f=0,vis=false,last=0;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.01}).observe(st);else vis=true;
+  (function step(ts){requestAnimationFrame(step);if(!vis||ts-last<62)return;last=ts;f=(f+1)%48;st.style.backgroundPosition=(f%8*100/7)+'% '+(Math.floor(f/8)*20)+'%'})(0)}
+var dn=r.querySelector('.dnh:not(.dph)');
+if(dn){var M={1:['NEW BEGINNINGS','will, independence, going first'],2:['BALANCE','partnership, patience, cooperation'],3:['EXPRESSION','joy, words, creativity'],4:['FOUNDATION','structure, order, steady work'],5:['CHANGE','freedom, movement, the unexpected'],6:['CARE','home, responsibility, love'],7:['INNER KNOWING','study, quiet, trusting what you sense'],8:['POWER','results, money, authority'],9:['COMPLETION','release, compassion, endings'],11:['ILLUMINATION','intuition, inspiration, the inner voice'],22:['MASTER BUILDER','big plans made real'],33:['MASTER TEACHER','service, healing, guidance']};
+  var sum=function(n){return String(n).split('').reduce(function(a,c){return a+(+c)},0)};
+  var now=new Date(),start=new Date(2027,0,1),pre=now<start,d=pre?start:now;
+  var y=d.getFullYear(),dd=d.getDate(),dg=String(d.getMonth()+1)+dd+y,s=sum(dg),n=s,ch=[];
+  while(n>9&&n!==11&&n!==22&&n!==33){n=sum(n);ch.push(n)}
+  var W=['SUN','MON','TUE','WED','THU','FRI','SAT'],MO=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  var q=function(k){return dn.closest('.sl').querySelector('[data-dn="'+k+'"]')};
+  r.querySelectorAll('.dnh').forEach(function(e){e.setAttribute('data-dow',d.getDay())});
+  q('date').textContent=(pre?'DAY 1 · ':'')+W[d.getDay()]+' · '+MO[d.getMonth()]+' '+('0'+dd).slice(-2)+' '+y;
+  q('n').textContent=n;q('w').textContent=M[n][0];q('k').textContent=M[n][1];
+  q('s').textContent=dg.split('').join('+')+' = '+s+(ch.length?' → '+ch.join(' → '):'');
+  if(pre)q('sb').textContent='Starts Jan 1 · 8:00 AM ET'}
+})();
+</script>
+{% schema %}
+{"name":"CYD offers carousel","settings":[],"tag":"section","presets":[{"name":"CYD offers carousel"}]}
+{% endschema %}
