@@ -1,5 +1,5 @@
 # THE SKY · Daily · Wed Dec 30, 2026 · The Last Quarter Moon
-Slides: the-sky-20261230-01…07.png (1080x1350; slide 7 = the "Also at Choose Your Destiny" promo slide) · 9x16/*.jpg (TikTok photo mode) · the-sky-20261230-short.mp4 (YouTube Short, 31.5 s; on branch renders at the-sky/2026-12-30/)
+Slides: the-sky-20261230-01…07.png (1080x1350; slide 7 = the "Also at Choose Your Destiny" promo slide) · 9x16/*.jpg (TikTok photo mode) · the-sky-20261230-short.mp4 (YouTube Short, 31.5 s; mp4s are not kept on main: rebuild with python3 tools/sky-gen/sky_short_20261213.py the-sky/2026-12-30 the-zodiac/2026-12-30/cap-theme-20261222.m4a)
 Proposed post time: 9:30 AM ET carousels is past, so: carousels when approved; Reels + YouTube Short about an hour later. Also: website News blog + Discord.
 DRAFT · waiting for Vic's approval (built Dec 30, 10:00 AM ET by Claude, daily content guard). Nothing is scheduled.
 
