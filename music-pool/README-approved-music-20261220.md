@@ -20,15 +20,16 @@ Earlier entries come from the main ops handoff of Dec 11 ("Music Vic has approve
 | Don Toliver — "Deluxe" (TikTok clip, @1daniboi) | `music-pool/tiktok-1daniboi-deluxe-20261228.mp3` | 0:38 | Third-party commercial track. TikTok clip titled "Deluxe? #nitrous #dontoliver", 37 s, no speech, 128 kbps, no embedded artist/title tags | Vic, Dec 28, 2026 |
 | Beat clip by @Thtboizeke (TikTok, @callmequis93) | `music-pool/tiktok-callmequis93-beat-20261229.mp3` | 0:44 | Third-party commercial beat (instrumental). TikTok clip "I love stuff like this" crediting @Thtboizeke, 43 s, no speech, 128 kbps, no embedded tags | Vic, Dec 29, 2026 |
 | Chord sample by @prodessential1 (TikTok) | `music-pool/tiktok-prodessential1-chords-20261230.mp3` | 0:13 | Third-party chord/melody sample. TikTok clip "steal these chords" (FL Studio producer content), 13 s, no speech, 128 kbps, no embedded tags | Vic, Dec 30, 2026 |
+| Beat clip by @hickleprod (TikTok) | `music-pool/tiktok-hickleprod-beat-20261230.mp3` | 1:11 | Third-party beat (instrumental). TikTok clip "Last 1" (FL Studio producer content), 70 s, no speech, 128 kbps, no embedded tags | Vic, Dec 30, 2026 |
 
 Both Strange World cues are original and synthesized in code (no samples, no stock music, no music model), at -16 LUFS.
 Notes and rebuild steps: `strange-world/music/README-score-cue01-20261220.md` and `README-score-cue02-20261220.md`.
 
-The three files under `music-pool/` (`tiktok-1daniboi-deluxe-20261228.mp3`,
-`tiktok-callmequis93-beat-20261229.mp3` and `tiktok-prodessential1-chords-20261230.mp3`) are
-**third-party** entries — external TikTok clips Vic asked to add (Dec 28–30, 2026). Unlike the tracks
-above they are not our own music — heed the usual copyright / Content-ID caution before using them
-under monetized video.
+The four files under `music-pool/` (`tiktok-1daniboi-deluxe-20261228.mp3`,
+`tiktok-callmequis93-beat-20261229.mp3`, `tiktok-prodessential1-chords-20261230.mp3` and
+`tiktok-hickleprod-beat-20261230.mp3`) are **third-party** entries — external TikTok clips Vic asked
+to add (Dec 28–30, 2026). Unlike the tracks above they are not our own music — heed the usual
+copyright / Content-ID caution before using them under monetized video.
 
 ## Approved for one show only
 
