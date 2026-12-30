@@ -1,0 +1,34 @@
+{
+"slug": "the-sky-20261230",
+"date_label": "WED · DEC 30",
+"slides": [
+{"kind": "cover", "kicker": "TODAY · 1:59 PM ET", "glyph": "☽",
+ "title": ["LAST", "QUARTER", "MOON"],
+ "sub": ["☉ □ ☽ · 9°05′ ♑ / ♎"]},
+{"kind": "grid", "title": "TODAY'S SKY",
+ "rows": [
+  ["MOON", "☽ last quarter · ♎ Libra", "half lit · rises ~12:48 AM"],
+  ["SUN DECAN", "♑ I · ruled by ♃ Jupiter", "2 of Pentacles · Dec 21–30"],
+  ["LUNAR MANSION", "15 of 28 · Algafra", "Agrippa: 'covered, or covered flying'"],
+  ["DAY", "Wednesday · ☿ Mercury", "words · trade · messages"],
+  ["SUNSET", "~5:05 PM in Greenville NC", "sunrise 7:18 AM"]
+ ]},
+{"kind": "text", "title": "THE EVENT", "head": "The Last Quarter Moon.",
+ "body": ["At 1:59 PM ET the Moon at 9°05′ Libra squares the Sun at 9°05′ Capricorn: the Moon is half lit and waning.",
+          "At 12:30 PM she opposes Saturn in Aries. At 6:49 PM Mercury squares Saturn, the same square the Sun made yesterday."],
+ "source": "Times: ephemeris, Eastern Time · Lilly, Christian Astrology (1647)"},
+{"kind": "text", "title": "OLD BOOK LORE", "head": "Agrippa's 15th mansion: \"covered, or covered flying.\"",
+ "body": ["Since 9:26 PM last night the Moon walks Algafra, the first mansion of Libra, which Agrippa calls covered, or covered flying.",
+          "He says it is good for the extracting of treasures and for digging of pits, and hinders travellers. At 8:57 PM she moves on to the 16th."],
+ "quote": "covered, or covered flying",
+ "source": "Agrippa, Three Books of Occult Philosophy (1533; Eng. 1651) Bk II ch. 33"},
+{"kind": "text", "title": "THE BODY", "head": "Lower back and knees.",
+ "body": ["Libra rules the reins and loins, the lower back. Capricorn rules the knees. Today the Moon in Libra squares the Sun in Capricorn.",
+          "Stand up and stretch between long sits."],
+ "source": "Medical astrology · Lilly, Christian Astrology (1647)"},
+{"kind": "cta", "kicker": "OUT TODAY", "title": ["LEAD"],
+ "sub": ["The Zodiac · Capricorn Ep 3", "Saturn's Metal · 6 PM ET"],
+ "more": ["Capricorn Ep 4 · Voices · 7 PM", "Hack The Matrix · Day 30", "Earthy Provisions · Sardonyx Ep 2"],
+ "button": "LINK IN BIO"}
+]
+}
