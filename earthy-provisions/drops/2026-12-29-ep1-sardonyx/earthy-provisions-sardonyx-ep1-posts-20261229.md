@@ -28,6 +28,6 @@ The name joins two stones. Sard is the red one, named for Sardis, an old capital
 
 Sardonyx. One of the Earth's provisions.
 
-Grab the free sardonyx wallpapers.
+Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
 Next time: the ring of Polycrates, and the advice of a Pharaoh.
