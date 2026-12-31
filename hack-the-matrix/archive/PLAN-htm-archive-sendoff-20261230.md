@@ -1,7 +1,7 @@
 # Hack The Matrix · Archive + send-off video · PLAN · 20261230
 
 Vic (Dec 30, 9:24 PM ET): plan a Hack The Matrix Archive, the full program as one YouTube video, as a send-off for the exercise, and save one version of each day's video to host on the website for future reference.
-Status: plan only. Nothing built, uploaded or deleted yet.
+Status: plan. Step 1 of the cleanup DONE Dec 30, 9:43 PM ET with Vic's yes: 112 November shorts deleted, 138 of 250 videos left (November Day 8, the 11 promos and IMG-0357.MP4 kept). Nothing built or uploaded yet.
 
 ## One video per day (Days 1–31)
 Checked Dec 30 against Shopify Files (250 of 250 videos) and the renders branch.
