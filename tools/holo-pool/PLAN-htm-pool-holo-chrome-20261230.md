@@ -1,7 +1,25 @@
 # Plan · Rework the Hack The Matrix image pool into Holo Chrome · 20261230
 
 Vic, Dec 30: "we need a plan to take our current htm image pool and rework them to current holo chrome theme."
-Status: **plan only, waiting for Vic's answers** (bottom). Nothing rendered in bulk yet.
+Status: **sample covers made, waiting for Vic's OK to use them** (Jan 1 and Jan 2 samples in this folder).
+
+## Vic's answers (Dec 30, 9 PM)
+1. Use: cover images for TikTok, YouTube and Instagram videos, plus Facebook and Discord posts.
+2. Chrome icons straight on the colour background. No glass panel.
+3. Colours change with the day of the week.
+4. (Archive question explained: the old Hack The Matrix day wallpapers and covers stay as they are.)
+
+## What changed in the approach
+- There's no need to redraw all 130 icons up front. `holo_cover_20261230.py` draws the day's icon when that day is
+  built. Daily Numerology Day N uses book Day N's icon set (`tools/htm-pipeline/days/decNN/stills`), and the icon
+  is picked to match the day's exercise: Day 1, "the sole of your right foot", gets the foot; Day 2, "the little
+  finger", gets the hand.
+- Book Day 8 has no icon set, so it borrows one from the rest of the pool (the same pick every time).
+- Three covers per day: vertical 1080x1920 (TikTok, Instagram, YouTube Shorts, Facebook Reels), wide 1920x1080
+  (YouTube Full Day, Facebook video post), square 1080x1080 (Facebook and Discord posts). Each keeps the Daily
+  Numerology header (date in chrome, today's number and word) so it still reads as the show.
+
+## Original plan (kept for the record)
 
 ## What's in the pool
 - **Glitch stills: 150 files, 130 unique icons.** Covers Nov Days 20–30 and Dec Days 1–31. Pixel art drawn by
