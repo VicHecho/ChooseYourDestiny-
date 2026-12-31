@@ -23,4 +23,4 @@ Faint is not small. Look longer.
 
 Grab the free Capricorn wallpapers.
 
-We're in the first decan, ruled by Jupiter. Tomorrow: Saturn's metal, lead. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the first decan, ruled by Jupiter. Up next: Saturn's metal, lead. Vibrate high my friends. Only at Choose Your Destiny dot U.S
