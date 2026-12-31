@@ -24,3 +24,5 @@ Music: only the Earthy Provisions theme already in each folder. Art: The Met Ope
 Git safety: full clone, `git pull --rebase` first, `git add` explicit paths only (never -A), check `git diff --cached --stat` before committing, and stop if it shows any deletions or more than 50 files.
 
 **Update Dec 30, 10 PM (Claude):** Vic asked for all planned content to be made and scheduled through Sunday Jan 3. Claude voiced and rendered Eps 3–6 here (Kokoro bf_emma, the closest match to the regular voice) and booked them in Metricool for 12:30 PM ET each day. Don't render or push Eps 3–6. Ep 7 only once its drop folder appears.
+
+**Update Dec 31, 4:40 PM (Claude):** Ep 1 was never rendered on Dec 29, so it never aired. Vic asked for it tonight: Claude rebuilt the drop with the shared promos, rendered it and booked it for 9:00 PM ET Dec 31. Nothing to do on Ep 1.
