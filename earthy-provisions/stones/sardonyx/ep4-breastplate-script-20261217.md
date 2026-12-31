@@ -1,8 +1,8 @@
 # EARTHY PROVISIONS · Sardonyx · Ep 4 of 7: The Breastplate and the City
-Draft v1, 2026-12-17 · target under 3:00 · airs Fri Dec 25 (Christmas), 12:30 PM · WAITING FOR VIC'S APPROVAL
+Draft v2, 2026-12-30 (opening changed for New Year's Day) · target under 3:00 · airs Fri Jan 1, 2027, 12:30 PM · approved by Vic Dec 30 ("Create and schedule all planned content until Sunday")
 
 [COLD OPEN, 0:00]
-Merry Christmas. Today, sardonyx at both ends of the Bible: on the chest of the high priest, and in the foundations of the city at the end of time.
+Happy New Year. Today, sardonyx at both ends of the Bible: on the chest of the high priest, and in the foundations of the city at the end of time.
 
 [THE BREASTPLATE, 0:15]
 Exodus describes the breastpiece of judgment worn by Aaron, the first high priest: a square of woven gold, blue, purple and scarlet, set with twelve stones in four rows, each engraved with the name of one tribe of Israel. Which stones they were is an old argument. The Hebrew names are hard to match to modern minerals, and the Greek, Latin and English Bibles each translate them differently.

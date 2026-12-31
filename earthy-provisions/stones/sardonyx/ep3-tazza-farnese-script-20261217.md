@@ -1,5 +1,5 @@
 # EARTHY PROVISIONS · Sardonyx · Ep 3 of 7: The Bowl of the Ptolemies
-Draft v2, 2026-12-30 (facts checked, close updated for the new air date) · target under 3:00 · airs Thu Dec 31, 12:30 PM · WAITING FOR VIC'S APPROVAL
+Draft v2, 2026-12-30 (facts checked, close updated for the new air date) · target under 3:00 · airs Thu Dec 31, 12:30 PM · approved by Vic Dec 30 ("Create and schedule all planned content until Sunday")
 
 [COLD OPEN, 0:00]
 In Naples sits a shallow bowl about eight inches across, cut from one piece of sardonyx. On the inside, the gods of Egypt lounge beside the Nile. On the outside stares the face of Medusa. It's called the Tazza Farnese.

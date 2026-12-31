@@ -23,3 +23,5 @@ Where things are
 Wording changed for the new air dates (Dec 29, 2026): the first episode of each pair says "Up next" instead of "Tomorrow"; decan lines and end cards follow the real sky on the new dates (second decan from Dec 31); Merry Christmas removed from Ep 4; Ep 6's hook no longer says "born on this day"; the New Year greetings moved to Ep 6 (Dec 31) and Ep 7 (Jan 1). Ep 1's existing video still says "Tomorrow: The sky" (Ep 2 follows an hour later).
 
 Scheduling: the scheduled task "The Zodiac · Capricorn catch-up scheduling (Dec 29 – Jan 4)" books each day's pair. The Daily content guard leaves The Zodiac alone on those dates.
+
+**Status Dec 30, 10 PM (Claude):** Ep 1 aired Dec 29. Ep 2–4 rendered by Claude and booked tonight (10:00, 10:40 and 11:20 PM ET). Ep 5–12 rendered and booked at 6:00/7:00 PM ET Dec 31 – Jan 3 as in the table. Ep 13–14 (Mon Jan 4) not rendered yet.

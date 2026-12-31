@@ -47,6 +47,16 @@ for i, j, s in flat:
         best = min(cand) if cand else None
         t, g = (best[1], best[2]) if best and abs(best[1] - exp) < 2.5 else (max(exp, floor),) * 2
     starts[(i, j)], gapstart[(i, j)] = t, g; last = t; pos += len(s); prev = len(s)
+# exact timings from the voice tool's sidecar (<voice>.json, tools/zodiac_voice_20261230.py), when present: no guessing from pauses
+side = voice + '.json'
+if os.path.exists(side):
+    sj = {(i, j): (t, g) for i, j, t, g in json.load(open(side))['sentences']}
+    if set(sj) == set(starts):
+        for k, (t, g) in sj.items():
+            if k != (0, 0): starts[k], gapstart[k] = t, g
+        print('timings: sidecar', side, file=sys.stderr)
+    else:
+        print('timings: sidecar does not match the script, snapping to pauses', file=sys.stderr)
 S = lambda i, j=0: round(float(LEAD + starts[(i, j)] - (0.2 if (i, j) != (0, 0) else 0)), 2)
 
 V = round(LEAD + D + TAIL, 2)
