@@ -1,0 +1,155 @@
+{
+ "show": "Daily Numerology",
+ "date": "2027-01-03",
+ "day": 3,
+ "module": "Reflected Reality",
+ "pages": "17–19",
+ "primary": "5142587",
+ "secondary": "421954321",
+ "numbers": {
+  "date_sum": 15,
+  "universal_day": 6,
+  "universal_year": 11,
+  "universal_month": 3,
+  "primary_chain": [
+   32,
+   5
+  ],
+  "secondary_chain": [
+   31,
+   4
+  ]
+ },
+ "segments": [
+  {
+   "id": "intro",
+   "chapter": "Intro",
+   "kind": "title",
+   "head": "JAN 03 · DAY 3",
+   "sub": "REFLECTED REALITY",
+   "note": "FULL DAY · TODAY'S NUMBERS · BOOK PAGES 17–19 · 3-MINUTE CONCENTRATION EXERCISE",
+   "voice": "Today adds up to a six. And today's codes bring change and foundation together. Welcome to Daily Numerology, day three, the full day. We'll work out today's numbers, walk through the book's pages for day three, and do a three-minute concentration exercise together."
+  },
+  {
+   "id": "numbers",
+   "chapter": "Today's numbers",
+   "kind": "numbers",
+   "title": "TODAY'S NUMBERS",
+   "lines": [
+    "DAY · 1 + 3 + 2 + 0 + 2 + 7 = 15 → 6 · CARE",
+    "YEAR · 2 + 0 + 2 + 7 = 11 · MASTER YEAR OF ILLUMINATION",
+    "MONTH · JANUARY (1) + 11 = 12 → 3"
+   ],
+   "voice": "Add up today's date: one, three, two, zero, two, seven. That's fifteen, and one plus five is six. Six is care: home, responsibility and love. The year adds up to eleven, a master number, so we keep it whole. And January in an eleven year is a three month."
+  },
+  {
+   "id": "codes",
+   "chapter": "Today's codes",
+   "kind": "codes",
+   "title": "TODAY'S TWO CODES",
+   "lines": [
+    "CODE 1 · 5142587 · 32 → 5 · CHANGE",
+    "CODE 2 · 421954321 · 31 → 4 · FOUNDATION"
+   ],
+   "voice": "Now today's two codes. These number codes come from a concentration technique popularized in Russia. The first: five, one, four, two, five, eight, seven. It adds up to thirty-two, and reduces to five. Five is change: freedom and movement. The second: four, two, one, nine, five, four, three, two, one. It adds up to thirty-one, and reduces to four. Four is the foundation: structure and steady work."
+  },
+  {
+   "page": "PAGE 17 · THE BRIEF",
+   "title": "A PLANT AS YOUR MIRROR",
+   "lines": [
+    "Today a flower or plant of your choice becomes a mirror for your attention.",
+    "A plant lives in natural harmony with the World, and that harmony steadies what you picture.",
+    "In the light it reflects, you see the result you want taking shape."
+   ],
+   "voice": "The book calls day three Reflected Reality. Today a flower or plant of your choice becomes a mirror for your attention. A plant lives in natural harmony with the World, and that harmony helps steady what you picture. In the light it reflects, you see the result you want, already taking shape.",
+   "id": "brief",
+   "chapter": "The book: the brief",
+   "kind": "page"
+  },
+  {
+   "page": "PAGES 17–18 · TODAY'S METHOD",
+   "title": "THE METHOD OF REFLECTION",
+   "lines": [
+    "1  Choose a plant and look at it, or picture one clearly",
+    "2  Imagine the light reflecting from its surface",
+    "3  In that light, see your result taking shape in front of you",
+    "4  Let the plant's calm harmony settle it into place"
+   ],
+   "voice": "Today's method of reflection. Choose a real plant and look at it, or picture one clearly in your mind; the book says the effect is the same. As you concentrate on it, imagine the light reflecting from its surface. In that reflected light, see the result you want taking shape in front of you. You're not just watching; you're creating it. Then let the plant's calm, steady harmony settle it into place.",
+   "id": "primary",
+   "chapter": "The book: today's method",
+   "kind": "steps"
+  },
+  {
+   "id": "exercise",
+   "chapter": "Today's exercise",
+   "kind": "exercise",
+   "seconds": 180,
+   "title": "TODAY'S CONCENTRATION EXERCISE · DO IT WITH ME",
+   "cues": [
+    {
+     "at": 0,
+     "text": "Begin. Bring your attention to a flower or plant of your choice, and let it rest there. Hold the first code: five, one, four, two, five, eight, seven. Its number is five, change."
+    },
+    {
+     "at": 60,
+     "text": "One minute. Keep your focus on a flower or plant of your choice, and see your result in your mind's eye. Hold the code in your mind's eye, say it out loud, or project it nearby."
+    },
+    {
+     "at": 120,
+     "text": "Two minutes. Switch to the second code: four, two, one, nine, five, four, three, two, one. Its number is four, foundation. See your result already done."
+    },
+    {
+     "at": 165,
+     "text": "Fifteen seconds. Make your wish."
+    },
+    {
+     "at": 178,
+     "text": "Release."
+    }
+   ],
+   "steps": [
+    "0:00 – 2:00 · CODE 1 · 5142587 → 5 · focus on a flower or plant of your choice, see your result",
+    "2:00 – 3:00 · CODE 2 · 421954321 → 4 · see it already done"
+   ]
+  },
+  {
+   "page": "PAGES 18–19 · ADVANCED EXPANSION",
+   "title": "CHOOSING YOUR WORLD",
+   "lines": [
+    "Look around: reality is made of many possible worlds.",
+    "Choose the one you need. Put your hands on it and feel its warmth.",
+    "Pull it close and look for its Creator. Listen for His advice."
+   ],
+   "voice": "The book's advanced expansion for day three: choosing your world. Look at the reality around you and see that it isn't one single stream, but many possible worlds. Choose the one you need. Approach it calmly, put your hands on its edge, and feel the warmth it gives off. Pull that world closer. Then look inside it and you'll see its Creator. Listen: what advice does He have for you? Compare what He knows with what you know.",
+   "id": "expansion",
+   "chapter": "The book: expansion",
+   "kind": "page"
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "kind": "recap",
+   "title": "DAY 3 · RECAP",
+   "lines": [
+    "Today is a 6: care.",
+    "Code 1 → 5: change.",
+    "Code 2 → 4: foundation.",
+    "Anchor on a flower or plant of your choice."
+   ],
+   "voice": "Quick recap. Today is a six: care. The first code reduces to five, change. The second reduces to four, foundation. Anchor on a flower or plant of your choice."
+  },
+  {
+   "id": "outro",
+   "chapter": "Outro",
+   "kind": "outro",
+   "lines": [
+    "New numbers every day: chooseyourdestiny.us",
+    "Sardonyx · $24.99 · in the shop now",
+    "The Metaphysical Dayplanner · $3.33 a month",
+    "The Zodiac · every sign, free"
+   ],
+   "voice": "That's day three. New numbers every day at Choose Your Destiny dot U.S. Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. And explore every sign in our new interactive Zodiac experience."
+  }
+ ]
+}

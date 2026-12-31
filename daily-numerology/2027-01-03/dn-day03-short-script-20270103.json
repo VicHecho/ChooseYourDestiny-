@@ -1,0 +1,54 @@
+{
+ "show": "Daily Numerology",
+ "date": "2027-01-03",
+ "day": 3,
+ "format": "Short, 1080x1920, 59 s, Holo Chrome",
+ "screen": {
+  "hook": "Today adds up to a 6. Change meets foundation.",
+  "read_big": "A 6 day carrying a 5 and a 4.",
+  "read_line": "Take care of what matters: let today's changes settle into something steady.",
+  "book_label": "THE BOOK · DAY 3 · REFLECTED REALITY",
+  "book_line": "In this reflected light, your sought-after result is not just imagined; it is taking shape.",
+  "exercise": [
+   "Focus on a flower or plant of your choice",
+   "See your result",
+   "Hold the codes in your mind's eye, say them out loud or project them nearby"
+  ],
+  "sign": "SEE IT.<br>CHOOSE IT.",
+  "anchor": "a flower or plant of your choice"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "voice": "Today adds up to a six. And today's codes bring change and foundation together."
+  },
+  {
+   "id": "date",
+   "voice": "Welcome to Daily Numerology, day three. Add up today's date: one, three, two, zero, two, seven. That's fifteen, and one plus five is six. Six is care: home, responsibility and love."
+  },
+  {
+   "id": "code1",
+   "voice": "Today's first code: five, one, four, two, five, eight, seven. It adds up to thirty-two, and reduces to five. Five is change."
+  },
+  {
+   "id": "code2",
+   "voice": "The second code: four, two, one, nine, five, four, three, two, one. It adds up to thirty-one, and reduces to four. Four is foundation."
+  },
+  {
+   "id": "read",
+   "voice": "A six day carrying a five and a four. Take care of what matters: let today's changes settle into something steady."
+  },
+  {
+   "id": "exercise",
+   "voice": "Today's concentration exercise: focus on a flower or plant of your choice and see your result. Hold the codes in your mind's eye, say them out loud, or project them nearby."
+  },
+  {
+   "id": "sign",
+   "voice": "New numbers every day, at Choose Your Destiny dot U.S."
+  },
+  {
+   "id": "promo",
+   "voice": ""
+  }
+ ]
+}
