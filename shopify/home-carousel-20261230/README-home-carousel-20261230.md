@@ -2,7 +2,7 @@
 
 Vic, Dec 29–30: "Remove the book from carousel. We need our shows content and experiences to take center stage."
 
-Backup of the section as saved on the live theme "CYD · Nov 4 · face reading 1–3 photos" (commit a54f042 in the theme history). **Not published yet**: waiting for Vic to say publish.
+Backup of the section as saved on the live theme "CYD · Nov 4 · face reading 1–3 photos" (commit a54f042 in the theme history). **Published Jan 1, 2027, 6:07 AM ET** (Vic: "Publish new website update").
 
 Slide order:
 1. The Zodiac: wallpaper follows the sun-sign season (cyd-wp-zodiac-<sign>-desktop.png in Shopify Files), links to /pages/zodiac.
@@ -12,5 +12,5 @@ Slide order:
 5–6. Transmissions and HTM class: shown only until Jan 1, 2027 00:00 New York (Liquid `htm_on`), then they drop out with their taskbar tabs.
 7–10. Sleep Subliminals, Featured, Oracle Orb, The Wall (unchanged).
 
-Also Dec 29–30 (same theme, not published yet): CHOOSE30 announcement bar turned off; Open Beta bar just says "OPEN BETA" and stays up.
+Also Dec 29–30 (same theme, published with it Jan 1): CHOOSE30 announcement bar turned off; Open Beta bar just says "OPEN BETA" and stays up.
 Store data (live now): the Hack The Matrix book was taken out of the "Featured Items" collection, so the home page Shop grid no longer shows it.
