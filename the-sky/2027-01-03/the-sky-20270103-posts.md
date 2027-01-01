@@ -1,7 +1,7 @@
 # THE SKY · Daily · Sun Jan 3, 2027 · Venus squares Jupiter
 Slides: the-sky-20270103-01…07.png (1080x1350; slide 7 = the "Also at Choose Your Destiny" promo slide) · 9x16/*.jpg (TikTok photo mode) · the-sky-20270103-short.mp4 (YouTube Short, 31.5 s; on branch renders at the-sky/2027-01-03/)
 Post time: 9:30 AM ET carousels + TikTok photo; 10:30 AM Reels + YouTube Short. Also: website News blog + Discord.
-APPROVED by Vic (Fri Jan 1, 2027, 6:29 AM ET: "The sky is approved"). Built and scheduled by Claude.
+APPROVED by Vic (Fri Jan 1, 2027, 6:29 AM ET: "The sky is approved"). Scheduled in Metricool by Claude: carousels + TikTok photo 9:30 AM, Reels + YouTube Short 10:30 AM; News blog article 9:30 AM; Discord via Choosebot (promos/discord/discord-feed-the-sky-20270101-03.md).
 
 ## Instagram (carousel)
 Venus squares Jupiter ♀□♃
