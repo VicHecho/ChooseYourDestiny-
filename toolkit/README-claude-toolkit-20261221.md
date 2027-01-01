@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Wed Dec 30, 2026, 10:20 PM ET (Claude, CYD content chat: Kokoro now also the stand-in Zodiac and Earthy Provisions narrator)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Fri Jan 1, 2027, 2:40 PM ET (Claude, CYD content chat: Duet standing brief; Choosebot HTM jobs retired, handoffs/CHOOSEBOT-standing-jobs-20270101.md)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -22,7 +22,7 @@ Status words: **In use** · **Trying** (tested, not routine yet) · **Evaluated*
 | Mac mini (2020, M1) | Claude desktop app, Claude in Chrome (Vic's Chrome), the device bridge and computer use. Roblox Studio, vork 3D renders, project folders in Downloads. |
 | Nobara Linux PC | Terminal work, e.g. Cloudflare deploys with wrangler. |
 | Hostinger VPS | Choosebot (Vic's Hermes agent): renders, voices, posts Facebook and Discord, runs fal jobs and the trading bots. |
-| Claude Duet (early beta, Nov 2026) | Reminders, e.g. the weekly trading-bot check-ins. |
+| Claude Duet (early beta, Nov 2026) | Reminders (weekly trading-bot check-ins, open decisions, approval deadlines) and, from Jan 1, 2027, a read-only 8:15 AM ET Metricool post check. Never posts or edits. Standing brief: handoffs/DUET-standing-brief-20270101.md. |
 
 ## 2. Claude connectors (apps connected to Claude)
 
