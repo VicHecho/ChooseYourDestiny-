@@ -14,3 +14,5 @@ Slide order:
 
 Also Dec 29–30 (same theme, published with it Jan 1): CHOOSE30 announcement bar turned off; Open Beta bar just says "OPEN BETA" and stays up.
 Store data (live now): the Hack The Matrix book was taken out of the "Featured Items" collection, so the home page Shop grid no longer shows it.
+
+Jan 1, 2027, 6:20 AM ET (Vic said yes): footer email signup heading changed from "Get the daily transmission" to "Get new episodes by email" (sections/footer-group.json, theme commit 20b9208), published.
