@@ -23,4 +23,4 @@ Listen under the music. Saturn is humming.
 
 Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
-We're in the second decan, ruled by Mars. Tomorrow: Legend, Joan of Arc. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the second decan, ruled by Mars. Tomorrow: Influential Capricorns, part two. Vibrate high my friends. Only at Choose Your Destiny dot U.S

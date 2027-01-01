@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capricorn · The Zodiac · Ep 13 · Legend, Tolkien 20270103</title>
+<title>Capricorn · The Zodiac · Ep 27 · Influential Capricorns, Part Three 20270117</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 /* VOICE  handheld-RPG codex of the Sea-Goat: patient, wintry, built to last
@@ -127,35 +127,65 @@ button:focus-visible,.menu li:focus-visible{outline:3px solid var(--e);outline-o
 <script>
 /* ==== EPISODE CONFIG (edit this block for each new episode) ==== */
 window.EPV={
- "titleHTML": "EP 13<br>LEGEND,<br>TOLKIEN",
+ "titleHTML": "EP 27<br>INFLUENTIAL<br>CAPRICORNS,<br>PART THREE",
  "titleWho": "THE ZODIAC · CAPRICORN",
- "titleLine": "The Zodiac. Capricorn. Episode thirteen: Legend, Tolkien.",
- "tag": "EP 13 · LEGEND",
+ "titleLine": "The Zodiac. Capricorn. Episode twenty-seven: Influential Capricorns, Part Three.",
+ "tag": "EP 27 · CAPRICORNS",
  "pages": [
-  "Born Bloemfontein, Jan 3, 1892. Sun in Capricorn.",
-  "Oxford professor of Old English. He built languages for fun.",
-  "To give them a history: The Hobbit, then The Lord of the Rings.",
-  "The languages came first. The stories gave them a world."
+  "Martin Luther King Jr. · Jan 15, 1929. Nobel Peace Prize at 35.",
+  "Lin-Manuel Miranda · Jan 16, 1980. Hamilton. Pulitzer Prize.",
+  "Muhammad Ali · Jan 17, 1942. Born today. Heavyweight champion three times.",
+  "Michelle Obama · Jan 17, 1964. Born today. First Lady. Becoming.",
+  "Dolly Parton · Jan 19, 1946. Over 300 million free books to kids."
  ],
  "pageOf": [
   0,
   1,
   2,
-  3
+  3,
+  4
  ],
- "src": "CARPENTER, J.R.R. TOLKIEN: A BIOGRAPHY (1977) · THE LETTERS OF J.R.R. TOLKIEN, NO. 165",
+ "src": "NOBELPRIZE.ORG (1964) · PULITZER.ORG (2016) · IMAGINATIONLIBRARY.COM",
  "art": "legend",
  "artData": {
-  "name": "J.R.R. TOLKIEN",
-  "born": "JAN 3, 1892",
-  "sub": "PHILOLOGIST · AUTHOR"
+  "people": [
+   {
+    "name": "MARTIN LUTHER KING JR.",
+    "born": "JAN 15, 1929",
+    "sub": "NOBEL PEACE PRIZE · 1964"
+   },
+   {
+    "name": "LIN-MANUEL MIRANDA",
+    "born": "JAN 16, 1980",
+    "sub": "HAMILTON · PULITZER PRIZE"
+   },
+   {
+    "name": "MUHAMMAD ALI",
+    "born": "JAN 17, 1942 · TODAY",
+    "sub": "THREE-TIME HEAVYWEIGHT CHAMPION"
+   },
+   {
+    "name": "MICHELLE OBAMA",
+    "born": "JAN 17, 1964 · TODAY",
+    "sub": "FIRST LADY · AUTHOR"
+   },
+   {
+    "name": "DOLLY PARTON",
+    "born": "JAN 19, 1946",
+    "sub": "IMAGINATION LIBRARY"
+   }
+  ]
  },
  "bump": [
-  "BUILD THE LANGUAGE.",
-  "THE WORLD FOLLOWS."
+  "DREAM BIG.",
+  "THEN DO THE WORK."
  ],
- "endHTML": "<span class=dec>NOW · DECAN II · ♂&#xFE0E; MARS · DEC 31–JAN 9</span><br><br>SOURCES<br>CARPENTER · TOLKIEN (1977)<br>TOLKIEN · LETTERS NO. 165<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>UP NEXT · AMALTHEA’S HORN</b>",
- "promos": ["promo4","promo5","promo1"]
+ "endHTML": "<span class=dec>NOW · DECAN III · ☉&#xFE0E; SUN · JAN 10–19</span><br><br>SOURCES<br>NOBELPRIZE.ORG (1964)<br>PULITZER.ORG (2016)<br>IMAGINATIONLIBRARY.COM<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>TOMORROW · EA · THE GOAT-FISH</b>",
+ "promos": [
+  "promo4",
+  "promo5",
+  "promo1"
+ ]
 };
 </script>
 <script>
@@ -239,7 +269,7 @@ function cubeScene(p){const sc=zsc(),cx0=W/2,cy0=H*0.27,R=W*0.22;const V=[];for(
  for(let i=0;i<3;i++)spr(cx,'mountain',Math.round(W*0.05+i*W*0.32),Math.round(H*0.50),false,Math.max(2,Math.round(sc*0.7)));
  const k=PG();zt(['EARTH · CARDINAL','PLATO: EARTH = CUBE','KEPLER 1596: ♄ ■ ♃'][Math.min(k,2)],W/2,H*0.46,sc*0.75,K.l)}
 
-function legendScene(p){const d=AD(),sc=zsc(),fw=Math.round(W*0.56),fh=Math.round(H*0.36),x=Math.round(W/2-fw/2),y=Math.round(H*0.10);
+function legendScene(p){const d0=AD(),d=d0.people?d0.people[Math.min(PG(),d0.people.length-1)]:d0,sc=zsc(),fw=Math.round(W*0.56),fh=Math.round(H*0.36),x=Math.round(W/2-fw/2),y=Math.round(H*0.10);
  zbox(x,y,fw,fh,K.g,K.d);cx.fillStyle=K.n;cx.fillRect(x+sc,y+sc,fw-2*sc,fh-2*sc);
  spr(cx,'bust',Math.round(W/2-6*sc*0.9),Math.round(y+fh-10*sc*0.9-sc),false,Math.round(sc*0.9));sparks(W/2,y+fh*0.3,fw*0.45,8,Math.max(2,sc/3));
  const py=y+fh+sc*2;zbox(Math.round(W*0.10),py,Math.round(W*0.80),sc*7,K.p);

@@ -23,4 +23,4 @@ Come down to learn. Climb back to remember.
 
 Sardonyx stones are in the shop now. Plan your days with The Metaphysical Dayplanner. Explore every sign in our new interactive Zodiac experience.
 
-We're in the third decan, ruled by the Sun. Tomorrow: Legend, Muhammad Ali. Vibrate high my friends. Only at Choose Your Destiny dot U.S
+We're in the third decan, ruled by the Sun. Tomorrow: Influential Capricorns, part three. Vibrate high my friends. Only at Choose Your Destiny dot U.S

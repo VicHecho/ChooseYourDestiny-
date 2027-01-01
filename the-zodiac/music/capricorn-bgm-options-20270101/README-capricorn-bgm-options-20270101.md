@@ -1,9 +1,10 @@
 # The Zodiac · Capricorn background music options · 20270101
 
 Vic, Jan 1, 2027: the Capricorn bed is "kind of annoying". He asked for remixes from our sound library and other
-clips to choose from. **Nothing here is approved yet.** The current Capricorn theme stays on the booked episodes
-until Vic picks one. A new remix joins the music pool (`music-pool/README-approved-music-20261220.md`) only when
-Vic says so.
+clips to choose from. **Vic picked option 5 (Jan 1, 5:35 AM ET: "I love option 5").** A Strange World cue 01 is now the Capricorn bed,
+as an extended version: `the-zodiac/music/the-zodiac-cap-bed-sw-cue01-20270101.m4a` (built by
+`tools/zodiac-gen/cap_bed_sw_cue01_20270101.py`). Options 2 and 3 (the new remixes) were not picked and are
+not in the music pool.
 
 ## The samples (renders branch, `the-zodiac/music/capricorn-bgm-options-20270101/`)
 Each is 29 s: the opening of Capricorn Ep 1 (Choosebot's regular voice), with the bed mixed the way the render

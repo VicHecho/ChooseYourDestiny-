@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capricorn · The Zodiac · Ep 20 · Legend, Joan of Arc 20270110</title>
+<title>Capricorn · The Zodiac · Ep 20 · Influential Capricorns, Part Two 20270110</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 /* VOICE  handheld-RPG codex of the Sea-Goat: patient, wintry, built to last
@@ -127,15 +127,15 @@ button:focus-visible,.menu li:focus-visible{outline:3px solid var(--e);outline-o
 <script>
 /* ==== EPISODE CONFIG (edit this block for each new episode) ==== */
 window.EPV={
- "titleHTML": "EP 20<br>LEGEND, JOAN<br>OF ARC",
+ "titleHTML": "EP 20<br>INFLUENTIAL<br>CAPRICORNS,<br>PART TWO",
  "titleWho": "THE ZODIAC · CAPRICORN",
- "titleLine": "The Zodiac. Capricorn. Episode twenty: Legend, Joan of Arc.",
- "tag": "EP 20 · LEGEND",
+ "titleLine": "The Zodiac. Capricorn. Episode twenty: Influential Capricorns, Part Two.",
+ "tag": "EP 20 · CAPRICORNS",
  "pages": [
-  "Born Domrémy, c.1412. Tradition: Jan 6. Sun in Capricorn.",
-  "At about 13: voices she took to be saints.",
-  "At 17: the siege of Orléans lifted within days.",
-  "Burned at Rouen, 1431. Saint, 1920."
+  "Zora Neale Hurston · Jan 7, 1891. Their Eyes Were Watching God. Mules and Men.",
+  "Elvis Presley · Jan 8, 1935. The King of Rock and Roll.",
+  "George Foreman · Jan 10, 1949. Born today. Champion again at 45.",
+  "Mary J. Blige · Jan 11, 1971. Queen of Hip-Hop Soul. Nine Grammys. Born tomorrow."
  ],
  "pageOf": [
   0,
@@ -143,19 +143,42 @@ window.EPV={
   2,
   3
  ],
- "src": "PERNOUD, JOAN OF ARC BY HERSELF AND HER WITNESSES · TRIAL RECORDS (1431, 1456)",
+ "src": "HURSTON, MULES AND MEN (1935) · GRAMMY.COM · PBS NEWSHOUR (MARCH 22, 2025)",
  "art": "legend",
  "artData": {
-  "name": "JOAN OF ARC",
-  "born": "JAN 6, c.1412",
-  "sub": "DOMRÉMY · ORLÉANS · ROUEN"
+  "people": [
+   {
+    "name": "ZORA NEALE HURSTON",
+    "born": "JAN 7, 1891",
+    "sub": "AUTHOR · FOLKLORIST"
+   },
+   {
+    "name": "ELVIS PRESLEY",
+    "born": "JAN 8, 1935",
+    "sub": "THE KING OF ROCK AND ROLL"
+   },
+   {
+    "name": "GEORGE FOREMAN",
+    "born": "JAN 10, 1949 · TODAY",
+    "sub": "TWICE HEAVYWEIGHT CHAMPION"
+   },
+   {
+    "name": "MARY J. BLIGE",
+    "born": "JAN 11, 1971",
+    "sub": "NINE GRAMMYS"
+   }
+  ]
  },
  "bump": [
-  "HEAR YOUR CALLING.",
-  "THEN RIDE."
+  "COME BACK.",
+  "COME BACK STRONGER."
  ],
- "endHTML": "<span class=dec>NOW · DECAN III · ☉&#xFE0E; SUN · JAN 10–19</span><br><br>SOURCES<br>PERNOUD · JOAN OF ARC<br>TRIAL RECORDS (1431, 1456)<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>TOMORROW · THE STARS</b>",
- "promos": ["promo4","promo5","promo1"]
+ "endHTML": "<span class=dec>NOW · DECAN III · ☉&#xFE0E; SUN · JAN 10–19</span><br><br>SOURCES<br>HURSTON · MULES AND MEN (1935)<br>GRAMMY.COM<br>PBS NEWSHOUR · 2025<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>TOMORROW · THE STARS</b>",
+ "promos": [
+  "promo4",
+  "promo5",
+  "promo1"
+ ]
 };
 </script>
 <script>
@@ -239,7 +262,7 @@ function cubeScene(p){const sc=zsc(),cx0=W/2,cy0=H*0.27,R=W*0.22;const V=[];for(
  for(let i=0;i<3;i++)spr(cx,'mountain',Math.round(W*0.05+i*W*0.32),Math.round(H*0.50),false,Math.max(2,Math.round(sc*0.7)));
  const k=PG();zt(['EARTH · CARDINAL','PLATO: EARTH = CUBE','KEPLER 1596: ♄ ■ ♃'][Math.min(k,2)],W/2,H*0.46,sc*0.75,K.l)}
 
-function legendScene(p){const d=AD(),sc=zsc(),fw=Math.round(W*0.56),fh=Math.round(H*0.36),x=Math.round(W/2-fw/2),y=Math.round(H*0.10);
+function legendScene(p){const d0=AD(),d=d0.people?d0.people[Math.min(PG(),d0.people.length-1)]:d0,sc=zsc(),fw=Math.round(W*0.56),fh=Math.round(H*0.36),x=Math.round(W/2-fw/2),y=Math.round(H*0.10);
  zbox(x,y,fw,fh,K.g,K.d);cx.fillStyle=K.n;cx.fillRect(x+sc,y+sc,fw-2*sc,fh-2*sc);
  spr(cx,'bust',Math.round(W/2-6*sc*0.9),Math.round(y+fh-10*sc*0.9-sc),false,Math.round(sc*0.9));sparks(W/2,y+fh*0.3,fw*0.45,8,Math.max(2,sc/3));
  const py=y+fh+sc*2;zbox(Math.round(W*0.10),py,Math.round(W*0.80),sc*7,K.p);

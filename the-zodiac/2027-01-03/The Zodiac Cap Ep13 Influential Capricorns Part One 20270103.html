@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capricorn · The Zodiac · Ep 27 · Legend, Muhammad Ali 20270117</title>
+<title>Capricorn · The Zodiac · Ep 13 · Influential Capricorns, Part One 20270103</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 /* VOICE  handheld-RPG codex of the Sea-Goat: patient, wintry, built to last
@@ -127,15 +127,15 @@ button:focus-visible,.menu li:focus-visible{outline:3px solid var(--e);outline-o
 <script>
 /* ==== EPISODE CONFIG (edit this block for each new episode) ==== */
 window.EPV={
- "titleHTML": "EP 27<br>LEGEND,<br>MUHAMMAD ALI",
+ "titleHTML": "EP 13<br>INFLUENTIAL<br>CAPRICORNS,<br>PART ONE",
  "titleWho": "THE ZODIAC · CAPRICORN",
- "titleLine": "The Zodiac. Capricorn. Episode twenty-seven: Legend, Muhammad Ali.",
- "tag": "EP 27 · LEGEND",
+ "titleLine": "The Zodiac. Capricorn. Episode thirteen: Influential Capricorns, Part One.",
+ "tag": "EP 13 · CAPRICORNS",
  "pages": [
-  "Born Louisville, Jan 17, 1942. Sun in Capricorn.",
-  "Olympic gold at 18. Heavyweight champion at 22: Muhammad Ali.",
-  "1967: refused the draft, stripped of his title. 1971: the Supreme Court clears him.",
-  "1974: champion again in Zaire. The Rumble in the Jungle."
+  "Madam C.J. Walker · Dec 23, 1867. America’s first self-made woman millionaire (Guinness).",
+  "Denzel Washington · Dec 28, 1954. Two Oscars: Glory and Training Day.",
+  "LeBron James · Dec 30, 1984. The NBA’s all-time scoring leader. Season 24.",
+  "Isaac Newton · Jan 4, 1643. Born today. Motion and gravity."
  ],
  "pageOf": [
   0,
@@ -143,19 +143,42 @@ window.EPV={
   2,
   3
  ],
- "src": "HAUSER, MUHAMMAD ALI: HIS LIFE AND TIMES (1991) · CLAY V. UNITED STATES (1971)",
+ "src": "GUINNESS WORLD RECORDS · OSCARS.ORG · NBA.COM · NEWTON, PRINCIPIA (1687)",
  "art": "legend",
  "artData": {
-  "name": "MUHAMMAD ALI",
-  "born": "JAN 17, 1942",
-  "sub": "LOUISVILLE · ROME · KINSHASA"
+  "people": [
+   {
+    "name": "MADAM C.J. WALKER",
+    "born": "DEC 23, 1867",
+    "sub": "ENTREPRENEUR · HAIR CARE"
+   },
+   {
+    "name": "DENZEL WASHINGTON",
+    "born": "DEC 28, 1954",
+    "sub": "ACTOR · TWO OSCARS"
+   },
+   {
+    "name": "LEBRON JAMES",
+    "born": "DEC 30, 1984",
+    "sub": "NBA ALL-TIME SCORING LEADER"
+   },
+   {
+    "name": "ISAAC NEWTON",
+    "born": "JAN 4, 1643 · TODAY",
+    "sub": "MOTION · GRAVITY"
+   }
+  ]
  },
  "bump": [
-  "FLOAT LIKE A BUTTERFLY.",
-  "STING LIKE A BEE."
+  "SLOW CLIMB.",
+  "LONG REIGN."
  ],
- "endHTML": "<span class=dec>NOW · DECAN III · ☉&#xFE0E; SUN · JAN 10–19</span><br><br>SOURCES<br>HAUSER · MUHAMMAD ALI (1991)<br>CLAY V. UNITED STATES (1971)<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>TOMORROW · EA · THE GOAT-FISH</b>",
- "promos": ["promo4","promo5","promo1"]
+ "endHTML": "<span class=dec>NOW · DECAN II · ♂&#xFE0E; MARS · DEC 31–JAN 9</span><br><br>SOURCES<br>GUINNESS WORLD RECORDS<br>OSCARS.ORG · NBA.COM<br>NEWTON · PRINCIPIA (1687)<br><br><b>CHOOSEYOURDESTINY.US</b><br><br>NEW EPISODE EVERY DAY<br><b>UP NEXT · AMALTHEA’S HORN</b>",
+ "promos": [
+  "promo4",
+  "promo5",
+  "promo1"
+ ]
 };
 </script>
 <script>
@@ -239,7 +262,7 @@ function cubeScene(p){const sc=zsc(),cx0=W/2,cy0=H*0.27,R=W*0.22;const V=[];for(
  for(let i=0;i<3;i++)spr(cx,'mountain',Math.round(W*0.05+i*W*0.32),Math.round(H*0.50),false,Math.max(2,Math.round(sc*0.7)));
  const k=PG();zt(['EARTH · CARDINAL','PLATO: EARTH = CUBE','KEPLER 1596: ♄ ■ ♃'][Math.min(k,2)],W/2,H*0.46,sc*0.75,K.l)}
 
-function legendScene(p){const d=AD(),sc=zsc(),fw=Math.round(W*0.56),fh=Math.round(H*0.36),x=Math.round(W/2-fw/2),y=Math.round(H*0.10);
+function legendScene(p){const d0=AD(),d=d0.people?d0.people[Math.min(PG(),d0.people.length-1)]:d0,sc=zsc(),fw=Math.round(W*0.56),fh=Math.round(H*0.36),x=Math.round(W/2-fw/2),y=Math.round(H*0.10);
  zbox(x,y,fw,fh,K.g,K.d);cx.fillStyle=K.n;cx.fillRect(x+sc,y+sc,fw-2*sc,fh-2*sc);
  spr(cx,'bust',Math.round(W/2-6*sc*0.9),Math.round(y+fh-10*sc*0.9-sc),false,Math.round(sc*0.9));sparks(W/2,y+fh*0.3,fw*0.45,8,Math.max(2,sc/3));
  const py=y+fh+sc*2;zbox(Math.round(W*0.10),py,Math.round(W*0.80),sc*7,K.p);

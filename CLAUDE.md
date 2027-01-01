@@ -44,3 +44,8 @@
 ## Promos after every show (Vic, 2026-12-29)
 - One shared lineup, the same every day on every show and platform "for a while": Sardonyx $24.99 (spinning stone), The Metaphysical Dayplanner $3.33 a month, the interactive Zodiac page. CHOOSE30 is retired for now.
 - Details, spoken lines and where each show gets them: promos/PROMO-LINEUP-20261229.md.
+
+## The Zodiac · Capricorn changes (Vic, 2027-01-01)
+- Voice: Vic wants the regular Hack The Matrix voice (Choosebot), not the Kokoro bf_emma stand-in, at the Sagittarius pace (about 130 words a minute).
+- Music: A Strange World score cue 01, extended (`the-zodiac/music/the-zodiac-cap-bed-sw-cue01-20270101.m4a`), in every Capricorn folder from 2026-12-28.
+- The Sunday "Legend" strand is now **Influential Capricorns**: short lists of famous Capricorns, led by who was born on or near the air date (Ep 13, 20, 27). Real people are shown as name cards over the generic pixel bust, never as likenesses or photos. Check living people's facts before each list airs.

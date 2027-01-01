@@ -35,4 +35,14 @@ the whole Sagittarius run (Dec 2–21).
 If an episode's voice misses its deadline, the stand-in version already booked goes out. Nothing breaks.
 
 From Jan 5 the normal daily job is back (README in `the-zodiac/`), in the regular voice at the Sagittarius pace.
-Music under Capricorn may change soon. Vic is choosing a new bed, and Claude will update the folders if he picks one.
+
+## Update, Jan 1, 6 AM ET: new music and new scripts (pull main first)
+- **Music:** Vic picked A Strange World score cue 01. Every Capricorn folder from 2026-12-28 to 2027-01-19 now has
+  `the-zodiac-cap-bed-sw-cue01-20270101.m4a` as its only music file. The old `cap-theme-20261222.m4a` is gone from
+  those folders. The render tool picks it up by itself.
+- **Scripts changed:** Vic replaced the Sunday "Legend" episodes with **Influential Capricorns** lists. Ep 13
+  (2027-01-03), Ep 20 (2027-01-10) and Ep 27 (2027-01-17) have new voice scripts. The "Tomorrow" line changed
+  in Ep 12 (2027-01-02), Ep 19 (2027-01-09) and Ep 26 (2027-01-16). Voice from the current posts file.
+  Say "Madam CJ Walker" as "Madam C. J. Walker" and "Mary J Blige" as "Mary J. Blige".
+- **Stand-ins already booked:** Claude re-rendered Ep 7–14 with the new music (stand-in voice), so whatever airs
+  has Vic's music. Your regular-voice files still replace them; same deadlines as the table.
