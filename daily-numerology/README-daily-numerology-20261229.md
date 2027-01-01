@@ -16,7 +16,8 @@ No spillover: a day that missed its own date is dropped.
 - The Short ends with the spinning pixel sea-goat ad for The Zodiac.
 
 ## Wording rules (Vic)
-- Never say the codes are "from the book" (impersonal). They are number codes from a concentration technique popularized in Russia; the Full Day says so once.
+- Never say the codes are "from the book" (impersonal). They are number codes from a concentration technique made popular in Russia a few decades ago; the Full Day says so once, in those words (Vic, Jan 1, 2027).
+- Never "The book calls day N …". Say "Day N is <module>" (Vic, Jan 1, 2027: "Day 1 is foundation is good enough"). dn_day_build rewrites it if a notes file slips.
 - The exercise line is always: "Hold the codes in your mind's eye, say them out loud or project them nearby."
 - Plain words only: no Hack The Matrix jargon ("Operator", "hack", "simulation", "transmission", "matrix", "protocol").
 - The book itself can be quoted (THE BOOK · DAY N · MODULE) and its pages walked through in the Full Day.

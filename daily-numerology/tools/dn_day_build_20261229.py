@@ -18,7 +18,15 @@ import sys, os, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dn_numbers_20261228 import day as day_numbers, MASTER
 REPO, ISO, NOTES, OUT = sys.argv[1:5]
-N = day_numbers(REPO, ISO); nt = json.load(open(NOTES)); d = datetime.date.fromisoformat(ISO); ymd = d.strftime('%Y%m%d')
+N = day_numbers(REPO, ISO); nt = json.load(open(NOTES));
+# Vic, Jan 1 2027: never "The book calls day N ..."; say "Day N is ...". Applied to every spoken and shown line of the notes.
+import re as _re
+def _fix(v):
+    if isinstance(v, str): return _re.sub(r"\bThe book calls (day [\w-]+) ", lambda m: m.group(1)[0].upper() + m.group(1)[1:] + ' is ', v)
+    if isinstance(v, list): return [_fix(x) for x in v]
+    if isinstance(v, dict): return {k: _fix(x) for k, x in v.items()}
+    return v
+nt = _fix(nt); d = datetime.date.fromisoformat(ISO); ymd = d.strftime('%Y%m%d')
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = {2: 'twenty', 3: 'thirty', 4: 'forty', 5: 'fifty', 6: 'sixty', 7: 'seventy', 8: 'eighty', 9: 'ninety'}
 def w(n):
@@ -79,7 +87,7 @@ seg = [
   "voice": date_voice.split('. ', 1)[1] + " The year adds up to %s%s. And %s in %s %s year is %s %s month." % (w(yr), ', a master number, so we keep it whole' if yr in MASTER else '', d.strftime('%B'), a_an(yr), w(yr), a_an(um), w(um))},
  {"id": "codes", "chapter": "Today's codes", "kind": "codes", "title": "TODAY'S TWO CODES",
   "lines": ["CODE 1 · %s · %s · %s" % (c1['code'], ' → '.join(str(x) for x in code_chain(c1)), c1['word']), "CODE 2 · %s · %s · %s" % (c2['code'], ' → '.join(str(x) for x in code_chain(c2)), c2['word'])],
-  "voice": "Now today's two codes. These number codes come from a concentration technique popularized in Russia. The first: %s. %s %s is %s. The second: %s. %s %s is %s." % (digits(c1['code']), red(c1), W(c1['root']), SAY[c1['root']], digits(c2['code']), red(c2), W(c2['root']), SAY[c2['root']])},
+  "voice": "Now today's two codes. These number codes come from a concentration technique made popular in Russia a few decades ago. The first: %s. %s %s is %s. The second: %s. %s %s is %s." % (digits(c1['code']), red(c1), W(c1['root']), SAY[c1['root']], digits(c2['code']), red(c2), W(c2['root']), SAY[c2['root']])},
  dict(nt['brief'], id='brief', chapter='The book: the brief', kind='page'),
  dict(nt['primary'], id='primary', chapter="The book: today's method", kind='steps'),
  {"id": "exercise", "chapter": "Today's exercise", "kind": "exercise", "seconds": 180, "title": "TODAY'S CONCENTRATION EXERCISE · DO IT WITH ME",
