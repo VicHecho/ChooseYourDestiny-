@@ -16,3 +16,5 @@ Also Dec 29–30 (same theme, published with it Jan 1): CHOOSE30 announcement ba
 Store data (live now): the Hack The Matrix book was taken out of the "Featured Items" collection, so the home page Shop grid no longer shows it.
 
 Jan 1, 2027, 6:20 AM ET (Vic said yes): footer email signup heading changed from "Get the daily transmission" to "Get new episodes by email" (sections/footer-group.json, theme commit 20b9208), published.
+
+Jan 1, 2027, 6:30 AM ET (Vic: "Remove it"): the "Daily transmissions" button on the My Destiny page was removed (sections/cyd-my-destiny.liquid, theme commit ff76e4a), published.
