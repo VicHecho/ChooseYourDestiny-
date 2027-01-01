@@ -1317,6 +1317,14 @@ def astro_tags(ts, lat, lon, tz):
             "moon_venus": moon_aspect("Venus", ts), **_holiday_fields(ts, tz)}
 
 
+PHASE_EMOJI = dict(zip(PHASES8, "🌑🌒🌓🌔🌕🌖🌗🌘"))
+
+
+def moon_phase_of(ts):
+    """One of the 8 moon phases at a Unix time (same formula as astro_tags)."""
+    return PHASES8[int(((moon_angle(ts) + 22.5) % 360) // 45)]
+
+
 def _holiday_fields(ts, tz):
     zone = ZoneInfo(tz) if ZoneInfo else timezone.utc
     name, off = holiday_tag(datetime.fromtimestamp(ts, zone).date())
@@ -1419,6 +1427,7 @@ HELP = """<b>Whale paper-copy bot</b> (paper only, no real trades)
 /real  your own real trades, logged by you (the bot never trades):
   /real buy &lt;$ spent&gt; &lt;coins received&gt; · /real sell &lt;coins sold&gt; &lt;$ received&gt; · /real undo
 /holidays  BTC/ETH/SOL moves around holidays vs other days, and trades made near holidays
+/moon  BTC/ETH/SOL daily moves and our trades by moon phase
 /pause  /resume
 """
 
@@ -1848,6 +1857,44 @@ class Bot:
                          f"({holiday_label(r['hol'], r['off'])})")
         return "\n".join(lines)
 
+    def moon_text(self):
+        """Daily BTC/ETH/SOL moves and trades grouped by moon phase. For watching only: the Dec 29 10-year check
+        found no moon filter that beats luck on the momentum setups."""
+        days = self.swing_state()["days"]
+        lines = ["🌙 <b>Moon phases</b> (for watching; the 10-year check on Dec 29 found no moon rule that beats luck)"]
+        if days:
+            by = {}
+            for r in days:
+                ph = moon_phase_of(_day_ts(r["d"]) + 43200)        # phase at noon UTC of that day
+                by.setdefault(ph, {}).setdefault(r["sym"], []).append(r["chg"])
+            lines.append(f"Average daily move by phase, {days[0]['d']} to {days[-1]['d']}:")
+            short = dict(zip(PHASES8, ("New", "Wax cres", "1st qtr", "Wax gib", "Full", "Wane gib", "Last qtr",
+                                       "Wane cres")))
+            rows = ["Phase          BTC     ETH     SOL  days"]
+            for ph in PHASES8:
+                cells = []
+                for sym in MOMO_SYMBOLS:
+                    xs = by.get(ph, {}).get(sym, [])
+                    cells.append(f"{sum(xs) / len(xs):+6.2%}" if xs else "    - ")
+                n = len(by.get(ph, {}).get("BTC-USD", []))
+                rows.append(f"{PHASE_EMOJI[ph]} {short[ph]:<10}" + "  ".join(cells) + f"  {n:>4}")
+            lines.append("<pre>" + "\n".join(rows) + "</pre>")
+        else:
+            lines.append("No daily moves logged yet (they start with the desk's next daily run).")
+        for label, ps in (("Desk paper trades", self.momo_state()["closed"]),
+                          ("Your real trades", self.real_state()["closed"])):
+            grp = {}
+            for p in ps:
+                ph = (p.get("astro") or {}).get("moon_phase")
+                if ph:
+                    grp.setdefault(ph, []).append(p["ret"])
+            if grp:
+                lines.append(f"{label} by moon phase at the buy: " + " · ".join(
+                    f"{PHASE_EMOJI[ph]} {len(grp[ph])} avg {sum(grp[ph]) / len(grp[ph]):+.1%}" for ph in PHASES8 if ph in grp))
+        lines.append("Whale paper copies by phase: /astro. <i>About 37 days per phase a year, so this is noise "
+                     "for a long time.</i>")
+        return "\n".join(lines)
+
     def holidays_text(self):
         sw = self.swing_state()
         days = sw["days"]
@@ -1930,9 +1977,14 @@ class Bot:
                          and p["entry"] is not None]
                 paper = max(cands, key=lambda p: p["id"]) if cands else None
             rs["counter"] += 1
-            hf = _holiday_fields(time.time(), self.cfg["astro_tz"])
-            rs["open"] = {"id": rs["counter"], "coin": coin, "usd_in": usd, "qty": qty, "opened": time.time(),
-                          "paper_id": paper["id"] if paper else None, **hf}
+            now = time.time()
+            hf = _holiday_fields(now, self.cfg["astro_tz"])
+            try:
+                astro = astro_tags(now, self.cfg["astro_lat"], self.cfg["astro_lon"], self.cfg["astro_tz"])
+            except Exception:                  # tags are a bonus; never block logging a real trade
+                astro = {"moon_phase": moon_phase_of(now)}
+            rs["open"] = {"id": rs["counter"], "coin": coin, "usd_in": usd, "qty": qty, "opened": now,
+                          "paper_id": paper["id"] if paper else None, **hf, "astro": astro}
             msg = f"📝 Logged real buy: ${usd:,.2f} for {qty:g} {coin} (${usd / qty:,.2f} each, fees included)."
             if paper:
                 msg += f"\nThe paper trade bought at ${paper['entry']:,.2f}: you paid {usd / qty / paper['entry'] - 1:+.2%} vs paper."
@@ -1963,7 +2015,7 @@ class Bot:
             if rs["closed"]:
                 c = rs["closed"].pop()
                 rs["open"] = {k: c.get(k) for k in ("id", "coin", "usd_in", "qty", "opened", "paper_id", "holiday",
-                                                     "holiday_day")}
+                                                     "holiday_day", "astro")}
                 return "Removed the last real sale; the buy is open again."
             return "Nothing to undo."
         return self.real_text()
@@ -1998,8 +2050,9 @@ class Bot:
             zone = ZoneInfo(self.cfg["astro_tz"]) if ZoneInfo else timezone.utc
             day = datetime.fromtimestamp(c["opened"], zone).strftime("%b %d")
             hol = holiday_label(c.get("holiday"), c.get("holiday_day"))
+            ph = (c.get("astro") or {}).get("moon_phase")
             lines.append(f"  {day}: real {c['ret']:+.2%}" + (f" · paper {pr:+.2%}" if pr is not None else "")
-                         + (f" · 🎄 {hol}" if hol else ""))
+                         + (f" · {PHASE_EMOJI.get(ph, '')} {ph}" if ph else "") + (f" · 🎄 {hol}" if hol else ""))
         if pairs:
             gap = sum(r - q for r, q in pairs) / len(pairs)
             lines.append(f"Real minus paper on the same trades: {gap:+.2%} a trade on average (fees and timing).")
@@ -2325,6 +2378,8 @@ class Bot:
             return self.real_cmd(args)
         if cmd == "/holidays":
             return self.holidays_text()
+        if cmd == "/moon":
+            return self.moon_text()
         if cmd == "/momo":
             if args and args[0].lower() == "csv":
                 if not self.momo_state()["closed"]:
