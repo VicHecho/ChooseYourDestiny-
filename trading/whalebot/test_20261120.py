@@ -785,6 +785,30 @@ check("holiday" in rb3.state["real"]["open"], "real trades tagged")
 check("/holidays" in W.HELP and "Holiday window" in bot.astro_text(), "help + /astro holiday group")
 print("Part C12 holidays + swings ok")
 
+# ---------------- Part C13: moon phase view + astro on real trades ----------------
+check(W.moon_phase_of(xmas_noon_et) == tg_x["moon_phase"], "moon_phase_of matches astro_tags")
+rb4 = W.Bot(rpc, tg, state_path=os.path.join(tmp, "state_real4.json"), log=lambda *a: None)
+rb4.command("/real", ["buy", "20", "0.1"])
+o4 = rb4.state["real"]["open"]
+check(o4["astro"]["moon_phase"] in W.PHASES8 and "moon_sign" in o4["astro"] and "holiday" in o4, f"real buy astro {o4}")
+rb4.command("/real", ["sell", "0.1", "21"])
+check(rb4.state["real"]["closed"][0]["astro"]["moon_phase"] in W.PHASES8, "astro kept on sale")
+st4 = rb4.command("/real", [])
+check(any(e in st4 for e in W.PHASE_EMOJI.values()), f"phase shown in /real {st4}")
+rb4.command("/real", ["undo"])
+check(rb4.state["real"]["open"]["astro"]["moon_phase"] in W.PHASES8, "undo keeps astro")
+mt = bm.moon_text()
+check("Moon phases" in mt and "<pre>" in mt and all(e in mt for e in W.PHASE_EMOJI.values()) and "Desk paper trades by moon phase" in mt,
+      f"/moon text {mt[:400]}")
+nrows = sum(int(line.split()[-1]) for line in mt.split("<pre>")[1].split("</pre>")[0].splitlines()[1:])
+check(nrows == 179, f"every logged BTC day counted once ({nrows})")
+check("No daily moves logged yet" in rb4.moon_text() and "Your real trades by moon phase" not in rb4.moon_text(),
+      "empty /moon (undo reopened the trade)")
+upd("/moon"); n11 = len(sent()); bm.step()
+check("Moon phases" in sent()[n11]["text"], "/moon over Telegram")
+check("/moon" in W.HELP, "help lists /moon")
+print("Part C13 moon view ok")
+
 # ---------------- Part D: astro matches Backtest Lab engine ----------------
 ts_list = [1794000000, 1800000000, 1710000000]
 py = [[W.longitude(n, ts) for n in ("Moon", "Sun", "Mars", "Venus", "Jupiter")] + [W.moon_angle(ts)] for ts in ts_list]
