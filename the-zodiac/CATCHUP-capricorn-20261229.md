@@ -31,3 +31,9 @@ Scheduling: the scheduled task "The Zodiac · Capricorn catch-up scheduling (Dec
 bed (in every folder from 2026-12-28), and replaced the Sunday Legend episodes with Influential Capricorns lists
 (Ep 13 Jan 4, Ep 20 Jan 10, Ep 27 Jan 17). Ep 7–12 re-rendered with the new bed and swapped in Metricool;
 Ep 13–14 stand-ins rendered and on renders for the booking task. Table titles for Ep 13: now "Influential Capricorns, Part One".
+
+**Update Jan 1, 2027, 2:35 PM (Claude):** Choosebot's regular-voice wavs for Ep 7–14 arrived (renders 31da813).
+All eight re-rendered with exact timings (tools/zodiac_sidecar_from_pauses_20270101.py builds the timing file from
+the voice's pauses) and pushed over the stand-ins at the same paths. Ep 7–12 swapped in Metricool (24 posts, same
+times). Ep 13–14 are the regular versions, so the Jan 4 booking uses them. The Ep 12 teaser and Ep 13 list timings
+match the new Influential Capricorns scripts.
