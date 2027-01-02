@@ -2,7 +2,7 @@
 
 **Why:** Vic, Dec 24, about cue 05b with the sparse drums: "2 is much better. I still want to hear a different instrument for the drums and also the synth. If it doesn't work we can fall back on this one."
 
-**Status: waiting for Vic.** The fallback is cue 05b sparse, unchanged.
+**Status: version 2 is the theme.** Vic picked it on Jan 2, 2027, watching it against preview v3 (file C): "C sounds the best." Cue 05b sparse is the earlier fallback, unchanged.
 
 | File | Drums | Lead synth |
 |---|---|---|
