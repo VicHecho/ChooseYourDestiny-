@@ -12,7 +12,8 @@ No spillover: a day that missed its own date is dropped.
 
 ## Look and sound (approved)
 - Holo Chrome: pastel aurora, chrome numbers, glass panels; colours follow the day's planet (Sun–Sat). Wired-style number field, grid and flower of life in the background; affirmation pop-ins.
-- Voice: Kokoro af_heart (dn_tts_20261229.py). It fixes "project" so it is said as the verb (pro-JECT). No music.
+- Voice: Kokoro af_heart (dn_tts_20261229.py). It fixes "project" so it is said as the verb (pro-JECT).
+- Music (Vic, Jan 1, 2027: "The full day video gets our music. Shorts videos get Htm music pool"): from Jan 2 every Short gets one of the Hack The Matrix-era TikTok tracks in music-pool/ and every Full Day one of our own tracks, the next one in each list every day (daily-numerology/music-rotation-20270101.json). dn_render_day and dn_rerender_day add it at the end with tools/dn_add_bgm_20270101.py: music about 12 dB under the voice, dipping a little more while the voice speaks, 0.6 s fade in, 2 s fade out. Day 1 (Jan 1) aired without music. To change a track or the level, edit the rotation file; only tracks from music-pool/README-approved-music-20261220.md.
 - The Short ends with the spinning pixel sea-goat ad for The Zodiac.
 
 ## Wording rules (Vic)

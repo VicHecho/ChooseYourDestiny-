@@ -58,6 +58,9 @@ chap = open(base + '-chapters.txt').read().strip(); os.remove(base + '-chapters.
 p = open(PO).read()
 p = re.sub(r'\n+Chapters:\n.*\Z', '', p, flags=re.S).rstrip() + '\n\nChapters:\n' + chap + '\n'
 open(PO, 'w').write(p)
+# ---- Background music (Vic, Jan 1, 2027): rotation in daily-numerology/music-rotation-20270101.json
+from dn_add_bgm_20270101 import day as add_music
+add_music(REPO, ISO, short, base + '.mp4')
 for f in (short, base + '.mp4'):
     dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip()
     print('built', f, dur, 's')

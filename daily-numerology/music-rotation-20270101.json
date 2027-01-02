@@ -1,0 +1,18 @@
+{
+  "_about": "Daily Numerology background music (Vic, Jan 1, 2027: 'The full day video gets our music. Shorts videos get Htm music pool'). Each day takes the next track in each list, starting Jan 2, 2027: index = (date - start) in days, modulo the list length. Music is mixed under the finished videos by daily-numerology/tools/dn_add_bgm_20270101.py (music 12 dB under the voice, dipping a little more while the voice speaks). Only tracks from music-pool/README-approved-music-20261220.md.",
+  "start": "2027-01-02",
+  "gain_db": -12,
+  "short": [
+    "music-pool/tiktok-hickleprod-beat-20261230.mp3",
+    "music-pool/tiktok-callmequis93-beat-20261229.mp3",
+    "music-pool/tiktok-1daniboi-deluxe-20261228.mp3",
+    "music-pool/tiktok-aandgoliath-beat-20261230.mp3",
+    "music-pool/tiktok-prodessential1-chords-20261230.mp3"
+  ],
+  "fullday": [
+    "the-zodiac/2026-12-19/sag-theme-remix-20261201.m4a",
+    "strange-world/music/strange-world-score-cue01-20261220.mp3",
+    "earthy-provisions/drops/2026-12-06/earthy-provisions-theme-loop-20261206.m4a",
+    "strange-world/music/strange-world-score-cue02-20261220.mp3"
+  ]
+}

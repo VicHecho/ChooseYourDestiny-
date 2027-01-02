@@ -10,7 +10,8 @@
 ## Daily Numerology (from Jan 1, 2027; Vic approved Day 1 on 2026-12-29)
 - Replaces Hack The Matrix: the book's daily codes worked out through numerology, Holo Chrome look, 1 Short (8:00 AM ET) + 1 Full Day video (8:30 PM ET) a day. Built and scheduled by the "Daily Numerology build & schedule" scheduled task the afternoon before.
 - Process, wording rules and tools: daily-numerology/README-daily-numerology-20261229.md. Never call the codes "from the book"; exercise line is always "Hold the codes in your mind's eye, say them out loud or project them nearby".
-- Voice: Kokoro af_heart via daily-numerology/tools/dn_tts_20261229.py (says "project" as the verb). No music. Covers: the 9x16 card and the 16:9 title frame the tools make.
+- Voice: Kokoro af_heart via daily-numerology/tools/dn_tts_20261229.py (says "project" as the verb).
+- Music (Vic, 2027-01-01): Shorts get the Hack The Matrix-era TikTok tracks from music-pool/, the Full Day gets our own music, rotating daily from Jan 2 (daily-numerology/music-rotation-20270101.json). The render tools add it automatically (tools/dn_add_bgm_20270101.py). Covers: the 9x16 card and the 16:9 title frame the tools make.
 - The subscription ($3.33/month: $3.36 list price minus the plan's 1% off; it can only be bought as a subscription) stays The Metaphysical Dayplanner interactive experience (/pages/dayplanner), restyled in Holo Chrome and published 2026-12-29. Its Hack The Matrix wording was replaced with Daily Numerology wording (Vic approved, published 2026-12-29); panel 04 links to the CYD YouTube channel. See shopify/dayplanner-holo-20261229/README-dayplanner-holo-20261229.md.
 
 ## Hack The Matrix course access rules (historical)

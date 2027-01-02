@@ -3,6 +3,7 @@
 #   writes daily-numerology/<date>/ on main: notes, short + long scripts, posts (with chapters), 9x16 cover, 16:9 cover
 #   writes /tmp/dn-<date>/final/: dn-dayNN-short-<ymd>.mp4 and dn-dayNN-fullday-<ymd>.mp4 (push them to branch renders
 #   at daily-numerology/<date>/final/ with dn_push_renders_20261229.sh)
+# Music: each day's Short and Full Day get the tracks from daily-numerology/music-rotation-20270101.json.
 # Needs: kokoro-onnx + soundfile (pip), the Kokoro models ($KOKORO_DIR), Playwright with /usr/bin/google-chrome, ffmpeg.
 import sys, os, json, re, shutil, subprocess, datetime
 import numpy as np, soundfile as sf
@@ -49,6 +50,9 @@ shutil.move(base + '-cover.jpg', os.path.join(OUTD, 'dn-day%02d-fullday-cover-%s
 chap = open(base + '-chapters.txt').read().strip(); os.remove(base + '-chapters.txt')
 p = open(PO).read().rstrip() + '\n\nChapters:\n' + chap + '\n'
 open(PO, 'w').write(p)
+# ---- Background music (Vic, Jan 1, 2027): rotation in daily-numerology/music-rotation-20270101.json
+from dn_add_bgm_20270101 import day as add_music
+add_music(REPO, ISO, short, base + '.mp4')
 for f in (short, base + '.mp4'):
     dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip()
     print('built', f, dur, 's')

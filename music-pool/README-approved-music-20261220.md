@@ -47,6 +47,10 @@ under monetized video.
 - A Strange World score cue 04 (real recorded drums, starts at once, a hook): Vic heard it Dec 20 ("It's ok") and asked for sparser percussion. Not approved.
 - Anything else not listed above. Ask Vic first.
 
+## Where the pool is used
+
+- Daily Numerology (Vic, Jan 1, 2027: "The full day video gets our music. Shorts videos get Htm music pool"): Shorts rotate through the five third-party TikTok tracks above, Full Days through our own tracks (Sagittarius theme, Strange World cues 01 and 02, Earthy Provisions theme loop). Rotation: `daily-numerology/music-rotation-20270101.json`.
+
 ## Using a track
 
 - Show-specific music rules still come first (for example THE SKY Short uses that date's The Zodiac theme).
