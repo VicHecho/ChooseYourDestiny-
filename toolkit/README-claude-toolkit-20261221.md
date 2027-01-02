@@ -3,7 +3,7 @@
 Every GitHub project, plugin, skill, connector, scheduled task and outside service we use to give Claude
 extra abilities for our projects: what each one does for us, where it runs and whether it's in use.
 
-- **Started:** Mon Dec 21, 2026 · **Last updated:** Sat Jan 2, 2027, 2:15 PM ET (Claude, Hack The Matrix thread 2: Blood language passed on for now, section 7)
+- **Started:** Mon Dec 21, 2026 · **Last updated:** Sat Jan 2, 2027, 2:45 PM ET (Claude, Music licensing chat: music factory and DistroKid added, section 5)
 - **Copies:** GitHub `VicHecho/ChooseYourDestiny-` → `toolkit/README-claude-toolkit-20261221.md`, and Shopify Files → `README-claude-toolkit-20261221.md`
 - **Keep it current:** see section 9 and the "Claude toolkit README" rule in `CLAUDE.md`.
 - **No secrets here.** The repo is public and the Shopify copy has a public link: no passwords, API keys,
@@ -96,6 +96,8 @@ renderer); discord.js and node-cron (`shopify/discord-bot/`). Command-line tools
 | Roblox Creator Hub, Roblox Studio | Publishing and building our Roblox games. | Mac mini |
 | Base44 | The AURA DASH web version (contest entry, Dec 3). | |
 | Mixamo | Free character animations (`assets/3d-mixamo/`). | |
+| Music factory (our own tool) | Makes original tracks to license: one recipe per track renders the full version, 60/30/15 second cuts, a loop, stems, WAV and MP3. All synthesized (numpy, scipy, ffmpeg), no samples. Recipes and audio stay out of this public repo. | `tools/music-factory/`, catalog in `music-catalog/`. In use from Jan 2, 2027 |
+| DistroKid | Distributor Vic chose Jan 2, 2027 for Spotify, Apple Music, TikTok and Meta. | Not signed up yet. Vic signs up, pays and enters tax details himself |
 | Sound sources | Tera Mangala 365 Solfeggio samples (purchased), vetted Bandcamp vendors, our show themes and the music pool (`music-pool/README-approved-music-20261220.md`). | Music rules in `CLAUDE.md` |
 
 ## 6. Claude scheduled tasks (all times Eastern)

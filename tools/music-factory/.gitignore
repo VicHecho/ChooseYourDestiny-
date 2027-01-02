@@ -1,0 +1,5 @@
+# This repo is public: recipes rebuild the masters we sell. Keep them in the private music repo.
+recipes/*.json
+*.wav
+*.mp3
+__pycache__/
