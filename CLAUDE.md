@@ -50,3 +50,10 @@
 - Voice: Vic wants the regular Hack The Matrix voice (Choosebot), not the Kokoro bf_emma stand-in, at the Sagittarius pace (about 130 words a minute).
 - Music: A Strange World score cue 01, extended (`the-zodiac/music/the-zodiac-cap-bed-sw-cue01-20270101.m4a`), in every Capricorn folder from 2026-12-28.
 - The Sunday "Legend" strand is now **Influential Capricorns**: short lists of famous Capricorns, led by who was born on or near the air date (Ep 13, 20, 27). Real people are shown as name cards over the generic pixel bust, never as likenesses or photos. Check living people's facts before each list airs.
+
+## Interactive pages follow every series (Vic, 2027-01-02)
+- Updating the show's interactive page is part of completing every new series:
+  - **Earthy Provisions**, each new plant or stone run → **PROVISIONS.EXE** (/pages/provisions): the run's file in Herbs or Stones, its episodes, cultures, places, specimen art and shop link, plus its wallpapers on that page and in the Earthy Provisions wallpaper pack. Build a new dated `earthy-provisions/site/provisions-exe-site-YYYYMMDD.html` (model: `tools/earthy-gen/provisions_add_sardonyx_20270102.py`), push it, upload its images to Shopify Files, then point the page's "Source commit" and "Source file" at it.
+  - **The Zodiac**, each new sign → the **interactive Zodiac page** (/pages/zodiac and the sign's own page, /pages/zodiac-<sign>): the sign's page with its episode write-ups, its card on the hub, and the hub's "now airing" line.
+- When: add the series as soon as its scripts are done (each episode unlocks on its air day, at the show's air time), then check it against the final scripts after the last episode airs.
+- Publishing the theme still needs Vic's yes each time: commit, show him a preview, publish only after he says yes.

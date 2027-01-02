@@ -10,6 +10,8 @@ The Zodiac is the daily sign series (formerly "Sign Season"): one new episode ev
 - covers live in `the-zodiac/covers/` (one per episode, built on the sign's wallpaper)
 - `READY` — written last; only pick up a folder once this file exists
 
+**Every new sign updates the interactive Zodiac page (Vic, 2027-01-02):** the sign's own page (/pages/zodiac-<sign>) with its episode write-ups, its hub card and the hub's "now airing" line. Steps and rules: CLAUDE.md, "Interactive pages follow every series".
+
 **Capricorn catch-up (Dec 29, 2026 – Jan 4, 2027):** two episodes a day, see CATCHUP-capricorn-20261229.md. Normal daily rhythm again from Jan 5.
 
 ## Choose_bot steps
